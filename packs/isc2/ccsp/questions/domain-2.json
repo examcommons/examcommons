@@ -1,0 +1,601 @@
+[
+  {
+    "id": "ccsp-0013",
+    "subdomain": "2.1",
+    "stem": "A team maps controls to the phases of the CSA data security lifecycle for a SaaS document platform. An employee opens an existing contract in the browser editor and rewrites two clauses. To which phase does the CSA model assign this action?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use"
+      },
+      {
+        "id": "b",
+        "text": "Create",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Store"
+      },
+      {
+        "id": "d",
+        "text": "Share"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The CSA lifecycle defines Create as generating new content or altering, updating or modifying existing content, and it defines Use as viewing or processing data, not including modification. Rewriting clauses is modification, so it belongs to Create. Use is the strongest distractor because the employee is working with an open document, but the model excludes modification from Use. Store is committing data to a repository, and Share is making it accessible to others.",
+    "sources": [
+      "Cloud Security Alliance, Security Guidance for Critical Areas of Focus in Cloud Computing v4.0, Domain 5, Section 5.1.2 The Data Security Lifecycle"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0014",
+    "subdomain": "2.1",
+    "stem": "A company keeps scanned customer contracts in object storage. Two requirements apply: the data must survive the loss of an entire data center, and national law requires that it never leave the country. The provider has one region in that country, with three availability zones. Which storage choice BEST meets both requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A single-zone storage class in that region, with versioning enabled"
+      },
+      {
+        "id": "b",
+        "text": "A multi-region storage class that also replicates to a neighboring country"
+      },
+      {
+        "id": "c",
+        "text": "A standard storage class that spreads data across that region's zones",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A single-zone storage class in that region, with nightly backups in the same zone"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Dispersing data across the availability zones of the in-country region survives the loss of one data center and keeps the data in the country. AWS documents that its standard classes store data redundantly across multiple Availability Zones, while single-zone classes are not resilient to the loss of the zone. The multi-region class is the strongest distractor because it gives the most resilience, but it moves data out of the country. Versioning protects against overwrites and deletion, not zone loss, and backups in the same zone share its fate.",
+    "sources": [
+      "Amazon S3 User Guide, Understanding and managing Amazon S3 storage classes (Standard and Standard-IA across multiple Availability Zones; One Zone-IA in a single zone)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0015",
+    "subdomain": "2.2",
+    "stem": "A rendering job runs on a fleet of virtual machines for six hours each night. Each machine needs fast local scratch space for intermediate frames. The frames can be regenerated from the source files if lost and are worthless once the job ends. Which storage type BEST fits the scratch space?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Network-attached volume storage with nightly snapshots"
+      },
+      {
+        "id": "b",
+        "text": "Object storage with versioning and lifecycle rules"
+      },
+      {
+        "id": "c",
+        "text": "Long-term archive storage with retrieval in hours"
+      },
+      {
+        "id": "d",
+        "text": "Ephemeral instance storage on the host's local disks",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Ephemeral instance storage is temporary block storage on disks attached to the host, and AWS describes it as ideal for buffers, caches and scratch data, at no extra charge. Its contents do not persist, which does not matter for data that can be regenerated and is discarded after the job. Volume storage with snapshots is the strongest distractor because it would work, but it adds network latency, cost and snapshots that protect data nobody needs to keep. Object storage suits shared, durable objects, and archive storage suits data kept for years and rarely read.",
+    "sources": [
+      "Amazon EC2 User Guide, Instance store temporary block storage for EC2 instances"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0016",
+    "subdomain": "2.2",
+    "stem": "An attacker who stole a CI pipeline's cloud credentials deleted a company's backup objects from object storage and then demanded payment. The backups were encrypted with a customer-managed key and replicated to a second region in the same account, and the bucket blocks public access. Which additional control would MOST directly have prevented the loss?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Write-once-read-many object lock in compliance mode for the backup retention period",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A hardware security module to hold the customer-managed key instead of the key service"
+      },
+      {
+        "id": "c",
+        "text": "Server access logging on the bucket, delivered to the security team's SIEM"
+      },
+      {
+        "id": "d",
+        "text": "Multi-factor authentication for every administrator who signs in to the console"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The loss came from deletion by a credential holder, and replication within the same account did not help because the same credentials could delete there too. Object lock in compliance mode stores objects as write-once-read-many, and AWS states that a locked version cannot be overwritten or deleted by any user, including the root user, until its retention period ends. Access logging is the strongest distractor because it would record the deletions, but it detects rather than prevents. A hardware security module protects the key, not the objects, and console MFA does not stop an attacker using pipeline credentials through the API.",
+    "sources": [
+      "Amazon S3 User Guide, Locking objects with Object Lock (WORM model; compliance mode)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0017",
+    "subdomain": "2.3",
+    "stem": "Developers need a copy of the production customer database in a test environment. Test data must look realistic and keep its formats so the application works, no one in test should ever be able to recover the real values, and no business process will ever need to reverse the change. Which technique BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vault-based tokenization, with the vault kept in production"
+      },
+      {
+        "id": "b",
+        "text": "Format-preserving encryption with keys held only in production"
+      },
+      {
+        "id": "c",
+        "text": "Static masking that swaps real values for realistic fakes",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Dynamic masking that hides values from test users at query time"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Static masking permanently replaces sensitive values in the copy with realistic substitutes, so nothing in test can be reversed and formats are kept. Vault-based tokenization is the strongest distractor because the test copy would hold only tokens, but tokenization is designed so that de-tokenization can recover the original value, a capability the stem says is never needed and that leaves a path back to real data. Format-preserving encryption is reversible by anyone who obtains the key, and dynamic masking leaves the real values in the database underneath the view.",
+    "sources": [
+      "PCI SSC, Information Supplement: PCI DSS Tokenization Guidelines (2011), Sections 1 and 2.1 (tokens, de-tokenization, card data vault)",
+      "Google Cloud, Sensitive Data Protection documentation, Pseudonymization (one-way versus two-way tokens)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0018",
+    "subdomain": "2.3",
+    "stem": "An internal message queue carries millions of messages a minute between two services run by the same team, which share a secret key held in the provider's secrets manager. Each receiver must detect any message that was altered or that did not come from the other service. No one outside the team will ever need to verify a message, and per-message cost matters. Which mechanism BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A digital signature on each message using the sender's private key"
+      },
+      {
+        "id": "b",
+        "text": "An HMAC on each message using the shared key",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A SHA-256 hash appended to each message"
+      },
+      {
+        "id": "d",
+        "text": "Encryption of each message with the shared key in CBC mode"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "HMAC provides message authentication, integrity and proof of origin between parties that share a secret key, and it is far cheaper per message than public-key signing. A digital signature is the strongest distractor: it also proves integrity and origin and adds non-repudiation, so a third party can verify the signer, but the stem says no outside party will ever verify and cost matters. A plain hash can be recomputed by anyone who alters the message, and CBC encryption provides confidentiality without detecting modification.",
+    "sources": [
+      "FIPS 198-1, The Keyed-Hash Message Authentication Code (HMAC), abstract",
+      "FIPS 186-5, Digital Signature Standard, Section 1 (signatures support signatory non-repudiation)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0019",
+    "subdomain": "2.4",
+    "stem": "A company moved two million scanned contracts, stored as image-only PDFs, into object storage. It must find every contract that contains a national identity number. Which discovery approach should it use for the contracts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Content inspection that applies optical character recognition, then pattern matching",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Schema discovery that reads table and column names and samples the values in each column"
+      },
+      {
+        "id": "c",
+        "text": "Parsing each record's keys and tags to find fields whose names suggest identity numbers"
+      },
+      {
+        "id": "d",
+        "text": "Review of object metadata such as names, owners and labels for signs of sensitive content"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Scanned contracts are unstructured data with no schema or field names, and the text is in images, so discovery has to extract the text and inspect the content itself. Metadata review is the strongest distractor because it is cheap and works where files are labeled or well named, but a contract's file name and owner do not reveal whether an identity number appears inside it. Schema discovery suits structured databases, and parsing keys and tags suits semi-structured data such as JSON.",
+    "sources": [
+      "CCSP Exam Outline (effective August 1, 2026), subdomain 2.4: structured, unstructured and semi-structured data",
+      "Google Cloud, Sensitive Data Protection documentation, Inspect images for sensitive data (detects sensitive text in images)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0020",
+    "subdomain": "2.4",
+    "stem": "Quarterly discovery scans of a company's IaaS accounts found no customer personal data outside its approved EU regions. A regulator's inquiry then revealed a full copy of customer data in a SaaS marketing tool that one department had bought with a company card. What should the security manager do to prevent a repeat?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the IaaS discovery scans weekly instead of quarterly"
+      },
+      {
+        "id": "b",
+        "text": "Apply a policy that blocks resource creation outside the EU regions"
+      },
+      {
+        "id": "c",
+        "text": "Require department heads to certify each year that they use approved services only"
+      },
+      {
+        "id": "d",
+        "text": "Find the SaaS apps in use from CASB and sign-in logs, then add them to discovery",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The gap is scope: the scans covered only where the company expected data to be, and the data was in a service nobody had inventoried. Data location starts with finding every place data can live, and CASB and identity provider logs reveal SaaS use that procurement never saw. Annual certification is the strongest distractor because it is a reasonable governance control, but it relies on the same department that bought the tool unreported. More frequent IaaS scans and a region policy both strengthen controls on the platform that was never the problem.",
+    "sources": [
+      "CCSP Exam Outline (effective August 1, 2026), subdomain 2.4: data location",
+      "NIST SP 800-53 Rev. 5, CM-8 System Component Inventory and SA-9 External System Services"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0021",
+    "subdomain": "2.5",
+    "stem": "After an acquisition, two companies' document stores are merging into one cloud tenant. The parent uses four classification levels; the acquired company used three, with different names and criteria. Before migration, the team builds a table that states which parent level each acquired level becomes and which metadata fields carry the labels in each system. What is this activity?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data labeling"
+      },
+      {
+        "id": "b",
+        "text": "Data discovery"
+      },
+      {
+        "id": "c",
+        "text": "Data mapping",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Data classification policy"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Relating one scheme's levels and fields to another's so that data keeps its meaning when it moves is data mapping. Data labeling is the strongest distractor because labels are what end up changing, but labeling is applying a label to data, which happens after the mapping says which label to apply. Discovery finds where data is, and the classification policy defines the levels and criteria, which the parent already has.",
+    "sources": [
+      "CCSP Exam Outline (effective August 1, 2026), subdomain 2.5: data classification policies, data mapping, data labeling and tagging"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0022",
+    "subdomain": "2.5",
+    "stem": "A company's classification policy requires every storage bucket to carry a classification tag, and encryption and access controls are applied automatically from that tag. Owners have been trained, yet each month a third of new buckets are created without the tag and so receive none of the controls. Which control BEST closes the gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A cloud policy rule that denies creation of any bucket without a classification tag",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A monthly report that lists untagged buckets and sends them to their owners to fix"
+      },
+      {
+        "id": "c",
+        "text": "Refresher training for bucket owners, with a short quiz on the classification levels"
+      },
+      {
+        "id": "d",
+        "text": "Discovery scans of new buckets that suggest a classification level from their content"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The policy and training are in place and the failure is that untagged buckets can exist at all. A preventive policy rule with a deny effect, as Azure Policy supports for missing tags, stops untagged resources from being created, so every bucket enters the automatic controls. The monthly report is the strongest distractor because it would catch the same buckets, but it is detective and leaves each one unprotected until someone acts. Training has already been done, and content-based suggestions help owners choose a level, which is not the problem here.",
+    "sources": [
+      "Microsoft Learn, Azure Policy tutorial: Manage tag governance with Azure Policy (deny effect for a missing tag)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0023",
+    "subdomain": "2.6",
+    "stem": "An engineering firm shares design files with a contract manufacturer whose staff download them to their own devices. When the contract ends, the firm must be able to stop those staff from opening any copy they have already downloaded. Which technology meets this requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data loss prevention that blocks files with design labels from leaving the firm"
+      },
+      {
+        "id": "b",
+        "text": "Expiring sharing links from the firm's cloud storage service"
+      },
+      {
+        "id": "c",
+        "text": "A cloud access security broker policy that blocks downloads to unmanaged devices"
+      },
+      {
+        "id": "d",
+        "text": "Rights management that encrypts files and checks rights at each open",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Information rights management keeps protection with the file: the content is encrypted and the user must be authorized to open it, so revoking rights stops access even to downloaded copies. Expiring links are the strongest distractor because they end access to the shared location, but a file already downloaded no longer depends on the link. DLP would stop the files from being shared at all, and blocking downloads to unmanaged devices prevents the copies rather than controlling them after the fact; the stem says staff download them as part of the work.",
+    "sources": [
+      "Microsoft Learn, Configure usage rights for the Azure Rights Management service (usage rights, use license, revocation)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0024",
+    "subdomain": "2.6",
+    "stem": "This morning a firm revoked a former partner's rights to documents protected by its rights management service; the rights had been granted to named partner users. Tonight one of those users opens a firm-created protected document on a laptop with no network connection, and it opens. The firm's encryption settings use the tenant default for offline access. What BEST explains this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The user saved an unprotected copy before revocation, so protection no longer applied"
+      },
+      {
+        "id": "b",
+        "text": "The user opened it under a use license issued before revocation that has not expired",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Revocation removed the named users but not access granted to the partner's whole domain"
+      },
+      {
+        "id": "d",
+        "text": "The user is recorded as the document's Rights Management issuer, who can always open it"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A use license lets a user keep opening protected content without being reauthorized until the license's validity period expires; Microsoft gives a tenant default of 30 days and notes that offline access settings govern it. Revocation takes effect only when the license expires. The issuer option is the strongest distractor because the Rights Management issuer can open a document even after revocation, but the stem says the firm created the document. The stem also says the rights went to named users, which rules out domain-wide access, and an unprotected copy would not need protection to open at all, which does not explain why the protected document opened.",
+    "sources": [
+      "Microsoft Learn, Configure usage rights for the Azure Rights Management service: Rights Management use license (default validity 30 days) and Rights Management issuer"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0025",
+    "subdomain": "2.7",
+    "stem": "A company's collaboration suite deletes chat messages after two years under a retention policy. Counsel says litigation is now reasonably anticipated and names six employees whose messages are relevant; the oldest relevant messages are due for deletion next week. The suite will stay in use for years. What should the records manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Suspend the deletion policy across the whole tenant until the case ends"
+      },
+      {
+        "id": "b",
+        "text": "Place a legal hold on the six employees' mailboxes and chats",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Export the six employees' messages to an archive and leave the policy running"
+      },
+      {
+        "id": "d",
+        "text": "Extend the retention period for all chat content to seven years"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A legal hold preserves the named custodians' content, including messages created later, and in Microsoft 365 an item under eDiscovery hold cannot be permanently deleted by any retention policy. Exporting is the strongest distractor because it captures a copy now, but messages created after the export are still deleted on schedule, and a collected copy is not a hold. Suspending deletion tenant-wide or extending retention for everyone overreaches when counsel has named the custodians.",
+    "sources": [
+      "Microsoft Learn, Learn about retention policies and retention labels: principles of retention (items under eDiscovery hold cannot be permanently deleted)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0026",
+    "subdomain": "2.7",
+    "stem": "A SaaS company receives a valid erasure request under the UK GDPR. The person's records are in its live database and in encrypted, immutable backups that expire on a 35-day cycle and are used only for disaster recovery. What should the company do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restore each backup, delete the records and write the backups again"
+      },
+      {
+        "id": "b",
+        "text": "Destroy the key for the whole backup set, then take a fresh backup"
+      },
+      {
+        "id": "c",
+        "text": "Erase the live records now and keep the backups beyond use until they expire",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Wait until the backups expire, then erase the records from all systems together"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The ICO says erasure must reach backups too, but where backup data cannot be immediately overwritten the key issue is to put it beyond use: hold it only until it is replaced on schedule and use it for nothing else, while telling the person what will happen. Restoring and rewriting every backup is the strongest distractor because it removes the data sooner, but it defeats immutable backups and puts disaster recovery at risk for little gain. Destroying the whole set's key discards every other customer's recovery copies, and waiting delays erasure from the live system without reason.",
+    "sources": [
+      "ICO, UK GDPR guidance: Right to erasure, 'Do we have to erase personal data from backup systems?'"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0027",
+    "subdomain": "2.8",
+    "stem": "During an investigation, a team found that every change to a production database in the cloud was made through one shared administrative role. The audit log records the role, source IP address, time and region of each API call, but analysts could not tell which of five administrators made a damaging change. Which change BEST addresses the gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enrich each log event with geolocation data for its source IP address"
+      },
+      {
+        "id": "b",
+        "text": "Forward the audit log to the SIEM and correlate events across sources"
+      },
+      {
+        "id": "c",
+        "text": "Extend audit log retention from 90 days to one year"
+      },
+      {
+        "id": "d",
+        "text": "Give each administrator an individual federated sign-in identity",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The missing attribute is identity: with one shared role, every event names the same principal. Individual federated identities make the person part of every event and support accountability. SIEM correlation is the strongest distractor because joining VPN or badge records might narrow the suspects, but it infers identity rather than recording it. Geolocation adds location, which the logs already approximate through the IP address, and longer retention helps only when evidence has aged out.",
+    "sources": [
+      "CCSP Exam Outline (effective August 1, 2026), subdomain 2.8: event attributes (identity, IP address, geolocation)",
+      "NIST SP 800-53 Rev. 5, AU-3 Content of Audit Records and IA-2 Identification and Authentication (Organizational Users)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0028",
+    "subdomain": "2.8",
+    "stem": "A company may need to show in court that its cloud API audit logs were not altered after collection. The logs go to a dedicated bucket in a separate security account that only two people can access, and they are encrypted with a customer-managed key. What should be added to support this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Log file integrity validation with signed hourly digests of log file hashes",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Server access logging on the log bucket to record every read of the audit logs"
+      },
+      {
+        "id": "c",
+        "text": "A second copy of the audit logs in the SIEM with its own retention period"
+      },
+      {
+        "id": "d",
+        "text": "Lifecycle rules that move the audit logs to an archive tier after 90 days"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Access restriction and encryption limit who can change the logs but cannot prove they were not changed. CloudTrail log file integrity validation hashes each log file with SHA-256 and delivers an hourly digest signed with SHA-256 and RSA, so the company can later show that a file was modified, deleted or unchanged. Access logging is the strongest distractor because a record of who touched the logs supports chain of custody, but it does not prove the content is unaltered. A SIEM copy adds availability, and archiving reduces cost.",
+    "sources": [
+      "AWS CloudTrail User Guide, Validating CloudTrail log file integrity"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0029",
+    "subdomain": "2.9",
+    "stem": "A health insurer plans to expose a model trained on member claims through a public API. The privacy officer's main concern is that someone could query the model and work out whether a specific person's records were in the training data. Which measure MOST directly addresses this concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove names and member numbers from the training data before training"
+      },
+      {
+        "id": "b",
+        "text": "Encrypt the training data set at rest with keys held in a hardware security module"
+      },
+      {
+        "id": "c",
+        "text": "Train the model with differential privacy at a set privacy budget",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Rate-limit the API and require every client to authenticate"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The concern is a membership inference attack. NIST AI 100-2 states that differential privacy, by definition, bounds an attacker's success at membership inference and data reconstruction. Removing direct identifiers is the strongest distractor because it is a sound privacy step, but membership inference works on the records' content and the model's behavior, not on names. Encryption at rest protects stored data, not what the model reveals, and rate limits slow queries without bounding what each one leaks.",
+    "sources": [
+      "NIST AI 100-2 E2025, Adversarial Machine Learning, Section 2.4.2 (Membership Inference) and Section 2.4.5 (Mitigations: differential privacy)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0030",
+    "subdomain": "2.9",
+    "stem": "A team fine-tunes a model each month on a public data set it downloads from a list of URLs supplied by the data set's publisher. Several of those domains have expired and been registered by unknown parties. The publisher also releases a cryptographic hash for every file. What should the team do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Filter the training data for statistical outliers before each fine-tuning run"
+      },
+      {
+        "id": "b",
+        "text": "Evaluate each fine-tuned model on a held-out test set before release"
+      },
+      {
+        "id": "c",
+        "text": "Restrict write access to the team's training data bucket to the pipeline's role"
+      },
+      {
+        "id": "d",
+        "text": "Verify each file against the publisher's hash and drop any that fail",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The stated threat is domain hijacking that swaps in attacker content, and NIST AI 100-2 names the mitigation directly: the publisher publishes cryptographic hashes and the downloader verifies the data. Outlier filtering is the strongest distractor because it can remove some poisoned samples, but NIST notes that finding poisoned data in a large corpus is very difficult, while a hash check catches every altered file. Held-out evaluation detects degraded performance, not a hidden backdoor, and bucket permissions guard against tampering after download.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 3.2.1 (data poisoning through expired domains) and Section 3.2.3 (Mitigations: verify downloads against published hashes)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
