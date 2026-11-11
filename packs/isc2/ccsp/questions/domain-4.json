@@ -2,11 +2,12 @@
   {
     "id": "ccsp-0041",
     "subdomain": "4.1",
-    "stem": "A tester signed in as a customer of a SaaS billing platform requests GET /api/v2/invoices/88412, an invoice that belongs to the tester's own account, then changes the number to 88413 and receives another customer's invoice. Every customer is entitled to call this endpoint, and the response contains only the fields normally shown on an invoice. Under the OWASP API Security Top 10 (2023), which risk does this finding belong to?",
+    "stem": "During a test of a SaaS billing platform's API, a tester signed in with an ordinary customer account calls DELETE /api/v2/admin/users/5521, an endpoint the customer interface never exposes and that only the platform's support administrators should be able to use. The call succeeds and removes another customer's user. Under the OWASP API Security Top 10 (2023), which risk does this finding belong to?",
     "options": [
       {
         "id": "a",
-        "text": "API5:2023 Broken Function Level Authorization"
+        "text": "API5:2023 Broken Function Level Authorization",
+        "correct": true
       },
       {
         "id": "b",
@@ -14,16 +15,15 @@
       },
       {
         "id": "c",
-        "text": "API1:2023 Broken Object Level Authorization",
-        "correct": true
+        "text": "API1:2023 Broken Object Level Authorization"
       },
       {
         "id": "d",
         "text": "API6:2023 Unrestricted Access to Sensitive Business Flows"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "The API accepted an object identifier from the user and returned the object without checking that it belongs to the caller, which is Broken Object Level Authorization (API1:2023). Broken Function Level Authorization is the strongest distractor because it is also an authorization failure, but it describes calling a function the caller's role should not reach; the stem says every customer may call this endpoint. Broken Object Property Level Authorization concerns individual fields of an object being exposed or changed, and the response held only normal fields. Unrestricted Access to Sensitive Business Flows concerns automated, excessive use of a legitimate flow.",
+    "strongestDistractor": "c",
+    "rationale": "An ordinary user reached an administrative function that their role should never be able to call, which is Broken Function Level Authorization (API5:2023): OWASP describes it as unclear separation between administrative and regular functions letting attackers reach administrative functions. Broken Object Level Authorization is the strongest distractor because another customer's object was affected, but BOLA describes a caller using a function they are allowed to use with someone else's object ID; here the function itself was off limits to the role. Broken Object Property Level Authorization concerns individual fields of an object, and Unrestricted Access to Sensitive Business Flows concerns automated, excessive use of a legitimate flow.",
     "sources": [
       "OWASP API Security Top 10 2023, https://owasp.org/API-Security/editions/2023/en/0x11-t10/ (API1, API3, API5 and API6 descriptions)"
     ],
@@ -35,31 +35,31 @@
   {
     "id": "ccsp-0042",
     "subdomain": "4.1",
-    "stem": "A company is outsourcing development of a customer-facing web application that will handle payment and identity data. Legal wants the contract to state the security requirements the delivered software must meet, at a stated level of rigor chosen for this application's risk, so that an independent tester can check each requirement before the company accepts delivery. Which resource is designed for that use?",
+    "stem": "A company's cloud development team has grown from 10 to 60 developers in a year, and most of the new hires have never had security training. The application security manager is planning a one-hour annual awareness session that introduces all web developers to the most critical categories of web application security risk, using a short, widely recognized list they can remember. Which resource fits that purpose best?",
     "options": [
       {
         "id": "a",
-        "text": "OWASP Application Security Verification Standard (ASVS)",
-        "correct": true
+        "text": "OWASP Application Security Verification Standard (ASVS)"
       },
       {
         "id": "b",
-        "text": "The OWASP Top 10:2025 list of web application risks"
+        "text": "CWE Top 25 Most Dangerous Software Weaknesses"
       },
       {
         "id": "c",
-        "text": "The CWE Top 25 Most Dangerous Software Weaknesses"
+        "text": "OWASP Top 10:2025 list of web application risks",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "The OWASP Top 10 for Large Language Model Applications"
+        "text": "OWASP Top 10 for Large Language Model Applications"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "The ASVS is a set of testable security requirements organized in three levels, and OWASP describes it as a framework for procurement: the buyer requires the software to meet ASVS level X and asks the seller to show that it does. The OWASP Top 10 is the strongest distractor because contracts often cite it, but OWASP calls it an awareness document for developers, not a list of verifiable requirements with levels. The CWE Top 25 ranks weakness types, which suits prioritizing code review or static analysis rules. The LLM Top 10 applies to applications built on large language models, which the stem does not describe.",
+    "strongestDistractor": "a",
+    "rationale": "OWASP describes its Top 10 as a standard awareness document for developers that represents broad consensus about the most critical web application security risks, which is exactly the purpose of the session. The ASVS is the strongest distractor because it is the more rigorous resource, but it is a detailed set of verification requirements in three levels, suited to defining and testing requirements, for example in procurement, not to a one-hour introduction. The CWE Top 25 ranks individual weakness types rather than risk categories, and the LLM Top 10 applies only to applications built on large language models.",
     "sources": [
-      "OWASP ASVS 5.0, chapter \"What is the ASVS\" (Application Security Verification Levels; As a Framework for Guiding the Procurement of Secure Software)",
-      "OWASP Top 10:2025, https://owasp.org/Top10/2025/ (\"a standard awareness document for developers\")"
+      "OWASP Top 10:2025, https://owasp.org/Top10/2025/ (\"a standard awareness document for developers\")",
+      "OWASP ASVS 5.0, chapter \"What is the ASVS\" (verification levels; use in procurement)"
     ],
     "tags": [
       "baseline"
@@ -69,31 +69,31 @@
   {
     "id": "ccsp-0043",
     "subdomain": "4.2",
-    "stem": "A development team has moved from waterfall to two-week agile sprints. Under waterfall, the security architect reviewed one complete design document before coding began. Now the design emerges story by story, and features ship at the end of every sprint. Where should the security architect now put most security requirements so that they are built and tested within each sprint?",
+    "stem": "A team is building the cloud back end of a regulated medical device. Its quality system requires a waterfall model: the complete design is reviewed and frozen before any coding starts, and any change after the freeze needs formal re-approval and re-verification. Where should the security architect concentrate effort to have the most influence on the system's security requirements and design?",
     "options": [
       {
         "id": "a",
-        "text": "In a single security design review held before the first sprint starts"
+        "text": "A security review of the complete design before it is frozen",
+        "correct": true
       },
       {
         "id": "b",
-        "text": "In a penetration test scheduled before each quarterly major release"
+        "text": "A penetration test of the finished system before its release"
       },
       {
         "id": "c",
-        "text": "In a separate backlog of security stories ranked against new features"
+        "text": "A separate backlog of security stories ranked against features"
       },
       {
         "id": "d",
-        "text": "In the acceptance criteria of the user stories they apply to",
-        "correct": true
+        "text": "Security acceptance criteria written into each user story"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "In agile delivery each story is designed, built and accepted inside a sprint, so a security requirement written into that story's acceptance criteria is implemented and tested before the story counts as done; OWASP's abuse case guidance recommends adding derived security requirements to user stories and acceptance criteria. A separate security backlog is the strongest distractor because it keeps the requirements visible, but stories ranked against features can miss the sprint in which the affected feature ships. One up-front review fits waterfall, where the whole design exists before coding. A quarterly penetration test finds problems after several sprints have already shipped.",
+    "strongestDistractor": "d",
+    "rationale": "In this waterfall model the whole design exists and is approved before coding, and changing it afterwards is costly, so a security review of the complete design before the freeze is where requirements and design can still be shaped. Security acceptance criteria in each user story are the strongest distractor because they are the right place in agile delivery, where design emerges story by story, but this project has a frozen design rather than a flow of stories. A penetration test of the finished system finds problems when fixing them requires re-approval, and a ranked security backlog is also an agile construct.",
     "sources": [
-      "OWASP Cheat Sheet Series, Abuse Case Cheat Sheet, \"Why clearly identify the attacks\" (derive security requirements into user stories and acceptance criteria; usable with waterfall or agile)",
-      "NIST SP 800-218 (SSDF) v1.1, Section 1 (practices can be added to any SDLC model, including agile)"
+      "NIST SP 800-218 (SSDF) v1.1, Section 1 (practices can be added to any SDLC model, including waterfall and agile) and practice PO.1 (security requirements known at all times throughout the SDLC)",
+      "OWASP Cheat Sheet Series, Abuse Case Cheat Sheet (security requirements in sprint user stories and acceptance criteria in agile projects)"
     ],
     "tags": [
       "baseline"
@@ -103,15 +103,15 @@
   {
     "id": "ccsp-0044",
     "subdomain": "4.2",
-    "stem": "An in-house records system has been in production for three years. A regulator finds that it never deletes customer records, although a law in force when the project started required deletion seven years after an account closes. The project audit shows that the code matches the design, the design matches the approved requirements specification, and the test cases covered every requirement in that specification. In which SDLC phase did the failure originate?",
+    "stem": "An in-house records system has been in production for three years. A regulator finds that it never deletes customer records, although the law requires deletion seven years after an account closes. The project audit shows that the approved requirements specification included that deletion requirement, but the approved design document contains no component, job or data flow for deletion, and the code faithfully implements the design. In which SDLC phase did the failure originate?",
     "options": [
       {
         "id": "a",
-        "text": "Design"
+        "text": "Requirements gathering"
       },
       {
         "id": "b",
-        "text": "Requirements gathering",
+        "text": "Design",
         "correct": true
       },
       {
@@ -123,10 +123,10 @@
         "text": "Testing"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Every later phase faithfully followed the approved specification, so the defect is that the legal deletion requirement never entered it. NIST's SSDF says security requirements come from internal sources such as business objectives and from external sources such as applicable laws and regulations, and capturing them is a requirements activity. Testing is the strongest distractor because no test caught the gap, but tests verify the software against the specification, and they covered all of it. Design and implementation both matched the documents they were built from.",
+    "strongestDistractor": "a",
+    "rationale": "The requirement was captured in the approved specification, but the design never translated it into any component, so the gap began in design and the code faithfully carried it forward. Requirements gathering is the strongest distractor because missing legal requirements are a common root cause, and the SSDF expects requirements from laws and regulations to be captured, but this specification did contain the requirement. Implementation matched the design. Testing should also have caught the gap, which makes it a second failure, but it is not where the defect originated.",
     "sources": [
-      "NIST SP 800-218 (SSDF) v1.1, practice PO.1 (requirements from internal sources such as business objectives and external sources such as applicable laws and regulations)"
+      "NIST SP 800-218 (SSDF) v1.1, practice PO.1 (requirements from internal sources and external sources such as applicable laws and regulations) and PW.1 (design software to meet security requirements)"
     ],
     "tags": [
       "baseline"
@@ -170,28 +170,28 @@
   {
     "id": "ccsp-0046",
     "subdomain": "4.3",
-    "stem": "Six months after release 4.2 of a containerized service shipped, a customer reports a defect. The team rebuilds 4.2 from the tagged commit in version control, but the new image differs from the one in production: the Dockerfile's FROM line names the base image by a tag that its publisher has since moved to a newer build. Every image the pipeline produces is signed. Which change would have let the team rebuild exactly what shipped?",
+    "stem": "Six months after release 4.2 of a containerized service shipped, a customer reports a defect. The team rebuilds 4.2 from the tagged commit in version control, but the new image differs from the one in production. The investigation finds that the Dockerfile's FROM line named the base image by a tag, and the publisher has since moved that tag to a newer build; the application's own library versions were resolved identically. Which practice would have let the team rebuild exactly what shipped?",
     "options": [
       {
         "id": "a",
+        "text": "Committing a lock file that fixes every library's exact version"
+      },
+      {
+        "id": "b",
         "text": "Pinning the base image by digest in the versioned Dockerfile",
         "correct": true
       },
       {
-        "id": "b",
-        "text": "Signing the base image as well as the final image before every build"
-      },
-      {
         "id": "c",
-        "text": "Scanning the base image for known vulnerabilities in every build"
+        "text": "Archiving each built image in a write-once release repository"
       },
       {
         "id": "d",
-        "text": "Rebuilding every image nightly from the newest base image available"
+        "text": "Recording the compiler and build tool versions used for each build"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Tags can be reused or moved, while a digest is an immutable content hash, so pinning the base image by digest in the versioned Dockerfile guarantees that a rebuild from the same commit pulls the same base image; SSDF PS.3 asks teams to retain what is needed to reproduce and analyze each release. Signing the base image is the strongest distractor because it protects integrity, but a signature shows who produced an image and that it was not altered; it does not stop a tag from pointing at a different image later. Vulnerability scanning reports flaws, and nightly rebuilds from the newest base make each rebuild differ even more.",
+    "strongestDistractor": "c",
+    "rationale": "The difference came from the base image tag, which can be moved, whereas a digest is an immutable content hash; pinning the base image by digest in the versioned Dockerfile makes a rebuild from the same commit pull the same base image. Archiving the built image is the strongest distractor because the SSDF does ask teams to archive each release, and it would preserve the shipped image for analysis, but it does not let the team rebuild it from source. A lock file fixes library versions, which the stem says already matched, and recording tool versions does not stop the base image changing.",
     "sources": [
       "Docker Docs, Building best practices, \"Pin base image versions\" (pinning to a digest guarantees the same image even if the tag is moved)",
       "Docker Docs, Image digests (a digest is immutable; tags can be reused or changed)",
@@ -238,30 +238,31 @@
   {
     "id": "ccsp-0048",
     "subdomain": "4.4",
-    "stem": "Every build of a retailer's checkout service already passes SAST, SCA and authenticated DAST scans, and the QA suite confirms that each functional requirement works. Last month fraudsters applied the same single-use discount code dozens of times by sending parallel requests before the code was marked as used. Which testing practice targets this class of problem before release?",
+    "stem": "A team's release pipeline already runs SAST, SCA and authenticated DAST on every build, plus abuse-case tests for each new feature, and all of them passed on the latest release. After that release, every functional requirement still worked, but under normal daily traffic the API's 95th-percentile response time tripled, breaching the customer SLA. Which addition to the pipeline would have caught this before release?",
     "options": [
       {
         "id": "a",
-        "text": "Adding IAST sensors so that tests see the code path behind each request"
+        "text": "More abuse-case tests that model attackers misusing the API"
       },
       {
         "id": "b",
-        "text": "Raising the SAST rule set to its strictest severity threshold"
+        "text": "Interactive testing sensors to see the code path of each request"
       },
       {
         "id": "c",
-        "text": "Load testing the checkout service at expected peak traffic levels"
+        "text": "A stricter SAST rule set with a lower severity threshold for failure"
       },
       {
         "id": "d",
-        "text": "Writing and running tests derived from abuse cases for each feature",
+        "text": "Automated load tests with response time thresholds as a release gate",
         "correct": true
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "The flaw is a business-logic misuse: a feature used in a way the implementer did not expect. OWASP defines an abuse case as exactly that and recommends deriving tests from abuse cases for each feature; a test that redeems one code in parallel would have failed. Load testing is the strongest distractor because it also sends many concurrent requests, but it measures performance and capacity, not whether a business rule holds. More IAST coverage and stricter SAST rules look for coding weaknesses, and the scanners already in place found none because no single request was malformed.",
+    "strongestDistractor": "a",
+    "rationale": "Response time under load is a non-functional requirement. Functional tests and security scans do not measure it, so an automated load test in the CI/CD pipeline with a response time threshold that fails the release is what would have caught the regression. More abuse-case tests are the strongest distractor because abuse cases catch problems that ordinary functional tests miss, but they test misuse of features, not performance under normal traffic. IAST and stricter SAST rules look for security weaknesses in code, not latency.",
     "sources": [
-      "OWASP Cheat Sheet Series, Abuse Case Cheat Sheet, \"Notion of Abuse Cases\" (a way to use a feature that was not expected by the implementer)"
+      "ISC2 CCSP Exam Outline (effective August 1, 2026), Domain 4.4 (functional and non-functional testing in CI/CD processes)",
+      "OWASP Cheat Sheet Series, Abuse Case Cheat Sheet (an abuse case is a way to use a feature that was not expected by the implementer)"
     ],
     "tags": [
       "baseline"
@@ -271,29 +272,30 @@
   {
     "id": "ccsp-0049",
     "subdomain": "4.5",
-    "stem": "A software composition analysis scan of a company's SaaS product finds a library licensed under the GNU Affero General Public License version 3 (AGPL-3.0). The team has modified the library. Customers use the product only through their browsers, and the company never distributes the software itself. What obligation does this create?",
+    "stem": "A software composition analysis scan of a company's SaaS product finds a library licensed under the GNU General Public License version 3 (GPL-3.0), not the Affero variant. The team has modified the library. Customers use the product only through their browsers, and the company never gives anyone a copy of the software. Under the license terms, what obligation does this use create?",
     "options": [
       {
         "id": "a",
-        "text": "Offering users who interact with the modified version over the network its corresponding source",
-        "correct": true
+        "text": "Offering users who interact with the modified version over the network its corresponding source"
       },
       {
         "id": "b",
-        "text": "None, because the duty to provide source code arises only when the software is distributed"
+        "text": "Including the library's copyright and license notice in the product's user documentation"
       },
       {
         "id": "c",
-        "text": "Including the library's copyright and license notice in the product's documentation"
+        "text": "None of the source obligations, because users interact with it without receiving a copy of it",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Withdrawing the product, because the license forbids use in a commercial service"
+        "text": "Withdrawing the product, because the license forbids use of the library in a commercial service"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Section 13 of the AGPL-3.0 says that if you modify the program, your modified version must prominently offer all users interacting with it remotely over a computer network an opportunity to receive its corresponding source. That network clause is what distinguishes the AGPL. The strongest distractor states the rule for the ordinary GPL, whose source obligations are triggered by conveying copies, which a pure SaaS does not do. A notice in the documentation is the main duty under permissive licenses such as MIT. The AGPL does not forbid commercial use.",
+    "strongestDistractor": "a",
+    "rationale": "GPL-3.0's source obligations attach to conveying the program, and the license states that mere interaction with a user through a computer network, with no transfer of a copy, is not conveying. A SaaS product that never distributes copies therefore triggers none of them. The network-interaction duty is the strongest distractor because it is exactly what the AGPL-3.0 adds in its Section 13, but the stem names the ordinary GPL. Notices in documentation are the main duty under permissive licenses such as MIT, and neither GPL license forbids commercial use.",
     "sources": [
+      "GNU General Public License v3, https://www.gnu.org/licenses/gpl-3.0.en.html, Section 0 (definition of convey)",
       "GNU Affero General Public License v3, https://www.gnu.org/licenses/agpl-3.0.en.html, Section 13 (Remote Network Interaction)"
     ],
     "tags": [
@@ -304,31 +306,32 @@
   {
     "id": "ccsp-0050",
     "subdomain": "4.5",
-    "stem": "A vendor's software update carried a valid signature made with the vendor's protected signing key, yet it contained a backdoor. The investigation found that attackers had altered the vendor's build server, so the malicious code was compiled in after source review and before signing. The source in the vendor's repository was clean. Which practice at the vendor would most likely have revealed the tampering before release?",
+    "stem": "Attackers copied a software vendor's code-signing private key from a file on a release engineer's workstation. They used it to sign their own malware, which customers' systems accepted as a genuine vendor update. The vendor's source repository and build servers were never touched. Which practice at the vendor would most likely have prevented this?",
     "options": [
       {
         "id": "a",
-        "text": "Keeping the code-signing key inside a hardware security module"
-      },
-      {
-        "id": "b",
-        "text": "Publishing a SHA-256 checksum for every release on its website"
-      },
-      {
-        "id": "c",
-        "text": "Rebuilding each release independently and comparing the outputs",
+        "text": "Generating and keeping the code-signing key inside a hardware security module",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "Independently rebuilding each release and comparing the outputs bit for bit"
+      },
+      {
+        "id": "c",
+        "text": "Scanning every release with several antivirus engines before it is signed"
+      },
+      {
         "id": "d",
-        "text": "Requiring two reviewers to approve every change in the repository"
+        "text": "Requiring two reviewers to approve every change made in the repository"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "A build is reproducible if anyone with the same source, build environment and instructions can recreate bit-for-bit identical artifacts. Rebuilding each release on an independent system would have produced a binary that differed from the compromised server's output, exposing the injected code; the SSDF lists reproducible builds as a toolchain practice. An HSM is the strongest distractor because it protects the signing key, but the key was never stolen; the compromised build was signed through the legitimate process. A checksum would be computed on the already-tampered artifact. Two-person review protects the source, which was clean.",
+    "strongestDistractor": "b",
+    "rationale": "The attack worked because the private key existed as a copyable file. A hardware security module generates and keeps the key inside a tamper-resistant device that performs signing without exporting the key, so there would have been no file to copy. Reproducible builds are the strongest distractor because they are the key defense when a build server is altered, but the malware here never went through the vendor's build, so comparing the vendor's own builds reveals nothing. Antivirus scanning of the vendor's releases and code review protect the vendor's own pipeline, which was not attacked.",
     "sources": [
+      "AWS CloudHSM User Guide, What is AWS CloudHSM? (single-tenant HSMs validated to FIPS 140-2 or 140-3 level 3)",
       "Reproducible Builds project, Definitions, https://reproducible-builds.org/docs/definition/",
-      "NIST SP 800-218 (SSDF) v1.1, PO.3.2 Example 4 (implement the technologies and processes needed for reproducible builds)"
+      "NIST SP 800-218 (SSDF) v1.1, PO.3.2 Example 4 (reproducible builds)"
     ],
     "tags": [
       "baseline"
@@ -371,19 +374,19 @@
   {
     "id": "ccsp-0052",
     "subdomain": "4.6",
-    "stem": "A SaaS platform lets customers upload their own scripts, which it runs in containers on a shared Kubernetes cluster. Containers already run as non-root with a restrictive seccomp profile, and network policies block traffic between customers' pods. The remaining risk the architect must reduce is that a kernel exploit in one customer's script compromises the node and every other customer's workload on it. What should the architect add?",
+    "stem": "A SaaS platform with about 4,000 small customers lets each customer upload scripts that the platform runs in containers on shared Kubernetes nodes. The architect must reduce the risk that a kernel exploit in one customer's script compromises a node and the other customers' workloads on it. The budget rules out giving each customer dedicated nodes or a dedicated cluster. What should the architect add?",
     "options": [
       {
         "id": "a",
-        "text": "Signature checks at admission for every container image"
+        "text": "A dedicated node pool for each customer's workloads"
       },
       {
         "id": "b",
-        "text": "A separate Kubernetes namespace for each customer"
+        "text": "A dedicated Kubernetes cluster for each customer"
       },
       {
         "id": "c",
-        "text": "Resource quotas and limits on each customer's pods"
+        "text": "A separate Kubernetes namespace for each customer"
       },
       {
         "id": "d",
@@ -391,10 +394,10 @@
         "correct": true
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Ordinary containers share the node's kernel, so a kernel exploit escapes to the host. A sandboxed runtime such as gVisor or a microVM puts another kernel layer between the untrusted code and the host kernel; Google's GKE Sandbox documentation describes exactly this protection for untrusted code. Separate namespaces are the strongest distractor because they are the usual tenant boundary, but they divide names, policies and quotas while still sharing one kernel. Image signature checks prove where an image came from, and these scripts are customer code by design. Quotas limit resource use, not escape.",
+    "strongestDistractor": "c",
+    "rationale": "Ordinary containers share the node's kernel, so a kernel exploit escapes to the host. A sandboxed runtime such as gVisor or a microVM puts another kernel layer between the untrusted code and the host kernel while still sharing nodes; Google's GKE Sandbox documentation describes exactly this protection for untrusted code. Separate namespaces are the strongest distractor because they are the usual tenant boundary and cost nothing, but they divide names, policies and quotas while still sharing one kernel. Dedicated node pools or clusters would isolate kernels, but the budget rules them out for 4,000 customers.",
     "sources": [
-      "Google Kubernetes Engine documentation, About GKE Sandbox (protects the host kernel from untrusted code with gVisor)",
+      "Google Kubernetes Engine documentation, About GKE Sandbox (protects the host kernel from untrusted code with gVisor; sole-tenant nodes as an alternative isolation)",
       "NIST SP 800-190, Application Container Security Guide (containers share the host OS kernel)"
     ],
     "tags": [
@@ -440,30 +443,30 @@
   {
     "id": "ccsp-0054",
     "subdomain": "4.7",
-    "stem": "A phishing email led staff to a look-alike sign-in page that relayed each victim's password and the six-digit code from their authenticator app to the real identity provider within seconds, giving the attacker valid sessions. No one was flooded with prompts, and no phone numbers were hijacked. Which MFA change most directly defeats this technique?",
+    "stem": "Attackers holding stolen passwords sent dozens of MFA push prompts to employees' phones until one employee tapped Approve. The company uses simple approve-or-deny push notifications. Its budget and its fleet of older devices rule out deploying phishing-resistant MFA this year. Which change should the security manager make now?",
     "options": [
       {
         "id": "a",
-        "text": "FIDO2/WebAuthn security keys or platform authenticators",
-        "correct": true
+        "text": "FIDO2/WebAuthn security keys or platform authenticators"
       },
       {
         "id": "b",
-        "text": "Push notifications that require number matching"
+        "text": "Moving the remaining SMS users to authenticator app codes"
       },
       {
         "id": "c",
-        "text": "Moving the remaining SMS users to authenticator app codes"
+        "text": "Push notifications that require number matching",
+        "correct": true
       },
       {
         "id": "d",
         "text": "Hardware tokens that display a new one-time code"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "FIDO2/WebAuthn authenticators are phishing-resistant: the credential is bound to the genuine site, so a look-alike page cannot obtain anything it can replay, which CISA calls the gold standard. Number matching is the strongest distractor because it is CISA's recommended upgrade for push, but it defends against push bombing, which the stem rules out, and CISA lists app-based methods as still vulnerable to phishing. App codes in place of SMS defend against SIM swap and SS7 interception, also ruled out. A hardware OTP token produces a code that a relay page can pass on just as it did here.",
+    "strongestDistractor": "a",
+    "rationale": "This is push bombing. CISA's fact sheet lists push with number matching as resistant to push bombing and names it, with app or token OTP, among the best options for organizations that cannot yet implement phishing-resistant MFA. FIDO2/WebAuthn is the strongest distractor because CISA calls phishing-resistant MFA the gold standard, but the stem rules it out for this year. Moving SMS users to app codes addresses SIM swap and SS7 interception, and hardware OTP tokens are a new purchase that does not address the approval prompts users are tapping.",
     "sources": [
-      "CISA, Implementing Phishing-Resistant MFA fact sheet (threat table: FIDO/WebAuthn resistant to phishing; app-based OTP and number matching vulnerable to phishing)"
+      "CISA, Implementing Phishing-Resistant MFA fact sheet (threat table: number matching resistant to push bombing; best options for organizations that cannot immediately implement phishing-resistant MFA)"
     ],
     "tags": [
       "baseline"
