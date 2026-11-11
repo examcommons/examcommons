@@ -2,134 +2,142 @@
   {
     "id": "isc2ai-0001",
     "subdomain": "1.1",
-    "stem": "A fraud team holds millions of payment transactions with no fraud labels. It wants a model that surfaces unusual groupings of transactions for analysts to review. Which machine learning paradigm is MOST appropriate?",
+    "stem": "A fraud team holds two years of card transactions, and investigators have marked each one as fraud or legitimate after chargeback review. The team wants a model that scores each new transaction's likelihood of fraud. Which machine learning paradigm is MOST appropriate?",
     "options": [
       {
         "id": "a",
-        "text": "Unsupervised learning, such as clustering or anomaly detection",
+        "text": "Supervised learning",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Reinforcement learning that rewards the model for each confirmed fraud case"
+        "text": "Evolutionary computation"
       },
       {
         "id": "c",
-        "text": "Supervised classification trained on the transaction records"
+        "text": "Reinforcement learning"
       },
       {
         "id": "d",
-        "text": "Evolutionary computation that breeds candidate fraud rules over generations"
+        "text": "Unsupervised learning"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Unsupervised methods find structure and outliers in unlabeled data, which is exactly the situation described. Supervised classification needs labeled examples of fraud and non-fraud, which the team does not have. Reinforcement learning needs an interactive reward signal, and evolutionary computation optimizes against a fitness function that would itself need labels.",
+    "strongestDistractor": "d",
+    "rationale": "Every transaction carries a known outcome, so supervised learning can learn the mapping from features to the fraud label and score each new transaction. Unsupervised clustering and anomaly detection are the right choice when no labels exist; here they would ignore the investigators' labels and flag unusual activity rather than fraud. Reinforcement learning needs an environment that rewards actions, and evolutionary computation searches for rules against a fitness function; neither is the direct way to learn from labeled examples.",
     "sources": [
-      "NIST AI 100-2 E2025, Section 1 (ML method types); any ML text on learning paradigms."
+      "Goodfellow, Bengio and Courville, Deep Learning (2016), Section 5.1.3 (supervised and unsupervised learning)",
+      "NIST AI 100-2 E2025, Section 1 (types of machine learning)",
+      "Outline 1.1, ML paradigms bullet"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0002",
     "subdomain": "1.1",
-    "stem": "Which statement BEST explains why transformer architectures displaced recurrent neural networks (RNNs) for most language tasks?",
+    "stem": "A battery-powered sensor must process an unbounded stream of readings one at a time, carrying forward a summary of everything that came before, with memory use that stays constant however long the stream runs. Which architecture fits BEST?",
     "options": [
       {
         "id": "a",
-        "text": "Self-attention links every token to every other token and trains in parallel, capturing long-range dependencies better",
-        "correct": true
+        "text": "A feedforward multilayer perceptron (MLP)"
       },
       {
         "id": "b",
-        "text": "Sliding convolution kernels over the token sequence capture local word order more cheaply than recurrence"
+        "text": "A recurrent neural network (RNN), such as an LSTM",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "A gated recurrent hidden state summarizes earlier tokens, which eliminates the vanishing-gradient problem"
+        "text": "A transformer with self-attention"
       },
       {
         "id": "d",
-        "text": "Attention cost grows linearly with sequence length, so long inputs need less memory than with RNNs"
+        "text": "A convolutional neural network (CNN)"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Self-attention connects all positions in one step and removes the sequential dependency that made RNN training slow and long-range learning weak. The strongest distractor describes gated RNNs such as LSTMs and GRUs, not transformers. Standard self-attention cost grows quadratically with sequence length, and sliding kernels describe CNNs.",
+    "rationale": "A recurrent network keeps a fixed-size hidden state that summarizes everything seen so far and updates it one reading at a time, so memory stays constant however long the stream runs. A transformer is the stronger architecture for most language tasks, but its self-attention looks back over the whole context, so memory grows as the context grows. A convolutional network sees only a fixed window of inputs and forgets everything outside it, and a feedforward network applied to each reading carries nothing forward.",
     "sources": [
-      "Vaswani et al., 'Attention Is All You Need' (2017); outline 1.1 neural network bullet."
+      "Goodfellow, Bengio and Courville, Deep Learning (2016), Chapter 10 (sequence modeling: recurrent and recursive nets)",
+      "Vaswani et al., 'Attention Is All You Need' (2017), Section 4 (comparison of self-attention, recurrent and convolutional layers)",
+      "Outline 1.1, neural networks bullet (CNN, RNN, transformers)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0003",
     "subdomain": "1.2",
-    "stem": "A team must adapt a 13-billion-parameter open-weight model to produce answers in the company's support-ticket format. It has one GPU and must be able to revert to the unmodified base model quickly. Which approach is MOST appropriate?",
+    "stem": "A team must adapt a 13-billion-parameter open-weight model to the company's support-ticket format and serve a separate adaptation for each of six business units from one copy of the base model. Format examples in the prompt proved unreliable. Its GPUs hold the 16-bit weights with room to spare, and a pilot showed that 4-bit quantization of the base noticeably hurt answer quality. Which approach is MOST appropriate?",
     "options": [
       {
         "id": "a",
-        "text": "Retraining the tokenizer so ticket field names become single tokens"
+        "text": "Few-shot prompts with worked ticket examples for each unit"
       },
       {
         "id": "b",
-        "text": "Low-Rank Adaptation (LoRA) adapters trained while the base weights stay frozen",
+        "text": "LoRA adapters trained on the base model kept at 16-bit precision",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Full-parameter fine-tuning of every model weight on historical support tickets"
+        "text": "Full-parameter fine-tuning of a separate model copy for each unit"
       },
       {
         "id": "d",
-        "text": "Raising the sampling temperature and adding formatting rules to each prompt"
+        "text": "QLoRA adapters trained on a 4-bit quantized copy of the base model"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "LoRA, a parameter-efficient fine-tuning (PEFT) method, trains a small set of low-rank weights on top of frozen base weights. It fits on modest hardware, and removing the adapter restores the base model. Full fine-tuning would teach the format but needs far more GPU memory and overwrites the base weights. Temperature changes add randomness rather than teaching a format, and retraining the tokenizer would invalidate the model's embeddings.",
+    "strongestDistractor": "d",
+    "rationale": "LoRA trains a small set of adapter weights per unit while one frozen copy of the base model serves them all, and keeping the base at 16 bits avoids the quality loss the pilot found. QLoRA is the better choice when the base model does not fit in GPU memory, but here memory is ample and 4-bit quantization hurt quality. Six full fine-tuned copies would multiply storage and serving cost, and the stem shows prompt examples alone are unreliable.",
     "sources": [
-      "Hu et al., 'LoRA: Low-Rank Adaptation of Large Language Models' (2021); Hugging Face PEFT documentation."
+      "Hu et al., 'LoRA: Low-Rank Adaptation of Large Language Models' (2021)",
+      "Dettmers et al., 'QLoRA: Efficient Finetuning of Quantized LLMs' (NeurIPS 2023)",
+      "Outline 1.2, model fine-tuning techniques bullet (LoRA, PEFT)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0004",
     "subdomain": "1.2",
-    "stem": "In a typical Retrieval-Augmented Generation (RAG) application, what does the vector database store and how is it queried at run time?",
+    "stem": "A RAG assistant answered questions about product manuals well until the team upgraded the embedding model used for incoming queries. Now nearly every question retrieves unrelated passages, although the stored documents and their index are unchanged. Which explanation is MOST likely?",
     "options": [
       {
         "id": "a",
-        "text": "Prior conversation turns, replayed in full to extend the context window"
+        "text": "The stored chunks are too large, so each blends several unrelated product topics"
       },
       {
         "id": "b",
-        "text": "Tokenized documents, searched by exact keyword match against the raw user prompt"
+        "text": "Semantic search confuses product codes with similar-looking ones"
       },
       {
         "id": "c",
-        "text": "The language model's weights, loaded on demand and cached for each retrieval request"
+        "text": "Queries and stored passages are now embedded by different models",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Embeddings of document chunks, searched for nearest neighbors of the embedded query",
-        "correct": true
+        "text": "The context window is too small for the queries plus all retrieved passages"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "RAG indexes documents as embedding vectors and retrieves the chunks whose vectors are most similar to the query's embedding, then places them in the prompt. The vector store does not hold model weights; the model is served separately. Exact keyword search describes a lexical index, and replaying conversation history is a memory pattern, not the RAG retrieval mechanism.",
+    "strongestDistractor": "b",
+    "rationale": "Vectors from different embedding models live in different spaces, so query vectors from the new model are no longer comparable with passage vectors from the old one, and nearest-neighbor search returns near-random results. The passages must be re-embedded with the model the queries use. Semantic rather than exact matching explains misses on rare identifiers such as part numbers, not a sudden failure on nearly every question. Chunk size and the context window did not change with the upgrade.",
     "sources": [
-      "Lewis et al., 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks' (2020); OWASP LLM08:2025 Vector and Embedding Weaknesses."
+      "Microsoft Learn, Azure AI Search, 'Create a vector query' (use the same embedding model for queries and indexed content)",
+      "Lewis et al., 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks' (2020)",
+      "Outline 1.2, RAG, embeddings and vector databases bullets"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0005",
@@ -167,34 +175,35 @@
   {
     "id": "isc2ai-0006",
     "subdomain": "1.3",
-    "stem": "A malware detector sees about one malicious file per 1,000 files scanned. The team reports 99.9% accuracy and proposes full automation. Which evidence BEST shows whether the model is actually useful?",
+    "stem": "A malware detector sees about one malicious file per 1,000 scanned. It flags about 50 files a day, and analysts find that only 5 of them are malicious. Leadership asks for the one metric that captures this problem. Which metric is it?",
     "options": [
       {
         "id": "a",
-        "text": "Perplexity of the model on a held-out sample of files"
+        "text": "Area under the ROC curve on a balanced test set"
       },
       {
         "id": "b",
-        "text": "Accuracy recomputed on a test set ten times larger"
+        "text": "Overall accuracy across all files scanned"
       },
       {
         "id": "c",
-        "text": "Average inference latency per file under production load"
+        "text": "Precision on the malicious class",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Precision and recall measured on the malicious class",
-        "correct": true
+        "text": "Recall on the malicious class"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "With a 0.1% base rate, a model that labels everything benign scores 99.9% accuracy while catching nothing. Precision and recall on the minority class show how many detections are real and how many threats are found. A larger test set gives a more stable accuracy number but leaves the base-rate problem intact. Perplexity is a language-model metric, and latency says nothing about detection quality.",
+    "strongestDistractor": "d",
+    "rationale": "Precision is the share of flagged files that are truly malicious, here about 5 of 50, which is exactly the problem of analysts chasing false alarms. Recall measures how many malicious files the model catches; it matters, but nothing in the stem says malware is being missed. Overall accuracy stays high at a 0.1% base rate even for a useless model, and ROC AUC on a balanced test set hides the effect of the real base rate, which is why precision-recall analysis is preferred for imbalanced data.",
     "sources": [
-      "NIST AI 100-1 (AI RMF), Measure function; any evaluation-metrics reference on class imbalance."
+      "Saito and Rehmsmeier, 'The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets', PLOS ONE (2015)",
+      "Outline 1.3, standard evaluation metrics bullet"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   }
 ]
