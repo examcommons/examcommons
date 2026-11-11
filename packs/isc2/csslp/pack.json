@@ -887,6 +887,17 @@
       "lastChecked": "2026-11-11"
     },
     {
+      "title": "SABSA Executive Summary (The SABSA Institute)",
+      "url": "https://sabsa.org/sabsa-executive-summary/",
+      "category": "free",
+      "cost": "mixed",
+      "subdomains": [
+        "4.1"
+      ],
+      "note": "The public overview of SABSA, the business-driven, risk-focused security architecture method named in outline 4.1, and its component frameworks (attributes profiling, risk, policy, services, governance, domains). Much of sabsa.org is for members only; the executive summary is public.",
+      "lastChecked": "2026-11-11"
+    },
+    {
       "title": "ISECOM OSSTMM 3 (Open Source Security Testing Methodology Manual) (PDF)",
       "url": "https://www.isecom.org/OSSTMM.3.pdf",
       "category": "free",
