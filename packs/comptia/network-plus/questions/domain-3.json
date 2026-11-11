@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0026",
@@ -51,7 +51,7 @@
       },
       {
         "id": "d",
-        "text": "The approved baseline configuration",
+        "text": "The baseline configuration",
         "correct": true
       }
     ],
@@ -63,7 +63,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0027",
@@ -97,7 +97,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0028",
@@ -131,7 +131,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0029",
@@ -164,7 +164,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0030",
@@ -197,7 +197,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0031",
@@ -231,7 +231,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0032",
@@ -264,7 +264,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0033",
@@ -297,7 +297,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0034",
@@ -330,6 +330,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

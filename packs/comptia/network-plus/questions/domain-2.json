@@ -23,7 +23,7 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "A router forwards on the longest prefix that contains the destination. 10.1.5.0/25 covers only 10.1.5.0 to 10.1.5.127, so it does not match 10.1.5.200. The /24, the /16 and the default route all match, and the /24 is the longest, so the next hop is 192.0.2.5. The strongest distractor, 192.0.2.9, belongs to the longest prefix in the table but not one that contains the address. Administrative distance only decides between routes to the same prefix, so the static /16 does not win.",
+    "rationale": "RFC 1812 Section 5.2.4.3 has a router first keep only the routes whose prefix matches the destination address (basic match) and then choose the longest of those (longest match). 10.1.5.0/25 covers only 10.1.5.0 to 10.1.5.127, so it does not match 10.1.5.200. The /24, the /16 and the default route all match, and the /24 is the longest, so the next hop is 192.0.2.5. The strongest distractor, 192.0.2.9, belongs to the longest prefix in the table but not one that contains the address. Administrative distance only decides between routes to the same prefix, so the static /16 does not win.",
     "sources": [
       "RFC 1812, Requirements for IP Version 4 Routers, Section 5.2.4.3 (longest match): https://www.rfc-editor.org/rfc/rfc1812",
       "Cisco, Route Selection in Cisco Routers: https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html"
@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0018",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0019",
@@ -98,7 +98,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0020",
@@ -132,7 +132,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0021",
@@ -165,7 +165,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0022",
@@ -200,7 +200,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0023",
@@ -233,7 +233,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0024",
@@ -266,6 +266,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

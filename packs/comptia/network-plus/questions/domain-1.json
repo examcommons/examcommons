@@ -32,7 +32,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0002",
@@ -66,7 +66,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0003",
@@ -99,7 +99,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0004",
@@ -133,7 +133,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0005",
@@ -167,7 +167,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0006",
@@ -200,7 +200,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0007",
@@ -234,12 +234,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0008",
     "subdomain": "1.4",
-    "stem": "A technician is reviewing an IPsec design. Which protocol provides integrity and data origin authentication for packets but has no option to encrypt them?",
+    "stem": "A technician is reviewing an IPsec design. Which protocol protects each packet's integrity and proves which peer sent it, but has no option to encrypt it?",
     "options": [
       {
         "id": "a",
@@ -268,7 +268,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0009",
@@ -301,7 +301,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0010",
@@ -334,12 +334,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0011",
     "subdomain": "1.6",
-    "stem": "A university campus has 40 buildings, each with its own pair of distribution switches, and traffic between buildings and to the campus data center keeps growing. New buildings must join without re-cabling the existing distribution blocks to one another. Which design BEST fits?",
+    "stem": "A university campus has 40 buildings, each with access switches uplinked to its own pair of distribution switches. Most traffic flows north-south, from users in the buildings to the campus data center and the internet. New buildings must join without re-cabling the existing distribution blocks to one another. Which design BEST fits?",
     "options": [
       {
         "id": "a",
@@ -356,18 +356,18 @@
       },
       {
         "id": "d",
-        "text": "Spine and leaf"
+        "text": "Partial mesh"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Cisco's campus guidance uses the three-tier model, with separate access, distribution and core layers, for large multi-building campuses; the core is the backbone that aggregates all the campus blocks, so a new building connects only to the core. The strongest distractor, a collapsed core, is right for a small site or a single building, but merging core and distribution for 40 buildings concentrates everything on one layer and needs fiber from every building to it. Spine and leaf is a data center fabric, and a full mesh of distribution blocks is the re-cabling the campus wants to avoid.",
+    "rationale": "Cisco's campus guidance uses the three-tier model, with separate access, distribution and core layers, for large multi-building campuses; the core is the backbone that aggregates all the campus blocks, so a new building connects only to the core. The strongest distractor, a collapsed core, is right for a small site or a single building, but merging core and distribution for 40 buildings concentrates everything on one layer and needs fiber from every building to it. A full or partial mesh links distribution blocks directly to one another, so every new building would need new links to existing blocks, which is the re-cabling the campus wants to avoid.",
     "sources": [
       "Cisco, Borderless Campus 1.0 Design Guide, Design and Deployment Models (three-tier and two-tier models, large campus design, core layer): https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/Borderless_Campus_Network_1-0/Borderless_Campus_1-0_Design_Guide/BN_Campus_Models.html"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0012",
@@ -400,7 +400,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0013",
@@ -434,7 +434,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0014",
@@ -468,7 +468,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0015",
@@ -501,7 +501,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0016",
@@ -534,6 +534,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

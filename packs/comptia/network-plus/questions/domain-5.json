@@ -30,12 +30,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0042",
     "subdomain": "5.1",
-    "stem": "A technician's theory that a damaged patch cable caused a workstation's disconnects is confirmed, and the replacement cable is installed. The user can reach the network again. Following the troubleshooting methodology, what should the technician do NEXT?",
+    "stem": "A technician's theory that a damaged patch cable caused a workstation's disconnects is confirmed, and the technician has just installed the replacement cable. Following the troubleshooting methodology, what should the technician do NEXT?",
     "options": [
       {
         "id": "a",
@@ -56,14 +56,14 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "After the solution is implemented, the methodology calls for verifying full system functionality, such as the user's applications and anything else on that run, and implementing preventive measures if applicable. The strongest distractor, documenting findings, comes after verification. Planning and implementation are already done.",
+    "rationale": "After the solution is implemented, the methodology calls for verifying full system functionality, such as the user's applications and anything else on that run, and implementing preventive measures if applicable. The strongest distractor, documenting findings, is the last step in the objectives' list. The objectives also say documentation continues throughout the process, but the new cable is not confirmed as the fix until full system functionality is verified, so verification comes NEXT. Planning and implementation are already done.",
     "sources": [
       "CompTIA Network+ N10-009 Exam Objectives, document version 6.0, Objective 5.1 (troubleshooting methodology): https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0043",
@@ -96,7 +96,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0044",
@@ -129,7 +129,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0045",
@@ -162,7 +162,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0046",
@@ -195,7 +195,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0047",
@@ -229,7 +229,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0048",
@@ -262,7 +262,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0049",
@@ -295,7 +295,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "netplus-0050",
@@ -328,6 +328,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
