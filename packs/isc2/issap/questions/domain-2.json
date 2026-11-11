@@ -1,0 +1,137 @@
+[
+  {
+    "id": "issap-0005",
+    "subdomain": "2.1",
+    "stem": "A company has never had an architecture practice. The CIO wants one approach that the business, data, application and technology teams will all use to plan and govern change across the company, and the security architects will fit their own work into whatever the CIO chooses. Which should the CIO adopt?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The TOGAF Standard, a methodology and framework for developing an enterprise's architecture.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "SABSA, a methodology for developing business-driven, risk-focused security architectures."
+      },
+      {
+        "id": "c",
+        "text": "ISO/IEC/IEEE 42010, a standard for the structure and expression of architecture descriptions."
+      },
+      {
+        "id": "d",
+        "text": "NIST CSF 2.0, a taxonomy of cybersecurity outcomes used to build current and target profiles."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The Open Group describes the TOGAF Standard as an enterprise architecture methodology and framework, which is what the CIO asked for. SABSA is the strongest distractor: it is a methodology for security architectures at enterprise and solution level, and the SABSA Institute states that it integrates and aligns with frameworks including TOGAF. That makes it the natural choice for the security architects working inside the CIO's method, not the method for the whole enterprise. ISO/IEC/IEEE 42010 specifies requirements for architecture descriptions rather than a method for developing an architecture, and CSF 2.0 organizes cybersecurity outcomes, not enterprise architecture.",
+    "sources": [
+      "The Open Group, The TOGAF Standard (https://www.opengroup.org/togaf)",
+      "The SABSA Institute, SABSA Executive Summary (https://sabsa.org/sabsa-executive-summary/)",
+      "ISO/IEC/IEEE 42010:2022 catalog page, abstract (https://www.iso.org/standard/74393.html)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0006",
+    "subdomain": "2.1",
+    "stem": "A design team applied STRIDE to the data flow diagram of a new payments service that is still at the design stage, and it listed 60 threats. The first release can address only about ten of them. The team wants to choose those ten by what adversaries are actually doing to payment companies today. Which approach BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Score each threat with CVSS v4.0 and address the ten threats with the highest scores first."
+      },
+      {
+        "id": "b",
+        "text": "Repeat STRIDE at a finer level of decomposition to find the most specific threats in the design."
+      },
+      {
+        "id": "c",
+        "text": "Map the threats to ATT&CK techniques used by groups targeting the sector, and rank them by use.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Rank the threats by the value of the data that each element of the diagram stores or handles."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The team's ranking criterion is real adversary behavior, which is what threat intelligence provides. MITRE ATT&CK tracks named groups and the techniques they are known to use, so mapping design threats to those techniques shows which ones attackers of payment companies actually use. CVSS measures the technical severity of vulnerabilities relative to each other. A design has threats but no vulnerabilities to score yet, and a severity score says nothing about which threats adversaries pursue. A finer STRIDE pass finds more threats rather than ranking them, and data value ranks by impact, not by adversary activity.",
+    "sources": [
+      "MITRE ATT&CK, Groups (https://attack.mitre.org/groups/)",
+      "FIRST, CVSS v4.0 Specification Document, Introduction (https://www.first.org/cvss/v4-0/specification-document)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0007",
+    "subdomain": "2.2",
+    "stem": "Design validation for a new clinical portal finds a gap. The design standard requires multifactor authentication for administrative access, but the portal's licensed scheduling component supports only local passwords. The vendor has no MFA on its roadmap, and replacing the component is budgeted for two years from now. Administrators reach the component through a proprietary client protocol that the organization's privileged access gateway cannot proxy. The portal goes live in three months. What should the architect recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Route the admin sessions through the privileged access gateway so it enforces MFA."
+      },
+      {
+        "id": "b",
+        "text": "Allow admin logons only from two dedicated workstations that require MFA at sign-in.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Ask the risk owner to accept the gap for two years and record it in the risk register."
+      },
+      {
+        "id": "d",
+        "text": "Bring the replacement forward so a component with native MFA is live before launch."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A compensating control is used in place of a required control and gives equivalent or comparable protection (NIST SP 800-53 Rev. 5 glossary). If the admin interface accepts connections only from dedicated workstations that require MFA at sign-in, every administrative session starts with MFA even though the component cannot do MFA itself. The privileged access gateway would be the usual choice, but the stem says it cannot proxy this protocol. Acceptance is the fallback when no comparable control is feasible, and one is. Bringing the replacement forward is ruled out by the budget and the three-month timeline.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, Appendix A Glossary: compensating controls"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0008",
+    "subdomain": "2.2",
+    "stem": "A team's pipeline runs static analysis on every commit, a dynamic scan before each release, and software composition analysis that resolves the full dependency tree from the lockfile. A breach came through a known critical vulnerability in a library. Composition analysis had reported it six weeks earlier, but the finding sat in a dashboard that no one was assigned to watch, and the release went ahead. Which change BEST closes the gap the breach exposed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fail the build on critical composition analysis findings, with a recorded exception path.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Extend composition analysis to scan the built artifact as well as the lockfile for components."
+      },
+      {
+        "id": "c",
+        "text": "Add custom static analysis rules that flag calls to the vulnerable library's riskiest functions."
+      },
+      {
+        "id": "d",
+        "text": "Require a manual peer review of each pull request that changes a dependency's version."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The tool found the vulnerability; nothing acted on the finding. The NIST SSDF calls for defining criteria for software security checks, including vulnerability severity, and recording approvals, rejections and exception requests (PO.4.1), and for automating decisions on those criteria (PO.4.2). A build gate on critical findings, with recorded exceptions, turns the finding into a decision before release. Scanning the built artifact would improve detection, but detection was not the failure here. Custom static rules and manual reviews of version changes add more checks whose results could be ignored in the same way.",
+    "sources": [
+      "NIST SP 800-218 (SSDF) Version 1.1, practices PO.4.1 and PO.4.2"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
