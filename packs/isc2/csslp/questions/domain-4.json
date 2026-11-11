@@ -11,7 +11,7 @@
       },
       {
         "id": "b",
-        "text": "Sign over-the-air updates with a longer key and a stronger hash function"
+        "text": "Sign over-the-air updates with a longer key"
       },
       {
         "id": "c",
@@ -105,15 +105,15 @@
   {
     "id": "csslp-0042",
     "subdomain": "4.2",
-    "stem": "A banking API's design uses self-contained JWT access tokens that are valid for 24 hours. A new requirement says that when the fraud team revokes a session, the very next API call made with that session's token must fail. Which design change BEST meets this requirement?",
+    "stem": "A banking API uses self-contained JWT access tokens that are valid for 24 hours. A new requirement says a revoked session must stop working within ten minutes. Load tests show the authorization server cannot answer a check on every API call. Which design change BEST meets the requirement?",
     "options": [
       {
         "id": "a",
-        "text": "Encrypt the JWTs so that clients cannot read the claims inside them"
+        "text": "Encrypt the JWTs so clients cannot read their claims"
       },
       {
         "id": "b",
-        "text": "Cut the JWT lifetime to five minutes and issue refresh tokens"
+        "text": "Opaque reference tokens, checked by introspection on every call"
       },
       {
         "id": "c",
@@ -121,15 +121,15 @@
       },
       {
         "id": "d",
-        "text": "Opaque reference tokens, checked by introspection on every call",
+        "text": "Cut the JWT lifetime to five minutes and issue refresh tokens",
         "correct": true
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A self-contained token stays valid until it expires, because the API checks it without asking the issuer. Reference tokens checked through OAuth 2.0 token introspection (RFC 7662) let the API ask the authorization server on every call whether the token is still active, so a revocation takes effect on the next request. Five-minute JWTs are the strongest distractor and are the usual answer when a few minutes of exposure is acceptable, but the requirement is the very next call. Asymmetric signing and encryption change who can verify or read a token, not whether a revoked one is still accepted.",
+    "rationale": "Short-lived access tokens bound the time a revoked session can keep working, and refresh tokens let the authorization server refuse to issue new ones once a session is revoked; RFC 9700 notes that refresh tokens allow access tokens with a short lifetime. Five-minute tokens meet the ten-minute limit without a check per call. Introspection on every call is the strongest distractor and is the right design when revocation must take effect on the very next request (RFC 7662), but the stem says the server cannot carry that load. Asymmetric signing and encryption change who can verify or read tokens, not how long a revoked one works.",
     "sources": [
-      "IETF RFC 7662, OAuth 2.0 Token Introspection, Sections 1 and 2.2 (active state; revoked tokens)",
-      "CSSLP Exam Outline (effective September 15, 2023), 4.2 (protocol design choices: state)"
+      "IETF RFC 9700, Best Current Practice for OAuth 2.0 Security, Section 4.14 (refresh tokens allow short-lived access tokens)",
+      "IETF RFC 7662, OAuth 2.0 Token Introspection, Section 2.2"
     ],
     "tags": [
       "baseline"
@@ -139,15 +139,15 @@
   {
     "id": "csslp-0043",
     "subdomain": "4.3",
-    "stem": "Support analysts query a customer database directly with a reporting tool, and the application in front of the database cannot be changed. The analysts must see only the last four digits of each account number, and only rows for customers in their own region. Which database feature BEST meets this need?",
+    "stem": "After an audit, a company's main database concern is that someone could take a copy of its data files or backup media and attach them to another server to read the data. Applications and analysts must keep querying the database without any change. Which database feature BEST addresses this concern?",
     "options": [
       {
         "id": "a",
-        "text": "Transparent data encryption on the database files and on all backups"
+        "text": "Views that mask sensitive columns and filter rows, granted instead of tables"
       },
       {
         "id": "b",
-        "text": "Views that mask the column and filter rows, granted instead of the table",
+        "text": "Transparent data encryption on the database files and on all backups",
         "correct": true
       },
       {
@@ -160,10 +160,10 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The need is to limit what a direct database user can see, at column and row level, without touching the application. A view can expose a masked column and only the analyst's region, and granting analysts access to the view but not the base table enforces it, as the PostgreSQL documentation shows for views used as an access control mechanism. Transparent encryption is the strongest distractor and protects data on disk and in backups, but an authorized query still returns the full values. TLS protects data in transit, and audit triggers record changes without limiting reads.",
+    "rationale": "Transparent data encryption encrypts data and log files at rest, and backups of a TDE database are encrypted too, so stolen files or media cannot be attached and read without the certificate, while applications keep working unchanged. Views are the strongest distractor and are the right tool for limiting what an authorized user can see through queries, but someone holding a copy of the files bypasses them. TLS protects data in transit, and audit triggers record changes.",
     "sources": [
-      "PostgreSQL Documentation, Rules and Privileges (views used to restrict access to columns and rows)",
-      "CSSLP Exam Outline (effective September 15, 2023), 4.3 (database security: views, privilege management)"
+      "Microsoft Learn, Transparent data encryption (TDE) for SQL Server (protects data at rest; backups encrypted; no application change)",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.3 (database security: encryption, views)"
     ],
     "tags": [
       "baseline"
@@ -240,20 +240,20 @@
   {
     "id": "csslp-0046",
     "subdomain": "4.4",
-    "stem": "Executives want the threat model for a new trading platform to begin with business objectives and a business impact analysis, simulate how attackers would pursue those objectives, and rank the resulting threats by business risk. Which methodology BEST fits?",
+    "stem": "A security lead wants a threat modeling method that combines team brainstorming using Security Cards with personae non gratae, then removes attackers with no realistic attack vector, with the aim of consistent results whoever does the modeling. Which methodology BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "PASTA",
+        "text": "The Hybrid Threat Modeling Method (hTMM)",
         "correct": true
       },
       {
         "id": "b",
-        "text": "STRIDE"
+        "text": "PASTA"
       },
       {
         "id": "c",
-        "text": "The Hybrid Threat Modeling Method (hTMM)"
+        "text": "STRIDE"
       },
       {
         "id": "d",
@@ -261,9 +261,9 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "PASTA, the Process for Attack Simulation and Threat Analysis, is a risk-centric, seven-stage method that starts by defining business objectives and a business impact analysis and works through attack modeling to threats scored by risk, bringing business and technical views together. STRIDE is the strongest distractor; it is the most mature method for finding threats against a detailed design, element by element, but it does not start from business objectives. hTMM combines security cards, personae non gratae and SQUARE, and CVSS scores individual vulnerabilities.",
+    "rationale": "The SEI's hTMM combines SQUARE, Security Cards and persona non grata activities, removes unlikely personae non gratae, and targets no overlooked threats, consistent results regardless of who models, and cost-effectiveness. PASTA is the strongest distractor; it is also attacker-centric, but it is a seven-stage, risk-centric process that starts from business objectives, the right choice when executives want threats ranked by business risk. STRIDE categorizes threats against a detailed design, and CVSS scores vulnerabilities.",
     "sources": [
-      "SEI, Threat Modeling: A Summary of Available Methods (2018), sections on PASTA, STRIDE and hTMM"
+      "SEI, Threat Modeling: A Summary of Available Methods (2018), sections on hTMM, PASTA and STRIDE"
     ],
     "tags": [
       "baseline"
@@ -273,7 +273,7 @@
   {
     "id": "csslp-0047",
     "subdomain": "4.5",
-    "stem": "A design review of a new orders service finds that it trusts a user ID header set by the API gateway, but other workloads in the same cluster can also call the service directly. The platform team says network policies cannot be enforced in this cluster until next year. Which design change should the review require?",
+    "stem": "A design review of an orders service finds that it trusts a user ID header set by the API gateway, but other workloads in the same cluster can also call the service directly. The service is a vendor binary that cannot be changed this quarter, and the cluster enforces network policies today. Which design change should the review require now?",
     "options": [
       {
         "id": "a",
@@ -281,20 +281,20 @@
       },
       {
         "id": "b",
-        "text": "Have the gateway pass a signed token that the service checks on every call",
+        "text": "Apply a network policy so that only the gateway can reach the service",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Require TLS on calls to the service, using the cluster's server certificate"
+        "text": "Require server-side TLS on calls to the service"
       },
       {
         "id": "d",
-        "text": "Apply a network policy so that only the gateway can reach the service"
+        "text": "Have the gateway pass a signed token that the service checks on every call"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The flaw is a trust boundary problem: any workload that can reach the service can set the header and act as any user. The OWASP Microservices Security Cheat Sheet recommends propagating the authenticated user context in a form each receiving service can validate, such as a signed token, which the service can check whatever path the request took. A network policy is the strongest distractor and would be a good layer to restrict callers, but the stem says it cannot be enforced this year. Format checks do not prove who set the header, and server-side TLS encrypts traffic without authenticating the caller.",
+    "rationale": "The flaw is a trust boundary problem: any workload that can reach the service can set the header and act as any user. Because the service itself cannot change, the fix has to sit outside it, and a network policy that admits only the gateway removes every other caller. A signed token is the strongest distractor and is the stronger long-term design, since the OWASP Microservices Security Cheat Sheet recommends passing user context in a form each service can validate, but the service would have to verify the token and it cannot be changed this quarter. Format checks do not prove who set the header, and server-side TLS encrypts without authenticating the caller.",
     "sources": [
       "OWASP Microservices Security Cheat Sheet, External Entity Identity Propagation",
       "CSSLP Exam Outline (effective September 15, 2023), 4.5"
@@ -307,19 +307,19 @@
   {
     "id": "csslp-0048",
     "subdomain": "4.5",
-    "stem": "A design review covers the API gateway for a funds transfer service. The design says that if the authorization service cannot be reached, the gateway keeps serving requests. The business has stated that a permission revoked even a minute ago must never be honored. Which behavior should the review require when the authorization service cannot be reached?",
+    "stem": "A design review covers the gateway for a public product catalog API that only reads data. The business says the catalog must stay available during short outages of the authorization service, and that a permission change taking up to five minutes to apply is acceptable. Which behavior should the review require when the authorization service cannot be reached?",
     "options": [
       {
         "id": "a",
-        "text": "Allow read requests, and queue transfer requests for later approval"
+        "text": "Allow all requests, with no checks, until the service is back"
       },
       {
         "id": "b",
-        "text": "Use cached authorization decisions that are no more than five minutes old"
+        "text": "Deny requests until the authorization service can be reached again"
       },
       {
         "id": "c",
-        "text": "Deny requests until the authorization service can be reached again",
+        "text": "Use cached authorization decisions that are no more than five minutes old",
         "correct": true
       },
       {
@@ -328,10 +328,10 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "SP 800-53 SA-8(24), secure failure and recovery, says a failure must not lead to a violation of security policy, and Saltzer and Schroeder's fail-safe defaults base access on permission, so the default is no access. With the business rule stated, denying requests is the only behavior that never honors a revoked permission. Cached decisions are the strongest distractor and are a common resilience pattern where brief staleness is acceptable, but a five-minute cache can honor a permission revoked one minute ago. Allowing and logging fails open, and serving reads without a check also honors revoked permissions.",
+    "rationale": "The business has set the tolerance: up to five minutes of staleness is acceptable, and availability matters. Cached decisions within that bound keep serving users while every request is still checked against an authorization result, so security policy as the business defined it holds, which is what SA-8(24) asks of failure handling. Denying requests is the strongest distractor and is the right behavior when no stale decision is acceptable, such as for a funds transfer service, but here it fails the availability requirement for no policy gain. Allowing requests, logged or not, fails open.",
     "sources": [
       "NIST SP 800-53 Rev. 5, SA-8(24) (Secure Failure and Recovery)",
-      "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), Section I.A.3, design principle (b), fail-safe defaults"
+      "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), Section I.A.3, principle (c), remembered authority checks must be updated when authority changes"
     ],
     "tags": [
       "baseline"
@@ -374,7 +374,7 @@
   {
     "id": "csslp-0050",
     "subdomain": "4.6",
-    "stem": "A battery-powered field sensor needs authenticated encryption for the readings it sends. Its microcontroller has no AES hardware, and AES in software uses more energy than the battery budget allows. Project rules require a NIST-standardized algorithm. Which choice BEST fits these constraints?",
+    "stem": "A battery-powered field sensor needs authenticated encryption for its readings. Its microcontroller has AES hardware acceleration, and its vendor's certified crypto library supports only AES-based modes on that hardware. Project rules require a NIST-approved algorithm. Which choice BEST fits these constraints?",
     "options": [
       {
         "id": "a",
@@ -386,18 +386,19 @@
       },
       {
         "id": "c",
-        "text": "AES-GCM"
+        "text": "Ascon-AEAD128"
       },
       {
         "id": "d",
-        "text": "Ascon-AEAD128",
+        "text": "AES-GCM",
         "correct": true
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "NIST SP 800-232 (August 2025) standardizes Ascon-AEAD128 for resource-constrained devices such as IoT sensors and embedded systems, as an alternative where AES may not perform well. AES-GCM is the strongest distractor and is the usual NIST-approved choice on hardware with AES support, but the stem rules it out on energy. ChaCha20-Poly1305 is efficient in software but is an IETF standard, not a NIST one, and RSA-OAEP is public-key encryption, too costly for each reading and not an authenticated encryption mode for bulk data.",
+    "rationale": "AES-GCM is a NIST-approved authenticated encryption mode (SP 800-38D), and the device has AES hardware and a certified library that supports it. Ascon-AEAD128 is the strongest distractor; NIST SP 800-232 standardizes it for constrained devices, as an alternative where AES may not perform well, which is the right choice on a microcontroller without AES support, but here AES performs well and the certified library offers only AES modes. ChaCha20-Poly1305 is an IETF standard, not a NIST one, and RSA-OAEP is public-key encryption, too costly per reading and not a bulk authenticated mode.",
     "sources": [
-      "NIST SP 800-232, Ascon-Based Lightweight Cryptography Standards for Constrained Devices (August 2025), Abstract and Section 4"
+      "NIST SP 800-38D, Galois/Counter Mode (GCM) and GMAC",
+      "NIST SP 800-232 (August 2025), Abstract (Ascon as an alternative where AES may not perform optimally)"
     ],
     "tags": [
       "baseline"

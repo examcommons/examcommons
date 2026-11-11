@@ -2,30 +2,30 @@
   {
     "id": "csslp-0023",
     "subdomain": "3.1",
-    "stem": "A security architect needs every service in a product to encrypt service-to-service traffic with TLS 1.2 or later. The requirement applies to all current and future features rather than to any one of them. How should the team BEST record it in its Agile requirements?",
+    "stem": "A new export feature will be the only part of a product that sends data to an outside partner, and the partner requires mutual TLS on that connection. No other service talks to the partner. How should the team BEST record this requirement in its Agile requirements?",
     "options": [
       {
         "id": "a",
-        "text": "As an abuse case describing an attacker reading traffic between services"
+        "text": "As one user story in the backlog for all services that call outside parties"
       },
       {
         "id": "b",
-        "text": "As an acceptance criterion on the story for the next new service only"
+        "text": "As an abuse case about an attacker posing as the partner"
       },
       {
         "id": "c",
-        "text": "As a non-functional requirement in every story's Definition of Done",
+        "text": "As an acceptance criterion on the story for the export feature",
         "correct": true
       },
       {
         "id": "d",
-        "text": "As one user story in the backlog, closed once the current services comply"
+        "text": "As a non-functional requirement in every story's Definition of Done"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "A constraint that applies to every feature is a non-functional requirement, and putting it in the Definition of Done makes every story meet it, including stories not yet written; SSDF PO.4.1 gives the Definition of Done as a place for software security criteria. A single user story is the strongest distractor and fits a one-time change, but once closed it no longer applies to new services. An abuse case explains the threat but is not itself the requirement, and an acceptance criterion on one story covers one service.",
+    "rationale": "The requirement belongs to one feature, so it is best stated as an acceptance criterion on that feature's story, where it is built and tested with the feature. A non-functional requirement in the Definition of Done is the strongest distractor and is the right home for a constraint that every story must meet, such as encryption for all service-to-service traffic, but applying this partner's rule to every story adds work and checks that do not apply. A separate story for all outside callers widens the scope beyond the one connection, and an abuse case explains the threat but is not the requirement.",
     "sources": [
-      "CSSLP Exam Outline (effective September 15, 2023), 3.1 (functional and non-functional requirements)",
+      "CSSLP Exam Outline (effective September 15, 2023), 3.1 (functional: use cases, stories; non-functional)",
       "NIST SP 800-218 (SSDF 1.1), PO.4.1, Example 3 (security criteria in the Definition of Done)"
     ],
     "tags": [
@@ -36,11 +36,11 @@
   {
     "id": "csslp-0024",
     "subdomain": "3.1",
-    "stem": "A bank's business rule says no single employee may both create and release a wire transfer over $10,000. Which functional security requirement BEST implements this rule?",
+    "stem": "A bank's business rule says that for every wire transfer over $10,000, the bank must be able to show afterward who created it, who released it and when each step happened. Which functional security requirement BEST implements this rule?",
     "options": [
       {
         "id": "a",
-        "text": "The system shall require a releaser other than the creator for wires over $10,000",
+        "text": "The system shall log the creator, the releaser and the time of every wire over $10,000",
         "correct": true
       },
       {
@@ -49,7 +49,7 @@
       },
       {
         "id": "c",
-        "text": "The system shall log the creator, the releaser and the time of every wire over $10,000"
+        "text": "The system shall require a releaser other than the creator for wires over $10,000"
       },
       {
         "id": "d",
@@ -57,9 +57,9 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The business rule is a separation of duties rule, so the functional requirement must stop one person from doing both steps; requiring a different releaser does exactly that. Logging both people is the strongest distractor and is the right requirement when the business wants to trace who did what after the fact, but it still lets one person create and release. MFA proves who the releaser is, which could be the creator, and encryption at rest protects confidentiality, which the rule does not address.",
+    "rationale": "The rule is about accountability after the fact, so the requirement must record who did each step and when, the content SP 800-53 AU-3 asks audit records to carry. Requiring a different releaser is the strongest distractor and is the right requirement for a separation of duties rule, but it does not leave the record the business rule asks for. MFA strengthens the proof of who signed in, which helps the log's value but is not the record itself, and encryption at rest protects confidentiality.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, AC-5 (Separation of Duties)",
+      "NIST SP 800-53 Rev. 5, AU-3 (Content of Audit Records) and AC-5 (Separation of Duties)",
       "CSSLP Exam Outline (effective September 15, 2023), 3.1 (functional: business requirements)"
     ],
     "tags": [
@@ -87,7 +87,7 @@
       },
       {
         "id": "d",
-        "text": "The vendor is regulated only for data it stores, not for data it transmits"
+        "text": "The vendor is regulated only for data it stores, not data it sends"
       }
     ],
     "strongestDistractor": "a",
@@ -238,30 +238,30 @@
   {
     "id": "csslp-0030",
     "subdomain": "3.4",
-    "stem": "A retailer's preference page lets customers object to processing of their personal data. One customer objects to receiving direct marketing. The marketing team argues that its legitimate interest in the campaign outweighs the customer's interests. What must the system do under GDPR Article 21?",
+    "stem": "A retailer analyzes purchase histories for fraud detection on the basis of its legitimate interests. A customer objects to this processing on grounds relating to their particular situation. What must the retailer's system support under GDPR Article 21?",
     "options": [
       {
         "id": "a",
-        "text": "Stop processing the data for direct marketing, without a balancing test",
+        "text": "Stopping the processing unless the retailer shows compelling grounds that override",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Ask the customer to renew consent before sending any further marketing"
+        "text": "Asking the customer for consent before the processing continues"
       },
       {
         "id": "c",
-        "text": "Continue only if the retailer shows compelling legitimate grounds that override"
+        "text": "Stopping the processing at once, with no balancing test of the retailer's grounds"
       },
       {
         "id": "d",
-        "text": "Erase all of the customer's personal data without undue delay"
+        "text": "Erasing all of the customer's personal data without undue delay"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Article 21(3) is absolute for direct marketing: where the data subject objects to processing for direct marketing, the data shall no longer be processed for that purpose. The compelling-grounds test is the strongest distractor; it is the rule in Article 21(1) for objections to other processing based on legitimate interests or public tasks, but not for marketing. Erasure is a separate right under Article 17 that the customer did not exercise, and seeking renewed consent continues the marketing contact the customer objected to.",
+    "rationale": "Article 21(1) covers objections to processing based on legitimate interests: the controller must stop unless it demonstrates compelling legitimate grounds that override the data subject's interests, rights and freedoms, or the processing is needed for legal claims. Stopping at once with no balancing test is the strongest distractor; that is the rule in Article 21(3), but only for direct marketing. Erasure is a separate right under Article 17, and switching to consent is not what an objection requires.",
     "sources": [
-      "Regulation (EU) 2016/679 (GDPR), Article 21(1), 21(2) and 21(3); Article 17"
+      "Regulation (EU) 2016/679 (GDPR), Article 21(1) and 21(3); Article 17"
     ],
     "tags": [
       "baseline"
@@ -271,11 +271,11 @@
   {
     "id": "csslp-0031",
     "subdomain": "3.5",
-    "stem": "An application on a cloud platform reaches its database through a service account whose static password sits in configuration files in every environment. The platform can issue each workload its own short-lived credentials through workload identity federation, and the database accepts them. Which requirement BEST addresses the service account risk?",
+    "stem": "An application on an older platform reaches its database through a service account whose static password sits in configuration files. The platform cannot issue workload identities or short-lived credentials, and the database accepts only passwords. Which requirement BEST reduces the service account risk?",
     "options": [
       {
         "id": "a",
-        "text": "Store the password in a secrets vault and rotate it automatically every 90 days"
+        "text": "Give each workload its own short-lived credential, issued by the platform"
       },
       {
         "id": "b",
@@ -283,7 +283,7 @@
       },
       {
         "id": "c",
-        "text": "Give each workload its own short-lived credential, issued by the platform",
+        "text": "Store the password in a secrets vault and rotate it automatically every 90 days",
         "correct": true
       },
       {
@@ -292,9 +292,9 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The risks are a static secret that can be copied and one identity shared across environments. Separate, short-lived credentials issued by the platform remove the stored secret and limit how long a stolen credential works, which is what the OWASP Secrets Management Cheat Sheet recommends where dynamic credentials and workload identity federation are available. A vault with rotation is the strongest distractor and is the right answer when the platform cannot issue short-lived credentials, but the stem says it can. Blocking interactive sign-in and moving the password to environment variables keep the same long-lived shared secret.",
+    "rationale": "With only static passwords available, the best step is to take the secret out of files into a vault the application reads from, and rotate it automatically so a stolen copy works only for a limited time, as the OWASP Secrets Management Cheat Sheet advises. Short-lived platform credentials are the strongest distractor and are the better answer where dynamic credentials or workload identity federation exist, but the stem says this platform cannot issue them. Blocking interactive sign-in narrows misuse but leaves the secret in files, and environment variables are not a secrets store.",
     "sources": [
-      "OWASP Secrets Management Cheat Sheet, dynamic secrets and workload identity federation",
+      "OWASP Secrets Management Cheat Sheet, Section 2.7.2 (Rotation) and dynamic secrets guidance",
       "CSSLP Exam Outline (effective September 15, 2023), 3.5 (service accounts)"
     ],
     "tags": [
@@ -486,7 +486,7 @@
       },
       {
         "id": "c",
-        "text": "A SOC 2 Type II report covering the producer's hosting operations"
+        "text": "A SOC 2 Type II report on the producer"
       },
       {
         "id": "d",

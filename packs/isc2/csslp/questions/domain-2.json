@@ -36,30 +36,30 @@
   {
     "id": "csslp-0006",
     "subdomain": "2.1",
-    "stem": "On a Scrum team, the security architect has written three security stories for an internet-facing API and wants them worked on before new features. The developers say they will take whatever is ordered first in the Product Backlog. Under the Scrum Guide, who decides where these stories are ordered in the Product Backlog?",
+    "stem": "In Sprint Planning, the Product Owner has ordered the Product Backlog with the security architect's three API stories at the top. Under the Scrum Guide, who selects which Product Backlog items are brought into the current Sprint?",
     "options": [
       {
         "id": "a",
-        "text": "The Scrum Master"
+        "text": "The Scrum Master, who facilitates Sprint Planning"
       },
       {
         "id": "b",
-        "text": "The security architect who wrote the stories"
+        "text": "The Product Owner, who is accountable for the Product Backlog"
       },
       {
         "id": "c",
-        "text": "The Developers, during Sprint Planning"
+        "text": "The security architect who wrote the three stories"
       },
       {
         "id": "d",
-        "text": "The Product Owner",
+        "text": "The Developers, through discussion with the Product Owner",
         "correct": true
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The 2020 Scrum Guide makes the Product Owner accountable for effective Product Backlog management, which includes ordering Product Backlog items, so the security architect has to make the case to the Product Owner. The security architect is the strongest distractor: the architect supplies the risk information and writes the stories, but does not own the order. The Developers choose how much to take into a Sprint from the top of the ordered backlog, and the Scrum Master serves the team and the process without ordering the backlog.",
+    "rationale": "The 2020 Scrum Guide says that in Sprint Planning, through discussion with the Product Owner, the Developers select items from the Product Backlog to include in the current Sprint. The Product Owner is the strongest distractor: the Product Owner orders the Product Backlog, which is why the security stories are at the top, but does not choose the Sprint's contents. The security architect supplies the stories and their risk, and the Scrum Master facilitates without selecting work.",
     "sources": [
-      "The Scrum Guide (November 2020), The Product Owner (accountable for Product Backlog management, including ordering items)"
+      "The Scrum Guide (November 2020), The Product Owner and Sprint Planning (Topic Two: the Developers select items)"
     ],
     "tags": [
       "baseline"
@@ -69,16 +69,16 @@
   {
     "id": "csslp-0007",
     "subdomain": "2.2",
-    "stem": "A software company wants an open, free model it can use to self-assess its current software security practices, set a target maturity level for each practice, and plan improvements in phases. It does not need to compare itself with other firms or write requirements into supplier contracts. Which framework BEST fits?",
+    "stem": "A software company's board wants to know how its software security activities compare with those that peer firms actually carry out, using data observed across many organizations, so it can see where it lags its industry. Which model BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "OWASP Software Assurance Maturity Model (SAMM)",
+        "text": "Building Security In Maturity Model (BSIMM)",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Building Security In Maturity Model (BSIMM)"
+        "text": "OWASP Software Assurance Maturity Model (SAMM)"
       },
       {
         "id": "c",
@@ -90,11 +90,10 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "SAMM describes itself as a prescriptive, measurable self-assessment model with defined maturity levels across security practices and clear pathways for improving them, which is exactly the need. BSIMM is the strongest distractor: it is also a maturity model, but it is descriptive, built from activities observed in other firms, and is most useful when an organization wants to compare itself with peers, which the stem rules out. The SSDF is a set of practices well suited to supplier communication and attestation, and ASVS is a list of verification requirements for individual applications.",
+    "rationale": "BSIMM is descriptive: it is built on practices observed across more than a hundred organizations, and an assessment benchmarks a program against that data, which is the comparison the board wants. SAMM is the strongest distractor; it is the better choice for a free, prescriptive self-assessment with target maturity levels set by the organization itself, but it does not compare a firm with observed peer data. The SSDF is a set of practices often used with suppliers, and ASVS is a list of verification requirements for applications.",
     "sources": [
-      "OWASP SAMM, About (https://owaspsamm.org/about/)",
       "Black Duck, BSIMM assessment page (https://www.blackduck.com/services/security-program/bsimm-maturity-model.html): descriptive, built on observed practices, benchmarking against other organizations",
-      "NIST SP 800-218 (SSDF 1.1), Abstract (practices for communicating with suppliers)"
+      "OWASP SAMM, About (https://owaspsamm.org/about/)"
     ],
     "tags": [
       "baseline"
@@ -104,11 +103,11 @@
   {
     "id": "csslp-0008",
     "subdomain": "2.2",
-    "stem": "After a breach review, a company finds that every engineer completed the same annual secure coding module, yet its testers had never learned to test for authorization flaws and its architects had never run a threat model. Which change to the training program BEST addresses this finding?",
+    "stem": "A company already gives role-based secure development training, with separate tracks for developers, testers and architects. Teams now report that design questions wait up to two weeks for the central security team, so they often ship without asking. Which change BEST addresses this?",
     "options": [
       {
         "id": "a",
-        "text": "Run the existing module every quarter and add a required passing score"
+        "text": "Run each training track every quarter and add a required passing score"
       },
       {
         "id": "b",
@@ -116,18 +115,18 @@
       },
       {
         "id": "c",
-        "text": "Replace the single module with training designed for each job role",
+        "text": "Name a security champion in each team to answer questions as they arise",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Name a security champion in each team to answer questions as they arise"
+        "text": "Add an advanced threat modeling track to the training for every architect"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The gap is that one generic module did not teach the tasks each role performs. SSDF PO.2.2 calls for role-based training for everyone whose responsibilities contribute to secure development, with outcomes defined for each role and proficiency reviewed over time. A champions network is the strongest distractor and helps teams get answers day to day, but champions do not give testers and architects the skills their own work needs. Running the same module more often repeats the same content, and a coding certification targets developers, not testers or architects.",
+    "rationale": "The gap is access to security advice during the work, not missing knowledge: the role-based training the SSDF calls for (PO.2.2) is already in place. A security champion in each team gives a local, quick first answer and knows when to escalate; SSDF PO.2.1 lists security champions among the roles to define. More advanced training is the strongest distractor and would help if architects lacked skill, but it does not shorten a two-week wait. More frequent training and certifications build knowledge the teams already have.",
     "sources": [
-      "NIST SP 800-218 (SSDF 1.1), PO.2.2 (role-based training) and its examples"
+      "NIST SP 800-218 (SSDF 1.1), PO.2.1, Example 3 (roles including security champions) and PO.2.2 (role-based training)"
     ],
     "tags": [
       "baseline"
@@ -137,7 +136,7 @@
   {
     "id": "csslp-0009",
     "subdomain": "2.3",
-    "stem": "A team plans to make its pipeline fail any build with a high-severity static analysis finding. A ten-year-old service already has 400 such findings, so turning the rule on as written would block every release of it for months. The goal is to stop new high-severity flaws now without halting delivery. Which break/build criterion BEST fits?",
+    "stem": "A team is adding a static analysis tool to its pipeline for the first time. No one has tuned its rules yet, and a trial run on one service flagged 400 high-severity items, many of which look like false positives. The team wants developers to trust the gate before it blocks anyone. Which break/build criterion BEST fits the first month?",
     "options": [
       {
         "id": "a",
@@ -145,22 +144,22 @@
       },
       {
         "id": "b",
-        "text": "Report findings only as warnings for this service until the backlog is cleared"
+        "text": "Fail builds only on new high findings, and track existing ones to a fix date"
       },
       {
         "id": "c",
-        "text": "Fail builds only on new high findings, and track existing ones to a fix date",
+        "text": "Report findings only as warnings while the team tunes the rules",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Fail builds only on critical findings until the high backlog has been fixed"
+        "text": "Fail builds only on critical findings for now"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Gating on findings introduced by the change stops new high-severity flaws immediately, while the existing backlog is tracked to dates instead of blocking delivery. SSDF PO.4.1 asks organizations to define criteria for software security checks and track them through the SDLC, and recording exceptions in the workflow is one of its examples. Warning-only mode is the strongest distractor and suits a pilot where the team is still tuning the tool, but it lets new high-severity flaws ship. Gating only on critical findings and a one-year exemption both leave new high findings unblocked.",
+    "rationale": "Before a new tool is tuned, a breaking gate mostly blocks builds on false positives and teaches developers to work around it. Running in warning mode for a short, defined period lets the team tune rules and measure accuracy first, in line with SSDF PO.3.2 (deploy and configure tools following recommended practices) and PO.4.1 (define the criteria for security checks). Failing only on new high findings is the strongest distractor and is the right criterion once the rules are trusted, but on an untuned tool many of those new findings will be false. A critical-only gate and a one-year exemption skip the tuning step.",
     "sources": [
-      "NIST SP 800-218 (SSDF 1.1), PO.4.1 (criteria for security checks) and Example 5 (record exception requests)",
+      "NIST SP 800-218 (SSDF 1.1), PO.3.2 (follow recommended practices for tools) and PO.4.1 (criteria for security checks)",
       "CSSLP Exam Outline (effective September 15, 2023), 2.3 (break/build criteria)"
     ],
     "tags": [
@@ -271,11 +270,11 @@
   {
     "id": "csslp-0013",
     "subdomain": "2.5",
-    "stem": "Six months after rolling out secure coding training, the CISO asks whether trained teams now introduce fewer flaws in the code they write. Which metric BEST answers this question?",
+    "stem": "A customer contract requires the vendor to show that every developer on the customer's product completed secure coding training within 30 days of joining the project. Which metric BEST provides this evidence?",
     "options": [
       {
         "id": "a",
-        "text": "Percentage of developers who have completed the training, by team and role"
+        "text": "New flaws per thousand lines changed, before versus after the training"
       },
       {
         "id": "b",
@@ -283,19 +282,19 @@
       },
       {
         "id": "c",
-        "text": "Number of applications scanned each month by the static analysis tool"
+        "text": "Applications scanned each month by the static analysis tool"
       },
       {
         "id": "d",
-        "text": "New flaws per thousand lines changed, before versus after the training",
+        "text": "Training completion status and date for each developer on the project",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The question is about an outcome, the rate at which new flaws enter code, so the metric must normalize for the amount of code written and compare periods. Training completion is the strongest distractor and is the right measure when the question is whether people took the training, but it says nothing about the code. Remediation time measures how fast flaws are fixed, not whether fewer are introduced, and scan coverage measures tool deployment. SSDF PO.4.1 lists KPIs and other measures among the criteria for checking software security, and PO.2.2 asks that training outcomes be measured.",
+    "rationale": "The contract asks about an activity: whether each developer was trained, and when. Completion status and date per developer answers it directly. The flaw-rate metric is the strongest distractor and is the better measure when the question is whether training changed the code developers write, but it cannot show that each person was trained on time. Remediation time and scan coverage measure other parts of the program. SSDF PO.2.2 asks for role-based training and review of personnel proficiency, and PO.4.1 lists KPIs among the criteria an organization defines.",
     "sources": [
-      "NIST SP 800-218 (SSDF 1.1), PO.4.1, Example 2 (KPIs and other measures) and PO.2.2, Example 5 (measure outcome performance)",
-      "CSSLP Exam Outline (effective September 15, 2023), 2.5"
+      "NIST SP 800-218 (SSDF 1.1), PO.2.2 (role-based training) and PO.4.1, Example 2 (KPIs)",
+      "CSSLP Exam Outline (effective September 15, 2023), 2.5 (KPIs)"
     ],
     "tags": [
       "baseline"
@@ -305,7 +304,7 @@
   {
     "id": "csslp-0014",
     "subdomain": "2.5",
-    "stem": "A program reports one number to leadership: the average remediation time across all 300 of its applications. The number looks healthy, but the internet-facing payments service is late on its fixes, and fast fixes in low-risk internal tools hide its delays. Which change to the metric BEST supports leadership decisions?",
+    "stem": "A program reports the average remediation time for its 40 internal applications, which all have similar criticality. Three findings have been open for over 900 days while a vendor works on a fix, and they pull the average far above what teams usually achieve. Which change BEST shows leadership the teams' typical performance?",
     "options": [
       {
         "id": "a",
@@ -313,7 +312,7 @@
       },
       {
         "id": "b",
-        "text": "Report remediation time by application criticality and finding severity",
+        "text": "Report the median remediation time, and list the outliers separately",
         "correct": true
       },
       {
@@ -322,13 +321,13 @@
       },
       {
         "id": "d",
-        "text": "Report the median remediation time instead of the average across applications"
+        "text": "Report remediation time by application criticality and finding severity"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The portfolio average mixes critical and low-risk applications, so a late critical service disappears into it. Segmenting by criticality level, which the outline names as a metric dimension, and by finding severity shows leadership where risk is actually building. The median is the strongest distractor and is the right fix when a few extreme values distort an average, but the problem here is that unlike applications are pooled, and a median pools them too. A count of open findings drops timeliness altogether, and a team ranking says nothing about which applications matter most.",
+    "rationale": "A few extreme values distort an average, and the median is the standard way to show typical performance when that happens; the three vendor-blocked findings can be reported separately. Segmenting by criticality is the strongest distractor and is the right fix when applications of very different criticality are pooled, but the stem says these applications are similar, so segmenting would leave the outliers in each segment. A count of open findings drops timeliness, and a team ranking still uses the distorted averages.",
     "sources": [
-      "CSSLP Exam Outline (effective September 15, 2023), 2.5 (criticality level, average remediation time)",
+      "CSSLP Exam Outline (effective September 15, 2023), 2.5 (average remediation time, criticality level)",
       "NIST SP 800-218 (SSDF 1.1), PO.4.1, Example 1 (criteria should show how effectively security risk is managed)"
     ],
     "tags": [
@@ -407,16 +406,16 @@
   {
     "id": "csslp-0017",
     "subdomain": "2.7",
-    "stem": "Developers say the monthly security report reaches them weeks after the code it covers was merged, by which time they have moved on and fixes cost more. The security lead wants a feedback loop that reaches each developer while the change is still open. Which reporting mechanism BEST fits?",
+    "stem": "Team leads want to see, week by week, whether their teams' open security findings are growing or shrinking, and which services hold the oldest ones, so they can plan capacity. Which reporting mechanism BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "Comments on the pull request that introduced each finding",
+        "text": "A dashboard of open findings by team and service, refreshed every week",
         "correct": true
       },
       {
         "id": "b",
-        "text": "A weekly email digest of new findings sent to each team lead"
+        "text": "A weekly email listing each new finding to the developer who caused it"
       },
       {
         "id": "c",
@@ -424,14 +423,14 @@
       },
       {
         "id": "d",
-        "text": "A dashboard of open findings by team, refreshed every week"
+        "text": "Comments on the pull request that introduced each finding"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The requirement is timing: the developer should see a finding while the change is still open. Posting findings on the pull request puts them in front of the author at that moment, matching SSDF PW.7.2's example of automated tools that find and fix unsafe practices continuously as code is checked in. A weekly team dashboard is the strongest distractor and is good for team leads watching trends, but it still arrives after many changes have merged. An email digest to leads and a board report serve other readers on longer cycles.",
+    "rationale": "Team leads need a trend view across their services at a weekly cadence, which a team dashboard gives. Pull request comments are the strongest distractor and are the best feedback loop for an individual developer while a change is open (SSDF PW.7.2 describes continuous checks as code is checked in), but they do not add up to a team trend. A per-developer email serves individuals, and a quarterly board report is too infrequent and too high-level for capacity planning.",
     "sources": [
-      "NIST SP 800-218 (SSDF 1.1), PW.7.2, Example 6 (continuous checks as code is checked in)",
-      "CSSLP Exam Outline (effective September 15, 2023), 2.7 (feedback loops)"
+      "CSSLP Exam Outline (effective September 15, 2023), 2.7 (reports, dashboards, feedback loops)",
+      "NIST SP 800-218 (SSDF 1.1), PW.7.2, Example 6 (continuous checks as code is checked in)"
     ],
     "tags": [
       "baseline"
@@ -509,7 +508,7 @@
   {
     "id": "csslp-0020",
     "subdomain": "2.8",
-    "stem": "A SaaS company processes personal data on behalf of its business customers, which are the controllers under the GDPR. It discovers that an attacker copied one customer's personal data from its platform. Under GDPR Article 33, what is the SaaS company's own notification duty?",
+    "stem": "A SaaS company discovers that an attacker copied its own employees' HR records, which the company holds as controller for its own staff. The breach is likely to result in a risk to the employees, though not a high one. Under GDPR Article 33, what must the company do?",
     "options": [
       {
         "id": "a",
@@ -517,22 +516,22 @@
       },
       {
         "id": "b",
-        "text": "Notify the controller without undue delay after becoming aware",
+        "text": "Notify the competent supervisory authority within 72 hours of becoming aware",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Notify only if the breach is likely to result in a risk to individuals"
+        "text": "Record the breach internally only; notice is needed only for a high risk"
       },
       {
         "id": "d",
-        "text": "Notify the competent supervisory authority within 72 hours of becoming aware"
+        "text": "Notify the controller without undue delay after becoming aware"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Article 33(2) gives the processor one duty: notify the controller without undue delay after becoming aware of a personal data breach. Notifying the supervisory authority within 72 hours is the strongest distractor, and it is the controller's duty under Article 33(1); the processor's prompt notice is what lets the controller meet it. Notifying data subjects is also the controller's decision, under Article 34, and the risk threshold applies to the controller's notice to the authority, not to the processor's notice to the controller.",
+    "rationale": "Here the company is the controller, so Article 33(1) applies: notify the competent supervisory authority without undue delay and, where feasible, within 72 hours, unless the breach is unlikely to result in a risk. Notifying the controller is the strongest distractor; it is the processor's duty under Article 33(2), the right answer when the company handles a customer's data on its behalf. Notifying the data subjects is required under Article 34 only for a high risk, and recording without notice is allowed only when a risk is unlikely, which is not the case.",
     "sources": [
-      "Regulation (EU) 2016/679 (GDPR), Article 33(1) and 33(2); Article 34"
+      "Regulation (EU) 2016/679 (GDPR), Article 33(1) and 33(2); Article 34(1)"
     ],
     "tags": [
       "baseline"
@@ -542,7 +541,7 @@
   {
     "id": "csslp-0021",
     "subdomain": "2.9",
-    "stem": "A federal agency's new case management application has finished its security assessment. The system owner has the assessment report and a plan of action and milestones for the remaining weaknesses. Under the NIST Risk Management Framework, who decides whether the residual risk is acceptable and the system may operate?",
+    "stem": "A federal agency's case management application has finished its security assessment, and the assessor's report lists several weaknesses that will not be fixed before the authorization decision. Under the NIST Risk Management Framework, who is primarily responsible for preparing the plan of action and milestones for those weaknesses?",
     "options": [
       {
         "id": "a",
@@ -550,12 +549,12 @@
       },
       {
         "id": "b",
-        "text": "The authorizing official",
+        "text": "The system owner",
         "correct": true
       },
       {
         "id": "c",
-        "text": "The system owner"
+        "text": "The authorizing official"
       },
       {
         "id": "d",
@@ -563,9 +562,9 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "In the RMF Authorize step, Task R-4, the authorizing official determines whether the risk from operating the system is acceptable and approves or denies the authorization; authorizing officials are the ones responsible for accepting security and privacy risk. The system owner is the strongest distractor: the owner prepares the authorization package and the plan of action and milestones, but does not accept the risk. The assessor produces the assessment report, and the senior agency information security officer supports the program without making the authorization decision.",
+    "rationale": "RMF Task A-6, preparing the plan of action and milestones from the assessment findings, lists the system owner (and any common control provider) as primary responsibility. The authorizing official is the strongest distractor: the official uses the plan when deciding, in Task R-4, whether the residual risk is acceptable, but does not prepare it. The assessor writes the assessment report the plan is built from, and the senior agency information security officer supports the program.",
     "sources": [
-      "NIST SP 800-37 Rev. 2, Task R-4 (Authorization Decision) and Appendix D (authorizing official role)"
+      "NIST SP 800-37 Rev. 2, Task A-6 (Plan of Action and Milestones; primary responsibility: system owner, common control provider) and Task R-4"
     ],
     "tags": [
       "baseline"

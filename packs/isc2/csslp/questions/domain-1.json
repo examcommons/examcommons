@@ -2,16 +2,16 @@
   {
     "id": "csslp-0001",
     "subdomain": "1.1",
-    "stem": "A device maker publishes firmware updates on a third-party content delivery network (CDN), and devices download them over TLS. A threat review concludes that the main risk is an attacker who gains write access to the CDN's storage and swaps a package for a malicious one, which devices would then install. Which control BEST addresses this risk?",
+    "stem": "A device maker distributes firmware packages on a public content delivery network that anyone can download from. Devices already reject any package whose signature does not verify. The company's new concern is that competitors download the packages and reverse engineer its proprietary signal-processing code. Which control BEST addresses this concern?",
     "options": [
       {
         "id": "a",
-        "text": "Sign each package and have devices verify the signature before install",
+        "text": "Encrypt each package with a key that only the devices hold",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Encrypt each package so its contents cannot be read in transit or at rest"
+        "text": "Sign each package and have devices verify the signature before install"
       },
       {
         "id": "c",
@@ -19,14 +19,14 @@
       },
       {
         "id": "d",
-        "text": "Log every download with the device identity so each install can be traced"
+        "text": "Log each download with the requester's identity"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The risk is to integrity and authenticity: a package replaced at the source must be rejected by the device, and TLS does not help because the attacker changed the file before it was served. A signature made with a key the CDN never holds, checked by the device before install, gives exactly that, which is why SSDF PS.2 lists code signing as a way to let acquirers verify release integrity. Encryption is the strongest distractor and the right control when the concern is confidentiality (for example, competitors reading the firmware), but it does not prove who produced the package. Replication serves availability, and download logs serve accountability; neither stops a swapped package from being installed.",
+    "rationale": "The concern is confidentiality: anyone can download a package and read its code. Encrypting packages with a key held only by the devices means a downloaded copy is unreadable without that key. Signing is the strongest distractor and is the right control against a swapped or tampered package, which the stem says devices already handle, but a signed package is still readable by anyone. Replication serves availability, and download logs serve accountability; neither stops a competitor from reading what it downloads.",
     "sources": [
-      "NIST SP 800-218 (SSDF 1.1), PS.2.1 (verification information; code signing example)",
-      "CSSLP Exam Outline (effective September 15, 2023), 1.1 (integrity: code signing, authenticity)"
+      "CSSLP Exam Outline (effective September 15, 2023), 1.1 (confidentiality: encryption; integrity: code signing)",
+      "NIST SP 800-218 (SSDF 1.1), PS.2.1 (signatures and hashes let acquirers verify integrity, not confidentiality)"
     ],
     "tags": [
       "baseline"
@@ -71,31 +71,32 @@
   {
     "id": "csslp-0003",
     "subdomain": "1.2",
-    "stem": "An internal portal checks a user's roles once at sign-in and keeps the authorization result in the session for the session's eight-hour life. When an administrator removes a user's role, that user keeps using the related functions until the session ends. Which design principle does this design MOST directly violate?",
+    "stem": "After an internal portal began requiring 20-character passwords that mix four character types and must be changed every 30 days, help desk resets tripled and auditors found passwords written on notes beside screens. Which design principle did this policy MOST directly neglect?",
     "options": [
       {
         "id": "a",
-        "text": "Psychological acceptability"
+        "text": "Least privilege"
       },
       {
         "id": "b",
-        "text": "Complete mediation",
+        "text": "Psychological acceptability",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Least privilege"
+        "text": "Economy of mechanism"
       },
       {
         "id": "d",
-        "text": "Economy of mechanism"
+        "text": "Complete mediation"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Complete mediation requires every access to every object to be checked for authority, and Saltzer and Schroeder warn that remembering the result of an authority check must be examined skeptically: when authority changes, remembered results must be updated. Caching the sign-in decision for eight hours is that failure. Least privilege is the strongest distractor, and it is the principle at stake when a role grants more than the job needs; here the role was right, but its removal was not enforced. Economy of mechanism concerns keeping the design small and simple, and psychological acceptability concerns ease of use.",
+    "rationale": "Psychological acceptability says protection must be easy enough to use that people apply it routinely and correctly; a policy that drives users to write passwords down defeats its own purpose. NIST SP 800-63B-4 now forbids both composition rules and periodic password changes for this reason. Economy of mechanism is the strongest distractor, since the policy adds complexity, but that principle is about keeping the protection mechanism's design small enough to inspect, not about the burden on users. Complete mediation concerns checking every access, and least privilege concerns granting only needed rights.",
     "sources": [
-      "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), Section I.A.3, design principle (c), complete mediation",
-      "NIST SP 800-53 Rev. 5, AC-2(6) discussion (immediate revocation of privileges instead of waiting for a new session)"
+      "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), Section I.A.3, design principle (h), psychological acceptability",
+      "NIST SP 800-63B-4, Section 3.1.1.2, items 5 and 6 (no composition rules, no periodic changes)",
+      "CSSLP Exam Outline (effective September 15, 2023), 1.2 (psychological acceptability: password complexity)"
     ],
     "tags": [
       "baseline"
