@@ -17,7 +17,7 @@ export default function Guide() {
   const hasSub = new Set(p.guide.subdomains);
   return (
     <div className="guide">
-      <details className="guide-nav" open>
+      <details className="guide-nav" open={window.matchMedia("(min-width: 800px)").matches}>
         <summary>Guide contents</summary>
         <nav aria-label="Guide">
           {p.guide.overview.length > 0 && (

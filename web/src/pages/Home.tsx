@@ -11,14 +11,18 @@ export default function Home() {
   const attempts = useLoad(() => api.attempts(packId), packId);
   const [error, setError] = useState<string | null>(null);
   const [drafts, setDrafts] = useState(false);
+  const [starting, setStarting] = useState(false);
 
   async function start(req: Omit<StartRequest, "packId">) {
+    if (starting) return;
+    setStarting(true);
     setError(null);
     try {
       const a = await api.start({ packId, includeDrafts: drafts, ...req });
       nav(`/attempt/${a.id}`);
     } catch (e) {
       setError((e as Error).message);
+      setStarting(false);
     }
   }
 
@@ -77,11 +81,11 @@ export default function Home() {
         <h2 id="start">Practice</h2>
         <div className="actions">
           {p.forms.map((f) => (
-            <button key={f.id} className="btn primary" onClick={() => start({ mode: "exam", formId: f.id })}>
+            <button key={f.id} className="btn primary" disabled={starting} onClick={() => start({ mode: "exam", formId: f.id })}>
               {f.title} ({f.itemCount} items{f.timeLimitMinutes ? `, ${f.timeLimitMinutes} min` : ""})
             </button>
           ))}
-          <button className="btn" onClick={() => start({ mode: "exam", mock: true })}>
+          <button className="btn" disabled={starting} onClick={() => start({ mode: "exam", mock: true })}>
             Mock exam ({p.exam.itemCount} items, {p.exam.timeLimitMinutes} min)
           </button>
           <Link className="btn" to={`/p/${packId}/quiz`}>Focus quiz</Link>
