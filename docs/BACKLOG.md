@@ -56,6 +56,18 @@ These were found by the independent review of the Network+ baseline (November 11
 - **Guide placeholders.** A pack's how-to-use page can refer to objective pages that do not exist yet. Either hide those links until the page exists or have `validate-pack` warn about links to missing guide pages.
 - **Untagged objectives.** Five Network+ objectives have no tagged resource. `validate-pack` could warn about subdomains with no resource.
 
+### Debt remaining from the ISC2 AI Domains 3 and 5 growth batch
+
+Found by the independent verify of the batch (November 11, 2026). Each is LOW.
+- **Mock exams skew toward large domains while a bank is uneven.** With Domains 3 and 5 at nine items per subdomain and the rest at two, a 160-item mock draws 114 items from those two domains, because domains with too few items give up their share. Consider scaling the whole mock down to keep the outline's weights when any domain is short, and say so on the start screen. It resolves itself once every domain is grown.
+- **Near-duplicate pairs.** isc2ai-3046 and 3047, and 3037 and 5033, test close scenarios. Differentiate them in the next growth round.
+- **Keyed positions rotate a, b, c, d in file order** in the Domain 3 and 5 files. The app shuffles options, so users never see it, but a reader of the JSON could. Shuffle the stored order in a later pass.
+
+### Debt remaining from the Security+ pack review
+
+Found by the independent review of the Security+ baseline (November 11, 2026). Each is LOW. The mock-exam count with all drafts, the pack switcher truncation and the repeated guide title are already listed above.
+- **Source punctuation in the review list.** A source that ends with a period renders as ".;" in the Results review list, because the list joins sources with "; ". Trim a trailing period before joining.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.

@@ -1,0 +1,546 @@
+[
+  {
+    "id": "secplus-0027",
+    "subdomain": "4.1",
+    "stem": "The company's domain publishes a DMARC policy of p=reject. A new third-party billing service sends invoices with the company's address in the From header, but it uses its own domain as the envelope sender and does not sign mail, so customers' servers reject the invoices. Which change BEST fixes delivery without weakening spoofing protection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have the service DKIM-sign mail using the company's domain",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Add the billing service's servers to the company's SPF record"
+      },
+      {
+        "id": "c",
+        "text": "Change the DMARC policy from p=reject to p=none for now"
+      },
+      {
+        "id": "d",
+        "text": "Publish a BIMI record that shows the company's logo"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "DMARC passes when SPF or DKIM passes for an identifier aligned with the From domain, and a DKIM signature in the company's domain gives that aligned pass. Adding the service to SPF is the usual fix for third-party senders, but SPF is evaluated against the envelope sender, which here is the service's own domain, so the result does not align. Dropping to p=none weakens protection, and BIMI only displays a logo.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.1 (email security: DMARC, SPF, DKIM, BIMI).",
+      "RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), Section 4.4 Identifier Alignment Explained: https://www.rfc-editor.org/rfc/rfc9989.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0028",
+    "subdomain": "4.1",
+    "stem": "Corporate laptops already authenticate to the office Wi-Fi with 802.1X. The company now wants visitors to get internet-only access on a separate guest SSID after accepting the terms of use and entering a daily code from reception. Which control fits the guest network?",
+    "options": [
+      {
+        "id": "a",
+        "text": "802.1X authentication on the guest SSID"
+      },
+      {
+        "id": "b",
+        "text": "A captive portal on the guest SSID",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "MAC address filtering on the guest SSID"
+      },
+      {
+        "id": "d",
+        "text": "A wireless intrusion prevention system"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A captive portal holds a new device at a web page until the user accepts the terms and enters the code, which matches the guest requirement. 802.1X is the right control for corporate devices and is already in use, but visitors have no directory credentials to present. MAC filtering needs each device registered in advance, and a WIPS detects rogue access points rather than admitting guests.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.1 (network access control: captive portals, 802.1X).",
+      "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines, Section 1.1 terminology: https://www.rfc-editor.org/rfc/rfc3580.html",
+      "RFC 8952, Captive Portal Architecture, Section 1 Introduction: https://www.rfc-editor.org/rfc/rfc8952.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0029",
+    "subdomain": "4.2",
+    "stem": "A company will sell 200 retired laptops, which must stay usable for the buyer. Each has a self-encrypting SSD with a FIPS 140-validated encryption module. Which sanitization method BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Degaussing each drive before the laptops are sold"
+      },
+      {
+        "id": "b",
+        "text": "Shredding each drive and selling the laptops without it"
+      },
+      {
+        "id": "c",
+        "text": "Cryptographic erase of each drive's encryption keys",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A single overwrite pass of each drive with zeros"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "NIST SP 800-88r2 treats cryptographic erase on a validated self-encrypting drive as a purge technique: sanitizing the keys makes the data unrecoverable quickly while leaving the drive usable. A single overwrite through the normal interface is a clear technique, which protects only against simple recovery and is weaker than the purge the data needs before resale. Degaussing does not work on SSDs, and shredding leaves the buyer without a drive.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.2 (disposal/decommissioning).",
+      "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization, Sections 3.1.1, 3.2 and the glossary entries for cryptographic erase and degauss: https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0030",
+    "subdomain": "4.2",
+    "stem": "A company has 3,000 laptops and desktops across 40 offices, and IT staff work at only two of them. Staff often move devices between offices without telling anyone, so the inventory's locations are frequently wrong. Which change BEST keeps the locations accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have IT staff audit every office's devices twice a year"
+      },
+      {
+        "id": "b",
+        "text": "Run scheduled discovery that updates device locations",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Assign each device to a named owner when it is issued"
+      },
+      {
+        "id": "d",
+        "text": "Record the disposal of each device in the inventory"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Scheduled discovery records where each device actually connects, so the inventory follows the device without relying on staff to report moves or on IT visits, the active tracking and correcting of assets that CIS Control 1 calls for. Physical audits are the classic way to verify an inventory, but with IT at two of 40 offices they are costly and the data goes stale between visits. Naming an owner at issue supports accountability but records no move, and disposal records cover end of life.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.2 (monitoring/asset tracking, assignment/accounting, acquisition/procurement).",
+      "CIS Critical Security Control 1: Inventory and Control of Enterprise Assets: https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0031",
+    "subdomain": "4.3",
+    "stem": "A critical flaw affects the service that runs the payroll application. The vendor's patch is 60 days away, payroll cannot be taken offline, and the vendor has published a configuration change that blocks the known attack. What should the team do now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rescan the servers to confirm that the flaw has been removed"
+      },
+      {
+        "id": "b",
+        "text": "Accept the risk and close the finding in the tracking system"
+      },
+      {
+        "id": "c",
+        "text": "Disable the vulnerable service on every payroll server now"
+      },
+      {
+        "id": "d",
+        "text": "Apply the vendor's mitigation and track it until patched",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "NIST SP 800-40r4 lists mitigation by disabling a feature or adding controls as a risk response when patching is not yet possible, and the finding stays open until the patch arrives. Disabling the service removes the exposure entirely and would be best if payroll could do without it, but the stem says it cannot. A rescan verifies a fix that does not exist yet, and accepting the risk ignores an available mitigation.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.3 (remediation, verification).",
+      "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning, Section 2.1 Risk Responses: https://csrc.nist.gov/pubs/sp/800/40/r4/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0032",
+    "subdomain": "4.3",
+    "stem": "A network team wants an authoritative record of which subnets and IP addresses are allocated across its sites, along with DHCP leases and DNS records, so it can spot hosts using addresses outside any allocation. Which tool fits this purpose?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cloud security posture management (CSPM)"
+      },
+      {
+        "id": "b",
+        "text": "A network vulnerability scanner"
+      },
+      {
+        "id": "c",
+        "text": "Static code analysis"
+      },
+      {
+        "id": "d",
+        "text": "IP address management (IPAM)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "IPAM plans, manages and monitors the IP address infrastructure, including DHCP and DNS, which gives the authoritative allocation record the team needs. A network vulnerability scanner finds live hosts and their flaws, but it has no record of which addresses were allocated. CSPM reads cloud configurations, and static analysis reviews source code.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.3 (identification methods: IPAM, scanning, CSPM, source code review).",
+      "Microsoft Learn, IP Address Management (IPAM): https://learn.microsoft.com/en-us/windows-server/networking/technologies/ipam/ipam-top"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0033",
+    "subdomain": "4.4",
+    "stem": "An analyst must see the exact commands an attacker typed during a Telnet session to a legacy switch last night. The switch does not log commands, and a network tap on that segment keeps full traffic for seven days. Which data source BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "NetFlow records for the switch's segment"
+      },
+      {
+        "id": "b",
+        "text": "Full packet capture from the network tap",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "SNMP traps sent by the switch"
+      },
+      {
+        "id": "d",
+        "text": "Syslog messages from the switch"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Telnet sends commands in cleartext, so only a capture that keeps payloads shows what was typed. NetFlow is the efficient choice for who talked to whom and how much, but flow records carry no payload. The switch does not log commands to syslog, and SNMP traps report device events.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.4 (tools: packet analyzer; protocols: NetFlow, SNMP, syslog; port mirroring).",
+      "RFC 7011, IP Flow Information Export (IPFIX) Protocol, Section 2 terminology: https://www.rfc-editor.org/rfc/rfc7011.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0034",
+    "subdomain": "4.4",
+    "stem": "A SIEM rule that alerts on mass file access was tuned last month to exclude the backup service account. It still raises about 40 alerts a day, and a review shows that 37 of them come from the backup job, which IT moved to a new service account last week. Which change BEST reduces the analysts' workload without losing detection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use an orchestration playbook to enrich each alert automatically"
+      },
+      {
+        "id": "b",
+        "text": "Lower the rule's severity so that it no longer pages analysts"
+      },
+      {
+        "id": "c",
+        "text": "Disable the rule and rely on EDR alerts for this activity"
+      },
+      {
+        "id": "d",
+        "text": "Add the new service account to the rule's exclusion",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Nearly all the alerts are false positives from one known, benign source that the existing exclusion no longer matches, so tuning the exclusion removes them while the rule still fires on everything else. An orchestration playbook (listed among the monitoring tools in SY0-801 objective 4.4) is the right answer when the alerts are valid and the work is repetitive enrichment, but here analysts would still triage 37 benign alerts a day, just faster. Lowering severity or disabling the rule reduces work by reducing detection.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.4 (activities: alerting, alert tuning; tools: SIEM, orchestration)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0035",
+    "subdomain": "4.5",
+    "stem": "An internal application requires a password together with a hardware token for multifactor authentication; the password is never accepted on its own. Under NIST SP 800-63B-4, what is the minimum password length the verifier must require?",
+    "options": [
+      {
+        "id": "a",
+        "text": "8 characters",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "15 characters"
+      },
+      {
+        "id": "c",
+        "text": "12 characters"
+      },
+      {
+        "id": "d",
+        "text": "6 characters"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-63B-4 lets passwords used only as part of multifactor authentication be shorter than single-factor ones, but requires at least eight characters. Fifteen characters is the minimum for passwords used as a single factor, which does not apply here. Twelve is not a threshold in the guideline, and six is below the floor.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.5 (MFA; password best practices: length).",
+      "NIST SP 800-63B-4, Section 3.1.1.2 Password Verifiers: https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0036",
+    "subdomain": "4.5",
+    "stem": "Contractors may use the plant scheduling system only during their shifts, 07:00 to 15:00 on weekdays. Access outside those hours must be refused automatically, even with valid credentials. Which access control model fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Just-in-time access control"
+      },
+      {
+        "id": "b",
+        "text": "Role-based access control"
+      },
+      {
+        "id": "c",
+        "text": "Discretionary access control"
+      },
+      {
+        "id": "d",
+        "text": "Time-based access control",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Time-based access control grants or refuses access according to a schedule, which is exactly the shift rule. Just-in-time access also limits privileges in time, but it grants them on request for a short period rather than enforcing a fixed recurring window. Role-based access decides what a role may do, not when, and discretionary access leaves decisions to the resource owner.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.5 (access control models: time-based, just-in-time, role-based, discretionary).",
+      "Microsoft Learn, What is Microsoft Entra Privileged Identity Management?: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0037",
+    "subdomain": "4.6",
+    "stem": "A SOC's AI agent disables user accounts that show signs of compromise. Leadership has decided the agent may act without waiting for analyst approval, and every action is already logged and reviewed daily. The agent currently runs with a global administrator role. Which guardrail change is MOST important?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require analyst approval before each account is disabled"
+      },
+      {
+        "id": "b",
+        "text": "Limit the agent's role to disabling standard accounts",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Send a summary of the agent's actions to the SOC each day"
+      },
+      {
+        "id": "d",
+        "text": "Pause the agent whenever its daily action count spikes"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "OWASP lists excessive permissions as a cause of excessive agency and recommends limiting an agent's privileges to the minimum it needs; a global administrator role lets one wrong decision do far more than disable an account. Human approval for high-impact actions is OWASP's other main control, but leadership has ruled it out. Daily summaries duplicate the existing review, and a rate limit does not shrink what each action can do.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.6 (considerations: guardrails, process risks; AI capabilities: agentic).",
+      "OWASP Top 10 for LLM Applications 2025, LLM06:2025 Excessive Agency: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0038",
+    "subdomain": "4.6",
+    "stem": "Employee and contractor records both live in the HR system, and contracts often end early or are extended. The HR-to-directory integration disables an account when HR records a termination, but it reads only the employee record type, so several contractor accounts stayed active for months after their contracts ended. Which automation change BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set an expiration date on each contractor account when it is created"
+      },
+      {
+        "id": "b",
+        "text": "Extend the HR integration to process contractor terminations",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Run a monthly report of accounts with no sign-in for 90 days"
+      },
+      {
+        "id": "d",
+        "text": "Open a review ticket for each contractor account every quarter"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "HR already records contractor terminations; the integration simply ignores that record type, so extending it gives contractors the same event-driven deprovisioning employees get, including when a contract ends early. A fixed expiration date is the usual fix when contractors are not in HR at all, but here contracts end early or are extended, so a date set at creation would leave access open after an early end or cut it off during an extension. The report and the quarterly tickets find stale accounts weeks or months late.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.6 (use cases: user provisioning; workflows: automation).",
+      "NIST SP 800-53 Rev. 5, controls AC-2 Account Management and PS-4 Personnel Termination: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0039",
+    "subdomain": "4.7",
+    "stem": "A workstation that was beaconing to a command-and-control server has been isolated through EDR. Its memory has been captured and its disk imaged, and analysis traced the infection to a macro in a phishing attachment, with no other hosts affected. What is the NEXT step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reimage the workstation and reset the user's credentials",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Isolate the workstation through the EDR console again"
+      },
+      {
+        "id": "c",
+        "text": "Capture another memory image before making any changes"
+      },
+      {
+        "id": "d",
+        "text": "Hold the lessons-learned meeting with the response team"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Containment and evidence collection are done and the scope is known, so eradication and recovery come next: rebuild the machine and reset credentials the malware may have exposed. A lessons-learned meeting belongs in post-incident activity, after recovery is complete. The host is already isolated, and evidence has already been preserved.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.7 (containment, eradication/recovery, post-incident: lessons learned).",
+      "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management: https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0040",
+    "subdomain": "4.7",
+    "stem": "A newly formed incident response team wants to learn whether SOC staff actually detect and escalate a realistic intrusion. Attack tools must run against a copy of the environment, and production must not be touched. Which preparation activity fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A tabletop exercise"
+      },
+      {
+        "id": "b",
+        "text": "A failover test of the recovery site"
+      },
+      {
+        "id": "c",
+        "text": "A simulation exercise",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A penetration test of production"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A simulation has staff perform their duties in a simulated operational environment, which tests actual detection and escalation without production impact; NIST SP 800-84 calls these functional exercises. A tabletop exercise is the usual first exercise for a new team, but it is discussion-based, so it cannot show whether staff actually detect an intrusion. A penetration test runs attack tools against production, which is ruled out, and a failover test checks recovery systems.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.7 (preparation: simulation, tabletop exercises, testing).",
+      "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities, Section 1 (exercise types): https://csrc.nist.gov/pubs/sp/800/84/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0041",
+    "subdomain": "4.8",
+    "stem": "A user powered off a compromised laptop before the responder arrived. The responder must preserve evidence from the laptop for analysis. What should be collected FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A dump of the laptop's memory"
+      },
+      {
+        "id": "b",
+        "text": "Firewall logs for the laptop from the SIEM"
+      },
+      {
+        "id": "c",
+        "text": "A list of the laptop's running processes"
+      },
+      {
+        "id": "d",
+        "text": "A bit-level copy of the laptop's drive",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With the laptop off, memory and running processes are already gone, so the drive is the most volatile evidence still on the device, and a bit-level copy preserves it. A memory dump comes first on a running system, which is why it tempts, but it is no longer possible. Firewall logs held in the SIEM are remote, retained data, which RFC 3227 places after disk in the order of volatility.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.8 (system image: bit-level copy, memory dump).",
+      "RFC 3227, Guidelines for Evidence Collection and Archiving, Section 2.1 Order of Volatility: https://www.rfc-editor.org/rfc/rfc3227.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0042",
+    "subdomain": "4.8",
+    "stem": "An analyst investigating possible data exfiltration needs the number of bytes each internal host sent to one external address over the last 30 days. Full packets are kept for only 24 hours. Which data source BEST supports this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Full packet captures"
+      },
+      {
+        "id": "b",
+        "text": "Vulnerability scan reports"
+      },
+      {
+        "id": "c",
+        "text": "NetFlow/IPFIX records",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Endpoint antivirus logs"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Flow records summarize each conversation's addresses, ports, byte counts and times without payload, so they are cheap to keep for 30 days and answer the question directly. Packet captures would show the same and more, but they are kept for only 24 hours. Scan reports and antivirus logs do not record traffic volumes.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.8 (data sources: NetFlow/IPFIX, packet captures).",
+      "RFC 7011, IP Flow Information Export (IPFIX) Protocol, Section 2 terminology: https://www.rfc-editor.org/rfc/rfc7011.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
