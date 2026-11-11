@@ -1718,30 +1718,30 @@
   {
     "id": "isc2ai-3039",
     "subdomain": "3.6",
-    "stem": "A company embedded a trigger-set watermark in its image classifier before release. A suspected copy is reachable only through a third party's prediction API. How can the company check for its watermark?",
+    "stem": "A company's LLM service embeds a statistical watermark in the text it generates, detectable with the company's secret key. A competitor publishes articles that the company suspects were written by its service. How can the company BEST check this?",
     "options": [
       {
         "id": "a",
-        "text": "Obtain the suspect model's weights and compare them with the original"
+        "text": "Query the competitor's model with secret trigger inputs and check its replies"
       },
       {
         "id": "b",
-        "text": "Compare the suspect model's accuracy on a public benchmark with the original's"
+        "text": "Obtain the competitor's model weights and compare them with the original"
       },
       {
         "id": "c",
-        "text": "Query the API with the secret trigger inputs and check the returned labels",
+        "text": "Run its watermark detector with the secret key over the published text",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Inspect the API's response headers for an embedded ownership identifier"
+        "text": "Compare the competitor's articles with the company's own on a style benchmark"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A trigger-set watermark is a set of secret inputs the model was trained to label in unusual, pre-chosen ways, and it can be checked through black-box queries alone: a high match rate is strong evidence of copying. Weight comparison would be powerful but needs white-box access the company does not have. Many independent models reach similar benchmark accuracy, and the third party controls its own response headers.",
+    "rationale": "An output watermark is a statistical pattern placed in generated text, and the key holder can test any text for it: a strong detection score is evidence the text came from the company's service. Trigger-set queries verify a watermark embedded in a model's weights, which is the right test for a suspected copy of the model, but the claim here is about published text, and no model was copied. Weight comparison needs white-box access the company does not have, and style similarity is weak evidence.",
     "sources": [
-      "Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018)."
+      "Kirchenbauer et al., 'A Watermark for Large Language Models' (ICML 2023); Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018); NIST AI 100-4, 'Reducing Risks Posed by Synthetic Content' (2024), watermarking."
     ],
     "tags": [
       "watermarking"
@@ -1883,15 +1883,15 @@
   {
     "id": "isc2ai-3044",
     "subdomain": "3.7",
-    "stem": "A vendor offers a licensed dataset of labeled customer service conversations. Which vendor-supplied evidence is MOST useful for assessing its supply chain risk?",
+    "stem": "A vendor will host a licensed dataset of labeled customer service conversations and give your team query access to it. Your security architect, not the data science team, must judge whether the vendor will protect the hosted data. Which vendor-supplied evidence is MOST useful to the architect?",
     "options": [
       {
         "id": "a",
-        "text": "A 500-record sample that the vendor chose to show labeling quality"
+        "text": "A datasheet on collection, consent, composition, labeling and limits"
       },
       {
         "id": "b",
-        "text": "The vendor's ISO/IEC 27001 certificate and Statement of Applicability"
+        "text": "A 500-record sample that the vendor chose to show labeling quality"
       },
       {
         "id": "c",
@@ -1899,14 +1899,14 @@
       },
       {
         "id": "d",
-        "text": "A datasheet on collection, consent, composition, labeling and limits",
+        "text": "The vendor's ISO/IEC 27001 certificate and Statement of Applicability",
         "correct": true
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "A datasheet answers the questions a dataset supply chain assessment needs: how and from whom the data was collected, on what consent basis, what it contains, how it was labeled and its known limits. An ISO/IEC 27001 certificate shows the vendor runs an information security management system, which is good evidence about how it protects data, but says nothing about the dataset's origin or rights. A vendor-chosen sample is selected to impress, and accuracy results do not reveal provenance or poisoning.",
+    "strongestDistractor": "a",
+    "rationale": "The architect's question is how the vendor protects data it hosts, and an ISO/IEC 27001 certificate with its Statement of Applicability shows an audited information security management system and which controls are in scope. A datasheet is the best evidence about the dataset itself, its origin, consent and labeling, which is the data science team's question, but it says nothing about the vendor's security controls. A vendor-chosen sample and accuracy results speak to quality, not protection.",
     "sources": [
-      "Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021; ISO/IEC 27001:2022 (scope of an ISMS certification)."
+      "ISO/IEC 27001:2022 (ISMS certification scope and Statement of Applicability, clause 6.1.3); Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021; NIST AI 100-1 (AI RMF 1.0), GOVERN 6.1."
     ],
     "tags": [
       "dataset-vendor-evidence"
