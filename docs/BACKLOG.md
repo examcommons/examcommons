@@ -76,11 +76,10 @@ Found by the independent verify of the CI and repository-controls branch (Novemb
 - **LOW: applying `review-ack` does not re-run the gate.** Say in CONTRIBUTING.md (maintainer note) that after applying the label, re-run the failed `review-gate` job.
 - **LOW: a transient API error turns a passing gate red.** Retry the comment listing once before reporting INCONCLUSIVE.
 - **LOW: the publish runbook does not prove the maintainer is a direct collaborator,** which CODEOWNERS enforcement needs. Add a read-back of the collaborator permission.
-- **LOW: `claude.yml` does not say in the file why each write permission is needed.** Add one comment per permission.
 - **LOW: dependency review is not a required check.** Decide whether to require it at publish time.
 - **LOW: the hygiene check misses Windows paths** (`C:\Users\`). Extend the pattern in both CLAUDE.md rule 4 and `ci.yml`.
 
-Checks that can only run once the repository exists on GitHub: the gate's four states on real pull requests (including a deliberate BLOCK), the require-SHA setting against transitive actions, the guard that fails the review on a pull request that edits the review workflow, that a workflow run's creation time stays fixed across "re-run failed jobs", and CODEOWNERS enforcement.
+Checks that can only run once the repository exists on GitHub: the gate's four states on real pull requests (including a deliberate BLOCK), the require-SHA setting against transitive actions, the guard that fails the review on a pull request that edits the review workflow, that a workflow run's creation time stays fixed across "re-run failed jobs", CODEOWNERS enforcement, and the `@claude` bot's tool limits (that the deny list removes the git write tools the action adds, and that the `git * --output*` patterns match).
 
 ## Pack upkeep
 
