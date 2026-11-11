@@ -382,7 +382,8 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 .card.invalid { border-color: var(--danger); border-left-width: 4px; }
 .filter label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .filter .label-text { font-weight: 600; }
-.filter select { flex: 1 1 220px; max-width: 420px; }
+/* min-width: 0 lets a select with long option labels shrink to its container instead of overflowing the page. */
+.filter select { flex: 1 1 220px; min-width: 0; max-width: min(420px, 100%); }
 .res-meta { margin: var(--space-2) 0 0; }
 .res-link, .cell .res-link { display: inline-flex; align-items: center; min-height: var(--tap); }
 .actions .res-link { padding: 0 var(--space-1); }

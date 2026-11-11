@@ -141,7 +141,7 @@ Every page shows the notice's first sentence in the footer with a "Read the full
 
 ## Running in Docker
 
-`docker compose up -d` builds and runs the app on port 5317. Packs and data are mounted from the host (`./packs-local` at `/packs` and `./data` at `/data`, set in `docker-compose.yml`). The image holds no content beyond the example pack, and attempts survive a rebuild. The port is published on loopback only. The image is multi-stage on `node:22-slim`, runs as a non-root user, and holds no secrets.
+`docker compose up -d` builds and runs the app on port 5317. Packs and data are mounted from the host (`./packs-local` at `/packs` and `./data` at `/data`, set in `docker-compose.yml`). The image includes the packs in the repo's `packs/`; extra packs mount at `/packs`, and attempts survive a rebuild. The port is published on loopback only. The image is multi-stage on `node:22-slim`, runs as a non-root user, and holds no secrets.
 
 ## Scoring and ratings
 

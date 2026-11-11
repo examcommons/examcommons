@@ -22,6 +22,25 @@ Known issues and checks that are not yet done. Each entry says what it is, where
 - **Where:** `npm run check-links`. Seen with a publisher's book page that redirected to its not-found page.
 - **Suggested fix:** flag a redirect whose final URL looks like an error page (for example, its path contains `notfound`, `not-found`, `404` or `error`), and report it as a warning with the final URL.
 
+### Debt remaining from the v0.2 verify
+
+These items were found by the independent v0.2 verify (November 11, 2026). Each is LOW.
+- **Confirm dialogs.** Escape does not cancel "Leave exam" or "End early". Initial focus lands on the irreversible "Yes" button; it should land on the safe choice. The two buttons differ in width.
+- **Times.** Home's latest-exam card shows the finish time; the Results subtitle shows the start time. Pick one, or label both.
+- **Unknown pack URL.** At `/p/<unknown>` the header shows another pack and highlights Home. Show no pack context on that error.
+- **History table at 390 px.** It needs a sideways scroll inside its card (the Overall column is cut off). Stack the rows or drop columns at narrow widths.
+- **Titles and labels.**
+  - The guide index page title repeats the pack name.
+  - The pack picker truncates long titles.
+  - Option accessible names read "A . text".
+  - The keyboard-shortcut hint shows at phone width.
+  - Catalog region names include the "Provider site" link text.
+- **Wordmark font.** The wordmark SVG uses a system font, so a much wider fallback font could still clip it, although the canvas was widened for this. Converting the text to outlines removes the risk.
+- **Environment variables.** Warn at startup when an old `EXAM_PREP_*` variable is set, so an old `.env` does not silently fall back to `./data`.
+- **Validation (from v0.1).** `validate-pack` stops at a `pack.json` schema failure instead of also reporting the question-file errors (hard rule 6).
+- **Duplicate attempts (from v0.1).** Starting a form while the same form is in progress creates a second attempt without a warning.
+- **Dependencies.** `npm audit` reports 9 moderate issues in the eslint and typescript-eslint dev dependencies.
+
 ## Checks still to run
 
 The v0.1 verify and the fix round that followed it did not do these. Run them before calling v0.1 done.

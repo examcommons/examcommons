@@ -15,7 +15,7 @@ export default function About() {
       </p>
       <p>
         The app knows nothing about any one exam. Each exam comes from a <strong>content pack</strong>: a folder of questions, study pages
-        and a curated list of public study resources. Packs sit outside the app and are checked against a schema when the app starts.
+        and a curated list of public study resources. Packs are folders of JSON and Markdown in the repository's packs directory, grouped by provider, and are checked against a schema when the app starts.
       </p>
       <h2>Notice</h2>
       <p className="notice">{APP_NOTICE}</p>

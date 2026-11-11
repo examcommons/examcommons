@@ -91,7 +91,7 @@ function Shell({ children, attemptRoute = false, running = false, appScope = fal
         <Link to="/" className="brand">
           <picture>
             <source srcSet="/logo-wordmark-dark.svg" media="(prefers-color-scheme: dark)" />
-            <img src="/logo-wordmark.svg" alt="Exam Commons" width={179} height={34} />
+            <img src="/logo-wordmark.svg" alt="Exam Commons" width={204} height={34} />
           </picture>
         </Link>
         {packId && (
