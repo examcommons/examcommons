@@ -1,0 +1,204 @@
+[
+  {
+    "id": "cissp-0057",
+    "subdomain": "4.1",
+    "stem": "The web tier already sits in a DMZ behind a web application firewall. After an application server inside the data center was compromised, the attacker moved freely to database and file servers in the same internal segment. Which change BEST limits this in future?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Network detection on internal traffic with alerts to the SOC"
+      },
+      {
+        "id": "b",
+        "text": "Moving the web tier into a more restrictive DMZ design"
+      },
+      {
+        "id": "c",
+        "text": "Micro-segmentation enforcing policy between internal servers",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A web application firewall in blocking mode on every app"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The movement was east-west between internal servers. Micro-segmentation puts enforcement points in front of individual resources or small groups so each connection is checked, which NIST SP 800-207 describes as one way to deploy zero trust. DMZ and WAF changes protect the entry point, which the stem says is already covered, and the attacker was inside it. Internal network detection helps find movement but does not block it.",
+    "sources": [
+      "NIST SP 800-207, Section 3.1.2 (ZTA Using Micro-Segmentation)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0058",
+    "subdomain": "4.1",
+    "stem": "Two routers exchange traffic with no NAT on the path. The design requires integrity protection for the IP header fields as transmitted, as well as the payload, and does not require confidentiality. Which IPsec protocol fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Authentication Header (AH)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "ESP in transport mode"
+      },
+      {
+        "id": "c",
+        "text": "ESP in tunnel mode"
+      },
+      {
+        "id": "d",
+        "text": "Internet Key Exchange v2 (IKEv2)"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "AH authenticates as much of the IP header as possible, along with the payload, and provides no encryption. ESP provides confidentiality and integrity but does not protect IP header fields unless they are encapsulated: in tunnel mode it protects the inner header, not the outer header as transmitted. IKEv2 negotiates keys and security associations; it does not protect traffic itself.",
+    "sources": [
+      "RFC 4302, IP Authentication Header, Section 1",
+      "RFC 4303, IP Encapsulating Security Payload (ESP), Section 1"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0059",
+    "subdomain": "4.2",
+    "stem": "Visitors in conference rooms should get internet access through the wired ports but must not reach anything on the internal network. Employees in those rooms use corporate Wi-Fi instead of the ports. Which control BEST meets this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Disabling the ports until IT enables them"
+      },
+      {
+        "id": "b",
+        "text": "MAC address allow lists on each port"
+      },
+      {
+        "id": "c",
+        "text": "802.1X port authentication of each device"
+      },
+      {
+        "id": "d",
+        "text": "A guest VLAN on those ports with internet-only access",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A guest VLAN that routes only to the internet gives visitors what they need while logically separating them from internal systems, the logical segmentation the outline names in 4.1. 802.1X is the best answer when only known devices should get any access, but here visitors are meant to get internet access. Disabling the ports denies visitors that access, and a MAC allow list would have to be updated for every visitor.",
+    "sources": [
+      "CISSP Exam Outline (effective April 15, 2027), subdomain 4.1: logical segmentation (VLAN)",
+      "NIST SP 800-53 Rev. 5, SC-7 Boundary Protection"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0060",
+    "subdomain": "4.2",
+    "stem": "Sales staff connect their laptops to hotel and airport Wi-Fi. The concern is attacks from other devices on those same local networks. Which control BEST addresses it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Full-disk encryption on each laptop"
+      },
+      {
+        "id": "b",
+        "text": "A centrally managed host-based firewall",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Network access control checks on return"
+      },
+      {
+        "id": "d",
+        "text": "WPA3 on the corporate wireless network"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A host-based firewall runs on the device and controls its incoming and outgoing traffic, so it protects the laptop on any network, including from hosts on the same subnet. NAC checks catch a compromised laptop when it reconnects at the office, after the exposure. WPA3 secures the corporate wireless network, not hotel Wi-Fi. Disk encryption protects a lost or stolen laptop, not one under network attack.",
+    "sources": [
+      "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, Section 2.2.1 (Host-Based Firewalls and Personal Firewalls)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0061",
+    "subdomain": "4.3",
+    "stem": "Administrators work remotely and must manage data center servers through a single path that records every session. Which design BEST meets this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A client VPN with MFA that places admins on the server network"
+      },
+      {
+        "id": "b",
+        "text": "Remote desktop on each server, published through the firewall"
+      },
+      {
+        "id": "c",
+        "text": "An out-of-band management network reachable only on site"
+      },
+      {
+        "id": "d",
+        "text": "A managed jump host with MFA as the only management path",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-53 AC-17(3) routes remote access through authorized, managed access control points, and IA-2(1) requires MFA for privileged accounts; a jump host gives one audited path. A client VPN with MFA is a strong design for general remote work, but it puts administrators on the server network with many paths and no single point that records sessions. Publishing each server multiplies entry points, and an on-site-only network does not serve remote administrators.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-17(3) Remote Access: Managed Access Control Points",
+      "NIST SP 800-53 Rev. 5, IA-2(1) Multi-factor Authentication to Privileged Accounts"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0062",
+    "subdomain": "4.3",
+    "stem": "A VoIP system already encrypts its voice streams with SRTP. Call-setup messages between the phones and the SIP proxy still travel in cleartext and carry caller details. Which protocol protects those messages?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SRTCP for the control channel"
+      },
+      {
+        "id": "b",
+        "text": "SIP over TLS (SIPS)",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "SNMPv3 with privacy"
+      },
+      {
+        "id": "d",
+        "text": "SRTP with a longer key"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SIP carries call setup, and RFC 3261 provides TLS for SIP signaling, with the SIPS URI requiring TLS transport. SRTP protects the media streams, which are already encrypted, and RFC 3261 notes media generally takes a different path from SIP signaling. SRTCP protects RTP control traffic such as call statistics, not SIP. SNMPv3 secures network management traffic.",
+    "sources": [
+      "RFC 3261, SIP: Session Initiation Protocol, Section 26.2.1 (transport and network layer security) and Section 19.1 (SIPS URI)",
+      "RFC 3711, The Secure Real-time Transport Protocol (SRTP), Abstract"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "cissp-0025",
+    "subdomain": "2.1",
+    "stem": "Who is MOST appropriate to determine the classification of the sales department's customer database?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The CISO, who owns the organization's classification scheme"
+      },
+      {
+        "id": "b",
+        "text": "The privacy officer, who oversees personal data compliance"
+      },
+      {
+        "id": "c",
+        "text": "The head of sales, who is accountable for the customer data",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The database administrator, who runs the database each day"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST defines the information owner as the official with authority over specified information and responsibility for establishing the controls for its generation, processing, dissemination and disposal; applying the classification is part of that. The CISO defines the scheme and the privacy officer advises on personal data obligations, but neither owns the sales data. The database administrator is a custodian who implements what the owner decides.",
+    "sources": [
+      "NIST CSRC Glossary, 'information owner' (FIPS 200; NIST SP 800-37 Rev. 2) (https://csrc.nist.gov/glossary/term/information_owner)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0026",
+    "subdomain": "2.1",
+    "stem": "A system holds information with these potential impact levels: confidentiality moderate, integrity low, availability moderate. Under FIPS 199 and FIPS 200, what is the system's overall impact level?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Moderate",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Low"
+      },
+      {
+        "id": "c",
+        "text": "Low-moderate"
+      },
+      {
+        "id": "d",
+        "text": "High"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "FIPS 200 uses the high water mark: the overall impact level is the highest value among the three security objectives, which here is moderate. A system is high impact only if at least one objective is high, and low only if all three are low. FIPS 200 defines no intermediate 'low-moderate' level.",
+    "sources": [
+      "FIPS 199, Standards for Security Categorization",
+      "FIPS 200, Minimum Security Requirements, Section 3 (high water mark)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0027",
+    "subdomain": "2.2",
+    "stem": "Backup tapes are encrypted and travel in locked cases with a bonded courier. An audit found that when two tapes went missing for a day, the organization could not show who had handled them. Which addition BEST addresses the finding?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Removing classification labels from the tape cases"
+      },
+      {
+        "id": "b",
+        "text": "Encrypting the tapes with a stronger algorithm and key"
+      },
+      {
+        "id": "c",
+        "text": "Replacing shipments with replication over a VPN"
+      },
+      {
+        "id": "d",
+        "text": "A signed chain-of-custody record for each shipment",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The finding is about accountability, and NIST SP 800-53 MP-5 requires maintaining accountability for media during transport and documenting transport activities. A signed custody record shows who held each tape at each point. Encryption is the right answer when a lost tape's contents are readable, but these tapes are already encrypted. Replication changes the backup design rather than fixing the finding, and unlabeled cases do not record who handled them.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, MP-5 Media Transport"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0028",
+    "subdomain": "2.2",
+    "stem": "Failed solid-state drives that held highly sensitive data are being disposed of. None will be reused, and policy requires such drives to be destroyed. Which method is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Device sanitize command or cryptographic erase, then verify"
+      },
+      {
+        "id": "b",
+        "text": "Physical shredding to the particle size set by policy",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Degaussing with an approved high-coercivity degausser"
+      },
+      {
+        "id": "d",
+        "text": "One overwrite pass of all user-addressable storage"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The destroy method makes recovery infeasible with laboratory techniques and leaves the media unusable, which suits drives that will not be reused and a policy that requires destruction; it also works when failed drives cannot accept commands. Purging with a sanitize command or cryptographic erase is right when drives will be reused, and failed drives may not complete it. NIST SP 800-88 Rev. 2 says degaussing should not be used on flash media, and a single overwrite is a clear-level technique.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization, Section 3.1.2 (Purge) and Section 3.1.3 (Destroy)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0029",
+    "subdomain": "2.3",
+    "stem": "Several teams keep separate asset spreadsheets that disagree about which devices exist and who is responsible for them. What is the BEST fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A database built from purchase orders and invoices"
+      },
+      {
+        "id": "b",
+        "text": "Asset tags with an annual physical audit of each site"
+      },
+      {
+        "id": "c",
+        "text": "Quarterly reconciliation of each team's sheet with scans"
+      },
+      {
+        "id": "d",
+        "text": "One automated inventory that records each asset's owner",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The problem has two parts, completeness and accountability. NIST SP 800-53 CM-8 calls for a single accurate inventory without duplicate accounting, and its enhancements add automated maintenance and recording of who is responsible for each component. Quarterly reconciliation keeps several sources and leaves them wrong between reviews. Purchase records miss devices bought outside procurement, and an annual audit is accurate only once a year; neither assigns owners.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-8 System Component Inventory and enhancements CM-8(2) and CM-8(4)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0030",
+    "subdomain": "2.3",
+    "stem": "A marketing analytics vendor needs record-level customer data to build a churn model, using 6 of the database's 40 fields. Its modeling tools can run inside the company's analytics environment, and company policy forbids record-level customer data from leaving the company's network. Which response BEST provisions the information?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Share aggregated statistics only, with no record-level data"
+      },
+      {
+        "id": "b",
+        "text": "Give the vendor access to a 6-field copy inside the company's network",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Send the vendor a 6-field extract under a contract limiting its use"
+      },
+      {
+        "id": "d",
+        "text": "Send a pseudonymized copy of all 40 fields under a processing agreement"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Provisioning securely means the minimum data for the purpose (data minimisation) under the organization's own rules. Policy forbids record-level data leaving the network, and the vendor can work inside it, so a minimized copy in the company's environment meets both. A 6-field extract under contract would be the best answer if data could leave. A full pseudonymized copy shares 34 unneeded fields and also leaves the network, and aggregates cannot train a record-level model.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 5(1)(c) (data minimisation) and Article 28(3) (processor contract)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0031",
+    "subdomain": "2.4",
+    "stem": "Two retailers jointly design a co-branded loyalty program. Together they decide what customer data it collects, why, and how it is processed. Under the GDPR, what is their relationship for that processing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Controller and processor"
+      },
+      {
+        "id": "b",
+        "text": "Independent controllers"
+      },
+      {
+        "id": "c",
+        "text": "Joint controllers",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Processor and sub-processor"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 26 makes two or more controllers that jointly determine the purposes and means of processing joint controllers, who must set out their respective responsibilities. Controller and processor would fit if one retailer only acted on the other's instructions. Independent controllers each decide their own purposes and means separately, and a sub-processor relationship arises only between processors.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 4(7) and 4(8), Article 26(1) (https://eur-lex.europa.eu/eli/reg/2016/679/oj)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0032",
+    "subdomain": "2.4",
+    "stem": "A records series reached the end of its retention period last month. Legal counsel released the litigation hold on it last week, and no other hold or request applies. What is the BEST next step for the records manager?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Destroy the series and file the destruction certificate",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Extend retention of the series by one more period"
+      },
+      {
+        "id": "c",
+        "text": "Move the series to archive storage indefinitely"
+      },
+      {
+        "id": "d",
+        "text": "Keep the series until counsel confirms in writing again"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "With the retention period over and the hold released, the series should be disposed of under the retention schedule; NIST SP 800-53 SI-12 calls for managing and retaining information in line with laws, policies and records requirements, and keeping records longer than required adds cost and exposure. Suspending destruction is the right answer while a hold is in force, which it no longer is. Extending or archiving indefinitely ignores the schedule.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SI-12 Information Management and Retention",
+      "NIST SP 800-53 Rev. 5, MP-6(1) (review and approve disposal against records retention)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0033",
+    "subdomain": "2.5",
+    "stem": "A critical application runs on an operating system that reaches end of support next quarter. The vendor offers no extended support, the application is not certified on newer versions, and its replacement will take a year. What is the BEST course of action?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Isolate the system and record a risk acceptance until replacement",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Accelerate the replacement so it finishes before support ends"
+      },
+      {
+        "id": "c",
+        "text": "Buy extended security support from the vendor until replacement"
+      },
+      {
+        "id": "d",
+        "text": "Migrate the application now to a supported operating system"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "NIST SP 800-53 SA-22 calls for replacing unsupported components or arranging alternative support. Each distractor is the right answer if its condition held: extended support if the vendor offered it, migration if the application were certified, acceleration if a year could shrink to a quarter. The stem rules all three out, which leaves reducing exposure through isolation and having the accountable owner formally accept the remaining risk until replacement.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SA-22 Unsupported System Components",
+      "NIST SP 800-37 Rev. 2, Appendix D (risk acceptance)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0034",
+    "subdomain": "2.5",
+    "stem": "A database server is being retired. Its data has already been archived under the retention schedule. Which step is MOST important to complete before its drives leave the organization's control?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Archive the database again to a second storage site"
+      },
+      {
+        "id": "b",
+        "text": "Get a disposal certificate from the hardware recycler"
+      },
+      {
+        "id": "c",
+        "text": "Sanitize the drives and record the verified result",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Remove the server from inventory and monitoring tools"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-88 Rev. 2 requires sanitization before media leaves organizational control, and SP 800-53 MP-6(1) calls for verifying and documenting sanitization. Archiving is the right first step for data still under retention, but the stem says it is done. A recycler's certificate is useful evidence after disposal, but the drives would leave the organization unsanitized. Updating inventory and monitoring is housekeeping.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2, Section 1 (sanitization before disposal, reuse or leaving organizational control)",
+      "NIST SP 800-53 Rev. 5, MP-6(1) Media Sanitization: review, approve, track, document, and verify"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0035",
+    "subdomain": "2.6",
+    "stem": "A system's control baseline includes wireless access controls, but the system has no wireless capability and none is planned. Removing those controls from the system's control set is an example of what?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accepting residual risk for the system"
+      },
+      {
+        "id": "b",
+        "text": "Applying scoping considerations while tailoring the baseline",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Inheriting common controls from the organization"
+      },
+      {
+        "id": "d",
+        "text": "Selecting compensating controls in place of the baseline controls"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "NIST SP 800-53B describes tailoring a baseline, which includes applying scoping considerations; its technology considerations state that controls for specific technologies such as wireless apply only if the technology is used. Compensating controls replace a control that is needed but cannot be implemented, which is not the case when the control simply does not apply.",
+    "sources": [
+      "NIST SP 800-53B, Control Baselines, Section 2.4 (Tailoring Control Baselines: Applying Scoping Considerations)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0036",
+    "subdomain": "2.6",
+    "stem": "An organization wants to stop employees from emailing files that contain payment card numbers to personal addresses or copying them to USB drives. Which control BEST meets this need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A cloud-native application protection platform (CNAPP)"
+      },
+      {
+        "id": "b",
+        "text": "Digital rights management (DRM)"
+      },
+      {
+        "id": "c",
+        "text": "A cloud access security broker (CASB)"
+      },
+      {
+        "id": "d",
+        "text": "Data loss prevention (DLP)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "DLP identifies sensitive content and monitors and blocks its movement across endpoints, networks and storage, which covers both email and removable media. DRM controls what authorized recipients can do with protected documents, but it does not find unprotected card numbers in arbitrary files. A CASB governs use of cloud services, and a CNAPP protects cloud-native workloads.",
+    "sources": [
+      "NIST CSRC Glossary, 'data loss prevention' (https://csrc.nist.gov/glossary/term/data_loss_prevention)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

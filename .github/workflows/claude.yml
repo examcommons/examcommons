@@ -115,12 +115,13 @@ jobs:
           track_progress: true
           additional_permissions: |
             actions: read
-          # The bot never runs repository code. The action adds Read, Grep,
-          # Glob, LS and its comment and CI-status tools itself, and adds
-          # git add/commit/rm and a push wrapper unless commit signing is on.
-          # The two lists are unioned and a denied tool wins, so the deny list
-          # removes the write tools the action adds. A bare Bash deny is not
-          # used because it would also deny the read-only git commands.
+          # The bot never runs a shell or repository code: it reads and searches
+          # files and replies. The action adds Read, Grep, Glob, LS and its
+          # comment and CI-status tools itself, and adds git add/commit/rm and a
+          # push wrapper unless commit signing is on. The two lists are unioned
+          # and a denied tool wins, so Bash is denied outright. Allowing even
+          # read-only git is not safe: git accepts abbreviated long options
+          # (--outp for --output), so no pattern list can pin its arguments.
           claude_args: |
-            --allowedTools "Read,Grep,Glob,Bash(git log:*),Bash(git diff:*),Bash(git show:*),Bash(git status:*)"
-            --disallowedTools "Edit,MultiEdit,Write,NotebookEdit,WebFetch,WebSearch,Bash(git add:*),Bash(git commit:*),Bash(git rm:*),Bash(git push:*),Bash(*git-push.sh*),Bash(git * --output*),Bash(git * --ext-diff*),Bash(git * --textconv*),mcp__github_file_ops__commit_files,mcp__github_file_ops__delete_files"
+            --allowedTools "Read,Grep,Glob"
+            --disallowedTools "Bash,Edit,MultiEdit,Write,NotebookEdit,WebFetch,WebSearch,mcp__github_file_ops__commit_files,mcp__github_file_ops__delete_files"
