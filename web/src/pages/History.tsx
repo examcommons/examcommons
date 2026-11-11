@@ -55,7 +55,7 @@ function trendData(list: AttemptListItem[], pack: PackMeta) {
   const chrono = list.filter((a) => a.summary).reverse();
   return pack.domains.map((d) => ({
     d,
-    points: chrono.filter((a) => a.summary!.byDomain[d.id]).map((a) => ({ at: a.finishedAt ?? a.startedAt, score: a.summary!.byDomain[d.id]!.score })),
+    points: chrono.filter((a) => a.summary!.byDomain[d.id] && !a.summary!.byDomain[d.id]!.notReached).map((a) => ({ at: a.finishedAt ?? a.startedAt, score: a.summary!.byDomain[d.id]!.score })),
   }));
 }
 
@@ -131,7 +131,7 @@ export default function History() {
                 <thead><tr><th>Attempt</th>{pack.data.domains.map((d) => <th key={d.id}>Domain {d.id}</th>)}</tr></thead>
                 <tbody>
                   {[...finished].reverse().map((a) => (
-                    <tr key={a.id}><td>{fmtDate(a.startedAt)}</td>{pack.data!.domains.map((d) => <td key={d.id}>{a.summary!.byDomain[d.id] ? pct(a.summary!.byDomain[d.id]!.score) : "-"}</td>)}</tr>
+                    <tr key={a.id}><td>{fmtDate(a.startedAt)}</td>{pack.data!.domains.map((d) => <td key={d.id}>{a.summary!.byDomain[d.id] && !a.summary!.byDomain[d.id]!.notReached ? pct(a.summary!.byDomain[d.id]!.score) : "-"}</td>)}</tr>
                   ))}
                 </tbody>
               </table>
