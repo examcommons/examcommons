@@ -1,4 +1,4 @@
-# ISC2 CISSP-ISSEP: Study Guide
+# ISC2 ISSEP: Study Guide
 
 Written November 11, 2026, from the ISC2 *ISSEP Certification Exam Outline* effective August 1, 2025 (the 10-page English PDF that ISC2 links from its ISSEP outline page). The guide follows the outline subdomain by subdomain. Facts about frameworks, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
@@ -40,10 +40,10 @@ Two features of the outline are worth knowing before you start:
 
 **How this pack's mock exams differ.** A mock here is linear: 125 items in 3 hours, drawn across domains by the outline weights, with no going back. If the real exam lets you review answers, the mock is stricter than the exam on that point. Every item is single-answer multiple choice, which tests the same skills as any advanced item types in a different form.
 
-**Experience requirement (outline p. 2 and the outline web page).** ISSEP is a CISSP concentration, and ISC2 gives two pathways:
+**Experience requirement (outline p. 2 and the outline web page).** ISC2 calls ISSEP one of its advanced security certifications, and a CISSP is not required. ISC2 gives two pathways:
 
 - a CISSP in good standing, plus two years' cumulative, full-time experience in one or more of the five ISSEP domains; or
-- seven years' cumulative, full-time experience in two or more of the ISSEP domains. A bachelor's or master's degree in computer science, IT or a related field, or a credential from ISC2's approved list, can waive one year (one year maximum). Part-time work and internships can count.
+- without the CISSP, seven years' cumulative, full-time experience in two or more of the ISSEP domains. A bachelor's or master's degree in computer science, IT or a related field, or a credential from ISC2's approved list, can waive one year (one year maximum). Part-time work and internships can count.
 
 ## Domain weights
 

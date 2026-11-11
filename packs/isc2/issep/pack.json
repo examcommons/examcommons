@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "id": "isc2-issep",
-  "title": "ISC2 CISSP-ISSEP (unofficial practice)",
-  "description": "Practice material written to the ISC2 ISSEP Certification Exam Outline effective August 1, 2025, the current outline; ISC2 has announced no newer one as of November 2026. The real exam is a linear, fixed-form exam: 125 items in 3 hours, with a passing grade of 700 out of 1000. Mock exams here are linear too, 125 items in 3 hours, with no going back. ISC2's outline page lists multiple choice and advanced item types; this pack uses single-answer multiple choice that tests the same skills. ISSEP is a CISSP concentration. To qualify, ISC2 requires either a CISSP in good standing plus two years of cumulative, full-time experience in one or more ISSEP domains, or seven years in two or more of them.",
+  "title": "ISC2 ISSEP (unofficial practice)",
+  "description": "Practice material written to the ISC2 ISSEP Certification Exam Outline effective August 1, 2025, the current outline; ISC2 has announced no newer one as of November 2026. The real exam is a linear, fixed-form exam: 125 items in 3 hours, with a passing grade of 700 out of 1000. Mock exams here are linear too, 125 items in 3 hours, with no going back. ISC2's outline page lists multiple choice and advanced item types; this pack uses single-answer multiple choice that tests the same skills. ISC2 gives two eligibility paths: a CISSP in good standing plus two years' cumulative, full-time experience in one or more of the five ISSEP domains, or, without the CISSP, seven years' cumulative, full-time experience in two or more of them.",
   "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: ISC2's published ISSEP exam outline, its public exam pages, suggested-reference list and FAQ, public standards and frameworks, and the general format of ISC2-style questions. The questions are original and are not ISC2 exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by ISC2. Coverage follows the public outline closely but may not match the exam's actual focus.",
   "provider": {
     "id": "isc2",
@@ -13,7 +13,7 @@
     "itemCount": 125,
     "timeLimitMinutes": 180,
     "linear": true,
-    "code": "CISSP-ISSEP",
+    "code": "ISSEP",
     "name": "Information Systems Security Engineering Professional",
     "outlineVersion": "2025-08-01",
     "officialUrl": "https://www.isc2.org/certifications/issep"
@@ -160,7 +160,7 @@
       "url": "https://www.isc2.org/certifications/issep",
       "category": "official",
       "cost": "free",
-      "note": "ISC2's overview of the concentration, the two experience pathways and links to official training and study aids.",
+      "note": "ISC2's overview of the certification, the two experience pathways and links to official training and study aids.",
       "lastChecked": "2026-11-11"
     },
     {
@@ -168,7 +168,7 @@
       "url": "https://www.isc2.org/certifications/cissp",
       "category": "official",
       "cost": "free",
-      "note": "ISSEP is a CISSP concentration; one of its two experience pathways starts from a CISSP in good standing.",
+      "note": "One of ISSEP's two eligibility paths starts from a CISSP in good standing; the other needs seven years of experience and no CISSP.",
       "lastChecked": "2026-11-11"
     },
     {
