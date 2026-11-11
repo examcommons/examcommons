@@ -530,11 +530,11 @@
   {
     "id": "isc2ai-3003",
     "subdomain": "3.1",
-    "stem": "A company's training pipeline refuses any dataset whose permitted-use tags exclude model training. An audit finds that restricted data still reached a model through a derived dataset that a team built by joining two tagged sources; the derived dataset carried no tags. Which control BEST closes this gap?",
+    "stem": "A company tags each dataset with its permitted uses, and its training pipeline checks the tags, but an audit finds the check only logs a warning and lets every job run. Restricted datasets reached two models this way. Which control BEST closes this gap?",
     "options": [
       {
         "id": "a",
-        "text": "Apply DLP rules that block restricted datasets from leaving the data lake"
+        "text": "Have derived datasets inherit the most restrictive tags of their sources"
       },
       {
         "id": "b",
@@ -542,16 +542,16 @@
       },
       {
         "id": "c",
-        "text": "Have derived datasets inherit the most restrictive tags of their sources",
+        "text": "Make the pipeline refuse any dataset whose tags exclude training",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Tag each dataset with permitted uses and have the pipeline refuse others"
+        "text": "Apply DLP rules that block restricted datasets from leaving the data lake"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The tag gate already works on tagged datasets, but tags were lost when data was transformed. Propagating tags through lineage, so a derived dataset inherits the most restrictive terms of its sources, keeps the existing automated gate effective for every derivative. Tagging datasets with a pipeline gate is the control already in place, and it is what the derived dataset escaped. A project lead's check depends on each lead tracing every source of every derived dataset, and DLP addresses data leaving the environment, not its use inside it.",
+    "rationale": "The tags are right, but a check that only warns is not a control. Making the pipeline refuse any dataset whose tags exclude training turns the existing tags into an enforced gate for every job. A project lead's check is a real control, but it relies on each lead knowing every dataset's terms and adds a manual step where an automated one already exists. Tag inheritance for derived datasets is the fix when tags are lost in transformation, which is not what happened here, and DLP addresses data leaving the environment, not its use inside it.",
     "sources": [
       "ISO/IEC 42001:2023 Annex A.7 (data for AI systems); CISA and partners, 'AI Data Security' (May 2025), data classification and access controls."
     ],
@@ -596,7 +596,7 @@
   {
     "id": "isc2ai-3005",
     "subdomain": "3.1",
-    "stem": "Each record in a merged fraud training dataset carries a real-or-synthetic flag and the generator's version. Auditors now ask what share of the data is synthetic, why it was added and what its known limits are, in a form that non-engineers can review. Which practice answers this BEST?",
+    "stem": "Auditors who are not engineers are reviewing a fraud model trained on a mix of real and synthetic transactions. They ask what share of the training data is synthetic, why it was added and what its known limits are. Which practice answers this BEST?",
     "options": [
       {
         "id": "a",
@@ -617,7 +617,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The record-level questions are already answered by the flags. What the auditors now want is documentation of the dataset's composition, why synthetic data was added and its known limits, in a form non-engineers can review, which is what a dataset card or datasheet provides. Record-level lineage flags are the right control for identifying individual records, and they are in place, but they do not explain purpose or limits. Separate buckets and a registered generator record storage and tooling, not the dataset's composition and rationale.",
+    "rationale": "The auditors want documentation of the dataset's composition, purpose and limits in a form non-engineers can review, which is what a dataset card or datasheet provides. Record-level real-or-synthetic flags with the generator version are the right control when someone must identify individual records, but they do not explain why synthetic data was added or its limits. Separate buckets and a registered generator record storage and tooling, not the dataset's composition and rationale.",
     "sources": [
       "Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021; ISO/IEC 42001:2023 Annex A.7 (data for AI systems, including provenance)."
     ],
@@ -1751,7 +1751,7 @@
   {
     "id": "isc2ai-3040",
     "subdomain": "3.6",
-    "stem": "A deployment job pulls models by immutable digest and verifies each signature before loading, and every registry account requires MFA. A registry administrator, signing in legitimately, deleted the production model versions, and deployments now fail. Which control BEST keeps deployments working if this happens again?",
+    "stem": "A deployment job is meant to deploy models by immutable digest and verify each signature, but a review finds the job pulls whatever the \"production\" tag points to and only logs signature failures. An attacker with registry write access then swapped in a tampered build. Which control BEST prevents a recurrence?",
     "options": [
       {
         "id": "a",
@@ -1759,7 +1759,7 @@
       },
       {
         "id": "b",
-        "text": "Deploy by immutable digest and verify the model's signature before loading"
+        "text": "Mirror every model version into a second registry as a backup"
       },
       {
         "id": "c",
@@ -1767,14 +1767,14 @@
       },
       {
         "id": "d",
-        "text": "Mirror every model version into a second registry as a backup",
+        "text": "Deploy by digest and block any model that fails signature checks",
         "correct": true
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Integrity controls already stop a substituted model, so this is an availability problem: deleted versions cannot be deployed. A second, independently controlled registry holding every version lets deployment continue and restores what was deleted (NIST SP 800-53 CP-9). Digest pinning and signature checks are the right integrity controls and are in place, but they cannot bring back a deleted artifact. MFA is already required and did not stop an administrator using legitimate access, and a tag-move alert does not address deletion.",
+    "strongestDistractor": "c",
+    "rationale": "Mutable tags can be repointed by anyone with write access, and a signature check that only logs does not stop anything. Deploying a pinned digest and refusing any model whose signature fails verification means a substituted model is never loaded, even when the attacker can write to the registry. An alert on tag moves detects the change, but the job would already have pulled the tampered build. MFA protects against account takeover, while this attacker already had write access, and a backup registry supports recovery, not integrity.",
     "sources": [
-      "OpenSSF Model Signing specification (Sigstore-based); SLSA v1.0, verifying artifacts; NIST SP 800-53 Rev. 5, CP-9 (System Backup)."
+      "OpenSSF Model Signing specification (Sigstore-based); SLSA v1.0, verifying artifacts."
     ],
     "tags": [
       "model-integrity"
@@ -1784,7 +1784,7 @@
   {
     "id": "isc2ai-3041",
     "subdomain": "3.6",
-    "stem": "An LLM service already caps input size and output tokens per request. Latency has spiked because a few clients send thousands of small, distinct requests per minute. Which control MOST directly addresses this?",
+    "stem": "An LLM service's latency has spiked. Logs show that a few clients now send thousands of small, distinct requests per minute, each well within normal input and output sizes. Which control MOST directly addresses this?",
     "options": [
       {
         "id": "a",
@@ -1805,7 +1805,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Each request is small and already capped, so the load comes from request volume, and per-client rate limits bound it directly. Token and size caps are the right control when individual requests are expensive, but these are not. Autoscaling absorbs the load by spending more money, which can become denial of wallet, and caching does not help distinct prompts.",
+    "rationale": "The requests are small and normal in size, so the load comes from request volume, and per-client rate limits bound it directly. Tighter caps on input size and output tokens are the right control when individual requests are expensive, as with sponge-style inputs, but these are not. Autoscaling absorbs the load by spending more money, which can become denial of wallet, and caching does not help distinct prompts.",
     "sources": [
       "OWASP Top 10 for LLM Applications, Unbounded Consumption (rate limiting, input size limits); Shumailov et al., 'Sponge Examples: Energy-Latency Attacks on Neural Networks' (IEEE EuroS&P 2021)."
     ],
