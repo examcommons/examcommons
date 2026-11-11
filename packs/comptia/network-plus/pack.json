@@ -1,0 +1,891 @@
+{
+  "schemaVersion": 1,
+  "id": "comptia-network-plus",
+  "title": "CompTIA Network+ N10-009 (unofficial practice)",
+  "description": "Practice material written to the CompTIA Network+ N10-009 Exam Objectives (document version 6.0). The real exam has a maximum of 90 items in 90 minutes, a mix of multiple-choice and performance-based questions; this pack approximates the performance-based items with single-answer questions that test the same skills.",
+  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: CompTIA's published Network+ N10-009 exam objectives and exam page, public standards and documentation, and the general format of CompTIA-style questions. The questions are original and are not CompTIA exam items. The real exam also includes performance-based items, which this app approximates with single-answer questions. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by CompTIA. Coverage follows the public objectives closely but may not match the exam's actual focus.",
+  "provider": {
+    "id": "comptia",
+    "name": "CompTIA",
+    "url": "https://www.comptia.org"
+  },
+  "exam": {
+    "itemCount": 90,
+    "timeLimitMinutes": 90,
+    "linear": false,
+    "code": "N10-009",
+    "name": "CompTIA Network+",
+    "outlineVersion": "Exam Objectives Document Version 6.0",
+    "officialUrl": "https://www.comptia.org/en-us/certifications/network/"
+  },
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Networking Concepts",
+      "weight": 23,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Explain concepts related to the Open Systems Interconnection (OSI) reference model"
+        },
+        {
+          "id": "1.2",
+          "title": "Compare and contrast networking appliances, applications, and functions"
+        },
+        {
+          "id": "1.3",
+          "title": "Summarize cloud concepts and connectivity options"
+        },
+        {
+          "id": "1.4",
+          "title": "Explain common networking ports, protocols, services, and traffic types"
+        },
+        {
+          "id": "1.5",
+          "title": "Compare and contrast transmission media and transceivers"
+        },
+        {
+          "id": "1.6",
+          "title": "Compare and contrast network topologies, architectures, and types"
+        },
+        {
+          "id": "1.7",
+          "title": "Given a scenario, use appropriate IPv4 network addressing"
+        },
+        {
+          "id": "1.8",
+          "title": "Summarize evolving use cases for modern network environments"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Network Implementation",
+      "weight": 20,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Explain characteristics of routing technologies"
+        },
+        {
+          "id": "2.2",
+          "title": "Given a scenario, configure switching technologies and features"
+        },
+        {
+          "id": "2.3",
+          "title": "Given a scenario, select and configure wireless devices and technologies"
+        },
+        {
+          "id": "2.4",
+          "title": "Explain important factors of physical installations"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Network Operations",
+      "weight": 19,
+      "subdomains": [
+        {
+          "id": "3.1",
+          "title": "Explain the purpose of organizational processes and procedures"
+        },
+        {
+          "id": "3.2",
+          "title": "Given a scenario, use network monitoring technologies"
+        },
+        {
+          "id": "3.3",
+          "title": "Explain disaster recovery (DR) concepts"
+        },
+        {
+          "id": "3.4",
+          "title": "Given a scenario, implement IPv4 and IPv6 network services"
+        },
+        {
+          "id": "3.5",
+          "title": "Compare and contrast network access and management methods"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Network Security",
+      "weight": 14,
+      "subdomains": [
+        {
+          "id": "4.1",
+          "title": "Explain the importance of basic network security concepts"
+        },
+        {
+          "id": "4.2",
+          "title": "Summarize various types of attacks and their impact to the network"
+        },
+        {
+          "id": "4.3",
+          "title": "Given a scenario, apply network security features, defense techniques, and solutions"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Network Troubleshooting",
+      "weight": 24,
+      "subdomains": [
+        {
+          "id": "5.1",
+          "title": "Explain the troubleshooting methodology"
+        },
+        {
+          "id": "5.2",
+          "title": "Given a scenario, troubleshoot common cabling and physical interface issues"
+        },
+        {
+          "id": "5.3",
+          "title": "Given a scenario, troubleshoot common issues with network services"
+        },
+        {
+          "id": "5.4",
+          "title": "Given a scenario, troubleshoot common performance issues"
+        },
+        {
+          "id": "5.5",
+          "title": "Given a scenario, use the appropriate tool or protocol to solve networking issues"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "CompTIA Network+ certification page",
+      "url": "https://www.comptia.org/en-us/certifications/network/",
+      "category": "official",
+      "cost": "free",
+      "note": "CompTIA's own page for the exam: current version, item count, time, passing score, languages and a summary of every domain.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Network+ N10-009 Exam Objectives (PDF, document version 6.0)",
+      "url": "https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652",
+      "category": "official",
+      "cost": "free",
+      "note": "The source of truth for the five domains, their weights, every numbered objective and the acronym list this pack is written to.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Exam Objectives Under Development",
+      "url": "https://www.comptia.org/en-us/resources/comptia-exam-objectives-under-development/",
+      "category": "official",
+      "cost": "free",
+      "note": "Where CompTIA posts draft objectives for the next Network+ version (N10-010). Watch it for the successor; study N10-009 until you book the new exam.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA: Performance-Based Questions Explained",
+      "url": "https://www.comptia.org/en-us/resources/test-policies/exam-development/performance-based-questions-explained/",
+      "category": "official",
+      "cost": "free",
+      "note": "CompTIA's own explanation of performance-based items, with a sample. It lists Network+ among the exams with simulation PBQs, which you can skip and return to.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Candidate Testing Policies",
+      "url": "https://www.comptia.org/en/resources/test-policies/candidate-testing-policies/",
+      "category": "official",
+      "cost": "free",
+      "note": "The rules for retakes, identification, conduct and unauthorized study material. Read before booking.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA CertMaster Learn",
+      "url": "https://www.comptia.org/en-us/resources/certmaster-training/learn/",
+      "category": "course",
+      "cost": "paid",
+      "note": "CompTIA's own self-paced course built on the objectives, with lessons, videos and practice questions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA CertMaster Labs",
+      "url": "https://www.comptia.org/en-us/resources/certmaster-training/labs/",
+      "category": "course",
+      "cost": "paid",
+      "note": "CompTIA's browser-based labs, the closest official practice for the hands-on, performance-based items this app cannot reproduce.",
+      "subdomains": [
+        "2.2",
+        "2.3",
+        "3.4",
+        "4.3",
+        "5.5"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "IANA Service Name and Transport Protocol Port Number Registry",
+      "url": "https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+      "category": "free",
+      "cost": "free",
+      "note": "The authoritative list of well-known ports, the primary source for every port number in objective 1.4.",
+      "subdomains": [
+        "1.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "IANA IPv4 Special-Purpose Address Registry",
+      "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml",
+      "category": "free",
+      "cost": "free",
+      "note": "One table of the reserved IPv4 blocks: private, loopback, link-local (APIPA) and the rest.",
+      "subdomains": [
+        "1.7"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 1918: Address Allocation for Private Internets",
+      "url": "https://www.rfc-editor.org/rfc/rfc1918",
+      "category": "free",
+      "cost": "free",
+      "note": "Defines the three private IPv4 ranges and why they are not routed on the internet.",
+      "subdomains": [
+        "1.7"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 4632: Classless Inter-domain Routing (CIDR)",
+      "url": "https://www.rfc-editor.org/rfc/rfc4632",
+      "category": "free",
+      "cost": "free",
+      "note": "Explains prefix notation and aggregation, the basis of CIDR and VLSM subnetting.",
+      "subdomains": [
+        "1.7",
+        "2.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 9293: Transmission Control Protocol (TCP)",
+      "url": "https://www.rfc-editor.org/rfc/rfc9293",
+      "category": "free",
+      "cost": "free",
+      "note": "The current TCP specification: connection setup, teardown and reliability, the contrast to UDP.",
+      "subdomains": [
+        "1.1",
+        "1.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 4301: Security Architecture for the Internet Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc4301",
+      "category": "free",
+      "cost": "free",
+      "note": "The IPsec architecture, including the roles of AH, ESP and security associations.",
+      "subdomains": [
+        "1.4",
+        "3.5"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+      "url": "https://www.rfc-editor.org/rfc/rfc8200",
+      "category": "free",
+      "cost": "free",
+      "note": "The IPv6 header and core behavior, for the IPv6 addressing items in 1.8 and 3.4.",
+      "subdomains": [
+        "1.8",
+        "3.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 6146: Stateful NAT64",
+      "url": "https://www.rfc-editor.org/rfc/rfc6146",
+      "category": "free",
+      "cost": "free",
+      "note": "How IPv6-only clients reach IPv4 servers, one of the IPv6 transition methods objective 1.8 names.",
+      "subdomains": [
+        "1.8"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 7348: Virtual eXtensible Local Area Network (VXLAN)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7348",
+      "category": "free",
+      "cost": "free",
+      "note": "The VXLAN design: Layer 2 frames carried over a Layer 3 network for data center interconnect.",
+      "subdomains": [
+        "1.8"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
+      "url": "https://www.rfc-editor.org/rfc/rfc4271",
+      "category": "free",
+      "cost": "free",
+      "note": "The BGP specification, for how path-vector routing differs from OSPF and EIGRP.",
+      "subdomains": [
+        "2.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 2328: OSPF Version 2",
+      "url": "https://www.rfc-editor.org/rfc/rfc2328",
+      "category": "free",
+      "cost": "free",
+      "note": "The OSPF specification: link-state flooding, areas and cost-based route selection.",
+      "subdomains": [
+        "2.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 7868: Cisco's Enhanced Interior Gateway Routing Protocol (EIGRP)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7868",
+      "category": "free",
+      "cost": "free",
+      "note": "The informational EIGRP specification, including its composite metric.",
+      "subdomains": [
+        "2.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 9568: Virtual Router Redundancy Protocol (VRRP) Version 3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9568",
+      "category": "free",
+      "cost": "free",
+      "note": "A standard first hop redundancy protocol: how a virtual IP gateway fails over between routers.",
+      "subdomains": [
+        "2.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 3022: Traditional IP Network Address Translator (Traditional NAT)",
+      "url": "https://www.rfc-editor.org/rfc/rfc3022",
+      "category": "free",
+      "cost": "free",
+      "note": "Defines basic NAT and NAPT (port address translation), the NAT and PAT items in objective 2.1.",
+      "subdomains": [
+        "2.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 2131: Dynamic Host Configuration Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc2131",
+      "category": "free",
+      "cost": "free",
+      "note": "The DHCP specification: the discover, offer, request and acknowledge exchange, leases and relay agents.",
+      "subdomains": [
+        "3.4",
+        "5.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 4862: IPv6 Stateless Address Autoconfiguration",
+      "url": "https://www.rfc-editor.org/rfc/rfc4862",
+      "category": "free",
+      "cost": "free",
+      "note": "The SLAAC specification, the IPv6 alternative to DHCP addressing.",
+      "subdomains": [
+        "3.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 1034: Domain Names, Concepts and Facilities",
+      "url": "https://www.rfc-editor.org/rfc/rfc1034",
+      "category": "free",
+      "cost": "free",
+      "note": "The DNS design: zones, authoritative and recursive servers, and resolution.",
+      "subdomains": [
+        "3.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 4033: DNS Security Introduction and Requirements",
+      "url": "https://www.rfc-editor.org/rfc/rfc4033",
+      "category": "free",
+      "cost": "free",
+      "note": "What DNSSEC protects (origin and integrity of DNS data) and what it does not (confidentiality).",
+      "subdomains": [
+        "3.4",
+        "4.2"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
+      "url": "https://www.rfc-editor.org/rfc/rfc8484",
+      "category": "free",
+      "cost": "free",
+      "note": "The DoH specification, for encrypted DNS over port 443.",
+      "subdomains": [
+        "3.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 7858: Specification for DNS over Transport Layer Security (TLS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7858",
+      "category": "free",
+      "cost": "free",
+      "note": "The DoT specification, for encrypted DNS over its own port.",
+      "subdomains": [
+        "3.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 5905: Network Time Protocol Version 4",
+      "url": "https://www.rfc-editor.org/rfc/rfc5905",
+      "category": "free",
+      "cost": "free",
+      "note": "The NTP specification: strata, synchronization and why accurate time matters for logs and authentication.",
+      "subdomains": [
+        "3.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 8915: Network Time Security for the Network Time Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc8915",
+      "category": "free",
+      "cost": "free",
+      "note": "Network Time Security (NTS), which adds authentication to NTP.",
+      "subdomains": [
+        "3.4"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 3414: User-based Security Model (USM) for SNMPv3",
+      "url": "https://www.rfc-editor.org/rfc/rfc3414",
+      "category": "free",
+      "cost": "free",
+      "note": "How SNMPv3 adds authentication and privacy, the reason v3 replaces v2c community strings.",
+      "subdomains": [
+        "3.2"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 5424: The Syslog Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc5424",
+      "category": "free",
+      "cost": "free",
+      "note": "The syslog message format and severity levels, the base of log aggregation.",
+      "subdomains": [
+        "3.2"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 7011: IP Flow Information Export (IPFIX) Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc7011",
+      "category": "free",
+      "cost": "free",
+      "note": "The standard for exporting flow data, the IETF successor to NetFlow v9.",
+      "subdomains": [
+        "3.2"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 2865: Remote Authentication Dial In User Service (RADIUS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc2865",
+      "category": "free",
+      "cost": "free",
+      "note": "The RADIUS specification, often paired with 802.1X for network access control.",
+      "subdomains": [
+        "4.1",
+        "4.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 8907: The TACACS+ Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc8907",
+      "category": "free",
+      "cost": "free",
+      "note": "The TACACS+ specification, for device administration and how it differs from RADIUS.",
+      "subdomains": [
+        "4.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "IEEE GET Program: free access to IEEE 802 standards",
+      "url": "https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=68",
+      "category": "free",
+      "cost": "free",
+      "note": "IEEE's free download program for published 802 standards, including 802.3, 802.11, 802.1Q and 802.1X.",
+      "subdomains": [
+        "1.5",
+        "2.2",
+        "2.3",
+        "4.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "IEEE 802.11 Wireless LAN Working Group",
+      "url": "https://www.ieee802.org/11/",
+      "category": "free",
+      "cost": "free",
+      "note": "The working group's public page and timelines for the 802.11 amendments behind the Wi-Fi generations.",
+      "subdomains": [
+        "1.5",
+        "2.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Wi-Fi Alliance: Wi-Fi security (WPA3)",
+      "url": "https://www.wi-fi.org/discover-wi-fi/security",
+      "category": "free",
+      "cost": "free",
+      "note": "The certifying body's own description of WPA3 Personal and Enterprise and how they improve on WPA2.",
+      "subdomains": [
+        "2.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "category": "free",
+      "cost": "free",
+      "note": "The reference definition of zero trust and its policy decision and enforcement points.",
+      "subdomains": [
+        "1.8",
+        "4.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "category": "free",
+      "cost": "free",
+      "note": "The standard definitions of SaaS, PaaS and IaaS and of public, private and hybrid deployment.",
+      "subdomains": [
+        "1.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+      "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final",
+      "category": "free",
+      "cost": "free",
+      "note": "Firewall types, placement and rule policy, for appliances, ACLs and screened subnets.",
+      "subdomains": [
+        "1.2",
+        "4.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-153: Guidelines for Securing Wireless Local Area Networks",
+      "url": "https://csrc.nist.gov/pubs/sp/800/153/final",
+      "category": "free",
+      "cost": "free",
+      "note": "WLAN security configuration and monitoring, including rogue access point detection.",
+      "subdomains": [
+        "2.3",
+        "4.2"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
+      "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "note": "Recovery objectives, alternate sites (cold, warm, hot) and plan testing, for objective 3.3.",
+      "subdomains": [
+        "3.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "category": "free",
+      "cost": "free",
+      "note": "Why ICS, SCADA and OT networks are segmented from IT networks and how.",
+      "subdomains": [
+        "4.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "PCI Security Standards Council document library",
+      "url": "https://www.pcisecuritystandards.org/document_library/",
+      "category": "free",
+      "cost": "free",
+      "note": "The PCI DSS standard itself, for the compliance item in objective 4.1.",
+      "subdomains": [
+        "4.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "General Data Protection Regulation (EU) 2016/679, EUR-Lex",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "category": "free",
+      "cost": "free",
+      "note": "The official GDPR text, for the data protection and data locality items in objective 4.1.",
+      "subdomains": [
+        "4.1"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "MITRE ATT&CK: Adversary-in-the-Middle: ARP Cache Poisoning (T1557.002)",
+      "url": "https://attack.mitre.org/techniques/T1557/002/",
+      "category": "free",
+      "cost": "free",
+      "note": "How ARP poisoning enables on-path attacks, with detection and mitigation notes.",
+      "subdomains": [
+        "4.2"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA: Understanding and Responding to Distributed Denial-of-Service Attacks",
+      "url": "https://www.cisa.gov/resources-tools/resources/understanding-and-responding-distributed-denial-service-attacks",
+      "category": "free",
+      "cost": "free",
+      "note": "A short government guide to DoS and DDoS attack types and response steps.",
+      "subdomains": [
+        "4.2"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "AWS: What is Amazon VPC?",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html",
+      "category": "free",
+      "cost": "free",
+      "note": "A concrete cloud example of VPCs, subnets, internet and NAT gateways, security groups and network ACLs.",
+      "subdomains": [
+        "1.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "AWS Direct Connect User Guide",
+      "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html",
+      "category": "free",
+      "cost": "free",
+      "note": "What a dedicated private cloud connection is and how it differs from a VPN to the cloud.",
+      "subdomains": [
+        "1.3"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Microsoft Learn: Windows commands reference",
+      "url": "https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands",
+      "category": "free",
+      "cost": "free",
+      "note": "Official syntax for ipconfig, ping, tracert, nslookup, netstat and arp on Windows.",
+      "subdomains": [
+        "5.5"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Linux man page: ip(8)",
+      "url": "https://man7.org/linux/man-pages/man8/ip.8.html",
+      "category": "free",
+      "cost": "free",
+      "note": "The Linux tool for addresses, routes and neighbors, the ip item in objective 5.5.",
+      "subdomains": [
+        "5.5"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Network+ Study Guide: Exam N10-009, 6th Edition (Lammle and Buhagiar, Sybex)",
+      "url": "https://www.wiley.com/en-us/CompTIA+Network++Study+Guide:+Exam+N10-009,+6th+Edition-p-9781394235612",
+      "category": "book",
+      "cost": "paid",
+      "note": "A full study guide organized by the five domains, with online practice questions and flashcards.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Network+ N10-009 Cert Guide, 2nd Edition (Sequeira, Pearson IT Certification)",
+      "url": "https://www.pearsonitcertification.com/store/comptia-network-plus-n10-009-cert-guide-9780135367889",
+      "category": "book",
+      "cost": "paid",
+      "note": "A second full guide with per-chapter quizzes and key-topic tables, useful as a cross-check on the first.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Professor Messer: CompTIA Network+ N10-009 Training Course",
+      "url": "https://www.professormesser.com/network-plus/n10-009/n10-009-video/n10-009-training-course/",
+      "category": "course",
+      "cost": "free",
+      "note": "A free video course that follows the N10-009 objectives in order.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Cisco Networking Academy: Networking Basics",
+      "url": "https://www.netacad.com/courses/networking-basics",
+      "category": "course",
+      "cost": "free",
+      "note": "A free introductory course on addressing, Ethernet, wireless and basic services.",
+      "subdomains": [
+        "1.1",
+        "1.4",
+        "1.7",
+        "2.2"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Wireshark",
+      "url": "https://www.wireshark.org/",
+      "category": "tool",
+      "cost": "free",
+      "note": "The standard protocol analyzer. Capture your own traffic to see DHCP, DNS, ARP and the TCP handshake.",
+      "subdomains": [
+        "1.1",
+        "1.4",
+        "3.2",
+        "5.5"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "tcpdump and libpcap",
+      "url": "https://www.tcpdump.org/",
+      "category": "tool",
+      "cost": "free",
+      "note": "The command-line packet capture tool named in objective 5.5, with its manual pages.",
+      "subdomains": [
+        "3.2",
+        "5.5"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Nmap Reference Guide",
+      "url": "https://nmap.org/book/man.html",
+      "category": "tool",
+      "cost": "free",
+      "note": "Official documentation for host discovery and port scanning, the Nmap item in 5.5.",
+      "subdomains": [
+        "3.2",
+        "5.5"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "iperf3",
+      "url": "https://software.es.net/iperf/",
+      "category": "tool",
+      "cost": "free",
+      "note": "A free throughput tester for measuring bandwidth and diagnosing performance issues.",
+      "subdomains": [
+        "5.4",
+        "5.5"
+      ],
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Cisco Packet Tracer",
+      "url": "https://www.netacad.com/cisco-packet-tracer",
+      "category": "tool",
+      "cost": "free",
+      "note": "A free network simulator for practicing VLANs, trunking, routing and device show commands.",
+      "subdomains": [
+        "2.1",
+        "2.2",
+        "5.3",
+        "5.5"
+      ],
+      "lastChecked": "2026-11-11"
+    }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "50 items, two per objective across all 25 N10-009 objectives, at the real exam's pace of about one minute per item. Take it before studying to see which objectives need the most work.",
+      "questionIds": [
+        "netplus-0001",
+        "netplus-0017",
+        "netplus-0025",
+        "netplus-0035",
+        "netplus-0041",
+        "netplus-0002",
+        "netplus-0018",
+        "netplus-0026",
+        "netplus-0036",
+        "netplus-0042",
+        "netplus-0003",
+        "netplus-0019",
+        "netplus-0027",
+        "netplus-0037",
+        "netplus-0043",
+        "netplus-0004",
+        "netplus-0020",
+        "netplus-0028",
+        "netplus-0038",
+        "netplus-0044",
+        "netplus-0005",
+        "netplus-0021",
+        "netplus-0029",
+        "netplus-0039",
+        "netplus-0045",
+        "netplus-0006",
+        "netplus-0022",
+        "netplus-0030",
+        "netplus-0040",
+        "netplus-0046",
+        "netplus-0007",
+        "netplus-0023",
+        "netplus-0031",
+        "netplus-0047",
+        "netplus-0008",
+        "netplus-0024",
+        "netplus-0032",
+        "netplus-0048",
+        "netplus-0009",
+        "netplus-0033",
+        "netplus-0049",
+        "netplus-0010",
+        "netplus-0034",
+        "netplus-0050",
+        "netplus-0011",
+        "netplus-0012",
+        "netplus-0013",
+        "netplus-0014",
+        "netplus-0015",
+        "netplus-0016"
+      ],
+      "timeLimitMinutes": 50,
+      "linear": true
+    }
+  ]
+}
