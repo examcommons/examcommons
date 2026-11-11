@@ -2,31 +2,32 @@
   {
     "id": "netplus-0035",
     "subdomain": "4.1",
-    "stem": "A company wants central AAA for administrators who log in to its routers and switches. It must authorize each command an administrator enters and keep a separate accounting record of the session. Which protocol is BEST suited?",
+    "stem": "Employees sign in to the company's identity provider each morning. The company is adopting a cloud SaaS web application and wants employees to open it in their browsers without a separate password, with the identity provider vouching for each user. Which protocol fits BEST?",
     "options": [
       {
         "id": "a",
-        "text": "SAML"
+        "text": "TACACS+"
       },
       {
         "id": "b",
-        "text": "RADIUS"
+        "text": "LDAP"
       },
       {
         "id": "c",
-        "text": "LDAP over TLS"
+        "text": "RADIUS"
       },
       {
         "id": "d",
-        "text": "TACACS+",
+        "text": "SAML",
         "correct": true
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "TACACS+ runs authentication, authorization and accounting as separate exchanges over TCP port 49, and a device can send an authorization request for each command (the cmd argument). The strongest distractor, RADIUS, returns authorization attributes inside the authentication reply and is used mostly for network access, so it has no per-command authorization exchange. LDAP over TLS is a directory protocol, and SAML is for web single sign-on.",
+    "rationale": "SAML's web single sign-on use case has an identity provider issue assertions about an authenticated user to a service provider such as a SaaS application, so users reach the app without another password. The strongest distractor, LDAP, is right for an application that looks users up in a directory, but the user still types a password into the application and the directory must be reachable from it. RADIUS authenticates network access, and TACACS+ authenticates and authorizes administrators on network devices.",
     "sources": [
-      "RFC 8907, The TACACS+ Protocol, Section 3.4 (TCP port 49), Sections 5 to 7 (separate authentication, authorization and accounting) and Section 8.2 (cmd argument): https://www.rfc-editor.org/rfc/rfc8907",
-      "RFC 2865, Remote Authentication Dial In User Service (RADIUS): https://www.rfc-editor.org/rfc/rfc2865"
+      "OASIS, Security Assertion Markup Language (SAML) V2.0 Technical Overview, Section 3.2 (web single sign-on use case): https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html",
+      "RFC 8907, The TACACS+ Protocol, Section 1: https://www.rfc-editor.org/rfc/rfc8907",
+      "RFC 2865, Remote Authentication Dial In User Service (RADIUS), Section 1: https://www.rfc-editor.org/rfc/rfc2865"
     ],
     "tags": [
       "baseline"
@@ -40,24 +41,24 @@
     "options": [
       {
         "id": "a",
-        "text": "Place a honeypot on the flat network to detect attackers"
+        "text": "Place a honeypot on the flat network"
       },
       {
         "id": "b",
-        "text": "Install endpoint antivirus on the office PCs"
+        "text": "Patch their firmware in a maintenance window"
       },
       {
         "id": "c",
-        "text": "Segment them and permit only required flows",
+        "text": "Move them to a firewalled segment of their own",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Require MFA for the office users' email accounts"
+        "text": "Install endpoint agents on each controller"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "NIST's OT guidance uses network segmentation to group devices by function and isolation devices such as firewalls to permit only the communications each segment needs, which protects controllers that cannot protect themselves. The strongest distractor, a honeypot, is a deception tool that can reveal an attacker but does not block access to the controllers. Antivirus on PCs and MFA on email reduce some risk but leave the controllers reachable from every office host.",
+    "rationale": "NIST's OT guidance uses network segmentation to group devices by function and isolation devices such as firewalls to permit only the communications each segment needs, which protects controllers that cannot protect themselves. The strongest distractor, a honeypot, is a deception tool that can reveal an attacker but does not block access to the controllers. Patching and endpoint agents are the right controls for devices that support them, which the stem rules out.",
     "sources": [
       "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security, Section 5 (network architecture) and Section 6.2.1.3 (network segmentation and isolation): https://csrc.nist.gov/pubs/sp/800/82/r3/final"
     ],
@@ -73,20 +74,20 @@
     "options": [
       {
         "id": "a",
-        "text": "ARP poisoning to place an attacker on the path",
+        "text": "ARP poisoning",
         "correct": true
       },
       {
         "id": "b",
-        "text": "DNS poisoning of the internal resolver"
+        "text": "DNS poisoning"
       },
       {
         "id": "c",
-        "text": "VLAN hopping with double-tagged frames"
+        "text": "VLAN hopping"
       },
       {
         "id": "d",
-        "text": "MAC flooding to overflow the switch's MAC table"
+        "text": "MAC flooding"
       }
     ],
     "strongestDistractor": "d",
@@ -106,20 +107,20 @@
     "options": [
       {
         "id": "a",
-        "text": "MAC flooding of the lobby switch"
+        "text": "MAC flooding"
       },
       {
         "id": "b",
-        "text": "A rogue DHCP server"
+        "text": "Rogue DHCP server"
       },
       {
         "id": "c",
-        "text": "An evil twin access point",
+        "text": "Evil twin",
         "correct": true
       },
       {
         "id": "d",
-        "text": "DNS spoofing of the public resolver"
+        "text": "DNS spoofing"
       }
     ],
     "strongestDistractor": "b",
@@ -139,20 +140,20 @@
     "options": [
       {
         "id": "a",
-        "text": "MAC filtering with a list of approved laptops"
+        "text": "MAC filtering with an allow list"
       },
       {
         "id": "b",
-        "text": "802.1X port-based authentication with a RADIUS server",
+        "text": "802.1X with a RADIUS server",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Port security that allows one MAC address per jack"
+        "text": "Port security limited to one MAC"
       },
       {
         "id": "d",
-        "text": "Disabling the unused switch ports in the conference room"
+        "text": "Disabling the unused switch ports"
       }
     ],
     "strongestDistractor": "a",
@@ -173,19 +174,19 @@
     "options": [
       {
         "id": "a",
-        "text": "Outside the firewall, connected directly to the ISP router"
+        "text": "The guest network"
       },
       {
         "id": "b",
-        "text": "On the guest wireless network with client isolation"
+        "text": "Outside the perimeter firewall"
       },
       {
         "id": "c",
-        "text": "On the internal LAN, with a port forward from the internet"
+        "text": "The internal trusted LAN"
       },
       {
         "id": "d",
-        "text": "In a screened subnet (DMZ) on the perimeter firewall",
+        "text": "A screened subnet",
         "correct": true
       }
     ],

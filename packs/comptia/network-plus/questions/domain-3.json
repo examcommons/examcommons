@@ -6,24 +6,24 @@
     "options": [
       {
         "id": "a",
-        "text": "Submit a change request with the fix, its risk and a rollback plan",
+        "text": "Submit a change request for review",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Restore the core switch's configuration backup from last month"
+        "text": "Back up the switch's running configuration"
       },
       {
         "id": "c",
-        "text": "Reboot the core switch after hours to clear the fault"
+        "text": "Record the fix in the network documentation"
       },
       {
         "id": "d",
-        "text": "Correct the VLAN now and document the change afterward"
+        "text": "Apply the VLAN fix and test the printer"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Change control means changes are formally proposed, reviewed, analyzed for impact, tested and approved before they are made. A minor printer issue is not an emergency, so the request goes first. The strongest distractor would fix the symptom quickly, but changing a core switch outside the process skips review of its impact. An old backup could undo other approved changes, and a reboot does not correct the configuration.",
+    "rationale": "Change control means changes are formally proposed, reviewed, analyzed for impact, tested and approved before they are made. A minor printer issue is not an emergency, so the request goes first. The strongest distractor is the right step once the change is approved and its window opens, and backing up the configuration belongs just before that. Updating the documentation comes after the change is made and verified.",
     "sources": [
       "NIST SP 800-128, Guide for Security-Focused Configuration Management of Information Systems, Section 2.2.3 (controlling configuration changes): https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
     ],
@@ -39,24 +39,24 @@
     "options": [
       {
         "id": "a",
-        "text": "The vendor's end-of-support notice for each switch model"
+        "text": "The IP address management records"
       },
       {
         "id": "b",
-        "text": "The most recent backup of each switch's running configuration"
+        "text": "The most recent configuration backup"
       },
       {
         "id": "c",
-        "text": "A Layer 1 cable map of the building"
+        "text": "The Layer 2 network diagram"
       },
       {
         "id": "d",
-        "text": "An approved baseline (golden) configuration for each device type",
+        "text": "The approved baseline configuration",
         "correct": true
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A baseline configuration is a set of specifications that has been formally reviewed and agreed on and can be changed only through change control, so it is the right yardstick for spotting drift. The strongest distractor is useful for restoring a device, but a backup is just a snapshot and may already contain the unauthorized change. A cable map documents physical connections, and an end-of-support notice is a life-cycle document.",
+    "rationale": "A baseline configuration is a set of specifications that has been formally reviewed and agreed on and can be changed only through change control, so it is the right yardstick for spotting unauthorized changes. The strongest distractor is the right document for restoring a failed switch, but a backup is just a snapshot and may already contain the unauthorized change. A Layer 2 diagram shows VLANs and switch links, and IPAM records track address assignments.",
     "sources": [
       "NIST SP 800-128, Section 2.1.1 (baseline configuration definition): https://csrc.nist.gov/pubs/sp/800/128/upd1/final"
     ],
@@ -68,32 +68,31 @@
   {
     "id": "netplus-0027",
     "subdomain": "3.2",
-    "stem": "A network team polls its switches with SNMPv2c, and an audit finds that the community string is readable in a packet capture. The team must keep SNMP monitoring but now needs SNMP messages to be authenticated and encrypted. What should the team do?",
+    "stem": "A network team polls its core switches with SNMPv3 every 5 minutes. When an uplink fails, the team often hears about it from users before the monitoring system shows an alert. Which change BEST gets the team notified as soon as an interface goes down?",
     "options": [
       {
         "id": "a",
-        "text": "Keep SNMPv2c with a long, random community string"
+        "text": "Shorten the SNMP polling interval to 1 minute"
       },
       {
         "id": "b",
-        "text": "Migrate to SNMPv3 using the authPriv security level",
+        "text": "Configure the switches to send SNMP traps",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Move SNMP polling from UDP 161 to UDP 162"
+        "text": "Load the vendor's MIB on the monitoring system"
       },
       {
         "id": "d",
-        "text": "Replace SNMP polling with a syslog collector"
+        "text": "Export flow records to a flow collector"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "SNMPv1 and SNMPv2c offer only trivial authentication based on community strings sent in plain text. SNMPv3's User-based Security Model adds authentication and privacy protocols, and the authPriv security level uses both. The strongest distractor makes the string harder to guess but still sends it unencrypted. UDP 162 is the trap port and adds no security, and syslog would drop SNMP monitoring rather than secure it.",
+    "rationale": "An SNMP trap is generated by the device's agent to notify a manager that an event has occurred, so the monitoring system hears about a link-down event when it happens. The strongest distractor narrows the gap, but polling still finds a failure only at the next poll and adds load on every switch. Loading a MIB lets the system name and read a device's objects, and flow records measure traffic rather than interface state.",
     "sources": [
-      "RFC 3410, Introduction to SNMPv3, Section 8.2: https://www.rfc-editor.org/rfc/rfc3410",
-      "RFC 3411, SNMP Architecture, Section 3.4.3 (securityLevel): https://www.rfc-editor.org/rfc/rfc3411",
-      "RFC 3414, User-based Security Model for SNMPv3, Sections 1.4.2 and 1.4.3: https://www.rfc-editor.org/rfc/rfc3414"
+      "RFC 3416, Version 2 of the Protocol Operations for SNMP, Section 4.2.6 (SNMPv2-Trap-PDU): https://www.rfc-editor.org/rfc/rfc3416",
+      "RFC 3411, SNMP Architecture (notification originator and receiver applications): https://www.rfc-editor.org/rfc/rfc3411"
     ],
     "tags": [
       "baseline"
@@ -103,31 +102,31 @@
   {
     "id": "netplus-0028",
     "subdomain": "3.2",
-    "stem": "A technician must capture every frame sent to and from a server for detailed analysis. The server and the technician's laptop, running a protocol analyzer, connect to the same managed switch. Which approach BEST gives the analyzer a copy of the server's traffic?",
+    "stem": "A security team wants a month of records showing which internal hosts talk to the payroll server, on which ports and with how many bytes, collected from several switches and routers. It must not store packet contents. Which method BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "Plug the laptop into any port in the server's VLAN"
+        "text": "SNMP polling of interface byte counters"
       },
       {
         "id": "b",
-        "text": "Poll the server port's interface counters with SNMP"
+        "text": "Syslog sent to a central log collector"
       },
       {
         "id": "c",
-        "text": "Mirror the server's switch port to the laptop's port",
+        "text": "Flow data exported from the network devices",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Export NetFlow records from the switch to the laptop"
+        "text": "Packet capture from a mirrored switch port"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Port mirroring (SPAN on Cisco switches) copies the traffic of one port to a monitor port where the capture device sits. The strongest distractor gives flow data, which summarizes conversations (addresses, ports, byte and packet counts) but not the frames themselves. A switch forwards unicast frames only to the destination port, so another port in the same VLAN does not see them, and SNMP counters give only totals.",
+    "rationale": "Flow records summarize each conversation with its addresses, ports and byte and packet counts, without payloads, and many devices can export them to one collector. The strongest distractor is right when the team needs to see packet contents, but it stores payloads and sees only the traffic on one mirrored port. SNMP counters give totals per interface, not per host pair, and syslog records device events rather than conversations.",
     "sources": [
-      "Wireshark Wiki, CaptureSetup/Ethernet (switch monitor ports, port mirroring, SPAN): https://wiki.wireshark.org/CaptureSetup/Ethernet",
-      "RFC 7011, IP Flow Information Export (IPFIX) Protocol, Section 2 (flow and flow record): https://www.rfc-editor.org/rfc/rfc7011"
+      "RFC 7011, IP Flow Information Export (IPFIX) Protocol, Section 2 (flow and flow record): https://www.rfc-editor.org/rfc/rfc7011",
+      "Wireshark Wiki, CaptureSetup/Ethernet (port mirroring for packet capture): https://wiki.wireshark.org/CaptureSetup/Ethernet"
     ],
     "tags": [
       "baseline"
@@ -137,28 +136,28 @@
   {
     "id": "netplus-0029",
     "subdomain": "3.3",
-    "stem": "After a business impact analysis, the owners of an order system say the business can lose no more than 15 minutes of order data in an outage, and the system must be running again within 4 hours. Which statement correctly describes these objectives?",
+    "stem": "A ticketing kiosk system records sales on paper slips as a backup, so after an outage the business can re-enter up to 4 hours of lost sales by hand. The kiosks themselves must be selling again within 15 minutes. Which statement correctly describes these objectives?",
     "options": [
       {
         "id": "a",
-        "text": "The RPO and the RTO are both 4 hours"
+        "text": "The MTBF is 4 hours and the MTTR is 15 minutes"
       },
       {
         "id": "b",
-        "text": "The RTO is 15 minutes and the RPO is 4 hours"
+        "text": "The RPO is 15 minutes and the RTO is 4 hours"
       },
       {
         "id": "c",
-        "text": "The RPO is 15 minutes and the RTO is 4 hours",
+        "text": "The RPO is 4 hours and the RTO is 15 minutes",
         "correct": true
       },
       {
         "id": "d",
-        "text": "The MTTR is 15 minutes and the MTBF is 4 hours"
+        "text": "The MTTR is 4 hours and the MTBF is 15 minutes"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The recovery point objective is the point in time to which data must be recoverable, so it measures tolerable data loss: 15 minutes. The recovery time objective is the maximum time the system can stay unavailable: 4 hours. The strongest distractor swaps the two. MTTR and MTBF describe repair time and reliability, not business recovery targets.",
+    "rationale": "The recovery point objective is the point in time to which data must be recoverable, so it measures tolerable data loss: 4 hours. The recovery time objective is the maximum time the system can stay unavailable: 15 minutes. The strongest distractor swaps the two, which is the more common pairing but not this one. MTTR and MTBF describe repair time and reliability, not business recovery targets.",
     "sources": [
       "NIST SP 800-34 Rev. 1, Section 3.2.1 (RTO and RPO): https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
     ],
@@ -203,30 +202,30 @@
   {
     "id": "netplus-0031",
     "subdomain": "3.4",
-    "stem": "A new VLAN 30 is created for a floor of workstations. The DHCP server sits in VLAN 10 and already serves several other VLANs, and a scope for VLAN 30 exists. Workstations in VLAN 30 get 169.254.x.x addresses. Which configuration is MOST likely missing?",
+    "stem": "A coffee shop's guest VLAN has a /24 DHCP scope with an 8-day lease time. Hundreds of different customers' phones join each day and leave within an hour or two. By midweek, new customers get 169.254.x.x addresses, although the DHCP relay and server are working. Which change BEST fixes the problem?",
     "options": [
       {
         "id": "a",
-        "text": "A longer lease time on the VLAN 30 scope"
+        "text": "Create reservations for the guest devices"
       },
       {
         "id": "b",
-        "text": "An exclusion for the VLAN 30 gateway address"
+        "text": "Add exclusions to the guest scope"
       },
       {
         "id": "c",
-        "text": "The router option (option 3) in the VLAN 30 scope"
+        "text": "Configure a DHCP relay on the guest VLAN"
       },
       {
         "id": "d",
-        "text": "A DHCP relay (IP helper) address on the VLAN 30 gateway",
+        "text": "Shorten the guest scope's lease time",
         "correct": true
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "A client's DHCP discover is a broadcast, which a router does not forward between VLANs. A relay agent on the VLAN 30 gateway forwards it to the server and fills in the giaddr field so the server picks the VLAN 30 scope. With no offer, clients fall back to 169.254.0.0/16 link-local addresses. The strongest distractor, a missing router option, would still let clients lease an address, only without a default gateway. Lease time and exclusions do not stop offers.",
+    "rationale": "A DHCP server allocates each address for a finite lease. With 8-day leases, phones that left long ago still hold addresses, and a /24 offers fewer than 254 addresses for hundreds of new phones a day, so the pool runs out. Shorter leases return addresses to the pool soon after customers leave. The strongest distractor is the fix when a VLAN has no relay at all, but the stem says the relay works. Reservations tie addresses to known devices and exclusions remove addresses from the pool, so both make exhaustion worse.",
     "sources": [
-      "RFC 2131, Dynamic Host Configuration Protocol, Section 2 (relay agents and giaddr) and Section 4.1: https://www.rfc-editor.org/rfc/rfc2131",
+      "RFC 2131, Dynamic Host Configuration Protocol, Section 1 (leases) and Section 2 (relay agents): https://www.rfc-editor.org/rfc/rfc2131",
       "RFC 3927, Dynamic Configuration of IPv4 Link-Local Addresses: https://www.rfc-editor.org/rfc/rfc3927"
     ],
     "tags": [
@@ -270,28 +269,28 @@
   {
     "id": "netplus-0033",
     "subdomain": "3.5",
-    "stem": "Remote employees connect through a full-tunnel client-to-site VPN, and their home video streaming and personal browsing now saturate the headquarters internet link. Management accepts that non-business traffic will not be inspected. Which change BEST relieves the link?",
+    "stem": "Sales staff connect through a client-to-site VPN from hotel and airport Wi-Fi. A new policy requires that all of their internet browsing pass through the company's web filter while they are connected, even though this adds load on the headquarters internet link. Which VPN configuration meets the policy?",
     "options": [
       {
         "id": "a",
-        "text": "Replace the client VPN with a site-to-site VPN at each home"
+        "text": "Split tunnel"
       },
       {
         "id": "b",
-        "text": "Enable split tunneling so only corporate traffic uses the VPN",
+        "text": "Full tunnel",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Require remote users to work through a jump box at headquarters"
+        "text": "Clientless VPN portal"
       },
       {
         "id": "d",
-        "text": "Raise the VPN concentrator's maximum session count"
+        "text": "Site-to-site VPN"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "With split tunneling, traffic for the organization's internal resources goes through the VPN and everything else goes directly to the internet, which increases efficiency and reduces load on the remote access solution; its cost is that the organization no longer sees that other traffic, which management has accepted. The strongest distractor only moves the tunnel endpoint to the home router, and a full tunnel still sends all traffic through headquarters. A jump box adds a hop for management access, and more sessions do not reduce bandwidth.",
+    "rationale": "A full tunnel sends all of the client's traffic, internet browsing included, through the VPN to headquarters, where the web filter can inspect it. The strongest distractor, split tunneling, is right when reducing load matters more than inspection: it sends only traffic for internal resources through the VPN and keeps the rest out of the organization's view, and NIST advises considering disabling it on untrusted networks such as hotspots. A clientless portal gives browser access to internal applications only, and a site-to-site VPN joins networks rather than roaming users.",
     "sources": [
       "NIST SP 800-46 Rev. 2, Guide to Enterprise Telework, Remote Access, and BYOD Security, Section 3.3.3 (split tunneling): https://csrc.nist.gov/pubs/sp/800/46/r2/final"
     ],
@@ -307,24 +306,24 @@
     "options": [
       {
         "id": "a",
-        "text": "Out-of-band access through console servers on a cellular link",
+        "text": "Console servers reached over a cellular link",
         "correct": true
       },
       {
         "id": "b",
-        "text": "API calls from the automation server to each router"
+        "text": "API calls from the automation server"
       },
       {
         "id": "c",
-        "text": "A clientless VPN portal to each branch network"
+        "text": "A web GUI reached over the management VLAN"
       },
       {
         "id": "d",
-        "text": "In-band SSH sessions through a jump box at headquarters"
+        "text": "SSH through a jump host at headquarters"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Out-of-band management uses an alternate communications path to manage network devices, so it still works when the production network is down. The strongest distractor is good practice for routine administration, but a jump box reaches the routers over the same failed WAN. API calls and a VPN portal are also in-band and depend on the production path.",
+    "rationale": "Out-of-band management uses an alternate communications path to manage network devices, so it still works when the production network is down. The strongest distractor is good practice for routine administration, but a jump host reaches the routers over the same failed WAN. API calls and a web GUI on the management VLAN are also in-band and depend on the production path.",
     "sources": [
       "CISA, Securing Network Infrastructure Devices (Perform Out-of-Band Management): https://www.cisa.gov/news-events/news/securing-network-infrastructure-devices"
     ],

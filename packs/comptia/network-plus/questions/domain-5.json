@@ -6,20 +6,20 @@
     "options": [
       {
         "id": "a",
-        "text": "Document the findings and close the ticket"
+        "text": "Document findings and lessons learned"
       },
       {
         "id": "b",
-        "text": "Roll back the firmware on the production switch right away"
+        "text": "Implement the solution"
       },
       {
         "id": "c",
-        "text": "Plan the rollback and identify its potential effects",
+        "text": "Establish a plan of action",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Verify full system functionality across the network"
+        "text": "Verify full system functionality"
       }
     ],
     "strongestDistractor": "b",
@@ -35,28 +35,28 @@
   {
     "id": "netplus-0042",
     "subdomain": "5.1",
-    "stem": "A technician suspects a faulty patch cable is causing a workstation's intermittent disconnects. After the technician swaps in a known-good cable, the disconnects continue. According to the troubleshooting methodology, what should the technician do NEXT?",
+    "stem": "A technician's theory that a damaged patch cable caused a workstation's disconnects is confirmed, and the replacement cable is installed. The user can reach the network again. Following the troubleshooting methodology, what should the technician do NEXT?",
     "options": [
       {
         "id": "a",
-        "text": "Establish a new theory of probable cause or escalate",
+        "text": "Verify full system functionality",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Replace the access switch, since the cable is ruled out"
+        "text": "Document findings and lessons learned"
       },
       {
         "id": "c",
-        "text": "Verify full system functionality and add preventive measures"
+        "text": "Establish a plan of action"
       },
       {
         "id": "d",
-        "text": "Document the cable replacement as the resolution"
+        "text": "Implement the solution"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "When testing does not confirm a theory, the methodology says to establish a new theory or escalate. The strongest distractor acts on a new, untested theory and skips the test step. Verification and documentation follow a working fix, and the cable swap did not fix the problem.",
+    "rationale": "After the solution is implemented, the methodology calls for verifying full system functionality, such as the user's applications and anything else on that run, and implementing preventive measures if applicable. The strongest distractor, documenting findings, comes after verification. Planning and implementation are already done.",
     "sources": [
       "CompTIA Network+ N10-009 Exam Objectives, document version 6.0, Objective 5.1 (troubleshooting methodology): https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
     ],
@@ -72,19 +72,19 @@
     "options": [
       {
         "id": "a",
-        "text": "The port is error-disabled after a security violation"
+        "text": "A port error-disabled by port security"
       },
       {
         "id": "b",
-        "text": "The port is assigned to the wrong VLAN"
+        "text": "A VLAN mismatch on the port"
       },
       {
         "id": "c",
-        "text": "A duplex mismatch between the switch and the workstation"
+        "text": "A duplex mismatch on the link"
       },
       {
         "id": "d",
-        "text": "Electromagnetic interference corrupting frames on the cable",
+        "text": "Electromagnetic interference on the cable run",
         "correct": true
       }
     ],
@@ -105,24 +105,24 @@
     "options": [
       {
         "id": "a",
-        "text": "The two new ports are set to half duplex"
+        "text": "The ports are administratively down"
       },
       {
         "id": "b",
-        "text": "The new APs would push the switch past its PoE power budget",
+        "text": "The switch's PoE budget is exhausted",
         "correct": true
       },
       {
         "id": "c",
-        "text": "The APs need 802.3bt, and the switch supports only 802.3at"
+        "text": "The APs require a newer PoE standard"
       },
       {
         "id": "d",
-        "text": "The cable runs to the new APs exceed 100 meters"
+        "text": "The cable runs exceed 100 meters"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "A switch's PoE power budget is the total power its PoE controller can allocate, and the controller does not power a port if that would exceed the budget. Fourteen APs at about 25 W use about 350 W, leaving about 20 W, less than one more AP needs. The strongest distractor fails because 14 identical APs already run on this switch, and 802.3at supplies up to 30 W per port. The runs are certified, and duplex does not govern power allocation.",
+    "rationale": "A switch's PoE power budget is the total power its PoE controller can allocate, and the controller does not power a port if that would exceed the budget. Fourteen APs at about 25 W use about 350 W, leaving about 20 W, less than one more AP needs. The strongest distractor is the cause when a new AP model needs more power than the switch's standard supplies, but 14 identical APs already run here and 802.3at supplies up to 30 W per port. The runs are certified, and the log shows the PoE controller withholding power, not a port shut down by configuration.",
     "sources": [
       "Juniper Networks (HPE), Understanding PoE on EX Series Switches (802.3at power and the maximum PoE power budget): https://networkingdocs.hpe.com/documentation/us/en/software/junos/poe/topics/concept/poe-overview.html"
     ],
@@ -134,28 +134,28 @@
   {
     "id": "netplus-0045",
     "subdomain": "5.3",
-    "stem": "After a new access switch is added, traffic between two distribution switches takes a slow path through it, and spanning tree shows the new access switch as the root bridge. Every switch uses the default bridge priority. What is the BEST fix?",
+    "stem": "After a new access switch is added, traffic between two distribution switches takes a slow path through it, and spanning tree shows the new access switch as the root bridge. Every switch uses the default bridge priority, and the core switch is meant to be root. What is the BEST fix?",
     "options": [
       {
         "id": "a",
-        "text": "Lower the bridge priority on the intended root",
+        "text": "Lower the bridge priority on the core switch",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Disable spanning tree on the new access switch"
+        "text": "Raise the bridge priority on the new switch"
       },
       {
         "id": "c",
-        "text": "Set the new access switch's bridge priority to 0"
+        "text": "Enable PortFast on the new switch's uplinks"
       },
       {
         "id": "d",
-        "text": "Shut down the links between the distribution switches"
+        "text": "Lower the port cost on the core's uplinks"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The bridge with the lowest bridge ID, made of a configurable priority plus the MAC address, becomes root, and when priorities are equal the lowest MAC address wins. That is how the new switch took over. Lowering the priority on the intended root makes the election deterministic. The strongest distractor removes the wrong root but also removes loop protection on redundant links, which risks a broadcast storm. Priority 0 on the access switch locks in the wrong root, and shutting links removes redundancy.",
+    "rationale": "The bridge with the lowest bridge ID, made of a configurable priority plus the MAC address, becomes root, and when priorities are equal the lowest MAC address wins. That is how the new switch took over. Lowering the core switch's priority makes it root no matter which MAC addresses join later. The strongest distractor removes the new switch from contention, but root then falls to whichever remaining switch has the lowest MAC, which may not be the core. PortFast changes how edge ports start, and port cost changes path choice toward the root, not which switch is root.",
     "sources": [
       "Juniper Networks (HPE), Spanning Tree Protocol Overview (root bridge election): https://networkingdocs.hpe.com/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-overview.html"
     ],
@@ -171,20 +171,20 @@
     "options": [
       {
         "id": "a",
-        "text": "Another host is using the same IP address"
+        "text": "Duplicate IP address"
       },
       {
         "id": "b",
-        "text": "The default gateway is not on the workstation's subnet",
+        "text": "Incorrect default gateway",
         "correct": true
       },
       {
         "id": "c",
-        "text": "The DHCP scope has run out of addresses"
+        "text": "DHCP address pool exhaustion"
       },
       {
         "id": "d",
-        "text": "The subnet mask is too short for the local network"
+        "text": "Incorrect subnet mask"
       }
     ],
     "strongestDistractor": "d",
@@ -200,7 +200,7 @@
   {
     "id": "netplus-0047",
     "subdomain": "5.4",
-    "stem": "Users say VoIP calls sound choppy, while file transfers and web pages perform normally. A 100-packet ping test to the call server shows 0% loss and an average round-trip time of 35 ms, with individual replies ranging from 5 ms to 140 ms. Which issue BEST explains the symptom?",
+    "stem": "A remote site's only WAN link is a geostationary satellite circuit. Voice calls sound clear, with no dropouts, but callers keep talking over each other. A 100-packet ping to headquarters shows 0% loss and round-trip times between 598 ms and 612 ms. Which issue BEST explains the complaint?",
     "options": [
       {
         "id": "a",
@@ -208,7 +208,7 @@
       },
       {
         "id": "b",
-        "text": "Latency"
+        "text": "Jitter"
       },
       {
         "id": "c",
@@ -216,14 +216,14 @@
       },
       {
         "id": "d",
-        "text": "Jitter",
+        "text": "Latency",
         "correct": true
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Jitter is variation in packet delay, and real-time voice is sensitive to it because packets arrive unevenly. Replies swinging from 5 ms to 140 ms show large variation. The strongest distractor, latency, is the average delay, and 35 ms is modest. The test shows no loss, and a bandwidth shortage would slow file transfers too.",
+    "rationale": "Round trips of about 600 ms every time mean high, steady delay, which makes callers start speaking before the other side's words arrive. The strongest distractor, jitter, is variation in delay, and here replies vary by only about 14 ms, so the audio stays smooth. The test shows no loss, and clear audio shows the link has enough bandwidth for the calls.",
     "sources": [
-      "RFC 3550, RTP, Section 6.4.1 (interarrival jitter): https://www.rfc-editor.org/rfc/rfc3550",
+      "RFC 7679, A One-Way Delay Metric for IP Performance Metrics, Section 3: https://www.rfc-editor.org/rfc/rfc7679",
       "RFC 3393, IP Packet Delay Variation Metric, Section 1.2: https://www.rfc-editor.org/rfc/rfc3393"
     ],
     "tags": [
@@ -234,31 +234,30 @@
   {
     "id": "netplus-0048",
     "subdomain": "5.4",
-    "stem": "Forty-eight users connect at 1 Gbps to an access switch that has one 1 Gbps uplink to the core. In the morning, iperf3 tests between two users on the access switch reach about 940 Mbps, while tests from a user to a data center server reach about 120 Mbps, and the uplink shows 100% utilization. What is the MOST likely cause of the slow transfers?",
+    "stem": "Users near one conference room report slow Wi-Fi in the 2.4 GHz band, although signal strength there is strong. A Wi-Fi analyzer shows the room's AP on channel 3, with busy neighboring APs on channels 1 and 6 heard at similar strength. What is the MOST likely cause?",
     "options": [
       {
         "id": "a",
-        "text": "A duplex mismatch on the user's access port"
+        "text": "Insufficient wireless coverage"
       },
       {
         "id": "b",
-        "text": "A routing loop in the core network"
+        "text": "Roaming misconfiguration"
       },
       {
         "id": "c",
-        "text": "Congestion on the oversubscribed uplink",
+        "text": "Channel overlap",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Wireless interference near the users' desks"
+        "text": "Client disassociation"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The full-speed local test clears the user's port and NIC, and the uplink running at 100% while 48 gigabit users share it shows a bottleneck from oversubscription. Adding uplink capacity, such as link aggregation or a faster uplink, or applying QoS addresses it. The strongest distractor would slow the local test too. A routing loop drops traffic outright, and the users are wired.",
+    "rationale": "Only channels 1, 6 and 11 avoid overlapping one another in the 2.4 GHz band, so an AP on channel 3 overlaps busy neighbors on both 1 and 6 and its traffic collides with theirs. Moving it to one of the non-overlapping channels in the plan is the fix. The strongest distractor, insufficient coverage, is right when signal is weak, but the stem says it is strong. Roaming problems and disassociations show up as clients dropping or sticking to distant APs, not steady slowness near one AP.",
     "sources": [
-      "Cisco, Troubleshoot Switch Port and Interface Problems: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html (Connectivity Issues due to Oversubscription section)",
-      "iperf3 documentation (bandwidth testing): https://software.es.net/iperf/"
+      "Cisco Meraki, Channel Planning Best Practices (2.4 GHz channels permitted in the United States and the non-overlapping channels): https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Channel_Planning_Best_Practices"
     ],
     "tags": [
       "baseline"
@@ -272,24 +271,24 @@
     "options": [
       {
         "id": "a",
-        "text": "netstat -an on the branch workstation"
+        "text": "netstat"
       },
       {
         "id": "b",
-        "text": "tracert (or traceroute) to the server's IP address",
+        "text": "tracert",
         "correct": true
       },
       {
         "id": "c",
-        "text": "arp -a on the branch workstation"
+        "text": "ipconfig"
       },
       {
         "id": "d",
-        "text": "nslookup for the server's fully qualified host name"
+        "text": "nslookup"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "tracert sends probes with increasing TTL values; each router decrements the TTL and reports back when it expires, so the output lists the hops until replies stop. The strongest distractor checks name resolution, which does not explain a failed ping to an IP address. netstat shows the workstation's own connections, and arp -a shows its local MAC mappings.",
+    "rationale": "tracert sends probes with increasing TTL values; each router decrements the TTL and reports back when it expires, so the output lists the hops until replies stop. The strongest distractor checks name resolution, which does not explain a failed ping to an IP address. netstat shows the workstation's own connections, and ipconfig shows its local addressing.",
     "sources": [
       "Microsoft Learn, tracert: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert"
     ],
