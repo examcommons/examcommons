@@ -1,0 +1,271 @@
+[
+  {
+    "id": "netplus-0017",
+    "subdomain": "2.1",
+    "stem": "A router holds two routes: 10.1.0.0/16 learned through OSPF, and a static route to 10.1.5.0/24. A packet arrives for 10.1.5.20. Which route does the router use, and why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both routes, because the router load-balances across matches"
+      },
+      {
+        "id": "b",
+        "text": "The static /24, because it is the longest prefix match",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The static /24, because static routes have a lower administrative distance"
+      },
+      {
+        "id": "d",
+        "text": "The OSPF /16, because dynamic routes reflect the current topology"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A router forwards on the most specific matching route, and a /24 is more specific than a /16. The strongest distractor names the right route for the wrong reason: administrative distance only decides between routes to the same prefix learned from different sources. Here the prefixes differ, so prefix length decides. The router does not load-balance between routes of different lengths.",
+    "sources": [
+      "RFC 1812, Requirements for IP Version 4 Routers, Section 5.2.4.3 (longest match): https://www.rfc-editor.org/rfc/rfc1812",
+      "Cisco, Route Selection in Cisco Routers: https://www.cisco.com/c/en/us/support/docs/ip/enhanced-interior-gateway-routing-protocol-eigrp/8651-21.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0018",
+    "subdomain": "2.1",
+    "stem": "Hosts on a VLAN use a single default gateway address. Two routers connect to that VLAN, and the team wants hosts to keep reaching other networks if one router fails, without reconfiguring any host. Which solution BEST meets this goal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run OSPF between the two routers and the core"
+      },
+      {
+        "id": "b",
+        "text": "Configure port address translation on both routers"
+      },
+      {
+        "id": "c",
+        "text": "Run VRRP so the routers share a virtual gateway IP address",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Create a subinterface for the VLAN on each router"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "VRRP is a first hop redundancy protocol. It assigns a virtual router's address to one active router, and a backup takes over forwarding if the active router fails, so hosts keep the same default gateway. The strongest distractor gives the routers redundant paths among themselves, but a host pointed at one router's own address still loses its gateway when that router fails. PAT and subinterfaces do not provide gateway failover.",
+    "sources": [
+      "RFC 9568, Virtual Router Redundancy Protocol (VRRP) Version 3, Section 1: https://www.rfc-editor.org/rfc/rfc9568"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0019",
+    "subdomain": "2.2",
+    "stem": "Switches A and B each have access ports in VLAN 10 and VLAN 20. A single uplink joins them, configured on both ends as an access port in VLAN 10. Hosts in VLAN 10 reach each other across the switches, but hosts in VLAN 20 do not. Which change BEST fixes the problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make the uplink an 802.1Q trunk that allows VLANs 10 and 20",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Add a second cable and bundle the two with link aggregation"
+      },
+      {
+        "id": "c",
+        "text": "Hard-code the uplink to 1 Gbps full duplex on both ends"
+      },
+      {
+        "id": "d",
+        "text": "Change the uplink's access VLAN to 20 on both switches"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "An access port carries one VLAN untagged. To carry several VLANs over one link, frames must carry 802.1Q tags on a trunk that allows those VLANs. The strongest distractor restores VLAN 20 but breaks VLAN 10, which moves the problem rather than fixing it. Link aggregation adds bandwidth and redundancy but keeps the single-VLAN access mode, and speed and duplex settings do not affect VLAN membership.",
+    "sources": [
+      "IEEE 802.1Q, Bridges and Bridged Networks (VLAN tagging), free through the IEEE GET program: https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=68",
+      "Cisco, Troubleshoot Switch Port and Interface Problems: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html (Trunking Mode Mismatch section)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0020",
+    "subdomain": "2.2",
+    "stem": "To cut per-frame overhead, an administrator sets an MTU of 9000 on the iSCSI interfaces of the hosts and the storage array. Afterward, small iSCSI commands succeed but large transfers stall. What is the MOST likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The iSCSI VLAN must be the native VLAN on each trunk"
+      },
+      {
+        "id": "b",
+        "text": "The hosts need a larger MTU than the array to allow for headers"
+      },
+      {
+        "id": "c",
+        "text": "Spanning tree blocks frames larger than 1500 bytes"
+      },
+      {
+        "id": "d",
+        "text": "The switches in the storage path still use a 1500-byte MTU",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Jumbo frames work only when every device in the data path, including initiators, targets and switches, supports the larger MTU. Small frames fit within 1500 bytes and pass, while full-size jumbo frames are dropped at the switch. The strongest distractor reverses the fix: the MTU should match end to end, and a mismatch is the problem. Spanning tree does not filter by frame size, and the native VLAN setting has nothing to do with MTU.",
+    "sources": [
+      "NetApp ONTAP, Configure your network for best iSCSI performance (jumbo frames on all devices in the data path): https://docs.netapp.com/us-en/ontap/san-admin/configure-network-best-performance-task.html",
+      "Cisco, Troubleshoot Switch Port and Interface Problems: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html (Jumbos, Giants, and Baby Giants section)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0021",
+    "subdomain": "2.3",
+    "stem": "A technician is installing three access points in adjacent offices in the United States, each on a 20 MHz channel in the 2.4 GHz band. Which channel plan avoids overlap between the three APs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Channels 1, 5 and 9"
+      },
+      {
+        "id": "b",
+        "text": "Channels 3, 6 and 9"
+      },
+      {
+        "id": "c",
+        "text": "Channel 6 on all three APs"
+      },
+      {
+        "id": "d",
+        "text": "Channels 1, 6 and 11",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "In the United States, channels 1 through 11 are permitted in the 2.4 GHz band, which leaves three non-overlapping channels: 1, 6 and 11. The strongest distractor spaces the channels four apart, which still lets adjacent channels overlap. Channels 3, 6 and 9 overlap more, and putting all three APs on channel 6 makes them contend for the same channel.",
+    "sources": [
+      "Cisco Meraki, Channel Planning Best Practices (2.4 GHz non-overlapping channels): https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Channel_Planning_Best_Practices"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0022",
+    "subdomain": "2.3",
+    "stem": "A company's WLAN uses WPA2-Personal with one shared passphrase, so every departure forces a passphrase change on every device. The company wants each user to sign in with their own directory credentials so that one account can be disabled without affecting anyone else. Which change BEST meets this goal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "WPA3-Enterprise with 802.1X and a RADIUS server",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A hidden SSID with MAC filtering for staff devices"
+      },
+      {
+        "id": "c",
+        "text": "A guest network with a captive portal for staff"
+      },
+      {
+        "id": "d",
+        "text": "WPA3-Personal with a longer, more complex passphrase"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Enterprise mode authenticates each user through 802.1X and an authentication server such as RADIUS, so disabling one directory account revokes only that user. A pre-shared key is a single static key distributed out of band to every device. The strongest distractor strengthens protection against password guessing, but WPA3-Personal still relies on one shared passphrase. Hiding the SSID and MAC filtering are easily bypassed, and a captive portal on a guest network is meant for visitor access, not per-user key management for staff.",
+    "sources": [
+      "NIST SP 800-97, Establishing Wireless Robust Security Networks, Section 4.2 (pre-shared keys and the key hierarchy): https://csrc.nist.gov/pubs/sp/800/97/final",
+      "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines, Section 1: https://www.rfc-editor.org/rfc/rfc3580",
+      "Wi-Fi Alliance, Security (WPA3-Personal and WPA3-Enterprise): https://www.wi-fi.org/discover-wi-fi/security"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0023",
+    "subdomain": "2.4",
+    "stem": "The switches in an IDF reboot several times a week whenever building power flickers for a second or two. The rack already has a metered power distribution unit (PDU). Which addition BEST prevents these reboots?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A clean-agent fire suppression system for the IDF"
+      },
+      {
+        "id": "b",
+        "text": "A second metered PDU on a different building circuit"
+      },
+      {
+        "id": "c",
+        "text": "An appropriately sized UPS feeding the rack's PDU",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A higher-voltage PDU with more outlets"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "An uninterruptible power supply stores energy and carries the equipment through short outages, which is why NIST lists appropriately sized UPS units as a preventive control for short-term backup power. A PDU only distributes power and has no stored energy. The strongest distractor adds a second feed, but a building-wide flicker reaches every circuit, so the switches still lose power. Voltage and fire suppression do not address momentary outages.",
+    "sources": [
+      "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, Section 3.3 (preventive controls, UPS): https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0024",
+    "subdomain": "2.4",
+    "stem": "A technician mounts a top-of-rack switch with its ports at the rear of the rack, facing the hot aisle, so they line up with the servers' network ports; the ports must stay there. The switch's fan and power modules are rated for port-side intake airflow, and the switch overheats within hours. What is the BEST fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace half of the fan modules with port-side exhaust modules"
+      },
+      {
+        "id": "b",
+        "text": "Replace all fan and power modules with port-side exhaust modules",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Install blanking panels in the empty spaces of the rack"
+      },
+      {
+        "id": "d",
+        "text": "Move the switch to the top rack unit to improve its airflow"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Cisco's installation guides say a switch with port-side intake airflow must have its ports in the cold aisle, a switch with port-side exhaust airflow must have its ports in the hot aisle, and a switch whose air intake sits in the hot aisle can overheat and shut down. With the ports fixed in the hot aisle, the switch needs port-side exhaust modules. The strongest distractor mixes directions, but all fan and power modules must share one airflow direction. Blanking panels improve aisle separation, and moving the switch up the rack still leaves it drawing hot-aisle air.",
+    "sources": [
+      "Cisco Nexus 9372TX ACI-Mode Switch Hardware Installation Guide, Overview (airflow direction and aisle placement): https://www.cisco.com/c/en/us/td/docs/switches/datacenter/nexus9000/hw/n9372tx/guide/b_n9372TX_aci_hardware_install_guide/b_n9372TX_aci_hardware_install_guide_chapter_01010.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
