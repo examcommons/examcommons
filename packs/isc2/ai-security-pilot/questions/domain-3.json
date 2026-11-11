@@ -563,7 +563,7 @@
   {
     "id": "isc2ai-3004",
     "subdomain": "3.1",
-    "stem": "An HR department wants to train a model on employee performance reviews and sick-leave records to predict which staff will resign. No assessment has been done yet. What should happen FIRST?",
+    "stem": "An HR department wants to train a model on employee performance reviews and sick-leave records to predict which staff will resign. No data has been collected or processed for this purpose yet. What should happen FIRST?",
     "options": [
       {
         "id": "a",
@@ -806,7 +806,7 @@
       },
       {
         "id": "c",
-        "text": "Averaging many answers to the same query cancels out the noise",
+        "text": "Averaging the repeated answers lets a user cancel out the noise",
         "correct": true
       },
       {
@@ -1015,7 +1015,7 @@
     "strongestDistractor": "b",
     "rationale": "A loading script is code that runs with the user's privileges, so an untrusted one can steal credentials, open a backdoor or alter the data it produces. Reviewing it and running it in an isolated sandbox, then keeping only the data in a non-executable format, contains that risk. Endpoint protection may not recognize a purpose-written script, scanning the output happens after the code has already run, and the publisher's name is not verification.",
     "sources": [
-      "OWASP Machine Learning Security Top 10 (2023), ML06 AI Supply Chain Attacks; NIST AI 100-2 E2025 (supply chain attacks); MITRE ATLAS, AI Supply Chain Compromise technique."
+      "OWASP Machine Learning Security Top 10 (2023), ML06 AI Supply Chain Attacks; NIST AI 100-2 E2025 (supply chain attacks); MITRE ATLAS release 2026.10, AML.T0010 Supply Chain Compromise."
     ],
     "tags": [
       "malicious-datasets"
@@ -1359,7 +1359,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Destroy them by disintegration or shredding to a particle size suited to flash",
+        "text": "Destroy them by disintegration or incineration at an approved facility",
         "correct": true
       },
       {
@@ -1376,9 +1376,9 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "When media cannot be purged and will not be reused, Destroy is the right outcome. Flash chips are small and hold data densely, so destruction must reduce them to small particles, which is why micro-shredding or disintegration is used. Drilling a hole can miss memory chips entirely and leave them readable. Degaussing has no effect on flash memory, and drives that do not respond cannot be reliably overwritten, which is unreliable on flash in any case.",
+    "rationale": "When media fail and cannot be purged, destruction may be the only option, and NIST names disintegration, incineration and melting among its destroy techniques. Flash chips are small and hold data densely, so the destruction must leave nothing recoverable; NIST warns that as density rises some techniques become ineffective, and that shredding and pulverizing suit only the lowest security categories. Drilling a hole only partly damages a device and can leave memory chips readable with laboratory techniques. Degaussing has no effect on flash, and overwriting cannot be used on media too damaged to operate and cannot reach every flash cell in any case.",
     "sources": [
-      "NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (Clear, Purge, Destroy; flash media)."
+      "NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (2025), Sec. 3.1.1 (overwriting inoperable and flash media), Sec. 3.1.2 (degaussing not for flash) and Sec. 3.1.3 (destroy techniques; partial destruction such as drilling)."
     ],
     "tags": [
       "media-sanitization-destroy"
@@ -1675,7 +1675,7 @@
     "strongestDistractor": "a",
     "rationale": "The attacker is spreading one campaign across many identities, so per-account limits alone cannot see it. Correlating accounts by shared infrastructure, payment details or query patterns detects the campaign as a whole, and stronger sign-up checks raise the cost of each new account. Halving quotas hurts legitimate users while the attacker simply opens more accounts. Reducing output detail helps but does not address the campaign, and a watermark helps prove theft afterward without preventing it.",
     "sources": [
-      "OWASP Top 10 for LLM Applications, Unbounded Consumption (model extraction via API); NIST AI 100-2 E2025 (model extraction); MITRE ATLAS, Exfiltration via AI Inference API."
+      "OWASP Top 10 for LLM Applications, Unbounded Consumption (model extraction via API); NIST AI 100-2 E2025 (model extraction); MITRE ATLAS release 2026.10, AML.T0024 Exfiltration via AI Inference API."
     ],
     "tags": [
       "model-extraction"
