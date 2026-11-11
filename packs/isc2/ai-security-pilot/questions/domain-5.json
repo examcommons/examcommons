@@ -1100,7 +1100,7 @@
   {
     "id": "isc2ai-5019",
     "subdomain": "5.3",
-    "stem": "A data-analysis agent runs Python in a sandbox that has no business need for network access. The sandbox gives each session a short-lived, read-only token in an environment variable, which analysis code uses to read the user's files. Which runtime event should the SOC treat as the HIGHEST priority?",
+    "stem": "A data-analysis agent runs Python in a sandbox that has no business need for network access. The sandbox gives each session a short-lived, read-only token in an environment variable, and every analysis run reads that variable to open the user's files. Which runtime event should the SOC treat as the HIGHEST priority?",
     "options": [
       {
         "id": "a",
