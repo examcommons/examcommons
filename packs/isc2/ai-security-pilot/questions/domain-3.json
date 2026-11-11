@@ -877,13 +877,13 @@
       },
       {
         "id": "d",
-        "text": "Redact every card number in full from transcripts before logging"
+        "text": "Mask card numbers whenever transcripts are displayed to agents"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "PCI DSS requires stored card numbers to be rendered unreadable, and truncation is one accepted method (Req. 3.5.1). Agents need only the last four digits, so truncating before logging keeps the full number out of the logs, the training data and the model while preserving what agents use. Full redaction also keeps card numbers out, and would be right if no digits were needed, but it removes the last four digits agents rely on. Strong encryption satisfies Req. 3.5.1 but keeps full numbers throughout the AI pipeline, and excluding transcripts from training still stores the numbers in the logs.",
+    "rationale": "PCI DSS requires stored card numbers to be rendered unreadable, and truncation is one accepted method (Req. 3.5.1). Agents need only the last four digits, so truncating before logging keeps the full number out of the logs, the training data and the model while preserving what agents use. Masking limits what is displayed (Req. 3.4.1), but the full numbers stay in stored transcripts and flow into fine-tuning. Strong encryption satisfies Req. 3.5.1 but keeps full numbers throughout the AI pipeline, and excluding transcripts from training still stores the numbers in the logs.",
     "sources": [
-      "PCI DSS v4.0.1, Requirement 3.5.1 (PAN rendered unreadable wherever stored; truncation and strong cryptography are accepted methods) and Requirement 3.3.1 (sensitive authentication data not stored after authorization)."
+      "PCI DSS v4.0.1, Requirement 3.4.1 (PAN masked when displayed), Requirement 3.5.1 (PAN rendered unreadable wherever stored; truncation and strong cryptography are accepted methods) and Requirement 3.3.1 (sensitive authentication data not stored after authorization)."
     ],
     "tags": [
       "pci-dss"
@@ -1751,7 +1751,7 @@
   {
     "id": "isc2ai-3040",
     "subdomain": "3.6",
-    "stem": "A deployment job pulls models by immutable digest and verifies each signature before loading. An attacker with write access to the model registry deleted the production model versions, and deployments now fail. Which control BEST prevents this outcome in future?",
+    "stem": "A deployment job pulls models by immutable digest and verifies each signature before loading, and every registry account requires MFA. A registry administrator, signing in legitimately, deleted the production model versions, and deployments now fail. Which control BEST keeps deployments working if this happens again?",
     "options": [
       {
         "id": "a",
@@ -1772,7 +1772,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Integrity controls already stop a substituted model, so this is an availability problem: deleted versions cannot be deployed. A second, independently controlled registry holding every version lets deployment continue and restores what was deleted. Digest pinning and signature checks are the right integrity controls and are in place, but they cannot bring back a deleted artifact. A tag-move alert does not address deletion, and MFA protects against account takeover, while this attacker already had write access.",
+    "rationale": "Integrity controls already stop a substituted model, so this is an availability problem: deleted versions cannot be deployed. A second, independently controlled registry holding every version lets deployment continue and restores what was deleted (NIST SP 800-53 CP-9). Digest pinning and signature checks are the right integrity controls and are in place, but they cannot bring back a deleted artifact. MFA is already required and did not stop an administrator using legitimate access, and a tag-move alert does not address deletion.",
     "sources": [
       "OpenSSF Model Signing specification (Sigstore-based); SLSA v1.0, verifying artifacts; NIST SP 800-53 Rev. 5, CP-9 (System Backup)."
     ],
