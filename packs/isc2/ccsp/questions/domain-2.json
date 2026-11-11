@@ -23,14 +23,14 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The CSA lifecycle defines Create as generating new content or altering, updating or modifying existing content, and it defines Use as viewing or processing data, not including modification. Rewriting clauses is modification, so it belongs to Create. Use is the strongest distractor because the employee is working with an open document, but the model excludes modification from Use. Store is committing data to a repository, and Share is making it accessible to others.",
+    "rationale": "The CSA lifecycle, as published in Security Guidance v4.0, defines Create as generating new content or altering, updating or modifying existing content, and it defines Use as viewing or processing data, not including modification. Rewriting clauses is modification, so it belongs to Create. Use is the strongest distractor because the employee is working with an open document, but the model excludes modification from Use. Store is committing data to a repository, and Share is making it accessible to others.",
     "sources": [
       "Cloud Security Alliance, Security Guidance for Critical Areas of Focus in Cloud Computing v4.0, Domain 5, Section 5.1.2 The Data Security Lifecycle"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0014",
@@ -63,7 +63,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0015",
@@ -96,7 +96,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0016",
@@ -129,7 +129,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0017",
@@ -163,7 +163,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0018",
@@ -197,7 +197,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0019",
@@ -231,7 +231,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0020",
@@ -265,7 +265,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0021",
@@ -298,7 +298,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0022",
@@ -331,7 +331,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0023",
@@ -364,7 +364,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0024",
@@ -397,7 +397,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0025",
@@ -431,7 +431,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0026",
@@ -464,7 +464,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0027",
@@ -498,7 +498,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0028",
@@ -531,7 +531,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0029",
@@ -564,7 +564,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0030",
@@ -597,6 +597,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

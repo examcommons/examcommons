@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0042",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0043",
@@ -98,7 +98,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0044",
@@ -131,7 +131,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0045",
@@ -165,7 +165,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0046",
@@ -200,7 +200,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0047",
@@ -233,7 +233,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0048",
@@ -267,7 +267,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0049",
@@ -293,7 +293,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "GPL-3.0's source obligations attach to conveying the program, and the license states that mere interaction with a user through a computer network, with no transfer of a copy, is not conveying. A SaaS product that never distributes copies therefore triggers none of them. The network-interaction duty is the strongest distractor because it is exactly what the AGPL-3.0 adds in its Section 13, but the stem names the ordinary GPL. Notices in documentation are the main duty under permissive licenses such as MIT, and neither GPL license forbids commercial use.",
+    "rationale": "GPL-3.0's source obligations attach to conveying the program, and the license states that mere interaction with a user through a computer network, with no transfer of a copy, is not conveying. A SaaS product that never distributes copies therefore triggers none of them. The network-interaction duty is the strongest distractor because it is exactly what the AGPL-3.0 adds in its Section 13, but the stem names the ordinary GPL. Notices in documentation are the main duty under permissive licenses such as MIT, and neither GPL license forbids commercial use. This explains the license text as general information, not legal advice.",
     "sources": [
       "GNU General Public License v3, https://www.gnu.org/licenses/gpl-3.0.en.html, Section 0 (definition of convey)",
       "GNU Affero General Public License v3, https://www.gnu.org/licenses/agpl-3.0.en.html, Section 13 (Remote Network Interaction)"
@@ -301,7 +301,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0050",
@@ -336,7 +336,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0051",
@@ -369,7 +369,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0052",
@@ -403,7 +403,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0053",
@@ -438,12 +438,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0054",
     "subdomain": "4.7",
-    "stem": "Attackers holding stolen passwords sent dozens of MFA push prompts to employees' phones until one employee tapped Approve. The company uses simple approve-or-deny push notifications. Its budget and its fleet of older devices rule out deploying phishing-resistant MFA this year. Which change should the security manager make now?",
+    "stem": "Attackers holding stolen passwords sent dozens of MFA push prompts to employees' phones until one employee tapped Approve. The company uses simple approve-or-deny push notifications. Its budget allows no new hardware this year, and its fleet of older devices rules out phishing-resistant MFA. Which change should the security manager make now?",
     "options": [
       {
         "id": "a",
@@ -464,13 +464,13 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "This is push bombing. CISA's fact sheet lists push with number matching as resistant to push bombing and names it, with app or token OTP, among the best options for organizations that cannot yet implement phishing-resistant MFA. FIDO2/WebAuthn is the strongest distractor because CISA calls phishing-resistant MFA the gold standard, but the stem rules it out for this year. Moving SMS users to app codes addresses SIM swap and SS7 interception, and hardware OTP tokens are a new purchase that does not address the approval prompts users are tapping.",
+    "rationale": "This is push bombing. CISA's fact sheet lists push with number matching as resistant to push bombing and names it, with app or token OTP, among the best options for organizations that cannot yet implement phishing-resistant MFA. FIDO2/WebAuthn is the strongest distractor because CISA calls phishing-resistant MFA the gold standard, but the stem rules it out for this year. Hardware OTP tokens would also end push approvals, and CISA groups token OTP with number matching, but they are new hardware the budget rules out; number matching is a setting on the push service already in use. Moving SMS users to app codes addresses SIM swap and SS7 interception, not the push prompts.",
     "sources": [
       "CISA, Implementing Phishing-Resistant MFA fact sheet (threat table: number matching resistant to push bombing; best options for organizations that cannot immediately implement phishing-resistant MFA)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

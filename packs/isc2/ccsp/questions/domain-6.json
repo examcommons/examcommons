@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0068",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0069",
@@ -90,7 +90,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "FERPA lets a school treat a contractor as a school official if it performs a service the school would otherwise use employees for, is under the school's direct control over the use and maintenance of the records, and is bound by the redisclosure limits in 34 CFR 99.33(a). Directory information is the strongest distractor because it can be disclosed after notice and a chance to opt out, but it covers items such as names and enrollment status that are not generally considered harmful, not grades or special education notes. De-identification fails because the platform needs identifiable records, and the stem rules out consent.",
+    "rationale": "FERPA lets a school treat a contractor as a school official if it performs a service the school would otherwise use employees for, is under the school's direct control over the use and maintenance of the records, and is bound by the redisclosure limits in 34 CFR 99.33(a). Directory information is the strongest distractor because it can be disclosed after notice and a chance to opt out, but it covers items such as names and enrollment status that are not generally considered harmful, not grades or special education notes. De-identification fails because the platform needs identifiable records, and the stem rules out consent. This explains the regulation as general information, not legal advice.",
     "sources": [
       "34 CFR 99.31(a)(1)(i)(B) and 99.31(b)(1) (eCFR, current as of November 1, 2026)",
       "34 CFR 99.3 (definition of directory information) and 99.37 (eCFR)"
@@ -98,7 +98,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0070",
@@ -131,7 +131,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0071",
@@ -165,7 +165,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0072",
@@ -199,7 +199,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0073",
@@ -232,7 +232,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0074",
@@ -265,7 +265,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0075",
@@ -299,7 +299,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "ccsp-0076",
@@ -333,6 +333,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
