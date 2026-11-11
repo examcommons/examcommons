@@ -26,13 +26,13 @@
     "rationale": "Every transaction carries a known outcome, so supervised learning can learn the mapping from features to the fraud label and score each new transaction. Unsupervised clustering and anomaly detection are the right choice when no labels exist; here they would ignore the investigators' labels and flag unusual activity rather than fraud. Reinforcement learning needs an environment that rewards actions, and evolutionary computation searches for rules against a fitness function; neither is the direct way to learn from labeled examples.",
     "sources": [
       "Goodfellow, Bengio and Courville, Deep Learning (2016), Section 5.1.3 (supervised and unsupervised learning)",
-      "NIST AI 100-2 E2025, Section 1 (types of machine learning)",
+      "NIST AI 100-2 E2025, Section 2.1 (learning paradigms: supervised, unsupervised, reinforcement)",
       "Outline 1.1, ML paradigms bullet"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-0002",
@@ -67,7 +67,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-0003",
@@ -102,7 +102,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-0004",
@@ -137,7 +137,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-0005",
@@ -204,6 +204,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
