@@ -1,0 +1,266 @@
+[
+  {
+    "id": "issep-0031",
+    "subdomain": "5.1",
+    "stem": "An engineer reviews the role assignments in a draft secure operations plan. Which assignment should be changed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The ISSO approves account requests, which system administrators then carry out"
+      },
+      {
+        "id": "b",
+        "text": "The team that administers user access control also administers the audit functions",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Network engineers change firewall rules only under tickets the change board approved"
+      },
+      {
+        "id": "d",
+        "text": "Help desk staff reset passwords after verifying identity with a callback"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-53 AC-5 (Separation of Duties) explicitly includes ensuring that security personnel who administer access control functions do not also administer audit functions; otherwise one team can grant itself access and erase the record. The strongest distractor, the ISSO approving requests that administrators carry out, is itself a separation of duties: approval and execution sit with different roles. Board-approved firewall changes and callback-verified resets are sound assignments.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, Security and Privacy Controls, AC-5 Separation of Duties, Discussion"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0032",
+    "subdomain": "5.1",
+    "stem": "A defense contractor is writing the security operations plan for a system that processes covered defense information under a contract containing DFARS 252.204-7012. The company's standard plan tells customers of security incidents within five business days. What must the event reporting requirement say for cyber incidents that affect this system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Report to the contracting officer within one business day of discovery"
+      },
+      {
+        "id": "b",
+        "text": "Report to customers within five business days, as company policy states"
+      },
+      {
+        "id": "c",
+        "text": "Report to DoD within 30 days, once the forensic review is complete"
+      },
+      {
+        "id": "d",
+        "text": "Report to DoD through the DIBNet site within 72 hours of discovery",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "DFARS 252.204-7012 paragraph (c) requires the contractor to rapidly report cyber incidents affecting a covered contractor information system to DoD at the DIBNet site, and defines 'rapidly report' as within 72 hours of discovery. The contract clause overrides the company's five-day practice for this system. The strongest distractor, one business day to the contracting officer, is the FAR 52.204-25 duty for discovering covered telecommunications equipment, a different clause and event. Waiting for the forensic review would miss the deadline; the review runs alongside the report.",
+    "sources": [
+      "DFARS 252.204-7012, Safeguarding Covered Defense Information and Cyber Incident Reporting, paragraphs (a) ('Rapidly report') and (c) (https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting.)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0033",
+    "subdomain": "5.2",
+    "stem": "For a moderate-impact system, configuration settings change weekly and an automated scanner already checks them daily. Personnel screening has not changed in years. Audit log review was found deficient in the last assessment, and that weakness is rated high risk in the POA&M. The contingency plan is tested annually. Which control should the engineer schedule for MORE frequent monitoring than it gets today?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Configuration settings"
+      },
+      {
+        "id": "b",
+        "text": "Personnel screening"
+      },
+      {
+        "id": "c",
+        "text": "Audit log review",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Contingency plan testing"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-137 lists the criteria for monitoring frequency, including control volatility and controls with identified weaknesses: controls documented in the POA&M with weaknesses are monitored more frequently until remediated, and higher-risk weaknesses more than minor ones. Audit log review has an open high-risk weakness, so its frequency should rise. The strongest distractor, configuration settings, is the textbook volatile control, but it is already checked daily by automation. Personnel screening is the publication's own example of a low-volatility control, and nothing in the stem calls for more frequent contingency testing.",
+    "sources": [
+      "NIST SP 800-137, Information Security Continuous Monitoring, Section 3.2.2 (considerations in determining assessment and monitoring frequencies) (https://csrc.nist.gov/pubs/sp/800/137/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0034",
+    "subdomain": "5.2",
+    "stem": "A vendor field engineer without a security clearance must repair a controller in a classified system. The maintenance procedure already assigns a cleared, technically qualified employee to escort and supervise the work. Under the SP 800-53 MA-5 enhancement for maintenance personnel without appropriate access, what else must the procedure require before work starts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sanitize volatile storage and remove or disconnect all nonvolatile media",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Issue the vendor engineer temporary credentials that are valid only for the visit"
+      },
+      {
+        "id": "c",
+        "text": "Inspect the vendor's diagnostic tools and media for malicious code"
+      },
+      {
+        "id": "d",
+        "text": "Record the session on video and keep it with the maintenance log"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "MA-5(1) requires two things for maintenance by personnel who lack the needed clearances or access approvals: escort and supervision by cleared, qualified staff, which the procedure already has, and, before work begins, sanitizing volatile storage and removing or physically disconnecting and securing nonvolatile media. The strongest distractor, inspecting tools and media, is a real maintenance control (MA-3) but not what this enhancement requires to deny the uncleared engineer access to classified information. Temporary credentials appear in MA-5's discussion for privileged access by unlisted vendors, and video recording is not required.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, Security and Privacy Controls, MA-5 Maintenance Personnel and MA-5(1); MA-3 Maintenance Tools"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0035",
+    "subdomain": "5.3",
+    "stem": "A system replaces its cryptographic module, which the organization treats as a significant change, and the authorizing official starts an authorization action. The system's other controls were assessed eight months ago with no findings and have not changed. What scope of assessment does SP 800-37 Rev. 2 call for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reassess every control, since a significant change invalidates earlier results"
+      },
+      {
+        "id": "b",
+        "text": "Check only the new module's validation certificate, then update the security plan"
+      },
+      {
+        "id": "c",
+        "text": "Defer assessment to the next annual cycle and note the change in the POA&M"
+      },
+      {
+        "id": "d",
+        "text": "Assess the controls the change affects, and reuse earlier results for the rest",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-37 Rev. 2 (Appendix F) lists modifications to cryptographic modules among significant changes, and says that when an authorization action is initiated the organization targets only the specific controls affected by the change and reuses previous assessment results wherever possible. The strongest distractor, a full reassessment, is thorough but contrary to that guidance when prior results are current and the other controls are unchanged. Checking only the certificate ignores the controls the module supports, such as key management and protected communications, and deferring leaves a significant change unassessed.",
+    "sources": [
+      "NIST SP 800-37 Rev. 2, Risk Management Framework (December 2018), Appendix F, Event-Driven Triggers and Significant Changes"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0036",
+    "subdomain": "5.3",
+    "stem": "A firewall rule change went through impact analysis and was tested in a separate test environment before deployment. After deployment, the engineer confirmed that the new rule blocks the intended traffic. Two weeks later an audit finds that the change also stopped the firewall from sending logs for that segment. Which practice would have caught this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Routing the change through the configuration control board before deployment"
+      },
+      {
+        "id": "b",
+        "text": "Verifying after deployment that all controls the change touches still work",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Testing the change first in a separate environment that mirrors production"
+      },
+      {
+        "id": "d",
+        "text": "Updating the risk assessment documentation once the change was in place"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-53 CM-4(2) requires verifying after a change that the impacted controls are implemented correctly, operating as intended and producing the desired outcome. The engineer verified only the rule's intended function, not the other controls it touched, such as audit logging. The strongest distractor, testing in a separate environment (CM-4(1)), was already done and missed the problem; the operational check is what CM-4(2) adds. A board review and documentation updates are part of change management but would not have detected the lost logging.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, Security and Privacy Controls, CM-4 Impact Analyses, CM-4(1) and CM-4(2)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0037",
+    "subdomain": "5.4",
+    "stem": "A system that processes information with a high confidentiality impact is being retired. Its solid-state drives will be reissued to another program in the same organization and will stay under organizational control. Following the SP 800-88 Rev. 2 decision flow, which action fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Clear the drives, validate the result and document it before reissue"
+      },
+      {
+        "id": "b",
+        "text": "Destroy the drives and document it, then buy new drives for the other program"
+      },
+      {
+        "id": "c",
+        "text": "Purge the drives, validate the result and document it before reissue",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Degauss the drives, validate the result and document it before reissue"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The SP 800-88 Rev. 2 decision flow (Fig. 1) sends media to be reused down the path for its confidentiality categorization: for high, media that stays under organizational control is purged, and media leaving organizational control is destroyed; the result is then validated and documented. Here the drives stay inside the organization, so purge. The strongest distractor, clear, is the path for low or moderate media staying in the organization. Destruction fits high media leaving control or media not reused, and degaussing should not be used on non-magnetic media such as SSDs.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (September 2025), Section 4.3, Fig. 1, and Section 3.1.2 Purge Sanitization Method (degaussing) (https://csrc.nist.gov/pubs/sp/800/88/r2/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0038",
+    "subdomain": "5.4",
+    "stem": "Before the decommissioning team sanitizes a retired case management system, the engineer must make sure the disposal will not destroy records the agency is required to keep. Under SP 800-88 Rev. 2, which role advises the system owner on those retention requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Property management officer"
+      },
+      {
+        "id": "b",
+        "text": "Privacy officer"
+      },
+      {
+        "id": "c",
+        "text": "Information system security officer"
+      },
+      {
+        "id": "d",
+        "text": "Records management officer",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-88 Rev. 2 assigns the records management officer to advise the system or data owner on retention requirements so that sanitization does not destroy records that should be preserved, and tells owners to consult records retention offices about the Federal Records Act before sanitizing. The strongest distractor, the privacy officer, advises on the disposition of privacy information and the media it is on, not on records retention. The property management officer tracks sanitized media that is redistributed, donated or destroyed, and the ISSO oversees the system's security, not its records schedule.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2, Sections 4.7.7 to 4.7.9 and the introduction to media sanitization (records retention and the Federal Records Act)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
