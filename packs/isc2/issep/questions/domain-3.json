@@ -1,0 +1,271 @@
+[
+  {
+    "id": "issep-0019",
+    "subdomain": "3.1",
+    "stem": "An engineer is preparing the security validation plan for a new tactical messaging system. Which activity belongs in that plan rather than in the verification plan?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inspecting the build to confirm that every security requirement maps to a passed test"
+      },
+      {
+        "id": "b",
+        "text": "Testing in the lab that the system rejects messages with invalid signatures"
+      },
+      {
+        "id": "c",
+        "text": "Analyzing the design to show that every message path passes through the guard"
+      },
+      {
+        "id": "d",
+        "text": "Operators running mission threads in a representative setting against a red team",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Verification asks whether the system was built to its specified requirements; validation asks whether it meets stakeholder needs in its intended operational environment. Operators running mission threads in a representative setting against an adversary is validation. The strongest distractor, confirming that each requirement maps to a passed test, is a verification closure activity: it proves the requirements were met, not that meeting them satisfies the mission. Lab signature testing and design analysis are also verification techniques against stated requirements.",
+    "sources": [
+      "SEBoK, System Verification, pitfall 'Confusion between verification and validation' (https://sebokwiki.org/wiki/System_Verification)",
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix H.9 Verification and H.11 Validation"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0020",
+    "subdomain": "3.1",
+    "stem": "During requirements analysis, the engineer recorded an assumption that only cleared government employees would administer the system, and several security requirements depend on it. Midway through design, the program decides to contract system administration to an uncleared vendor. What should the engineer do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mark the assumption invalid and reanalyze the requirements that depend on it",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Add contract clauses requiring background checks for the vendor's administrators"
+      },
+      {
+        "id": "c",
+        "text": "Add privileged user monitoring to the design to watch the vendor's administrators"
+      },
+      {
+        "id": "d",
+        "text": "Ask the authorizing official to accept the risk of uncleared administrators"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-160 treats security-relevant assumptions as something to identify and validate, notes that an assumption that cannot be validated is uncertainty and potential risk, and says a change in the assumptions behind a requirement requires reassessment. The assumption is now false, so the first step is to mark it invalid and reanalyze the requirements built on it; only then is it clear which controls are needed. The strongest distractor, background checks, may well be one outcome of that analysis, but choosing it first presumes the answer. Monitoring is the same kind of premature fix, and asking for risk acceptance comes after the risk has been analyzed.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E.27 note on reassessment when assumptions change, and Appendix H.6 System Analysis, SA-1.9"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0021",
+    "subdomain": "3.2",
+    "stem": "An inline inspection appliance sits in front of a hospital's clinical alarm paging service. The hospital's documented risk decision says pages must never be delayed or blocked, and treats the appliance's inspection as a secondary control behind endpoint protection. How should the appliance behave if it fails?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fail closed, blocking all traffic until the appliance is restored"
+      },
+      {
+        "id": "b",
+        "text": "Fail secure, holding pages in a queue until inspection resumes"
+      },
+      {
+        "id": "c",
+        "text": "Fail open, passing traffic uninspected and raising an alert",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Fail over to an identical unit, and block traffic if that unit also fails"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SP 800-160 states Protective Failure as a failure that neither results in an unacceptable loss nor invokes another loss scenario. The hospital has declared a blocked or delayed page an unacceptable loss and inspection a secondary control, so the appliance should fail open with an alert. The strongest distractor, failing over and then blocking, adds redundancy but still ends in the outcome the risk decision forbids. Failing closed or queueing pages delays clinical alarms, which is the unacceptable loss; they would be right for a boundary whose inspection is the primary protection and whose traffic can wait.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E.23 Protective Failure and E.22 Protective Defaults"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0022",
+    "subdomain": "3.2",
+    "stem": "A mission enclave's boundary already uses two firewalls in an active-passive pair, so the loss of either unit does not stop traffic. Both run the same vendor's firmware. A review asks how to keep a single firmware flaw from defeating the boundary. Which change BEST addresses that concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a third identical firewall to the cluster so two remain after any single failure"
+      },
+      {
+        "id": "b",
+        "text": "Move the two units to separate power feeds and separate network paths in different racks"
+      },
+      {
+        "id": "c",
+        "text": "Shorten the failover time so the passive unit takes over the traffic within seconds"
+      },
+      {
+        "id": "d",
+        "text": "Put a different vendor's firewall, with different firmware, in series behind the pair",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The pair already provides redundancy, but identical units share the same flaws: one exploit defeats both, a common mode failure. SP 800-160 describes diversity as variation in structure, technology and component selection that helps avoid common mode failures. A second, different firewall in series means one firmware flaw no longer opens the boundary. The strongest distractor, separate power and network paths, removes physical single points of failure but not the shared firmware. A third identical unit and faster failover add more of the redundancy that is already in place.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E.11 Diversity (Dynamicity) and E.26 Redundancy",
+      "NIST SP 800-160 Vol. 2 Rev. 1, Developing Cyber-Resilient Systems, Diversity technique (https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0023",
+    "subdomain": "3.3",
+    "stem": "A federal civilian system that is not a national security system processes two information types. One is rated moderate for confidentiality, low for integrity and low for availability. The other is rated low for confidentiality, moderate for integrity and high for availability. Which SP 800-53B control baseline is the starting point for this system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "High baseline, because the highest impact value across the three objectives is high",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Moderate baseline, because two of the system's three security objectives are moderate"
+      },
+      {
+        "id": "c",
+        "text": "Separate baselines by objective: moderate for confidentiality and integrity, high for availability"
+      },
+      {
+        "id": "d",
+        "text": "Moderate baseline, tailored up with the high baseline's availability controls"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "FIPS 199 takes the highest value for each objective across information types, giving {(confidentiality, moderate), (integrity, moderate), (availability, high)}. FIPS 200 then applies the high water mark: a system with at least one objective rated high is a high-impact system, and the high baseline is its starting point before tailoring. The strongest distractor, separate baselines by objective, does not match FIPS 200, which selects one baseline from the overall impact level. Counting objectives or starting from moderate and tailoring up both ignore the high water mark rule.",
+    "sources": [
+      "FIPS 200, Minimum Security Requirements, Section 2 (high water mark) (https://csrc.nist.gov/pubs/fips/200/final)",
+      "FIPS 199, Standards for Security Categorization, Section 3",
+      "NIST SP 800-53B, Control Baselines (https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0024",
+    "subdomain": "3.3",
+    "stem": "While analyzing the system security requirements baseline, the engineer finds this statement: 'The system shall protect sensitive records appropriately during transmission.' Which characteristic of a well-formed requirement does it MOST clearly lack?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Necessary: it must express a capability that a stakeholder need calls for"
+      },
+      {
+        "id": "b",
+        "text": "Verifiable: it must allow success criteria that show it was met",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Feasible: it must be achievable within cost, schedule and technology"
+      },
+      {
+        "id": "d",
+        "text": "Traceable: it must link to a parent need and down to design elements"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "'Appropriately' gives no measurable criterion, so no one can define verification success criteria for the statement; SEBoK ties defining those criteria to confirming that a requirement is verifiable. The strongest distractor, traceable, is a property of the links recorded around a requirement, and nothing in the statement shows whether it traces; protecting records in transit plainly answers some need. The statement is not infeasible either; it is unmeasurable.",
+    "sources": [
+      "SEBoK, System Requirements Definition, 'Use of Attributes' and 'Planning for System Verification' (https://sebokwiki.org/wiki/System_Requirements_Definition)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0025",
+    "subdomain": "3.4",
+    "stem": "A trade-off study scores two design options from 1 to 5 against weighted criteria: assurance (weight 0.5), cost (0.3) and schedule (0.2). Option A scores 3 for assurance, 5 for cost and 4 for schedule. Option B scores 5, 2 and 3. What does the weighted analysis show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Option B leads, 3.7 to 3.4"
+      },
+      {
+        "id": "b",
+        "text": "Option B leads, 4.1 to 3.8"
+      },
+      {
+        "id": "c",
+        "text": "Option A leads, 3.8 to 3.7",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Option A leads, 4.0 to 3.7"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With an additive value model, each score is multiplied by its weight and summed. Option A: 0.5 x 3 + 0.3 x 5 + 0.2 x 4 = 1.5 + 1.5 + 0.8 = 3.8. Option B: 0.5 x 5 + 0.3 x 2 + 0.2 x 3 = 2.5 + 0.6 + 0.6 = 3.7. Option A leads narrowly. The strongest distractor reaches 3.4 for Option A by dropping its cost contribution, the mistake of assuming the option that wins the heaviest criterion wins overall. A margin this small is a cue for the sensitivity analysis SEBoK recommends before recommending either option.",
+    "sources": [
+      "SEBoK, Decision Management, additive value model and sensitivity analysis (https://sebokwiki.org/wiki/Decision_Management)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0026",
+    "subdomain": "3.4",
+    "stem": "The engineer is allocating the function 'protect audit records from alteration' in a design whose threat model names the application servers' administrators as a credible insider threat. To which element should the function be allocated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A separate append-only log service administered by a different team from the servers",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The application servers, with log files writable only by root and hashed nightly on the same host"
+      },
+      {
+        "id": "c",
+        "text": "The application database, in an audit table that the application account can only append to"
+      },
+      {
+        "id": "d",
+        "text": "The backup system, which keeps daily copies of the logs for later comparison"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Functional allocation places each function on an element that can actually provide it under the stated threats. The threat model makes the server administrators adversaries, so any protection they administer cannot protect records from them; SP 800-53 AU-9 (and its enhancement limiting audit management to a subset of privileged users) and AC-5 point to separating audit protection from the people being audited. The strongest distractor, an append-only database table, constrains the application account but not administrators who can reach the database. Root-only files and same-host hashing are under the administrators' control, and daily backups detect alteration only after the fact.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, Security and Privacy Controls, AU-9 Protection of Audit Information and AU-9(4); AC-5 Separation of Duties",
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix H.4 System Architecture Definition (allocation)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
