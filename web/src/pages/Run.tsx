@@ -147,7 +147,8 @@ export default function Run() {
   return (
     <div className="run">
       <div className="run-bar">
-        <span>{a.title}: question <strong>{cur.index + 1}</strong> of {a.total}</span>
+        {/* The attempt's title sits in the compact header above. */}
+        <span>Question <strong>{cur.index + 1}</strong> of {a.total}</span>
         {a.deadline && a.timerExpiredAtIndex === null && !expired && (
           <Countdown deadline={a.deadline} serverNow={a.serverNow} onExpire={() => setExpired(true)} />
         )}
@@ -217,17 +218,21 @@ export default function Run() {
         ) : (
           <button ref={nextButton} className="btn primary" onClick={() => void next()}>{last ? "See results" : "Next question"}</button>
         )}
-        {!confirmEnd ? (
-          <button ref={endButton} className="btn" onClick={() => setConfirmEnd(true)}>End early</button>
-        ) : (
-          <span className="confirm" role="alertdialog" aria-label="Confirm ending early">
-            Finish now? Unanswered questions {quiz ? "are left out" : "count as wrong"}.{" "}
-            <button ref={yesButton} className="btn danger" onClick={() => void finishAndGo().catch((e: Error) => setError(e.message))}>Yes, finish</button>{" "}
-            <button className="btn" onClick={() => setConfirmEnd(false)}>Keep going</button>
-          </span>
+        {!confirmEnd && (
+          <button ref={endButton} className="btn quiet" onClick={() => setConfirmEnd(true)}>End early</button>
         )}
       </div>
-      <p className="muted"><small>Keys: 1-{q.options.length} or A-{String.fromCharCode(64 + q.options.length)} choose an answer, Enter {feedback ? "moves on" : "submits"}.</small></p>
+      {confirmEnd && (
+        <div className="confirm-bar" role="alertdialog" aria-label="Confirm ending early">
+          <span>Finish now? Unanswered questions {quiz ? "are left out" : "count as wrong"}.</span>
+          <button ref={yesButton} className="btn danger" onClick={() => void finishAndGo().catch((e: Error) => setError(e.message))}>Yes, finish</button>
+          <button className="btn" onClick={() => setConfirmEnd(false)}>Keep going</button>
+        </div>
+      )}
+      <p className="muted keys">
+        Keys: <kbd>1</kbd>-<kbd>{q.options.length}</kbd> or <kbd>A</kbd>-<kbd>{String.fromCharCode(64 + q.options.length)}</kbd> choose an answer,{" "}
+        <kbd>Enter</kbd> {feedback ? "moves on" : "submits"}.
+      </p>
     </div>
   );
 }

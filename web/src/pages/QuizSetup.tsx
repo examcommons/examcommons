@@ -76,9 +76,11 @@ export default function QuizSetup() {
             <input type="checkbox" checked={drafts} onChange={(e) => setDrafts(e.target.checked)} /> Include draft questions
           </label>
         )}
-        <p className="muted">{pool} questions match your selection.</p>
         {error && <p role="alert" className="error">{error}</p>}
-        <button className="btn primary" type="submit" disabled={pool === 0}>Start quiz</button>
+        <div className="actions">
+          <button className="btn primary" type="submit" disabled={pool === 0}>Start quiz</button>
+          <span className="muted" role="status">{pool} questions match your selection.</span>
+        </div>
       </form>
     </>
   );

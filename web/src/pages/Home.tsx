@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { StartRequest } from "../../../shared/types";
-import { Loading, coverage, fmtDate, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
+import { EmptyState, Loading, coverage, fmtDate, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
 
 export default function Home() {
   const { packId = "" } = useParams();
@@ -42,75 +42,99 @@ export default function Home() {
 
   return (
     <>
-      <h1>{p.title}</h1>
-      <p>{p.description}</p>
-      {(p.provider || p.examCode) && (
-        <p className="muted">
-          {[p.provider?.name, p.examCode, p.examName].filter(Boolean).join(" · ")}
-        </p>
-      )}
+      <header className="page-head">
+        <h1>{p.title}</h1>
+        {(p.provider || p.examCode) && (
+          <p className="muted">
+            {[p.provider?.name, p.examCode, p.examName].filter(Boolean).join(" · ")}
+          </p>
+        )}
+        {p.description && <p className="lede">{p.description}</p>}
+      </header>
       {error && <p role="alert" className="error">{error}</p>}
 
       {inProgress.length > 0 && (
         <section aria-labelledby="resume">
           <h2 id="resume">In progress</h2>
-          {inProgress.map((a) => (
-            <p key={a.id} className="row">
-              <span>{a.title}, started {fmtDate(a.startedAt)} ({a.answered} of {a.total} answered)</span>
-              <Link className="btn" to={`/attempt/${a.id}`}>Resume</Link>
-            </p>
-          ))}
+          <div className="card">
+            <ul className="plain list-rows">
+              {inProgress.map((a) => (
+                <li key={a.id} className="row">
+                  <span><strong>{a.title}</strong> <span className="muted">started {fmtDate(a.startedAt)}, {a.answered} of {a.total} answered</span></span>
+                  <Link className="btn" to={`/attempt/${a.id}`}>Resume<span className="sr-only"> {a.title}</span></Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
 
       <section aria-labelledby="latest">
         <h2 id="latest">Latest exam</h2>
         {!latest?.summary ? (
-          <p className="muted">No finished exams yet. {p.forms.length ? "Start with the baseline below." : "Start a mock exam below."}</p>
+          <EmptyState title="No finished exams yet">
+            {p.forms.length ? "Start with the baseline below to see where you stand." : "Start a mock exam below to see where you stand."}
+          </EmptyState>
         ) : (
           <div className="card">
-            <p>
-              <strong>{latest.title}</strong>, {fmtDate(latest.finishedAt!)}: readiness <strong>{pct(latest.summary.readiness)}</strong>
-              {coverage(latest.summary, p) < 1 && <> (for the domains covered only)</>}, overall{" "}
-              <strong>{pct(latest.summary.overall.score)}</strong> ({latest.summary.overall.correct} of {latest.summary.overall.asked} correct).{" "}
-              <Link to={`/results/${latest.id}`}>Open results<span className="sr-only"> of {latest.title}</span></Link>
+            <p className="row">
+              <span><strong>{latest.title}</strong> <span className="muted">{fmtDate(latest.finishedAt!)}</span></span>
+              <Link className="res-link" to={`/results/${latest.id}`}>Open results<span className="sr-only"> of {latest.title}</span></Link>
             </p>
-            <h3>Weakest subdomains</h3>
-            <ol className="plain">
-              {latest.summary.studyNext.slice(0, 5).map((s) => (
-                <li key={s.subdomain}>
-                  {p.guide.subdomains.includes(s.subdomain)
-                    ? <Link to={`/p/${packId}/guide/subdomain/${s.subdomain}`}>{subdomainTitle(p, s.subdomain)}</Link>
-                    : subdomainTitle(p, s.subdomain)}{" "}
-                  <RatingBadge rating={s.rating} />
-                </li>
-              ))}
-            </ol>
+            <div className="stats compact">
+              <div className="stat">
+                <span className="n">{pct(latest.summary.readiness)}</span>
+                <span>readiness{coverage(latest.summary, p) < 1 && <> (for the domains covered only)</>}</span>
+              </div>
+              <div className="stat">
+                <span className="n">{pct(latest.summary.overall.score)}</span>
+                <span>overall, {latest.summary.overall.correct} of {latest.summary.overall.asked} correct</span>
+              </div>
+            </div>
+            {latest.summary.studyNext.length > 0 && (
+              <>
+                <h3>Weakest subdomains</h3>
+                <ol className="plain list-rows">
+                  {latest.summary.studyNext.slice(0, 5).map((s) => (
+                    <li key={s.subdomain}>
+                      {p.guide.subdomains.includes(s.subdomain)
+                        ? <Link to={`/p/${packId}/guide/subdomain/${s.subdomain}`}>{subdomainTitle(p, s.subdomain)}</Link>
+                        : subdomainTitle(p, s.subdomain)}{" "}
+                      <RatingBadge rating={s.rating} />
+                    </li>
+                  ))}
+                </ol>
+              </>
+            )}
           </div>
         )}
         {quizIsNewer && latestQuiz.summary && (
           <p>
             Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
             {latestQuiz.summary.overall.asked} correct) on the {Object.keys(latestQuiz.summary.bySubdomain).length === 1 ? "subdomain" : "subdomains"} it covered.{" "}
-            <Link to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
+            <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
           </p>
         )}
       </section>
 
       <section aria-labelledby="start">
         <h2 id="start">Practice</h2>
-        <div className="actions">
-          {p.forms.map((f) => (
-            <button key={f.id} className="btn primary" disabled={starting} onClick={() => start({ mode: "exam", formId: f.id })}>
-              {f.title} ({f.itemCount} items{f.timeLimitMinutes ? `, ${f.timeLimitMinutes} min` : ""})
+        {/* One primary action: the first form, or the mock exam when the pack has no forms. */}
+        <div className="choices">
+          {p.forms.map((f, i) => (
+            <button key={f.id} className={`btn choice ${i === 0 ? "primary" : ""}`} disabled={starting} onClick={() => start({ mode: "exam", formId: f.id })}>
+              <span>{f.title}</span>{" "}
+              <span className="choice-meta">{f.itemCount} items{f.timeLimitMinutes ? `, ${f.timeLimitMinutes} min` : ""}</span>
             </button>
           ))}
-          <button className="btn" disabled={starting} onClick={() => start({ mode: "exam", mock: true })}>
-            Mock exam ({mock.itemCount} items, {mock.timeLimitMinutes} min)
+          <button className={`btn choice ${p.forms.length ? "" : "primary"}`} disabled={starting} onClick={() => start({ mode: "exam", mock: true })}>
+            <span>Mock exam</span>{" "}
+            <span className="choice-meta">{mock.itemCount} items, {mock.timeLimitMinutes} min</span>
           </button>
-          <Link className="btn" to={`/p/${packId}/quiz`}>Focus quiz</Link>
-          <Link className="btn" to={`/p/${packId}/guide`}>Study guide</Link>
-          <Link className="btn" to={`/p/${packId}/resources`}>Study resources</Link>
+          <Link className="btn choice" to={`/p/${packId}/quiz`}>
+            <span>Focus quiz</span>{" "}
+            <span className="choice-meta">Choose the subdomains</span>
+          </Link>
         </div>
         {p.forms.map((f) => f.description && <p key={f.id} className="muted"><small><strong>{f.title}:</strong> {f.description}</small></p>)}
         {draftCount > 0 && (
@@ -125,6 +149,15 @@ export default function Home() {
             {mock.short && ` The real exam has ${p.exam.itemCount} items in ${p.exam.timeLimitMinutes} minutes; the bank is smaller, so the mock uses every question with a proportional time limit.`}
           </small>
         </p>
+      </section>
+
+      <section aria-labelledby="study">
+        <h2 id="study">Study</h2>
+        <div className="choices">
+          <Link className="btn" to={`/p/${packId}/guide`}>Study guide</Link>
+          <Link className="btn" to={`/p/${packId}/resources`}>Study resources</Link>
+          <Link className="btn" to={`/p/${packId}/history`}>History</Link>
+        </div>
       </section>
     </>
   );

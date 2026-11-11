@@ -1,7 +1,8 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "./api";
-import { usePageTitle } from "./util";
+import type { AttemptProgress } from "../../shared/types";
+import { BrandMark, usePageTitle } from "./util";
 import Home from "./pages/Home";
 import QuizSetup from "./pages/QuizSetup";
 import Run from "./pages/Run";
@@ -23,10 +24,48 @@ const remembered = () => {
 };
 
 /**
+ * The header while an attempt runs: the mark, the attempt's title and one way out. There is no nav or
+ * pack switcher, so a stray tap cannot leave mid-question, and leaving asks first, like "End early".
+ */
+function ExamHeader({ attempt }: { attempt: AttemptProgress | null }) {
+  const nav = useNavigate();
+  const [leaving, setLeaving] = useState(false);
+  const leaveButton = useRef<HTMLButtonElement>(null);
+  const yesButton = useRef<HTMLButtonElement>(null);
+  const shown = useRef(false);
+  useEffect(() => {
+    if (leaving) yesButton.current?.focus();
+    else if (shown.current) leaveButton.current?.focus();
+    shown.current = leaving;
+  }, [leaving]);
+  const noun = attempt?.mode === "quiz" ? "quiz" : "exam";
+  return (
+    <header className="top compact">
+      <span className="brand"><BrandMark size={30} alt="exam-prep" /></span>
+      <span className="attempt-title">{attempt?.title ?? ""}</span>
+      {attempt && !leaving && (
+        <button ref={leaveButton} className="btn quiet" onClick={() => setLeaving(true)}>Leave {noun}</button>
+      )}
+      {attempt && leaving && (
+        <div className="confirm-bar" role="alertdialog" aria-label={`Confirm leaving the ${noun}`}>
+          <span>
+            Leave now? Your answers so far are saved, and you can resume from Home
+            {attempt.deadline ? ", but the timer keeps running" : ""}.
+          </span>
+          <button ref={yesButton} className="btn" onClick={() => nav(`/p/${attempt.packId}`)}>Yes, leave</button>
+          <button className="btn primary" onClick={() => setLeaving(false)}>Keep going</button>
+        </div>
+      )}
+    </header>
+  );
+}
+
+/**
  * `attemptRoute` marks /attempt/:id and /results/:id, whose pack comes from the attempt itself.
+ * `running` marks /attempt/:id, which gets the compact exam header.
  * `appScope` marks the pages that belong to no pack (the catalog and About), which show no pack nav.
  */
-function Shell({ children, attemptRoute = false, appScope = false }: { children: React.ReactNode; attemptRoute?: boolean; appScope?: boolean }) {
+function Shell({ children, attemptRoute = false, running = false, appScope = false }: { children: React.ReactNode; attemptRoute?: boolean; running?: boolean; appScope?: boolean }) {
   const params = useParams();
   const nav = useNavigate();
   const { data } = useLoad(api.packs, "packs");
@@ -47,8 +86,14 @@ function Shell({ children, attemptRoute = false, appScope = false }: { children:
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      {running ? <ExamHeader attempt={attempt.data} /> : (
       <header className="top">
-        <Link to="/" className="brand">exam-prep</Link>
+        <Link to="/" className="brand">
+          <picture>
+            <source srcSet="/logo-wordmark-dark.svg" media="(prefers-color-scheme: dark)" />
+            <img src="/logo-wordmark.svg" alt="exam-prep" width={143} height={34} />
+          </picture>
+        </Link>
         {packId && (
           <nav aria-label="Main">
             <NavLink to={base} end>Home</NavLink>
@@ -67,6 +112,7 @@ function Shell({ children, attemptRoute = false, appScope = false }: { children:
           </label>
         )}
       </header>
+      )}
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-foot">
         {disclaimer && <p><strong>This pack:</strong> {disclaimer}</p>}
@@ -79,7 +125,7 @@ function Shell({ children, attemptRoute = false, appScope = false }: { children:
 
 function NotFound() {
   usePageTitle("Page not found");
-  return <><h1>Page not found</h1><p><Link to="/">Go to the home page</Link></p></>;
+  return <><h1>Page not found</h1><p className="muted">That address does not match any page.</p><p className="actions"><Link className="btn primary" to="/">Go to the catalog</Link></p></>;
 }
 
 export default function App() {
@@ -95,7 +141,7 @@ export default function App() {
       <Route path="/p/:packId/resources" element={wrap(<Resources />)} />
       <Route path="/p/:packId/guide" element={wrap(<Guide />)} />
       <Route path="/p/:packId/guide/:kind/:id" element={wrap(<Guide />)} />
-      <Route path="/attempt/:id" element={wrapAttempt(<Run />)} />
+      <Route path="/attempt/:id" element={<Shell attemptRoute running><Run /></Shell>} />
       <Route path="/results/:id" element={wrapAttempt(<Results />)} />
       <Route path="*" element={wrap(<NotFound />)} />
     </Routes>

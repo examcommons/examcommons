@@ -72,9 +72,45 @@ export function fmtClock(totalSeconds: number): string {
   return h ? `${h}:${String(m).padStart(2, "0")}:${ss}` : `${m}:${ss}`;
 }
 
-export function Loading({ error, children }: { error: string | null; children?: ReactNode }) {
-  if (error) return <p role="alert" className="error">Something went wrong: {error}</p>;
-  return <p className="muted" role="status">{children ?? "Loading..."}</p>;
+/** A loading line, or on failure an error box with a way back (`back`, the catalog by default). */
+export function Loading({ error, children, back = { to: "/", label: "Back to the catalog" } }: {
+  error: string | null; children?: ReactNode; back?: { to: string; label: string };
+}) {
+  if (error) {
+    return (
+      <div className="alert" role="alert">
+        <p className="error">Something went wrong</p>
+        <p>{error}</p>
+        <p><Link to={back.to} className="res-link">{back.label}</Link></p>
+      </div>
+    );
+  }
+  return <p className="loading" role="status">{children ?? "Loading..."}</p>;
+}
+
+/**
+ * The brand mark, switching to its dark variant with the color scheme. Decorative by default
+ * (empty alt), because every place it appears already names the app or the state in text.
+ */
+export function BrandMark({ size = 64, alt = "" }: { size?: number; alt?: string }) {
+  return (
+    <picture>
+      <source srcSet="/logo-dark.svg" media="(prefers-color-scheme: dark)" />
+      <img src="/logo.svg" alt={alt} width={size} height={size} />
+    </picture>
+  );
+}
+
+/** An empty state: the mark, a short title, an explanation and an optional next step. */
+export function EmptyState({ title, children, action }: { title: string; children?: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="empty card">
+      <BrandMark />
+      <p className="empty-title">{title}</p>
+      {children && <p className="muted">{children}</p>}
+      {action && <div className="actions">{action}</div>}
+    </div>
+  );
 }
 
 /** A link that leaves the app: opens in a new tab and says so to screen readers. */

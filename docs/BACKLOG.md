@@ -4,26 +4,6 @@ Known issues and checks that are not yet done. Each entry says what it is, where
 
 ## Open issues
 
-### The header stays full size and live during an exam
-
-- **What:** during an exam, the nav links and the pack switcher stay active, and at 390 px the header takes about 170 px before the question starts. A stray tap leaves the exam mid-question; the attempt resumes from Home, but the time keeps running.
-- **Where:** `/attempt/:id` at phone width; the `Shell` header in `web/src/App.tsx`.
-- **Suggested fix:** on attempt routes, render a compact header: the brand and the attempt title only, with the pack switcher and nav hidden. Keep one "Leave exam" link that goes through the same in-page confirmation as "End early".
-
-### History chart and table rough edges
-
-- **What:**
-  - the trend chart has no date axis;
-  - the "0%" axis label collides with the first point, and the "50%" label on the right is clipped;
-  - the Date column wraps to five lines at narrow widths;
-  - the empty state has no call to action, and the error states have no link back.
-- **Where:** `/p/:packId/history`, `web/src/pages/History.tsx`.
-- **Suggested fix:**
-  - label the first and last points with short dates under the x axis;
-  - widen the left margin and draw point labels above the line only when they do not overlap an axis label;
-  - format the Date column as a short date with `white-space: nowrap` and drop the time on narrow screens;
-  - give the empty state a "Start the baseline" button, and the error state a link to Home.
-
 ### In-progress attempts cannot be abandoned
 
 - **What:** there is no way to discard an attempt you do not intend to finish, so they pile up under "In progress" on Home.

@@ -191,11 +191,21 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 - **Resources (v0.2):** the pack's study sources grouped by category, filterable by subdomain, each showing its cost, note and last-checked date. A subdomain's guide page and its results row link to the resources tagged with it.
 - **About (v0.2):** what the app is, the app-wide notice in full, and how packs are built.
 - **Home:** the pack and its disclaimer, the latest exam's readiness and weakest subdomains, the latest quiz's score when it is newer, and buttons for the forms, a mock exam, a quiz and the guide. The mock exam button states the count and time limit the mock will actually have, which are smaller than the real exam's when the bank is short.
-- **Exam:** one question at a time, a countdown, progress, a guess flag, and Next. In linear mode there is no Back.
+- **Exam:** one question at a time, a countdown, progress, a guess flag, and Next. In linear mode there is no Back. While an attempt runs, the header is compact: the mark, the attempt's title and a "Leave exam" (or "Leave quiz") button, with no nav or pack switcher, so a stray tap cannot leave mid-question. Leaving asks first in the page, like "End early"; the attempt stays resumable from Home and a timed one keeps its clock running.
 - **Quiz:** choose domains or subdomains and a question count. After each answer you see whether it was right, the rationale, the sources and a link to the guide section.
 - **Results:** overall and readiness, a bar chart by domain, a grid of subdomains colored by rating, the study-next list, and a review of every missed or guessed question with its rationale and guide link. Questions left unanswered by an early finish sit in their own collapsed section.
-- **History:** every attempt, with a trend for each domain.
+- **History:** every attempt, with a trend for each domain. Each trend chart labels its first and last dates; the attempts table shows the time only where there is room. With no attempts, it offers to start the first form.
 - **Guide:** the overview pages and a page for each subdomain, navigated by domain and subdomain, with Markdown rendering (including tables).
+
+## Visual design
+
+- **Brand assets** live in `web/public/` (served at the site root) and `docs/assets/` (for the README). They are final: place and size them, never redraw them. `logo.svg` and `logo-dark.svg` are the mark (a six-segment indigo ring, teal progress arcs, an amber check); `logo-wordmark.svg` and `logo-wordmark-dark.svg` add the name; `favicon.svg` switches with the color scheme on its own. The header shows the wordmark (the mark alone on the compact exam header), About shows the mark beside its heading, and empty states use it as their illustration. Each swaps to its dark variant through a `<picture>` element and `prefers-color-scheme`.
+- **Brand colors:** indigo `#312E81`, teal `#0D9488` and amber `#F59E0B`; on dark backgrounds indigo `#818CF8`, teal `#2DD4BF` and amber `#FBBF24`.
+- **Tokens:** `web/src/styles.css` defines every color, the type scale, spacing, radii and shadows as custom properties on `:root`. Components use tokens only, never raw colors, so dark mode (`prefers-color-scheme: dark`) redefines the tokens and nothing else. There is no manual theme toggle.
+- **Contrast:** every text token meets 4.5:1 on each surface it sits on, and control edges, chart marks and the focus ring meet 3:1. Brand amber fails 3:1 on light surfaces, so it is decoration only (the notice stripe, the mark); the focus ring and warning text use amber `#B45309` in light mode. Teal marks progress and chart data; teal text uses `#0F766E`.
+- **Buttons:** one system with three kinds. Primary is for the one main action in a group, secondary is the default, and quiet is for an action that should not compete (End early, Leave exam). All share one height of at least 44 px, and buttons in a set of peers share one width (`.choices`).
+- **Type:** the system font stack, so nothing downloads and the app works offline. Guide pages keep a 70-character line length.
+- **Ratings** carry a text label, a glyph (○ ◐ ●) and a border style (dashed, dotted, solid) beside their color, so color is never the only cue.
 
 ## Quality bar
 

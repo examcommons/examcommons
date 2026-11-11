@@ -1,13 +1,32 @@
-import { Link, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { AttemptListItem, PackMeta } from "../../../shared/types";
-import { Loading, coverage, fmtDate, pct, usePageTitle } from "../util";
+import { EmptyState, Loading, coverage, fmtDate, pct, usePageTitle } from "../util";
+
+/** A short date, with the time only where there is room for it. */
+function DateCell({ iso }: { iso: string }) {
+  const d = new Date(iso);
+  return (
+    <time dateTime={iso}>
+      {d.toLocaleDateString(undefined, { dateStyle: "medium" })}
+      <span className="wide-only">, {d.toLocaleTimeString(undefined, { timeStyle: "short" })}</span>
+    </time>
+  );
+}
+
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 
 function Trend({ domainId, title, points }: { domainId: string; title: string; points: { at: string; score: number }[] }) {
-  const W = 300, H = 120, L = 30, R = 8, T = 8, B = 16;
-  const x = (i: number) => (points.length === 1 ? (L + W - R) / 2 : L + (i * (W - L - R)) / (points.length - 1));
+  // Margins keep value labels clear of the axis labels and inside the box: the first point sits PAD
+  // right of the y axis, the top leaves room for a label above a 100% point, the bottom holds the dates.
+  const W = 300, H = 132, L = 32, R = 18, T = 18, B = 22, PAD = 14;
+  const x0 = L + PAD;
+  const x = (i: number) => (points.length === 1 ? (x0 + W - R) / 2 : x0 + (i * (W - R - x0)) / (points.length - 1));
   const y = (v: number) => T + (1 - v) * (H - T - B);
   const summary = points.map((p) => `${fmtDate(p.at)}: ${pct(p.score)}`).join("; ");
+  const first = points[0];
+  const last = points[points.length - 1];
   return (
     <figure className="trend">
       <figcaption><strong>{domainId}. {title}</strong></figcaption>
@@ -15,16 +34,18 @@ function Trend({ domainId, title, points }: { domainId: string; title: string; p
         {[0, 0.5, 1].map((v) => (
           <g key={v}>
             <line x1={L} x2={W - R} y1={y(v)} y2={y(v)} className="grid-line" />
-            <text x={L - 4} y={y(v) + 4} textAnchor="end" className="axis">{pct(v)}</text>
+            <text x={L - 6} y={y(v) + 3.5} textAnchor="end" className="axis">{pct(v)}</text>
           </g>
         ))}
         <polyline points={points.map((p, i) => `${x(i)},${y(p.score)}`).join(" ")} className="line" />
         {points.map((p, i) => (
           <g key={p.at}>
             <circle cx={x(i)} cy={y(p.score)} r={4} className="dot"><title>{`${fmtDate(p.at)}: ${pct(p.score)}`}</title></circle>
-            <text x={x(i)} y={y(p.score) - 7} textAnchor="middle" className="axis">{pct(p.score)}</text>
+            <text x={x(i)} y={y(p.score) - 8} textAnchor="middle" className="value">{pct(p.score)}</text>
           </g>
         ))}
+        {first && <text x={x(0)} y={H - 4} textAnchor={points.length === 1 ? "middle" : "start"} className="axis">{shortDate(first.at)}</text>}
+        {last && points.length > 1 && <text x={x(points.length - 1)} y={H - 4} textAnchor="end" className="axis">{shortDate(last.at)}</text>}
       </svg>
     </figure>
   );
@@ -42,22 +63,49 @@ export default function History() {
   const { packId = "" } = useParams();
   const pack = useLoad(() => api.pack(packId), packId);
   const list = useLoad(() => api.attempts(packId), packId);
+  const nav = useNavigate();
+  const [starting, setStarting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   usePageTitle(pack.data ? `History: ${pack.data.title}` : null);
-  if (!pack.data || !list.data) return <Loading error={pack.error ?? list.error} />;
+  if (!pack.data || !list.data) return <Loading error={pack.error ?? list.error} back={{ to: `/p/${packId}`, label: "Back to Home" }} />;
   const trends = trendData(list.data, pack.data);
   const finished = list.data.filter((a) => a.summary);
+  const baseline = pack.data.forms[0];
+
+  async function startBaseline(formId: string) {
+    setStarting(true);
+    setError(null);
+    try {
+      const a = await api.start({ packId, mode: "exam", formId });
+      nav(`/attempt/${a.id}`);
+    } catch (e) {
+      setError((e as Error).message);
+      setStarting(false);
+    }
+  }
+
   return (
     <>
       <h1>History</h1>
-      {list.data.length === 0 && <p className="muted">No attempts yet.</p>}
+      {error && <p role="alert" className="error">{error}</p>}
+      {list.data.length === 0 && (
+        <EmptyState
+          title="No attempts yet"
+          action={baseline
+            ? <button className="btn primary" disabled={starting} onClick={() => void startBaseline(baseline.id)}>Start {baseline.title}</button>
+            : <Link className="btn primary" to={`/p/${packId}`}>Choose a practice exam</Link>}
+        >
+          Every exam and quiz you take is saved here, with a trend for each domain.
+        </EmptyState>
+      )}
       {list.data.length > 0 && (
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Attempts, scrolls sideways">
-          <table>
+          <table className="attempts-table">
             <thead><tr><th>Date</th><th>Attempt</th><th>Questions</th><th>Overall</th><th>Readiness</th><th></th></tr></thead>
             <tbody>
               {list.data.map((a) => (
                 <tr key={a.id}>
-                  <td>{fmtDate(a.startedAt)}</td>
+                  <td className="nowrap"><DateCell iso={a.startedAt} /></td>
                   <td>{a.title}</td>
                   <td>{a.answered}/{a.total}</td>
                   <td>{a.summary ? pct(a.summary.overall.score) : "in progress"}</td>

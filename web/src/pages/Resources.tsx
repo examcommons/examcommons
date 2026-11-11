@@ -1,7 +1,7 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { ResourceCategory, ResourceCost, ResourceItem } from "../../../shared/types";
-import { ExternalLink, Loading, subdomainTitle, usePageTitle } from "../util";
+import { EmptyState, ExternalLink, Loading, subdomainTitle, usePageTitle } from "../util";
 
 /** The order categories are shown in, with the heading each one gets. */
 const CATEGORIES: { id: ResourceCategory; heading: string; blurb: string }[] = [
@@ -36,7 +36,9 @@ export default function Resources() {
         {p.exam.officialUrl && <> The certifying body's page: <ExternalLink href={p.exam.officialUrl}>exam page</ExternalLink>.</>}
       </p>
       {p.resources.length === 0 ? (
-        <p>This pack lists no study resources yet. <Link to={`/p/${packId}/guide`}>Open the study guide</Link>.</p>
+        <EmptyState title="No study resources yet" action={<Link className="btn" to={`/p/${packId}/guide`}>Open the study guide</Link>}>
+          This pack's author has not listed any study resources.
+        </EmptyState>
       ) : (
         <>
           <div className="card filter">
@@ -79,7 +81,7 @@ export default function Resources() {
 
 function ResourceCard({ r, nameOf }: { r: ResourceItem; nameOf: (id: string) => string }) {
   return (
-    <li className="card resource">
+    <li className="card resource link-card">
       <h3><ExternalLink href={r.url}>{r.title}</ExternalLink></h3>
       {r.note && <p>{r.note}</p>}
       <p className="muted res-meta">

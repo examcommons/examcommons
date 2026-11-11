@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { PackSummary } from "../../../shared/types";
-import { ExternalLink, Loading, usePageTitle } from "../util";
+import { EmptyState, ExternalLink, Loading, usePageTitle } from "../util";
 
 const OTHER = "other";
 const SHOWN_ERRORS = 3;
@@ -27,12 +27,14 @@ export default function Catalog() {
   const groups = groupByProvider(data.packs);
   return (
     <>
-      <h1>Choose a pack</h1>
-      <p className="muted">Each pack prepares you for one exam. Your attempts stay separate for each pack.</p>
+      <header className="page-head">
+        <h1>Choose a pack</h1>
+        <p className="muted">Each pack prepares you for one exam. Your attempts stay separate for each pack.</p>
+      </header>
       {data.packs.length === 0 && (
-        <p>
-          No packs were loaded. Add a content pack folder to a directory listed in <code>EXAM_PREP_PACKS_DIR</code>.
-        </p>
+        <EmptyState title="No packs were loaded">
+          Add a content pack folder to a directory listed in <code>EXAM_PREP_PACKS_DIR</code>, then reload this page.
+        </EmptyState>
       )}
       {groups.map((g) => (
         <section key={g.key} aria-labelledby={`prov-${g.key}`}>
@@ -42,15 +44,15 @@ export default function Catalog() {
           </h2>
           <ul className="catalog">
             {g.packs.map((p) => (
-              <li key={p.id} className="card">
+              <li key={p.id} className="card link-card">
                 <h3><Link to={`/p/${p.id}`}>{p.title}</Link></h3>
                 {(p.examCode || p.examName) && (
                   <p className="exam-id">
                     <strong>{p.examCode}</strong>{p.examCode && p.examName ? ": " : ""}{p.examName}
                   </p>
                 )}
-                {p.description && <p>{p.description}</p>}
-                <p className="muted"><small>{p.questionCount} questions</small></p>
+                {p.description && <p className="muted">{p.description}</p>}
+                <p className="card-foot"><span className="badge meta">{p.questionCount} questions</span></p>
               </li>
             ))}
           </ul>
