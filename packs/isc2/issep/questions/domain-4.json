@@ -1,0 +1,136 @@
+[
+  {
+    "id": "issep-0027",
+    "subdomain": "4.1",
+    "stem": "A DevSecOps pipeline already runs static analysis, dependency scanning and unit tests on every commit, and blocks merges that fail. A threat review notes that an attacker with write access to the artifact repository could replace a built package before deployment without being noticed. What should the engineer add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A dynamic scan of each deployed environment after every release"
+      },
+      {
+        "id": "b",
+        "text": "Signed build attestations, verified by the deployment step before install",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Mandatory two-person review on every merge to the main branch"
+      },
+      {
+        "id": "d",
+        "text": "A software bill of materials published alongside every package in the repository"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The gap is integrity between build and deployment. SP 800-204D describes build attestations: a hash of the final artifact and its materials, signed by a trusted build component outside developers' control, so consumers can verify the artifact independently. If deployment verifies that signature, a swapped package fails. The strongest distractor, an SBOM, lists components but does not stop a replaced package unless it is itself signed and checked against the artifact. Two-person review protects source changes, which is already gated, and a post-release dynamic scan may never notice a subtle substitution.",
+    "sources": [
+      "NIST SP 800-204D, Strategies for the Integration of Software Supply Chain Security in DevSecOps CI/CD Pipelines (February 2024), Section 5.1.1 Secure Build (build attestation) (https://csrc.nist.gov/pubs/sp/800/204/d/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0028",
+    "subdomain": "4.1",
+    "stem": "During integration, the engineer finds that a commercial storage appliance ships with a web management console, a file-sharing protocol and a remote vendor support tunnel all enabled. The design needs only the file-sharing protocol, and administrators will manage the appliance through its local serial console. What should the engineer do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep all three enabled but restrict the console and tunnel to the management network"
+      },
+      {
+        "id": "b",
+        "text": "Keep the vendor's defaults, since changing them may affect the vendor's support terms"
+      },
+      {
+        "id": "c",
+        "text": "Keep the services enabled and add monitoring that alerts on any use of them"
+      },
+      {
+        "id": "d",
+        "text": "Disable the web console and support tunnel and record the settings in the baseline",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-160 states Least Functionality: an element provides its required functions and no more, and commercial products should be configured to enable only the functions their purpose requires. The stem says the console and tunnel are not needed, because management uses the serial console, so they should be disabled and the settings captured in the configuration baseline. The strongest distractor, restricting them to the management network, is the right move when a service is needed but sensitive; here it keeps unneeded attack surface. Keeping defaults or only monitoring leaves the unneeded services exposed.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E.14 Least Functionality",
+      "NIST SP 800-53 Rev. 5, Security and Privacy Controls, CM-7 Least Functionality"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0029",
+    "subdomain": "4.2",
+    "stem": "A draft security test plan lists the tools, schedule, rules of engagement and systems in scope. The engineer must make it able to show whether the system meets its security requirements. What is the MOST important addition?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A severity scale for rating each finding by its exploitability and its impact"
+      },
+      {
+        "id": "b",
+        "text": "The tool versions and signature sets, so that results can be reproduced"
+      },
+      {
+        "id": "c",
+        "text": "For each test, the requirement it verifies and its pass or fail criteria",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A communication plan naming who is told of critical findings and when"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Verification evidence shows that a requirement was met, which needs each test tied to the requirement it verifies and to stated success criteria; SEBoK notes that verification success criteria are defined with the requirements so verification can be planned against them. Without that mapping, the plan produces findings but cannot show requirement satisfaction. The strongest distractor, recording tool versions for reproducibility, improves the quality of results but does not connect them to requirements. A severity scale and a communication plan matter for handling findings, not for showing compliance.",
+    "sources": [
+      "SEBoK, System Requirements Definition, 'Planning for System Verification' (https://sebokwiki.org/wiki/System_Requirements_Definition)",
+      "NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls, Section 2.4 (assessment objects, methods and objectives) (https://csrc.nist.gov/pubs/sp/800/53/a/r5/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0030",
+    "subdomain": "4.2",
+    "stem": "To save schedule, the developer's own test team offers to perform the security control assessment for a new agency system. Agency policy calls for an assessment free of conflicts of interest. Under SP 800-37 Rev. 2, who determines the level of assessor independence required?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The authorizing official, after consulting the CIO, SAISO and Inspector General",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The senior agency information security officer, who manages the assessors centrally"
+      },
+      {
+        "id": "c",
+        "text": "The system owner, who funds the assessment and schedules the work"
+      },
+      {
+        "id": "d",
+        "text": "The Office of Inspector General, which audits the agency's security program"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Task A-1 in SP 800-37 Rev. 2 says the authorizing official determines the level of assessor independence based on applicable laws, directives, regulations, policies and standards, and consults the Office of the Inspector General, the CIO, the senior agency official for privacy and the SAISO. The strongest distractor, the SAISO, may select and manage assessors where the assessment capability is centrally managed, but does not set the independence level. The system owner has a conflict of interest of its own, and the Inspector General is consulted, not the decider.",
+    "sources": [
+      "NIST SP 800-37 Rev. 2, Risk Management Framework (December 2018), Task A-1, Primary Responsibility and Discussion"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
