@@ -5,10 +5,10 @@ Written November 11, 2026, from the CompTIA *Security+ SY0-801 V8 Certification 
 ## How to use this guide
 
 - **Start from the objectives document.** It is free on CompTIA's V8 exam page (see Resources). Every bullet under an objective is fair game, and CompTIA says the bullet lists are examples, not a complete list.
-- **Work one objective at a time.** The objectives have **27 numbered objectives** across five domains (1.1 to 5.6). Each objective page in this guide covers what you must be able to do, the core concepts behind every bullet, how the objective is likely to be tested, and sources.
+- **Work one objective at a time.** The objectives have **27 numbered objectives** across five domains (1.1 to 5.6). For each one, read its bullets in the objectives document, then use the resources tagged to it on the Resources page; the results screen links each objective to its resources.
 - **Practice the "Given a scenario" objectives hands-on.** Nine of the 27 objectives start with "Given a scenario", which means you must apply the skill, not only recognize the term. Build a small lab (CompTIA's hardware and software list at the end of the objectives is a good shopping list) and do the task yourself.
 - **Rate yourself against the real objective list.** The results screen rates each objective from 1 to 3. Spend your time where a weak rating meets a heavy domain.
-- **Nothing here is an actual exam question.** Every question in this pack is original and written from public sources. The notes on how an objective is likely to be tested are informed judgment about CompTIA's published question format, not CompTIA policy.
+- **Nothing here is an actual exam question.** Every question in this pack is original and written from public sources. Any note in this guide on how an objective is likely to be tested is informed judgment about CompTIA's published question format, not CompTIA policy.
 
 ## Which version this pack covers
 
@@ -31,11 +31,11 @@ This pack is written to **SY0-801**. If you are booking an exam before November 
 | Recommended experience | Security administrator with two years of hands-on experience | Objectives, test details |
 | Language at launch | English | CompTIA V8 exam page |
 | Pace | About 60 seconds per item, less once performance-based items take their share | Arithmetic |
-| Navigation | Next and Previous buttons. Simulation performance-based items can be skipped and revisited; virtual-environment items cannot, and a warning screen says so before you enter one. | CompTIA's performance-based questions pages |
+| Navigation | Next and Previous buttons. Simulation performance-based items can be skipped and revisited. CompTIA lists Security+ among exams with simulation PBQs; on exams that also use virtual-environment PBQs, those cannot be revisited, and a warning screen says so. | CompTIA's performance-based questions pages |
 
-**What this app cannot do.** The real exam includes performance-based items: simulations and, for some items, a virtual environment. This app uses single-answer, four-option multiple-choice questions only. Its questions test the same skills in that format, but they do not replace hands-on practice. Use CompTIA's own labs or a home lab for the performance-based side.
+**What this app cannot do.** The real exam includes performance-based items (simulations). This app uses single-answer, four-option multiple-choice questions only. Its questions test the same skills in that format, but they do not replace hands-on practice. Use CompTIA's own labs or a home lab for the performance-based side.
 
-**Mock exams here.** A mock exam in this app draws questions across the domains by weight, up to the real exam's 90 items in 90 minutes, and scales the count and time down while the bank is smaller. The app presents one question at a time with no going back, which is stricter than the real exam: answer each question as if you could not return to it, and use the guess flag where you would have flagged an item for review.
+**Mock exams here.** A mock exam in this app draws questions across the domains by weight, up to the real exam's 90 items in 90 minutes, and scales the count and time down while the bank is smaller. The app presents one question at a time with no going back, which is stricter than the real exam: answer each question as if you could not return to it, and use the guess flag on items you would go back to on the real exam.
 
 ## Domain weights
 

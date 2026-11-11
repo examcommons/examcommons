@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "comptia-security-plus",
   "title": "CompTIA Security+ SY0-801 (unofficial practice)",
-  "description": "Practice material written to the CompTIA Security+ SY0-801 V8 exam objectives (document version 2.0). The real exam has a maximum of 90 questions in 90 minutes, a mix of multiple-choice and performance-based items, and lets you flag questions and return to most of them. This pack uses single-answer multiple-choice questions only, so it tests the same skills without simulating the performance-based items.",
-  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: CompTIA's published SY0-801 exam objectives and exam pages, public standards, RFCs and vendor documentation, and the general format of CompTIA-style questions. The questions are original and are not CompTIA exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by CompTIA. The real exam includes performance-based items (simulations and virtual environments) that this app approximates with single-answer questions. Coverage follows the public objectives closely but may not match the exam's actual focus.",
+  "description": "Practice material written to the CompTIA Security+ SY0-801 V8 exam objectives (document version 2.0). The real exam has a maximum of 90 questions in 90 minutes, a mix of multiple-choice and performance-based items, and lets you go back to earlier questions. This pack uses single-answer multiple-choice questions only, so it tests the same skills without simulating the performance-based items.",
+  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: CompTIA's published SY0-801 exam objectives and exam pages, public standards, RFCs and vendor documentation, and the general format of CompTIA-style questions. The questions are original and are not CompTIA exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by CompTIA. The real exam includes performance-based items (simulations) that this app approximates with single-answer questions. Coverage follows the public objectives closely but may not match the exam's actual focus.",
   "provider": {
     "id": "comptia",
     "name": "CompTIA",
@@ -64,7 +64,15 @@
       "url": "https://www.comptia.org/en-us/resources/test-policies/exam-development/performance-based-questions-explained/",
       "category": "official",
       "cost": "free",
-      "note": "CompTIA's description of simulation and virtual PBQs, including which ones you can skip and return to; the format this app approximates with single-answer items.",
+      "note": "CompTIA's description of simulation and virtual PBQs, which exams use each type (it lists Security+ under simulation PBQs), and which ones you can skip and return to; the format this app approximates with single-answer items.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Performance-Based Questions FAQs (CompTIA)",
+      "url": "https://www.comptia.org/en-us/blog/performance-based-question-faqs/",
+      "category": "official",
+      "cost": "free",
+      "note": "CompTIA's answers on PBQ navigation: Next and Previous buttons move between questions, and you can return to simulation PBQs.",
       "lastChecked": "2026-11-11"
     },
     {
@@ -179,6 +187,30 @@
         "2.4"
       ],
       "note": "Treats patching as preventive maintenance with risk-based prioritization, the remediation and verification side of 4.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.2",
+        "4.5"
+      ],
+      "note": "The federal control catalog; CM-3 (Configuration Change Control) covers change approval, testing, documentation and review, the change management process in 1.2, and AC-2 covers account management.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA: Nation-State Threats",
+      "url": "https://www.cisa.gov/topics/cyber-threats-and-advisories/nation-state-cyber-actors",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.2",
+        "2.3"
+      ],
+      "note": "CISA's overview of state-sponsored actors and their motives, such as espionage, intellectual property theft and disruption, for the threat actor and motivation bullets in 2.2.",
       "lastChecked": "2026-11-11"
     },
     {
