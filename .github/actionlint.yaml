@@ -1,0 +1,6 @@
+# The review workflow prints Markdown with literal backticks inside single
+# quotes on purpose; shellcheck reports that as SC2016.
+paths:
+  .github/workflows/claude-code-review.yml:
+    ignore:
+      - 'shellcheck reported issue in this script: SC2016:.+'

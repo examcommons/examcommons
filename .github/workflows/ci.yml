@@ -1,0 +1,111 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  # The job name `test` is a required status check and is polled by
+  # claude-code-review.yml. Renaming it breaks both.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      # No dependency runs an install script: build, tests and the dev tools
+      # all work without them, so none are allowed.
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Validate every pack
+        run: |
+          set -u
+          failed=0
+          packs=$(find packs -name pack.json -exec dirname {} \; | sort)
+          [ -n "$packs" ] || { echo "::error::No packs found under packs/"; exit 1; }
+          for dir in $packs; do
+            echo "::group::validate-pack $dir"
+            npm run --silent validate-pack "$dir" || { echo "::error::validate-pack failed for $dir"; failed=1; }
+            echo "::endgroup::"
+          done
+          exit "$failed"
+
+      # Mirrors rule 4 in CLAUDE.md. The bracketed characters keep this
+      # pattern from matching its own line.
+      - name: Repository hygiene (no machine paths)
+        run: |
+          if git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"; then
+            echo "::error::Tracked files must not contain machine-specific paths."
+            exit 1
+          fi
+
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      - name: Audit dependencies (fails on high or critical)
+        run: npm audit --audit-level=high
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Build only; the image is never pushed.
+      - name: Build the image
+        run: docker build --tag examcommons:ci .
+
+      - name: Start the image and request the pack list
+        run: |
+          docker run --detach --name examcommons-ci --publish 127.0.0.1:5317:5317 examcommons:ci
+          for _ in $(seq 1 30); do
+            if curl --fail --silent --show-error http://127.0.0.1:5317/api/packs > /dev/null; then
+              docker rm --force examcommons-ci > /dev/null
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs examcommons-ci
+          docker rm --force examcommons-ci > /dev/null
+          echo "::error::The container did not serve /api/packs."
+          exit 1
