@@ -1,0 +1,337 @@
+[
+  {
+    "id": "ccsp-0067",
+    "subdomain": "6.1",
+    "stem": "An EU company stores its customer data in the EU region of a US-headquartered cloud provider. The board worries that a US authority could compel the provider to disclose the data, and it knows that under the US CLOUD Act the provider's disclosure duty applies regardless of where the data is located. Which measure most directly limits what the provider could hand over?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Moving the data to a second EU region run by the same provider"
+      },
+      {
+        "id": "b",
+        "text": "A contract clause requiring the provider to challenge such requests"
+      },
+      {
+        "id": "c",
+        "text": "Standard contractual clauses for transfers to US affiliates"
+      },
+      {
+        "id": "d",
+        "text": "Encryption with keys held outside the provider's control",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Under 18 U.S.C. 2713 the duty covers data in the provider's possession, custody or control regardless of location, so the effective limit is to ensure the provider holds only ciphertext it cannot decrypt. A contract clause to challenge requests is the strongest distractor because it is a sound legal measure and GDPR Article 48 supports resisting foreign orders not based on an international agreement, but a provider can still be compelled after a challenge fails. Another EU region is still under the provider's control. Standard contractual clauses govern voluntary transfers, not compelled disclosure.",
+    "sources": [
+      "18 U.S.C. 2713 (CLOUD Act: disclosure required regardless of whether the data is located within or outside the United States)",
+      "Regulation (EU) 2016/679 (GDPR), Article 48"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0068",
+    "subdomain": "6.1",
+    "stem": "In litigation over a cloud security incident, opposing counsel argues that the investigators' forensic tool and procedure were never shown to be fit for purpose, so their findings should be excluded. Which ISO/IEC standard gives guidance on assuring that investigative methods are suitable and adequate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ISO/IEC 27037:2012"
+      },
+      {
+        "id": "b",
+        "text": "ISO/IEC 27041:2015",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "ISO/IEC 27042:2015"
+      },
+      {
+        "id": "d",
+        "text": "ISO/IEC 27043:2015"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "ISO/IEC 27041 provides guidance on mechanisms for ensuring that the methods and processes used in an investigation are fit for purpose. ISO/IEC 27042 is the strongest distractor because it covers analysis and interpretation of evidence in a way that addresses validity and reproducibility, but it guides the analysis, not the assurance of the methods. ISO/IEC 27037 covers identification, collection, acquisition and preservation of evidence, and ISO/IEC 27043 describes models for incident investigation processes.",
+    "sources": [
+      "iso.org abstracts: ISO/IEC 27041:2015 (standard 44405), ISO/IEC 27042:2015 (44406), ISO/IEC 27043:2015 (44407), ISO/IEC 27037:2012 (44381)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0069",
+    "subdomain": "6.2",
+    "stem": "A US public school district wants to use a cloud learning platform that will store students' education records, and parents will not be asked for consent. Under FERPA, which condition allows the district to disclose the records to the vendor?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The vendor signs a business associate agreement with the district"
+      },
+      {
+        "id": "b",
+        "text": "The vendor acts as a school official under the district's direct control",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The vendor stores all of the records only in US data centers"
+      },
+      {
+        "id": "d",
+        "text": "The vendor self-certifies under the EU-U.S. Data Privacy Framework"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "FERPA lets a school treat a contractor as a school official if it performs a service the school would otherwise use employees for, is under the school's direct control over the use and maintenance of the records, and is bound by the redisclosure limits in 34 CFR 99.33(a). A business associate agreement is the strongest distractor because it is the parallel mechanism for vendors under HIPAA, but HIPAA does not govern education records. Data location is not a FERPA condition, and the Data Privacy Framework concerns transfers of EU personal data to the United States.",
+    "sources": [
+      "34 CFR 99.31(a)(1)(i)(B) (eCFR, current as of November 1, 2026)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0070",
+    "subdomain": "6.2",
+    "stem": "A German retailer (the controller) plans to use a SaaS provider (a processor) to profile its customers' purchase histories on a large scale, and the processing is likely to result in a high risk to their rights. The retailer has a data protection officer. Under the GDPR, who must carry out the data protection impact assessment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The retailer, with assistance from the SaaS provider",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The SaaS provider, as the party performing the processing"
+      },
+      {
+        "id": "c",
+        "text": "The retailer's data protection officer, on the retailer's behalf"
+      },
+      {
+        "id": "d",
+        "text": "The supervisory authority, through a prior consultation"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Article 35(1) places the duty on the controller, and Article 28(3)(f) requires the processor to assist the controller with Articles 32 to 36. The data protection officer is the strongest distractor because Article 35(2) involves the DPO, but the controller must seek the DPO's advice; the DPO advises and does not carry the duty. The processor performs the processing but does not decide its purposes. The supervisory authority is consulted under Article 36 only if the assessment shows high risk the controller has not mitigated.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 35(1) and (2), Article 28(3)(f) and Article 36(1)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0071",
+    "subdomain": "6.3",
+    "stem": "A company outsources its payroll processing to a SaaS provider. The company's external financial statement auditor needs evidence about the provider's controls that affect the company's financial reporting, including whether those controls operated effectively over the past year. Which report should the company request from the provider?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SOC 2 Type 2"
+      },
+      {
+        "id": "b",
+        "text": "SOC 3"
+      },
+      {
+        "id": "c",
+        "text": "SOC 1 Type 1"
+      },
+      {
+        "id": "d",
+        "text": "SOC 1 Type 2",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SOC 1 reports cover controls at a service organization relevant to user entities' internal control over financial reporting, and a Type 2 report includes the auditor's opinion on whether the controls operated effectively during the period. SOC 2 Type 2 is the strongest distractor because it also tests operating effectiveness over a period, but against the Trust Services Criteria (security, availability and so on), not financial reporting control objectives. SOC 1 Type 1 covers the right subject but only at a point in time. SOC 3 is a short general-use summary of a SOC 2 examination.",
+    "sources": [
+      "Microsoft Learn, SOC 1 compliance offering (SSAE 18 AT-C 320; Type 2 opinion on operating effectiveness over the period)",
+      "Microsoft Learn, SOC 2 and SOC 3 compliance offerings (Trust Services Criteria; SOC 3 is a general-use summary)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0072",
+    "subdomain": "6.3",
+    "stem": "A company relies on its cloud provider's SOC 2 Type 2 report, whose period ended four months ago. The report's system description lists the services in scope, and the managed database service the company now depends on is not among them. Which statement is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A bridge letter from the provider extends the report's assurance to that service"
+      },
+      {
+        "id": "b",
+        "text": "The report covers that service, because the provider's controls are shared"
+      },
+      {
+        "id": "c",
+        "text": "The report gives no assurance on that service, so other evidence is needed",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The SOC 3 report for the same period would cover that service as well"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A SOC examination covers the system the report describes, so a service outside the stated scope receives no assurance from it, whatever controls it may share. The company needs other evidence for the database service, such as another report that covers it, or must treat the gap as a risk. A bridge letter is the strongest distractor because it addresses the four months since the period ended, but it is a self-attestation by the provider, not an auditor's examination, and it concerns time, not scope. A SOC 3 report summarizes the SOC 2 examination and has the same scope.",
+    "sources": [
+      "Microsoft Learn, SOC 2 compliance offering (in-scope services; a report scoped to each examination; bridge letters are self-attestations, not auditor examinations)",
+      "Microsoft Learn, SOC 3 compliance offering (public summary of the SOC 2 Type 2 report)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0073",
+    "subdomain": "6.4",
+    "stem": "A US hospital, a HIPAA covered entity, discovers in March that a misconfigured cloud storage bucket exposed the unsecured protected health information of 320 patients. When must the hospital notify the Secretary of HHS of this breach?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Without unreasonable delay and no later than 60 calendar days after discovery"
+      },
+      {
+        "id": "b",
+        "text": "Within 60 days after the end of the calendar year in which it was discovered",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Within 72 hours of the hospital becoming aware of the breach"
+      },
+      {
+        "id": "d",
+        "text": "Never, because breaches under 500 individuals need no notice to the Secretary"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "For breaches involving fewer than 500 individuals, 45 CFR 164.408(c) requires the covered entity to keep a log and notify the Secretary no later than 60 days after the end of each calendar year for breaches discovered that year. The 60-day deadline after discovery is the strongest distractor because it applies to notifying the affected individuals (164.404(b)), and the Secretary is notified at the same time only when 500 or more are involved (164.408(b)). The 72-hour deadline is the GDPR's. Small breaches are still reported, annually.",
+    "sources": [
+      "45 CFR 164.404(b) and 164.408(b) and (c) (eCFR, current as of November 1, 2026)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0074",
+    "subdomain": "6.4",
+    "stem": "A company's contract with its IaaS provider makes the provider liable for losses from breaches caused by failures in its physical and virtualization layers, up to an agreed cap. The company keeps liability for its own workloads and for any losses above the cap. Under NIST SP 800-39, which risk response does this arrangement represent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Risk transfer"
+      },
+      {
+        "id": "b",
+        "text": "Risk mitigation"
+      },
+      {
+        "id": "c",
+        "text": "Risk acceptance"
+      },
+      {
+        "id": "d",
+        "text": "Risk sharing",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-39 defines risk sharing as shifting a portion of risk responsibility or liability to other organizations, which describes a capped liability that leaves the rest with the company. Risk transfer is the strongest distractor because liability moves to another party, but SP 800-39 defines transfer as shifting the entire responsibility or liability, as with insurance. Mitigation reduces likelihood or impact through controls, and acceptance keeps the risk without shifting any of it.",
+    "sources": [
+      "NIST SP 800-39, Managing Information Security Risk, Section 3.3, Task 3-1 (risk sharing or transfer; risk acceptance)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0075",
+    "subdomain": "6.5",
+    "stem": "A SaaS contract promises 99.9% monthly availability. In one month users waited more than 30 seconds for most pages over six hours, yet the provider reports 100% availability because its health check received a response every minute. The contract does not say what \"available\" means. Which contract element should the company fix at renewal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The definitions, so that availability includes a response time threshold",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The service credits, so that each missed point of availability pays more"
+      },
+      {
+        "id": "c",
+        "text": "The right to audit, so that the company can inspect the provider's monitoring"
+      },
+      {
+        "id": "d",
+        "text": "The termination clause, so that repeated misses allow exit without penalty"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The provider met the letter of the SLA because the contract left \"available\" undefined, so a health check reply counted as service. Defining availability to include a response time threshold, and stating how it is measured, makes the six hours count as downtime. Larger service credits are the strongest distractor because they raise the cost of a miss, but no miss was recorded, so no credit would be paid. Audit rights would show how the provider measures, not change what counts. An exit clause also depends on misses being recorded.",
+    "sources": [
+      "NIST SP 800-144, Guidelines on Security and Privacy in Public Cloud Computing, Section 3.1 Service Agreements (an SLA states the expected level of service and the compensation if it is not delivered)",
+      "ISC2 CCSP Exam Outline (effective August 1, 2026), Domain 6.5 (contract management: metrics, definitions)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0076",
+    "subdomain": "6.5",
+    "stem": "A company's vendor policy requires a contractual right to audit every provider that stores regulated data. A hyperscale IaaS provider will not grant individual customer audits. It offers a current SOC 2 Type 2 report and an ISO/IEC 27001 certificate whose scopes cover the services and regions the company will use, and the company's regulator accepts independent third-party attestations. What should the security manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Decline the provider and choose one that will sign a right-to-audit clause"
+      },
+      {
+        "id": "b",
+        "text": "Accept the provider's completed CSA CAIQ self-assessment in place of an audit"
+      },
+      {
+        "id": "c",
+        "text": "Accept the independent attestations as evidence and record the policy exception",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Commission a penetration test of the provider's shared infrastructure instead"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The policy's purpose is assurance over the provider's controls. Independent reports whose scope covers the services and regions in use, and which the regulator accepts, give that assurance, so the manager should rely on them and document the exception so the policy owner can approve it. Declining the provider is the strongest distractor because it enforces the policy as written, and it would be right if a regulator required direct audit rights; here none does. A CAIQ is the provider's own self-assessment (CSA STAR Level 1), weaker than the third-party attestations already offered. Testing shared provider infrastructure would need the provider's permission and would not replace an audit.",
+    "sources": [
+      "CSA STAR program, levels of assurance (Level 1 self-assessment; Level 2 third-party audit or certification), https://cloudsecurityalliance.org/star",
+      "Microsoft Learn, SOC 2 compliance offering (Type 2 report on controls over a period)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
