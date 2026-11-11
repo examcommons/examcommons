@@ -92,7 +92,7 @@
     "rationale": "SP 800-61r3 recommends event correlation technology to gather related data captured by multiple sources; correlating the per-recipient alerts into one alert per campaign removes hundreds of duplicate confirmations. SOAR playbooks are the best answer when analysts repeat lookup and purge steps by hand, which the stem says is already automated. UEBA profiles behavior to find anomalies, and egress DLP watches outbound data.",
     "sources": [
       "NIST SP 800-61r3, Table 3, DE.AE-03 (R2: event correlation technology)",
-      "NIST SP 800-215, Section 3.4.1 (SOAR)"
+      "NIST SP 800-215, Section 3.4.1 (Network Monitoring and Observability Tools, on SOAR)"
     ],
     "tags": [
       "baseline"
@@ -136,7 +136,7 @@
   {
     "id": "cissp-0089",
     "subdomain": "7.3",
-    "stem": "Stateless web servers run in an autoscaling group built from an approved hardened image, and every change requires a ticket. The platform team does not allow agents or remote configuration tools on these servers. Audits still find running servers drifting from the baseline within days, often from quick fixes made during incidents. Any server can be replaced in minutes with no service impact. Which control BEST addresses the drift?",
+    "stem": "Stateless web servers run in an autoscaling group built from an approved hardened image, and every change requires a ticket. The platform team does not allow agents or remote configuration tools on these servers. Monthly audits keep finding running servers that have drifted from the baseline, often from quick fixes made during incidents. Any server can be replaced in minutes with no service impact. Which control BEST addresses the drift?",
     "options": [
       {
         "id": "a",
@@ -889,9 +889,9 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "CISA's vehicle ramming guidance recommends establishing standoff with bollards and other passive or active barriers that stop a vehicle before it reaches people or the building. A fence is the strongest distractor because it is a perimeter barrier, but an ordinary fence deters people and is not designed to stop a vehicle at speed. A vestibule controls people at the door, and lighting supports the cameras and guards already in place.",
+    "rationale": "CISA's vehicle ramming guidance recommends establishing standoff with bollards and other passive or active barriers that stop a vehicle before it reaches people or the building. A fence is the strongest distractor because the guide counts fences among passive barriers, but making a fence taller adds height, not the anchoring and impact rating that stop a vehicle at speed. A vestibule controls people at the door, and lighting supports the cameras and guards already in place.",
     "sources": [
-      "CISA Vehicle Ramming Action Guide (December 2024) (https://www.cisa.gov/vehicle-ramming-attack-mitigation)"
+      "CISA Vehicle Ramming Action Guide (as of March 2025), Mitigation Strategies and Protective Measures (https://www.cisa.gov/resources-tools/resources/vehicle-ramming-action-guide)"
     ],
     "tags": [
       "baseline"
