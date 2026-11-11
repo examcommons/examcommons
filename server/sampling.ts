@@ -1,0 +1,87 @@
+import type { Pack } from "./packs";
+import type { Question } from "./schema";
+
+export type Rng = () => number;
+
+export function shuffle<T>(xs: readonly T[], rng: Rng): T[] {
+  const a = [...xs];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j] as T, a[i] as T];
+  }
+  return a;
+}
+
+/** Takes `n` questions from the pool, cycling through subdomains so each is covered evenly. */
+function spread(pool: Question[], n: number, rng: Rng): Question[] {
+  const groups = new Map<string, Question[]>();
+  for (const q of shuffle(pool, rng)) {
+    if (!groups.has(q.subdomain)) groups.set(q.subdomain, []);
+    groups.get(q.subdomain)!.push(q);
+  }
+  const queues = shuffle([...groups.values()], rng);
+  const out: Question[] = [];
+  while (out.length < n && queues.some((g) => g.length)) {
+    for (const g of queues) {
+      const q = g.shift();
+      if (q && out.length < n) out.push(q);
+    }
+  }
+  return out;
+}
+
+export interface MockSelection { questions: Question[]; requested: number; short: boolean }
+
+/** Splits `total` across weights by largest remainder. */
+export function allocate(total: number, weights: number[]): number[] {
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const exact = weights.map((w) => (total * w) / sum);
+  const base = exact.map(Math.floor);
+  let left = total - base.reduce((a, b) => a + b, 0);
+  const order = exact.map((x, i) => ({ i, r: x - Math.floor(x) })).sort((a, b) => b.r - a.r);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    base[i] = (base[i] as number) + 1;
+    left--;
+  }
+  return base;
+}
+
+/**
+ * Draws `itemCount` questions spread across domains by weight. A domain with too few questions
+ * gives up what it has and its shortfall moves to the heaviest domains with spare questions.
+ * When the whole bank is smaller than `itemCount`, every question is used and `short` is set.
+ */
+export function mockExam(pack: Pack, includeDrafts: boolean, rng: Rng): MockSelection {
+  const requested = pack.def.exam.itemCount;
+  const eligible = pack.questions.filter((q) => includeDrafts || q.status === "reviewed");
+  if (eligible.length <= requested) {
+    return { questions: shuffle(eligible, rng), requested, short: eligible.length < requested };
+  }
+  const domains = pack.def.domains;
+  const pools = domains.map((d) => eligible.filter((q) => pack.subdomainDomain.get(q.subdomain) === d.id));
+  const want = allocate(requested, domains.map((d) => d.weight));
+  const take = want.map((w, i) => Math.min(w, (pools[i] as Question[]).length));
+  let shortfall = requested - take.reduce((a, b) => a + b, 0);
+  const byWeight = domains.map((d, i) => ({ i, w: d.weight })).sort((a, b) => b.w - a.w);
+  while (shortfall > 0) {
+    let moved = false;
+    for (const { i } of byWeight) {
+      if (shortfall > 0 && (take[i] as number) < (pools[i] as Question[]).length) {
+        take[i] = (take[i] as number) + 1;
+        shortfall--;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  const picked = pools.flatMap((p, i) => spread(p, take[i] as number, rng));
+  return { questions: shuffle(picked, rng), requested, short: false };
+}
+
+/** A focus quiz: up to `count` questions from the chosen subdomains (all subdomains when none are chosen). */
+export function quizSelection(pack: Pack, subdomains: string[], count: number, includeDrafts: boolean, rng: Rng): Question[] {
+  const chosen = new Set(subdomains);
+  const pool = pack.questions.filter((q) => (chosen.size === 0 || chosen.has(q.subdomain)) && (includeDrafts || q.status === "reviewed"));
+  return spread(pool, count, rng);
+}

@@ -1,0 +1,17 @@
+import path from "node:path";
+import { loadPack } from "./packs";
+
+const dir = process.argv[2];
+if (!dir) {
+  console.error("usage: npm run validate-pack <pack-dir>");
+  process.exit(2);
+}
+const r = loadPack(path.resolve(dir));
+for (const w of r.warnings) console.log(`warning: ${w}`);
+for (const e of r.errors) console.log(`error: ${e}`);
+if (r.pack) {
+  console.log(`ok: ${r.pack.def.id}: ${r.pack.questions.length} questions, ${r.pack.subdomainDomain.size} subdomains, ${r.pack.def.forms.length} forms`);
+} else {
+  console.log(`${r.errors.length} error(s)`);
+  process.exit(1);
+}

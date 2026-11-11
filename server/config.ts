@@ -1,0 +1,20 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+export interface Config { packsDirs: string[]; dataDir: string; port: number; webDir: string }
+
+/** Reads .env in the repo root (without overriding real environment variables), then the environment. */
+export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
+  const envFile = path.join(repoRoot, ".env");
+  if (env === process.env && fs.existsSync(envFile)) process.loadEnvFile(envFile);
+  const resolve = (p: string) => path.resolve(repoRoot, p);
+  return {
+    packsDirs: (env.EXAM_PREP_PACKS_DIR || "./packs").split(":").filter(Boolean).map(resolve),
+    dataDir: resolve(env.EXAM_PREP_DATA_DIR || "./data"),
+    port: Number(env.EXAM_PREP_PORT) || 5317,
+    webDir: path.join(repoRoot, "dist", "web"),
+  };
+}

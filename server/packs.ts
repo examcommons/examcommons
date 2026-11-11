@@ -1,0 +1,186 @@
+import fs from "node:fs";
+import path from "node:path";
+import { packSchema, questionSchema, type PackDef, type Question } from "./schema";
+
+export interface GuideOverview { slug: string; title: string; markdown: string }
+export interface Pack {
+  dir: string;
+  def: PackDef;
+  questions: Question[];
+  byId: Map<string, Question>;
+  subdomainDomain: Map<string, string>;
+  subdomainTitle: Map<string, string>;
+  guide: {
+    overview: GuideOverview[];
+    domains: Map<string, string>;
+    subdomains: Map<string, string>;
+  };
+}
+export interface PackResult { dir: string; pack: Pack | null; errors: string[]; warnings: string[] }
+
+function readJson(file: string): { value?: unknown; error?: string } {
+  try {
+    return { value: JSON.parse(fs.readFileSync(file, "utf8")) };
+  } catch (e) {
+    return { error: `${path.basename(file)}: ${(e as Error).message}` };
+  }
+}
+
+function listFiles(dir: string, ext: string): string[] {
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(ext) && !f.startsWith("."))
+    .sort();
+}
+
+export function pageTitle(markdown: string, fallback: string): string {
+  const m = /^#\s+(.+)$/m.exec(markdown);
+  return m?.[1]?.trim() ?? fallback;
+}
+
+/** Load and fully validate one pack directory. Reports every problem found, not only the first. */
+export function loadPack(dir: string): PackResult {
+  const errors: string[] = [];
+  const warnings: string[] = [];
+  const fail = (): PackResult => ({ dir, pack: null, errors, warnings });
+
+  const packFile = path.join(dir, "pack.json");
+  const parsed = readJson(packFile);
+  if (parsed.error) {
+    errors.push(parsed.error);
+    return fail();
+  }
+  const def = packSchema.safeParse(parsed.value);
+  if (!def.success) {
+    for (const i of def.error.issues) errors.push(`pack.json: ${i.path.join(".") || "(root)"}: ${i.message}`);
+    return fail();
+  }
+  const d = def.data;
+
+  const total = d.domains.reduce((s, x) => s + x.weight, 0);
+  if (Math.abs(total - 100) > 1e-9) errors.push(`pack.json: domain weights add up to ${total}, expected 100`);
+  if (d.rating.thresholds[0] >= d.rating.thresholds[1]) errors.push("pack.json: rating.thresholds must be increasing");
+
+  const subdomainDomain = new Map<string, string>();
+  const subdomainTitle = new Map<string, string>();
+  const domainIds = new Set<string>();
+  for (const dom of d.domains) {
+    if (domainIds.has(dom.id)) errors.push(`pack.json: duplicate domain id "${dom.id}"`);
+    domainIds.add(dom.id);
+    for (const s of dom.subdomains) {
+      if (subdomainDomain.has(s.id)) errors.push(`pack.json: duplicate subdomain id "${s.id}"`);
+      subdomainDomain.set(s.id, dom.id);
+      subdomainTitle.set(s.id, s.title);
+    }
+  }
+
+  const questions: Question[] = [];
+  const byId = new Map<string, Question>();
+  const qdir = path.join(dir, "questions");
+  const qfiles = listFiles(qdir, ".json");
+  if (qfiles.length === 0) errors.push("questions/: no question files found");
+  for (const f of qfiles) {
+    const r = readJson(path.join(qdir, f));
+    if (r.error) {
+      errors.push(`questions/${r.error}`);
+      continue;
+    }
+    if (!Array.isArray(r.value)) {
+      errors.push(`questions/${f}: must contain an array of questions`);
+      continue;
+    }
+    r.value.forEach((raw, i) => {
+      const label = `questions/${f}[${i}]${typeof raw?.id === "string" ? ` (${raw.id})` : ""}`;
+      const q = questionSchema.safeParse(raw);
+      if (!q.success) {
+        for (const iss of q.error.issues) errors.push(`${label}: ${iss.path.join(".")}: ${iss.message}`);
+        return;
+      }
+      const qq = q.data;
+      let bad = false;
+      const problem = (msg: string) => {
+        errors.push(`${label}: ${msg}`);
+        bad = true;
+      };
+      if (byId.has(qq.id)) problem(`duplicate question id "${qq.id}"`);
+      if (!subdomainDomain.has(qq.subdomain)) problem(`unknown subdomain "${qq.subdomain}"`);
+      const correct = qq.options.filter((o) => o.correct === true);
+      if (correct.length !== 1) problem(`needs exactly one correct option, found ${correct.length}`);
+      const optionIds = qq.options.map((o) => o.id);
+      if (new Set(optionIds).size !== optionIds.length) problem("duplicate option ids");
+      if (qq.strongestDistractor !== undefined) {
+        if (!optionIds.includes(qq.strongestDistractor)) problem(`strongestDistractor "${qq.strongestDistractor}" is not an option`);
+        else if (correct[0]?.id === qq.strongestDistractor) problem("strongestDistractor is the correct option");
+      }
+      if (!bad) {
+        byId.set(qq.id, qq);
+        questions.push(qq);
+      }
+    });
+  }
+
+  for (const form of d.forms) {
+    const seen = new Set<string>();
+    for (const qid of form.questionIds) {
+      if (!byId.has(qid)) errors.push(`pack.json: form "${form.id}" lists unknown question "${qid}"`);
+      if (seen.has(qid)) errors.push(`pack.json: form "${form.id}" lists "${qid}" twice`);
+      seen.add(qid);
+    }
+  }
+  const formIds = d.forms.map((f) => f.id);
+  if (new Set(formIds).size !== formIds.length) errors.push("pack.json: duplicate form ids");
+
+  for (const [sid] of subdomainDomain) {
+    if (!questions.some((q) => q.subdomain === sid)) warnings.push(`subdomain ${sid} has no questions`);
+  }
+
+  const guide = { overview: [] as GuideOverview[], domains: new Map<string, string>(), subdomains: new Map<string, string>() };
+  const gdir = path.join(dir, "guide");
+  for (const f of listFiles(path.join(gdir, "overview"), ".md")) {
+    const markdown = fs.readFileSync(path.join(gdir, "overview", f), "utf8");
+    const slug = f.replace(/\.md$/, "");
+    guide.overview.push({ slug, title: pageTitle(markdown, slug), markdown });
+  }
+  for (const f of listFiles(path.join(gdir, "domains"), ".md")) {
+    const key = f.replace(/\.md$/, "");
+    if (!domainIds.has(key)) errors.push(`guide/domains/${f}: no domain with id "${key}"`);
+    else guide.domains.set(key, fs.readFileSync(path.join(gdir, "domains", f), "utf8"));
+  }
+  for (const f of listFiles(path.join(gdir, "subdomains"), ".md")) {
+    const key = f.replace(/\.md$/, "");
+    if (!subdomainDomain.has(key)) errors.push(`guide/subdomains/${f}: no subdomain with id "${key}"`);
+    else guide.subdomains.set(key, fs.readFileSync(path.join(gdir, "subdomains", f), "utf8"));
+  }
+  for (const [sid] of subdomainDomain) {
+    if (!guide.subdomains.has(sid)) warnings.push(`subdomain ${sid} has no guide page`);
+  }
+
+  if (errors.length) return fail();
+  return { dir, pack: { dir, def: d, questions, byId, subdomainDomain, subdomainTitle, guide }, errors, warnings };
+}
+
+/** Packs are the subdirectories (holding a pack.json) of each configured directory. */
+export function scanPackDirs(roots: string[]): { packs: Map<string, Pack>; invalid: { dir: string; errors: string[] }[] } {
+  const packs = new Map<string, Pack>();
+  const invalid: { dir: string; errors: string[] }[] = [];
+  for (const root of roots) {
+    if (!fs.existsSync(root)) continue;
+    for (const entry of fs.readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (!entry.isDirectory()) continue;
+      const dir = path.join(root, entry.name);
+      if (!fs.existsSync(path.join(dir, "pack.json"))) continue;
+      const r = loadPack(dir);
+      if (!r.pack) {
+        invalid.push({ dir: entry.name, errors: r.errors });
+        continue;
+      }
+      if (packs.has(r.pack.def.id)) {
+        invalid.push({ dir: entry.name, errors: [`duplicate pack id "${r.pack.def.id}"`] });
+        continue;
+      }
+      packs.set(r.pack.def.id, r.pack);
+    }
+  }
+  return { packs, invalid };
+}
