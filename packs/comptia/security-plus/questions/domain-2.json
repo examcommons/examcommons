@@ -2,31 +2,31 @@
   {
     "id": "secplus-0007",
     "subdomain": "2.1",
-    "stem": "A scan reports two findings. Finding 1 has a CVSS base score of 9.8 on an isolated internal test server that holds no sensitive data, with no known exploitation. Finding 2 has a base score of 7.5 on the internet-facing VPN appliance and is listed in CISA's Known Exploited Vulnerabilities catalog. Which should the team remediate FIRST?",
+    "stem": "A scan produces four findings. Finding 1: CVSS base 9.8 on an isolated lab server with no sensitive data and no known exploitation. Finding 2: base 7.5 on the internet-facing VPN appliance, listed in CISA's Known Exploited Vulnerabilities catalog. Finding 3: base 8.1 on an internal file server, with a public proof of concept but no reported exploitation. Finding 4: base 5.3 on the public website, an information disclosure. Which finding should the team remediate FIRST?",
     "options": [
       {
         "id": "a",
-        "text": "Finding 1, because its base score falls in the critical range"
+        "text": "Finding 1"
       },
       {
         "id": "b",
-        "text": "Finding 2, because it is exposed and already being exploited",
+        "text": "Finding 2",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Both at the same time, because each score is in the high range or above"
+        "text": "Finding 3"
       },
       {
         "id": "d",
-        "text": "Finding 1, because the base score already accounts for exposure"
+        "text": "Finding 4"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The CVSS base score describes a flaw's intrinsic qualities, which stay the same across environments; known exploitation and exposure, which CVSS handles in its threat and environmental metrics, raise Finding 2's real risk well above Finding 1's. Choosing Finding 1 for its critical rating treats the base score as a risk score, which it is not. The base score does not account for exposure, and treating both as equal ignores the evidence of active exploitation.",
+    "rationale": "Finding 2 combines confirmed exploitation in the wild with direct internet exposure on a perimeter device, so its real risk is highest. Finding 1 has the highest base score, but the CVSS base score describes a flaw's intrinsic qualities, not exploitation or exposure, which CVSS handles in its threat and environmental metrics; an isolated lab server with no exploitation is low risk. Finding 3 has a proof of concept but no exploitation and sits internally, and Finding 4 has the lowest impact.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.1 (scoring, prioritization).",
-      "FIRST CVSS v4.0 Specification Document, Section 1 and Table 22: https://www.first.org/cvss/v4.0/specification-document",
+      "FIRST CVSS v4.0 Specification Document, Section 1: https://www.first.org/cvss/v4.0/specification-document",
       "CISA Known Exploited Vulnerabilities Catalog: https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
     ],
     "tags": [
@@ -37,31 +37,32 @@
   {
     "id": "secplus-0008",
     "subdomain": "2.1",
-    "stem": "An advisory references a CVE identifier for a flaw in the company's VPN software. What does that identifier give the security team?",
+    "stem": "After a code review, a team wants to group its findings by the kind of coding mistake behind them, such as improper input validation or hard-coded credentials, so it can target developer training. Which reference fits this purpose?",
     "options": [
       {
         "id": "a",
-        "text": "A severity score from 0 to 10 for the vulnerability"
+        "text": "CVE identifiers"
       },
       {
         "id": "b",
-        "text": "A category of software weakness, such as improper input validation"
+        "text": "CVSS base scores"
       },
       {
         "id": "c",
-        "text": "Confirmation that attackers are exploiting the flaw in the wild"
+        "text": "KEV catalog entries"
       },
       {
         "id": "d",
-        "text": "A unique, common name for one publicly known vulnerability",
+        "text": "CWE identifiers",
         "correct": true
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "A CVE identifier is a unique, common name for a single publicly known vulnerability, which lets scanners, advisories and patch notes refer to the same flaw. The weakness category is CWE, a separate list that classifies types of flaw rather than naming individual ones. Severity comes from CVSS, and evidence of exploitation comes from sources such as CISA's KEV catalog.",
+    "strongestDistractor": "a",
+    "rationale": "CWE is a taxonomy of the common sources of software flaws, such as failure to check input, so it groups findings by kind of mistake. CVE names individual publicly known vulnerabilities in specific products, which is the right tool for tracking one flaw across advisories but not for grouping a team's own mistakes by type. CVSS scores severity, and the KEV catalog lists vulnerabilities known to be exploited.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.1 (CVE).",
-      "NIST CSRC Glossary, 'Common Vulnerabilities and Exposures' (from NIST SP 800-126 Rev. 2 and SP 800-128): https://csrc.nist.gov/glossary/term/common_vulnerabilities_and_exposures"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.1 (vulnerability types, CVE).",
+      "NIST CSRC Glossary, 'Common Weakness Enumeration': https://csrc.nist.gov/glossary/term/common_weakness_enumeration",
+      "NIST CSRC Glossary, 'Common Vulnerabilities and Exposures': https://csrc.nist.gov/glossary/term/common_vulnerabilities_and_exposures"
     ],
     "tags": [
       "baseline"
@@ -75,23 +76,23 @@
     "options": [
       {
         "id": "a",
-        "text": "Hacktivist",
-        "correct": true
-      },
-      {
-        "id": "b",
         "text": "Organized crime"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "Unskilled attacker"
       },
       {
-        "id": "d",
+        "id": "c",
         "text": "State-sponsored group"
+      },
+      {
+        "id": "d",
+        "text": "Hacktivist",
+        "correct": true
       }
     ],
-    "strongestDistractor": "c",
+    "strongestDistractor": "b",
     "rationale": "A political message, a public claim of credit and no financial demand point to a hacktivist acting on an ideological or political motive. An unskilled attacker could deface a site, but typically for notoriety or curiosity rather than to campaign on a specific cause. Organized crime wants money, and state-sponsored groups usually avoid attention.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.2 (threat actors; motivations: ideological, political)."
@@ -108,7 +109,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Organized crime seeking financial gain"
+        "text": "An organized crime group seeking financial gain"
       },
       {
         "id": "b",
@@ -116,12 +117,12 @@
       },
       {
         "id": "c",
-        "text": "A state-sponsored group conducting espionage",
-        "correct": true
+        "text": "A hacktivist group seeking notoriety"
       },
       {
         "id": "d",
-        "text": "A hacktivist group seeking notoriety for its cause"
+        "text": "A state-sponsored group conducting espionage",
+        "correct": true
       }
     ],
     "strongestDistractor": "a",
@@ -172,28 +173,28 @@
   {
     "id": "secplus-0012",
     "subdomain": "2.3",
-    "stem": "A managed service provider (MSP) runs a remote monitoring and management tool with administrator rights on every client network. Attackers who breach the MSP could push malware to all of its clients. Which control BEST reduces one client's exposure to this vector?",
+    "stem": "A managed service provider (MSP) administers a client's servers through a remote management agent. The client already requires MFA on all MSP accounts and reviews the MSP's activity logs every week. Its remaining concern is that the MSP may use the same administrator credentials for all of its customers, so a breach at any one of them would expose this client too. Which contract requirement BEST addresses that concern?",
     "options": [
       {
         "id": "a",
-        "text": "Require the MSP to sign a non-disclosure agreement that covers client data"
+        "text": "The MSP must enforce MFA on every account it uses with clients"
       },
       {
         "id": "b",
-        "text": "Block all remote desktop traffic at the client's perimeter firewall"
+        "text": "The MSP must send its activity logs to the client every week"
       },
       {
         "id": "c",
-        "text": "Ask the MSP for a yearly summary of the tickets it has worked"
+        "text": "The MSP must use admin credentials unique to each customer",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Give the MSP least-privilege accounts with MFA and monitor its activity",
-        "correct": true
+        "text": "The MSP must carry cyber insurance that names the client"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "CISA's MSP guidance tells customers to apply least privilege to MSP access, enforce MFA and log and review MSP activity, which limits what a compromised provider can do and makes misuse visible. Blocking remote desktop does not stop a monitoring agent that already runs on client hosts with admin rights. An NDA is a legal remedy, not a technical barrier, and a ticket summary offers no protection.",
+    "strongestDistractor": "a",
+    "rationale": "CISA's MSP guidance tells customers to ensure contracts specify that MSPs will not reuse administrator credentials across customers, which is exactly the shared-credential exposure described. MFA is the standard first control for MSP access, but the client already requires it, and it does not stop a credential set shared across customers from being misused once compromised elsewhere. The client already reviews logs, and insurance transfers loss without reducing exposure.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.3 (supply chain-based: managed service providers).",
       "CISA and partners, Protecting Against Cyber Threats to Managed Service Providers and their Customers (AA22-131A): https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-131a"
@@ -210,24 +211,24 @@
     "options": [
       {
         "id": "a",
-        "text": "Directory traversal through a crafted relative path"
-      },
-      {
-        "id": "b",
-        "text": "Buffer overflow in the file-open routine"
-      },
-      {
-        "id": "c",
-        "text": "A time-of-check to time-of-use race condition",
+        "text": "Race condition",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "Directory traversal"
+      },
+      {
+        "id": "c",
+        "text": "Buffer overflow"
+      },
+      {
         "id": "d",
-        "text": "Unsafe exception handling after a failed write"
+        "text": "Injection"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "The attack works in the gap between checking a resource and using it, which is the time-of-check to time-of-use race condition described by CWE-367. Directory traversal reaches unintended files through crafted paths such as ../, but here the path itself is legitimate; the target is swapped after the check. Nothing overflows a buffer or depends on error handling.",
+    "strongestDistractor": "b",
+    "rationale": "The attack works in the gap between checking a resource and using it, the time-of-check to time-of-use race condition described by CWE-367. Directory traversal reaches unintended files through crafted paths such as ../, but here the requested path is legitimate and the target is swapped after the check. Nothing overflows a buffer, and no input is interpreted as code or commands.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.4 (applications: race conditions, TOC/TOU).",
       "MITRE CWE-367, Time-of-check Time-of-use (TOCTOU) Race Condition: https://cwe.mitre.org/data/definitions/367.html"
@@ -240,31 +241,31 @@
   {
     "id": "secplus-0014",
     "subdomain": "2.4",
-    "stem": "A developer pushed code containing a cloud access key to a public repository. The commit was deleted from the repository an hour later. What should the security team do FIRST?",
+    "stem": "A developer pushed a cloud access key to a public repository. The team revoked the key within minutes, and the provider's logs show it was never used. The security lead now wants to stop secrets from reaching repositories in the first place. Which control BEST meets that goal?",
     "options": [
       {
         "id": "a",
-        "text": "Revoke or rotate the exposed access key",
-        "correct": true
+        "text": "Purge the commit from the repository's history right away"
       },
       {
         "id": "b",
-        "text": "Rewrite the repository history to purge the commit"
+        "text": "Review the cloud audit logs for any use of the exposed key"
       },
       {
         "id": "c",
-        "text": "Turn on secrets scanning for all of the organization's repositories"
+        "text": "Rotate every other key the developer currently has access to"
       },
       {
         "id": "d",
-        "text": "Review the cloud account's activity logs for use of the key"
+        "text": "Enable secret scanning push protection on every repository",
+        "correct": true
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Once a secret has been public it must be treated as compromised, and GitHub's guidance says the first step is to revoke or rotate it, because that ends its usefulness no matter who copied it. Reviewing activity logs is the right next step, but the key stays usable while the review runs. Rewriting history cannot recall copies already taken, and secrets scanning helps prevent the next leak, not this one.",
+    "strongestDistractor": "a",
+    "rationale": "Push protection checks each push for secrets and blocks it before the secret reaches the repository, which is the stated goal. Purging the commit cleans up this exposure but does nothing to stop the next one, and revocation has already removed the risk from this key. Log review is done, and rotating unrelated keys does not prevent new leaks.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.4 (code: hardcoded secrets; public repositories).",
-      "GitHub Docs, Removing sensitive data from a repository: https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.4 (code: hardcoded secrets; public repositories) and 4.1 (repositories: secrets scanning).",
+      "GitHub Docs, About push protection: https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection"
     ],
     "tags": [
       "baseline"
@@ -274,20 +275,20 @@
   {
     "id": "secplus-0015",
     "subdomain": "2.5",
-    "stem": "Authentication logs show one failed sign-in to each of 400 different accounts over ten minutes, all from the same IP address and all using the password Winter2026!. No accounts were locked out. Which attack is MOST likely?",
+    "stem": "A web login page returns 'No such user' for unknown names and 'Incorrect password' for known ones. Logs show one IP address submitting 5,000 different usernames over an hour, each with the same random 32-character string as the password, and then stopping. Which activity is MOST likely?",
     "options": [
       {
         "id": "a",
-        "text": "Brute force"
+        "text": "Password spraying"
       },
       {
         "id": "b",
-        "text": "Password spraying",
-        "correct": true
+        "text": "Brute force"
       },
       {
         "id": "c",
-        "text": "User enumeration"
+        "text": "User enumeration",
+        "correct": true
       },
       {
         "id": "d",
@@ -295,10 +296,10 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Trying one common password against many accounts, slowly enough to stay under lockout thresholds, is password spraying (MITRE ATT&CK T1110.003). Classic brute force tries many passwords against one account and tends to trigger lockouts. User enumeration probes for valid account names, and replay reuses captured credentials or tokens rather than guessing.",
+    "rationale": "A random 32-character password will essentially never be right, so the attacker is not trying to log in; the different error messages reveal which usernames exist, which is user enumeration (the OWASP Authentication Cheat Sheet warns about exactly this discrepancy). Password spraying also tries many accounts with one password, but it uses a likely password such as a season and year to get in. Brute force targets one account with many passwords, and replay reuses captured credentials.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.5 (credential attacks: password spraying, brute force).",
-      "MITRE ATT&CK T1110.003, Brute Force: Password Spraying: https://attack.mitre.org/techniques/T1110/003/"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.5 (credential attacks: user enumeration, password spraying, brute force).",
+      "OWASP Authentication Cheat Sheet, Authentication and Error Messages: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html"
     ],
     "tags": [
       "baseline"
@@ -312,23 +313,23 @@
     "options": [
       {
         "id": "a",
-        "text": "Trojan"
+        "text": "Logic bomb",
+        "correct": true
       },
       {
         "id": "b",
-        "text": "Worm"
+        "text": "Trojan"
       },
       {
         "id": "c",
-        "text": "Ransomware"
+        "text": "Worm"
       },
       {
         "id": "d",
-        "text": "Logic bomb",
-        "correct": true
+        "text": "Ransomware"
       }
     ],
-    "strongestDistractor": "a",
+    "strongestDistractor": "b",
     "rationale": "Code planted in a system that runs its malicious function when a set condition is met, here the disabling of a specific account, is a logic bomb. A Trojan disguises itself as legitimate software that a victim installs, and no disguise or installation by a victim was involved. Worms spread themselves, and ransomware encrypts data for payment.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.5 (malware attacks: logic bomb).",
@@ -346,11 +347,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Jailbreaking of the assistant's safety rules"
+        "text": "Direct prompt injection"
       },
       {
         "id": "b",
-        "text": "Data poisoning"
+        "text": "Training data poisoning"
       },
       {
         "id": "c",
@@ -363,9 +364,9 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The malicious instructions arrived inside external content the model processed, which OWASP defines as indirect prompt injection. Jailbreaking is the user directly crafting prompts to make a model ignore its safety rules; here the attacker never talks to the assistant. Poisoning corrupts training or fine-tuning data, and evasion crafts inputs that a model misclassifies.",
+    "rationale": "The malicious instructions arrived inside external content the model processed, which OWASP defines as indirect prompt injection. Direct prompt injection is the same kind of attack typed into the prompt by the user; here the attacker never interacts with the assistant directly. Poisoning corrupts training or fine-tuning data, and evasion crafts inputs that a model misclassifies.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.6 (prompt injection, jailbreaking).",
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.6 (prompt injection).",
       "OWASP Top 10 for LLM Applications 2025, LLM01:2025 Prompt Injection: https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
     ],
     "tags": [
@@ -376,31 +377,31 @@
   {
     "id": "secplus-0018",
     "subdomain": "2.6",
-    "stem": "Support staff want to paste full customer records, including account numbers, into a free public AI chatbot to draft replies faster. Which risk should the security team address FIRST?",
+    "stem": "A company deploys an enterprise AI assistant under a contract that keeps prompts in the company's own tenant, excludes them from model training and retains nothing. Support staff type customers' warranty questions into it and plan to send its drafted answers straight to customers without reading them. Which risk should the security team address FIRST?",
     "options": [
       {
         "id": "a",
-        "text": "Sensitive data leaving company control, where the provider may keep it",
-        "correct": true
+        "text": "Customer data being retained or reused by the provider"
       },
       {
         "id": "b",
-        "text": "Hallucinated details appearing in the replies that staff send to customers"
+        "text": "Hallucinated warranty terms reaching customers as fact",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "Bias in the model's tone toward some groups of customers"
+        "text": "Bias in the model's tone toward some customer groups"
       },
       {
         "id": "d",
-        "text": "The difficulty of explaining how the model produced each reply"
+        "text": "Lack of explainability for how each draft was produced"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Pasting customer records into an outside service is an immediate, irreversible data loss and privacy exposure, the risk OWASP lists as sensitive information disclosure. Hallucination is real, but staff can review a draft before sending it, while data already sent cannot be recalled. Bias and explainability matter for model decisions and are secondary in a drafting tool.",
+    "strongestDistractor": "a",
+    "rationale": "Unreviewed answers mean that any hallucinated warranty term goes to customers as a company statement, the risk OWASP lists as misinformation. Data retention and reuse by the provider is the usual first concern with public AI tools, but this contract keeps data in the tenant, excludes training and retains nothing. Bias and explainability matter less for drafting warranty answers than factual accuracy.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.6 (data loss, privacy, hallucinations).",
-      "OWASP Top 10 for LLM Applications 2025, LLM02:2025 Sensitive Information Disclosure: https://genai.owasp.org/llm-top-10/"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.6 (hallucinations, data loss, bias, explainability).",
+      "OWASP Top 10 for LLM Applications 2025, LLM09:2025 Misinformation: https://genai.owasp.org/llm-top-10/"
     ],
     "tags": [
       "baseline"

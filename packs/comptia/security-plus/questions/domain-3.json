@@ -2,28 +2,28 @@
   {
     "id": "secplus-0019",
     "subdomain": "3.1",
-    "stem": "A company moves an API to a serverless functions service in a public cloud. Under the shared responsibility model, which task stays with the company?",
+    "stem": "A company moves an API from virtual machines it manages in a public cloud to the provider's serverless functions service. Which security task moves from the company to the provider as a result?",
     "options": [
       {
         "id": "a",
-        "text": "Patching the operating system of the hosts that run the functions"
+        "text": "Setting permissions on each function's execution role"
       },
       {
         "id": "b",
-        "text": "Physically securing the data centers that house the platform"
+        "text": "Fixing vulnerabilities in the API's own source code"
       },
       {
         "id": "c",
-        "text": "Maintaining the hypervisor that isolates one customer's code from another's"
+        "text": "Patching the operating system that runs the code",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Securing the function code and the permissions granted to each function",
-        "correct": true
+        "text": "Classifying the data the API stores and returns"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "For abstracted services the provider runs the infrastructure, operating system and platform, and the customer remains responsible for its own code, data and the identity and access permissions it grants. Operating system patching is a customer task for virtual machines, which is why it tempts here, but in a serverless service the provider owns it. Data center security and the hypervisor are always the provider's.",
+    "rationale": "On virtual machines the customer patches the guest operating system; for abstracted services such as serverless functions the provider operates the infrastructure, operating system and platform. Execution-role permissions are tempting because the platform supplies the permission system, but AWS states that customers remain responsible for applying IAM permissions. The customer's own code and its data classification stay with the customer in every model.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.1 (cloud: serverless; responsibility).",
       "AWS Shared Responsibility Model: https://aws.amazon.com/compliance/shared-responsibility-model/",
@@ -37,30 +37,30 @@
   {
     "id": "secplus-0020",
     "subdomain": "3.1",
-    "stem": "A water utility's control network is air-gapped from the corporate network and the internet. Which threat vector remains the MOST significant for that network?",
+    "stem": "A water utility air-gaps its control network. USB ports are locked down, and all media must pass a scanning kiosk before it is used. An audit six months later finds that most controllers are missing a year of security fixes. Which drawback of the air-gapped design does this finding BEST illustrate?",
     "options": [
       {
         "id": "a",
-        "text": "Phishing emails sent to operators' corporate mailboxes"
-      },
-      {
-        "id": "b",
-        "text": "USB drives and laptops that technicians connect to it",
+        "text": "Security patches must be carried in by hand and often lag",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "Removable media becomes the main path for malware to enter"
+      },
+      {
         "id": "c",
-        "text": "Denial-of-service attacks against the utility's public website"
+        "text": "Vendors cannot give remote support when systems need it"
       },
       {
         "id": "d",
-        "text": "Exploits against the utility's internet-facing VPN gateway"
+        "text": "Monitoring data cannot reach the corporate SIEM in real time"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "An air gap removes network paths but not physical ones, so removable media and maintenance laptops carried across the gap remain the main way in; NIST SP 800-82r3 warns that air gaps alone are not enough and calls for restricting removable media in OT. Phishing compromises corporate mailboxes, which by design have no network route to the isolated control network. The website and VPN gateway also sit on the connected side of the gap.",
+    "strongestDistractor": "b",
+    "rationale": "With no network path, every update must be brought in manually and checked, so patching falls behind, which is what the audit found. Removable media is the classic air-gap risk, but the stem says it is already controlled, and the finding concerns missing fixes, not infection. Lost remote support and delayed monitoring are real costs of an air gap, but neither explains a year of missing fixes.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.1 (OT, air-gapped network).",
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.1 (OT, air-gapped network; technical considerations: ease of recovery).",
       "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security (air gaps alone are not enough; Section 6.2.7 Media Protection): https://csrc.nist.gov/pubs/sp/800/82/r3/final"
     ],
     "tags": [
@@ -71,31 +71,31 @@
   {
     "id": "secplus-0021",
     "subdomain": "3.2",
-    "stem": "In a Zero Trust architecture, a contractor signs in with valid credentials and passes MFA, but the device check shows the laptop's endpoint protection is turned off. What should happen to the contractor's request to reach an internal application?",
+    "stem": "In a Zero Trust architecture built on NIST SP 800-207, a contractor's laptop fails its device health check. The decision to deny access is passed to the component that sits in the data path between the laptop and the application. Which component actually blocks the session?",
     "options": [
       {
         "id": "a",
-        "text": "Deny or restrict it until the device meets the access policy",
+        "text": "Policy enforcement point",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Allow it, because the user passed multifactor authentication"
+        "text": "Policy administrator"
       },
       {
         "id": "c",
-        "text": "Allow it if the laptop is connected through the corporate VPN"
+        "text": "Policy engine"
       },
       {
         "id": "d",
-        "text": "Allow it and send the device finding to the help desk for follow-up"
+        "text": "Federated identity provider"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "NIST SP 800-207 grants access per request by dynamic policy that includes the observed state of the device, so a device that fails the health check is denied or limited even when the user authenticates. Passing MFA proves the user's identity but says nothing about the device's health. Network location grants no implicit trust in Zero Trust, and allowing access while opening a ticket ignores the policy result.",
+    "rationale": "SP 800-207 defines the policy enforcement point as the component that enables, monitors and terminates connections between a subject and a resource. The policy administrator establishes or shuts down the communication path by commanding the PEP over the control plane, but it is not in the data path itself. The policy engine makes the decision, and the identity provider authenticates the user.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.2 (Zero Trust architecture: user authentication, device health).",
-      "NIST SP 800-207, Zero Trust Architecture, Section 2.1 Tenets of Zero Trust: https://csrc.nist.gov/pubs/sp/800/207/final"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.2 (Zero Trust architecture: device management, application access control).",
+      "NIST SP 800-207, Zero Trust Architecture, Section 3 (logical components): https://csrc.nist.gov/pubs/sp/800/207/final"
     ],
     "tags": [
       "baseline"
@@ -105,31 +105,31 @@
   {
     "id": "secplus-0022",
     "subdomain": "3.2",
-    "stem": "A scheduled service runs on four load-balanced Windows servers under a domain user account. The account's password never expires and three administrators know it. Which change BEST reduces this risk?",
+    "stem": "An access review finds that an analyst who moved from payroll to IT support two years ago still holds payroll approval rights, alongside the IT support rights the new role requires. No one exploited a flaw to obtain these rights. Which condition has the review found?",
     "options": [
       {
         "id": "a",
-        "text": "Replace it with a standalone managed service account on each server"
+        "text": "Privilege escalation"
       },
       {
         "id": "b",
-        "text": "Store the password in a vault and rotate it by hand every 90 days"
+        "text": "Lateral movement"
       },
       {
         "id": "c",
-        "text": "Replace it with a group managed service account (gMSA)",
-        "correct": true
+        "text": "Shadow IT"
       },
       {
         "id": "d",
-        "text": "Replace it with a separate local account on each of the four servers"
+        "text": "Privilege creep",
+        "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A gMSA lets Windows manage the account's password automatically and extends that to multiple servers, so every node behind the load balancer can share one service principal with no human knowing the password. A standalone managed service account also has a managed password but serves a single server, so it cannot give the four nodes a shared identity. Manual rotation still leaves the password with people, and separate local accounts break the shared principal.",
+    "rationale": "Privilege creep is the gradual buildup of rights as a person changes roles without old access being removed, which is what the review found. Privilege escalation is gaining higher rights than granted, usually by exploiting a flaw or misconfiguration, and the stem rules that out. Lateral movement is an attacker moving between systems, and shadow IT is technology used without IT's approval.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.2 (identity management: gMSAs, least privilege access accounts).",
-      "Microsoft Learn, Group Managed Service Accounts overview: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.2 (identity management: privilege creep, least privilege access accounts).",
+      "NIST SP 800-53 Rev. 5, control AC-2 Account Management: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
     ],
     "tags": [
       "baseline"
@@ -139,30 +139,30 @@
   {
     "id": "secplus-0023",
     "subdomain": "3.3",
-    "stem": "A retailer wants a breach of its order database to expose no usable card numbers, while still letting the order system reference a customer's card for refunds. Which method BEST meets this goal?",
+    "stem": "A retailer's database already stores tokens in place of card numbers. Call center agents only need to confirm a card's last four digits with callers. Which method should the agent screen use to display the card?",
     "options": [
       {
         "id": "a",
-        "text": "Mask all but the last four digits wherever card numbers are shown"
-      },
-      {
-        "id": "b",
-        "text": "Replace each card number with a token held in a separate vault",
+        "text": "Masking all but the last four digits",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "Tokenizing the card number"
+      },
+      {
         "id": "c",
-        "text": "Encrypt the card number column with a key kept on the same server"
+        "text": "Hashing the card number"
       },
       {
         "id": "d",
-        "text": "Store only a hash of each card number in the order table"
+        "text": "Encrypting the card number field with AES"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Tokenization replaces each card number with a surrogate value, and only the separately protected data vault can map it back, so the order database holds nothing usable yet can still reference the card. Encryption protects the column, but with the key on the same server a breach of that server can expose both. Masking only changes what is displayed, and a hash cannot be turned back into a card number for a refund.",
+    "strongestDistractor": "b",
+    "rationale": "Masking shows only the digits a viewer needs, here the last four, which is exactly the call center's requirement. Tokenization is the right way to keep card numbers out of the database, but it is already in place, and a token on screen would not let an agent confirm digits with the caller. Hashing and encryption would show agents nothing readable.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.3 (methods used to secure data: tokenization, masking, encryption, hashing).",
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.3 (methods used to secure data: masking, tokenization, hashing, encryption).",
       "PCI SSC Information Supplement, PCI DSS Tokenization Guidelines (2011), Section 2.1: https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf"
     ],
     "tags": [
@@ -173,28 +173,28 @@
   {
     "id": "secplus-0024",
     "subdomain": "3.3",
-    "stem": "A new customer analytics dataset is created. The database team will run its backups and apply its access controls. Who should decide the dataset's classification and approve who may access it?",
+    "stem": "The owner of a customer analytics dataset has classified it as confidential and approved a list of who may read it. Who is responsible for implementing that access list on the database and running the dataset's backups?",
     "options": [
       {
         "id": "a",
-        "text": "The data custodian, who operates the systems that store it"
+        "text": "Data owner"
       },
       {
         "id": "b",
-        "text": "The data steward, who maintains its quality and metadata"
+        "text": "Data custodian",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "The data processor, who handles it on the company's behalf"
+        "text": "Data steward"
       },
       {
         "id": "d",
-        "text": "The data owner, the business leader accountable for it",
-        "correct": true
+        "text": "Data controller"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The data owner holds authority over the information and is responsible for deciding its classification and the controls on it, including who may access it. The custodian carries out those decisions day to day, running backups and applying the access rules, but does not make them. Stewards look after data quality and definitions, and processors act on a controller's instructions.",
+    "rationale": "The custodian operates the systems that hold the data and carries out the owner's decisions day to day, such as applying access rules and running backups. The owner holds authority over the data and makes those decisions, but does not usually implement them. A steward looks after data quality and definitions, and a controller under privacy law decides the purposes of processing personal data.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.3 (data protection roles).",
       "NIST CSRC Glossary, 'information owner' (from FIPS 200 and NIST SP 800-137): https://csrc.nist.gov/glossary/term/information_owner"
@@ -207,31 +207,31 @@
   {
     "id": "secplus-0025",
     "subdomain": "3.4",
-    "stem": "An order database is backed up every night at 01:00. The business says losing more than 15 minutes of orders would be unacceptable. Which recovery metric does the current backup design fail to meet?",
+    "stem": "An order database is replicated every five minutes to a standby site, but bringing the standby into service takes about nine hours. The business says ordering must be back within four hours of an outage. Which recovery target does the current design fail to meet?",
     "options": [
       {
         "id": "a",
-        "text": "Recovery point objective",
-        "correct": true
+        "text": "Recovery point objective"
       },
       {
         "id": "b",
-        "text": "Recovery time objective"
+        "text": "Mean time between failures"
       },
       {
         "id": "c",
-        "text": "Mean time to repair"
+        "text": "Recovery time objective",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Mean time between failures"
+        "text": "Mean time to repair"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "The recovery point objective is the point in time to which data must be recovered, which bounds acceptable data loss; nightly backups can lose up to a day of orders against a 15-minute target. The recovery time objective limits how long recovery may take, which the scenario does not mention. MTTR and MTBF describe repair speed and reliability, not data loss.",
+    "strongestDistractor": "d",
+    "rationale": "The recovery time objective limits how long a system may stay in recovery before it harms the business; a nine-hour switchover misses a four-hour target. Mean time to repair also measures time to restore, but it is an average for repairing failed components, not the business's stated limit. The recovery point objective (data loss) is met by five-minute replication, and MTBF measures reliability.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.4 (recovery metrics).",
-      "NIST CSRC Glossary, 'Recovery Point Objective' and 'Recovery Time Objective' (from NIST SP 800-34 Rev. 1): https://csrc.nist.gov/glossary/term/recovery_point_objective"
+      "NIST CSRC Glossary, 'Recovery Time Objective' (from NIST SP 800-34 Rev. 1): https://csrc.nist.gov/glossary/term/recovery_time_objective"
     ],
     "tags": [
       "baseline"
@@ -241,30 +241,30 @@
   {
     "id": "secplus-0026",
     "subdomain": "3.4",
-    "stem": "During a ransomware attack, the attackers used stolen backup administrator credentials to delete the company's online backups before encrypting its servers. Which backup change BEST prevents a repeat?",
+    "stem": "Investigators find that attackers had a backdoor on the file servers for about 60 days before deploying ransomware. The company keeps immutable nightly backups, but only for 30 days, so every backup contains the backdoor. Which backup change would BEST have allowed a clean restore?",
     "options": [
       {
         "id": "a",
-        "text": "Run backups every hour instead of once each night"
+        "text": "Make every nightly backup immutable and offline"
       },
       {
         "id": "b",
-        "text": "Replicate every backup in real time to storage at a second data center"
-      },
-      {
-        "id": "c",
-        "text": "Keep offline or immutable copies that admin credentials cannot delete",
+        "text": "Keep backups for longer than the likely dwell time",
         "correct": true
       },
       {
+        "id": "c",
+        "text": "Run backups every hour instead of once nightly"
+      },
+      {
         "id": "d",
-        "text": "Extend backup retention from 30 days to a full year"
+        "text": "Replicate backups to a second region in real time"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "CISA's ransomware guide calls for offline backups and notes immutable storage as an option, because copies the attacker's stolen credentials cannot reach or alter survive the attack. Real-time replication adds a second location, but if it is online and governed by the same credentials, deletions and encryption replicate too. More frequent backups and longer retention give more copies, all still deletable.",
+    "strongestDistractor": "a",
+    "rationale": "A clean restore needs a backup from before the compromise, so retention must reach back past how long attackers may stay undetected. Immutable or offline backups are the standard ransomware defense, and the company already has them, but they only preserve copies that are already infected here. More frequent backups and replication add more copies from the same infected period.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.4 (backups: immutability, retention).",
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.4 (backups: retention, immutability, restoration testing).",
       "CISA, #StopRansomware Guide, Preparing for Ransomware: https://www.cisa.gov/stopransomware/ransomware-guide"
     ],
     "tags": [

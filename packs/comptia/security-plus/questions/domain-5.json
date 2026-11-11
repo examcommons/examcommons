@@ -10,12 +10,12 @@
       },
       {
         "id": "b",
-        "text": "Guideline"
+        "text": "Standard",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "Standard",
-        "correct": true
+        "text": "Guideline"
       },
       {
         "id": "d",
@@ -36,31 +36,30 @@
   {
     "id": "secplus-0044",
     "subdomain": "5.1",
-    "stem": "An employee installs a personal cloud storage sync app on a company-issued laptop and syncs work files to it. Which policy MOST directly governs this behavior?",
+    "stem": "Employees want to read company email on their personal phones. Which policy MOST directly sets the conditions for this, such as a required screen lock and the company's right to wipe company data from the phone?",
     "options": [
       {
         "id": "a",
-        "text": "Bring your own device (BYOD) policy"
+        "text": "Bring your own device (BYOD) policy",
+        "correct": true
       },
       {
         "id": "b",
-        "text": "Clean desk policy"
+        "text": "Acceptable use policy (AUP)"
       },
       {
         "id": "c",
-        "text": "Data disposal policy"
+        "text": "Data classification and retention policy"
       },
       {
         "id": "d",
-        "text": "Acceptable use policy (AUP)",
-        "correct": true
+        "text": "Access control policy"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "The acceptable use policy sets the rules for how employees may use company systems, including what software they may install and where they may put company data. A BYOD policy covers personal devices used for work, the reverse of this case, where the device belongs to the company. Clean desk and data disposal policies address physical exposure and end-of-life data.",
+    "strongestDistractor": "b",
+    "rationale": "A BYOD policy sets the terms for using personally owned devices for work, including security requirements and the company's rights over its data on them. The acceptable use policy governs how staff use company systems and would be the answer for misuse of a company-issued device, but it does not set conditions for personal phones. Classification and access control policies say how data is labeled and who may reach it.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.1 (policies: AUP, BYOD).",
-      "NIST SP 800-53 Rev. 5, control PL-4 Rules of Behavior: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.1 (policies: BYOD, AUP)."
     ],
     "tags": [
       "baseline"
@@ -103,30 +102,30 @@
   {
     "id": "secplus-0046",
     "subdomain": "5.2",
-    "stem": "After adding controls, a company still faces possible ransomware losses beyond its risk appetite, so it buys a cyber insurance policy that covers recovery costs. Which risk treatment is this?",
+    "stem": "A risk assessment finds that the company's small online payment feature carries fraud risk far beyond its risk appetite while earning little revenue. Management decides to stop offering the feature. Which risk treatment is this?",
     "options": [
       {
         "id": "a",
-        "text": "Accepting"
+        "text": "Transferring"
       },
       {
         "id": "b",
-        "text": "Transferring",
-        "correct": true
-      },
-      {
-        "id": "c",
         "text": "Mitigating"
       },
       {
+        "id": "c",
+        "text": "Avoiding",
+        "correct": true
+      },
+      {
         "id": "d",
-        "text": "Avoiding"
+        "text": "Accepting"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Buying insurance shifts the financial impact of the risk to another party, which is risk transfer; NIST SP 800-39 lists accepting, avoiding, mitigating, sharing or transferring as risk responses. The controls the company added earlier were mitigation, but the insurance itself reduces neither likelihood nor impact on operations. Accepting would mean taking no further action, and avoiding would mean stopping the risky activity.",
+    "strongestDistractor": "b",
+    "rationale": "Ending the activity that creates the risk is avoidance; NIST SP 800-39 lists accepting, avoiding, mitigating, sharing or transferring as risk responses. Mitigation also reduces risk, but by adding controls while the activity continues. Transferring shifts consequences to another party, such as an insurer, and accepting keeps the risk as is.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.2 (risk treatment).",
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.2 (risk treatment, risk appetite).",
       "NIST SP 800-39, Managing Information Security Risk, Section 2.1 Components of Risk Management (risk response): https://csrc.nist.gov/pubs/sp/800/39/final"
     ],
     "tags": [
@@ -137,31 +136,31 @@
   {
     "id": "secplus-0047",
     "subdomain": "5.3",
-    "stem": "Before signing with a cloud payroll provider, a company wants the ability to inspect the provider's security controls itself, or through an auditor it chooses, during the contract term. Which contract provision provides this?",
+    "stem": "A company's contract with a hosting provider must commit the provider to 99.9 percent monthly availability, with service credits if it falls short. Which agreement element provides this?",
     "options": [
       {
         "id": "a",
-        "text": "Service-level agreement"
+        "text": "Service-level objective (SLO)"
       },
       {
         "id": "b",
-        "text": "Non-disclosure agreement"
+        "text": "Statement of work (SOW)"
       },
       {
         "id": "c",
-        "text": "Right-to-audit clause",
-        "correct": true
+        "text": "Memorandum of understanding (MOU)"
       },
       {
         "id": "d",
-        "text": "Statement of work"
+        "text": "Service-level agreement (SLA)",
+        "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A right-to-audit clause gives the customer the contractual right to examine the provider's controls, directly or through a chosen auditor. A service-level agreement sets measurable service commitments such as uptime and response times and supports service-level monitoring, not inspection of security controls. An NDA protects confidential information, and a statement of work defines deliverables.",
+    "rationale": "An SLA is a contract with users that includes consequences for meeting or missing its objectives, such as service credits. An SLO is the availability target itself, and it would be the answer for an internal goal, but on its own it carries no contractual consequence. A statement of work defines project deliverables, and an MOU records a non-binding understanding.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.3 (vendor monitoring: right to audit; agreement types).",
-      "Regulation (EU) 2016/679 (GDPR), Article 28(3)(h), an example of a contractual audit right (audits, including inspections, by the controller or an auditor it mandates): https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.3 (agreement types: SLA, SLO, SOW, MOU).",
+      "Google, Site Reliability Engineering, Chapter 4 Service Level Objectives (indicators, objectives and agreements): https://sre.google/sre-book/service-level-objectives/"
     ],
     "tags": [
       "baseline"
@@ -171,31 +170,31 @@
   {
     "id": "secplus-0048",
     "subdomain": "5.3",
-    "stem": "During vendor selection, a SaaS provider says it follows strong security practices. Which evidence BEST supports that claim?",
+    "stem": "Early in vendor selection, a company does not yet know which products could meet its needs. It wants vendors to describe their capabilities, with no commitment to buy and before any formal bid. Which document should it issue?",
     "options": [
       {
         "id": "a",
-        "text": "The provider's own answers to the company's security questionnaire"
+        "text": "Request for proposal (RFP)"
       },
       {
         "id": "b",
-        "text": "Customer references supplied by the provider's sales team"
+        "text": "Request for quote (RFQ)"
       },
       {
         "id": "c",
-        "text": "The security and trust page on the provider's public website"
+        "text": "Statement of work (SOW)"
       },
       {
         "id": "d",
-        "text": "A recent SOC 2 report issued by an independent auditor",
+        "text": "Request for information (RFI)",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "An independent auditor's attestation, such as a SOC 2 report issued by a CPA firm on the provider's controls, gives assurance from a party with no stake in the sale. A questionnaire is useful for due diligence, but the provider answers it about itself, so it is a claim rather than evidence. Sales references and the provider's own web page are also self-selected.",
+    "rationale": "An RFI gathers market information and capabilities for planning, with no intent yet to award a contract, as FAR 15.201(e) describes. An RFP is the next step, once requirements are defined, and asks vendors for formal proposals. An RFQ asks for prices on a defined need, and a statement of work defines deliverables after a vendor is chosen.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.3 (vendor selection: due diligence; vendor monitoring: compliance attestation, vendor assessment).",
-      "AICPA & CIMA, System and Organization Controls: SOC Suite of Services: https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.3 (vendor selection: RFI, RFP, RFQ).",
+      "Federal Acquisition Regulation 15.201(e): https://www.acquisition.gov/far/15.201"
     ],
     "tags": [
       "baseline"
@@ -205,28 +204,28 @@
   {
     "id": "secplus-0049",
     "subdomain": "5.4",
-    "stem": "Legal counsel tells IT that the company expects to be sued over a product defect. The email retention policy deletes messages after 90 days. What should IT do?",
+    "stem": "Counsel confirms that a lawsuit has settled and every appeal period has ended. The mailboxes of 40 employees have been on legal hold for three years, while the normal policy deletes email after 90 days. What should IT do with the held mail?",
     "options": [
       {
         "id": "a",
-        "text": "Place a legal hold on the mailboxes of the people involved",
-        "correct": true
+        "text": "Keep the holds in place in case a related lawsuit follows"
       },
       {
         "id": "b",
-        "text": "Keep applying the 90-day policy, since it is documented and consistent"
+        "text": "Export the held mail to an archive and keep it indefinitely"
       },
       {
         "id": "c",
-        "text": "Change the retention period for every mailbox to seven years"
+        "text": "Release the holds so that the normal retention policy applies",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Export the involved mailboxes to files and delete the originals"
+        "text": "Delete all mail in the 40 mailboxes, including current mail"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Once litigation is reasonably anticipated, relevant electronically stored information must be preserved, and a legal hold suspends deletion for the people and data involved. Extending retention for every mailbox would preserve the data too, but it is far broader than needed and keeps unrelated personal data for years. Continuing routine deletion or deleting originals risks sanctions for failing to preserve evidence.",
+    "strongestDistractor": "a",
+    "rationale": "A legal hold preserves information while litigation is anticipated or under way; once counsel confirms the matter is over, the hold is released and routine retention resumes. Keeping holds for a possible future suit is what a hold is for when litigation is reasonably anticipated, but counsel has not said so, and indefinite holds keep data the retention policy exists to remove. Deleting current mail ignores the retention policy in the other direction.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.4 (legal compliance: legal hold, data retention requirements).",
       "U.S. Federal Rules of Civil Procedure, Rule 37(e) Failure to Preserve Electronically Stored Information: https://www.law.cornell.edu/rules/frcp/rule_37"
@@ -239,31 +238,31 @@
   {
     "id": "secplus-0050",
     "subdomain": "5.4",
-    "stem": "A customer asks an online retailer to erase their personal data under the GDPR. The retailer keeps the data in its own CRM and in a marketing platform that processes it only on the retailer's instructions. Which statement is correct?",
+    "stem": "An EU customer tells an online retailer that the address and purchase history in its records are wrong. The customer does not want the data deleted, and asks the retailer to stop using it while the retailer checks the claim. Which GDPR right is the customer exercising?",
     "options": [
       {
         "id": "a",
-        "text": "The marketing platform, as a separate company, decides whether to erase its copy"
+        "text": "Right to rectification"
       },
       {
         "id": "b",
-        "text": "The retailer, as controller, handles it and has the platform erase its copy",
-        "correct": true
+        "text": "Right to erasure (to be forgotten)"
       },
       {
         "id": "c",
-        "text": "The customer must send a separate erasure request to the platform"
+        "text": "Right to data portability"
       },
       {
         "id": "d",
-        "text": "Only the CRM copy is covered, since the platform is another company"
+        "text": "Right to restriction of processing",
+        "correct": true
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "The retailer decides why and how the data is processed, so it is the controller; it must act on the erasure request and communicate the erasure to each recipient, and the platform as processor acts only on its instructions. The data subject does not have to chase each processor separately, because the controller carries that duty. A processor does not decide for itself, and the right covers data the processor holds for the controller.",
+    "strongestDistractor": "a",
+    "rationale": "Article 18(1)(a) gives a data subject the right to restrict processing while the accuracy of the data is contested, for the period the controller needs to verify it. Rectification under Article 16 is the right to have inaccurate data corrected, which may follow the check, but the request here is to stop using the data meanwhile. The customer does not want erasure, and portability concerns receiving data to move elsewhere.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.4 (privacy: right to be forgotten, controller vs. processor).",
-      "Regulation (EU) 2016/679 (GDPR), Articles 4(7), 4(8), 17, 19 and 28: https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.4 (privacy: processing restrictions, data correction, right to be forgotten).",
+      "Regulation (EU) 2016/679 (GDPR), Articles 16, 17 and 18: https://eur-lex.europa.eu/eli/reg/2016/679/oj"
     ],
     "tags": [
       "baseline"
@@ -277,23 +276,23 @@
     "options": [
       {
         "id": "a",
-        "text": "Partially known environment"
+        "text": "Known environment",
+        "correct": true
       },
       {
         "id": "b",
-        "text": "Unknown environment"
+        "text": "Partially known environment"
       },
       {
         "id": "c",
-        "text": "Known environment",
-        "correct": true
+        "text": "Unknown environment"
       },
       {
         "id": "d",
         "text": "Integrated"
       }
     ],
-    "strongestDistractor": "a",
+    "strongestDistractor": "b",
     "rationale": "Giving testers full information about the target, including diagrams, code and credentials, makes it a known environment test. A partially known environment test gives only some information, such as an IP range or a user account, so it falls short of what these testers received. An unknown environment test gives none, and integrated describes offensive and defensive teams working together.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.5 (penetration testing: known, unknown and partially known environment; integrated)."
@@ -306,30 +305,30 @@
   {
     "id": "secplus-0052",
     "subdomain": "5.5",
-    "stem": "Before a penetration test begins, which document defines the systems in scope, the permitted techniques, the testing hours and whom to call if something breaks?",
+    "stem": "Before a penetration test, the client and the testing firm sign a document that lists the deliverables, the price, the payment schedule and the date the final report is due. Which document is this?",
     "options": [
       {
         "id": "a",
-        "text": "Statement of work"
+        "text": "Rules of engagement"
       },
       {
         "id": "b",
-        "text": "Non-disclosure agreement"
+        "text": "Statement of work",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "Audit charter"
+        "text": "Non-disclosure agreement"
       },
       {
         "id": "d",
-        "text": "Rules of engagement",
-        "correct": true
+        "text": "Audit charter"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The rules of engagement set the operational limits of a test: scope, allowed and forbidden techniques, schedule, and points of contact for escalation, as NIST SP 800-115's template shows. A statement of work defines the commercial engagement and its deliverables, and may refer to the rules of engagement, but it is not where testers find the operational rules. An NDA covers confidentiality, and an audit charter authorizes an internal audit function.",
+    "rationale": "A statement of work defines what a specific engagement will deliver, when and for what price. The rules of engagement are the other document every test needs, but they set operational limits such as scope, permitted techniques, testing hours and contacts, as NIST SP 800-115's template shows, not deliverables and payment. An NDA covers confidentiality, and an audit charter authorizes an internal audit function.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objectives 5.3 (rules of engagement) and 5.5 (penetration testing).",
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objectives 5.3 (agreement types: SOW; rules of engagement) and 5.5 (penetration testing).",
       "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment, Appendix B Rules of Engagement Template: https://csrc.nist.gov/pubs/sp/800/115/final"
     ],
     "tags": [
@@ -340,31 +339,31 @@
   {
     "id": "secplus-0053",
     "subdomain": "5.6",
-    "stem": "An accounts payable clerk receives an email from a long-time vendor's real address asking to change the bank account for the next payment. What should awareness training teach the clerk to do FIRST?",
+    "stem": "Finance staff receive far more business email compromise attempts than other employees. The security team wants to give them extra training on payment-change fraud, beyond the annual course everyone takes. Which type of training is this?",
     "options": [
       {
         "id": "a",
-        "text": "Reply to the email and ask the vendor to confirm the change"
-      },
-      {
-        "id": "b",
-        "text": "Call the vendor at a phone number already on file to confirm",
+        "text": "Targeted",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "Corrective"
+      },
+      {
         "id": "c",
-        "text": "Check that the sender's address exactly matches the vendor's domain"
+        "text": "Ongoing"
       },
       {
         "id": "d",
-        "text": "Forward the email to a manager for approval of the change"
+        "text": "Initial/onboarding"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "Business email compromise often comes from a vendor's real, compromised mailbox, so the request must be verified through a separate, already-known channel; the FBI's IC3 advises verifying account change requests through secondary channels. Replying to the email asks the attacker to confirm their own request. The address already matches here, and a manager's approval of an unverified email adds no verification.",
+    "strongestDistractor": "b",
+    "rationale": "Training aimed at a group because of the specific risks it faces is targeted training. Corrective training is also extra training for some people, but it follows a failure, such as clicking a simulated phish, rather than a group's exposure. The annual course everyone takes is the ongoing program, and onboarding happens when people join.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.6 (common training topics: business email compromise, social engineering).",
-      "FBI IC3 Public Service Announcement I-091124-PSA, Business Email Compromise: The $55 Billion Scam: https://www.ic3.gov/PSA/2024/PSA240911"
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.6 (types of training; common training topics: business email compromise).",
+      "NIST SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program: https://csrc.nist.gov/pubs/sp/800/50/r1/final"
     ],
     "tags": [
       "baseline"
@@ -374,30 +373,30 @@
   {
     "id": "secplus-0054",
     "subdomain": "5.6",
-    "stem": "After six months of monthly phishing simulations, which metric BEST shows that the awareness program is changing employee behavior?",
+    "stem": "Policy requires every employee to finish the annual security awareness course by March 31. On April 1, leadership asks whether the program met that requirement. Which metric answers the question?",
     "options": [
       {
         "id": "a",
-        "text": "The number of training modules that employees completed on time"
-      },
-      {
-        "id": "b",
-        "text": "The number of phishing emails the email gateway blocked"
-      },
-      {
-        "id": "c",
-        "text": "A rising share of employees who report the simulated phish",
+        "text": "Course completion rate by the deadline",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "Share of staff who report simulated phish"
+      },
+      {
+        "id": "c",
+        "text": "Click rate on the latest phishing simulation"
+      },
+      {
         "id": "d",
-        "text": "The total hours of training delivered to each department"
+        "text": "Number of incidents reported this quarter"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "A rising reporting rate measures behavior: employees recognize a phish and act on it. NIST SP 800-50r1 points to incident reporting metrics, simulated attack response tracking and longitudinal behavior change. Module completion and training hours measure activity, not whether behavior changed, and gateway blocks measure the filter rather than people.",
+    "strongestDistractor": "b",
+    "rationale": "Leadership is asking about compliance with a completion requirement, so the completion rate by the deadline answers it directly. The phishing report rate is the better measure of whether behavior is changing, but that is not what was asked. Click rates and incident counts likewise measure behavior and outcomes, not whether the required training was done.",
     "sources": [
-      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.6 (reporting and monitoring of effectiveness: metrics).",
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.6 (reporting and monitoring of effectiveness: metrics, managerial reports).",
       "NIST SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program, Section 2.4.1.1 Quantitative Measurements: https://csrc.nist.gov/pubs/sp/800/50/r1/final"
     ],
     "tags": [
