@@ -494,7 +494,7 @@
       "separation-of-duties",
       "model-registry"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5002",
@@ -531,7 +531,7 @@
       "least-privilege",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5003",
@@ -566,7 +566,7 @@
       "roles",
       "model-owner"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5004",
@@ -602,7 +602,7 @@
       "data-owner",
       "rag"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5005",
@@ -637,7 +637,7 @@
       "tabletop",
       "playbook"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5006",
@@ -673,7 +673,7 @@
       "configuration-management",
       "third-party-model"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5007",
@@ -708,7 +708,7 @@
       "automated-updates",
       "release-criteria"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5008",
@@ -743,7 +743,7 @@
       "telemetry",
       "rag"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5009",
@@ -778,7 +778,7 @@
       "siem",
       "correlation"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5010",
@@ -813,7 +813,7 @@
       "soar",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5011",
@@ -848,7 +848,7 @@
       "threat-intelligence",
       "aibom"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5012",
@@ -883,7 +883,7 @@
       "log-integrity",
       "insider"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5013",
@@ -918,7 +918,7 @@
       "evidence",
       "retention"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5014",
@@ -953,7 +953,7 @@
       "drift",
       "monitoring"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5015",
@@ -989,7 +989,7 @@
       "exfiltration",
       "prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5016",
@@ -1024,7 +1024,7 @@
       "membership-inference",
       "privacy-attacks"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5017",
@@ -1059,7 +1059,7 @@
       "rag",
       "indirect-prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5018",
@@ -1094,7 +1094,7 @@
       "secrets",
       "telemetry"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5019",
@@ -1129,7 +1129,7 @@
       "tool-anomalies",
       "code-execution"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5020",
@@ -1164,7 +1164,7 @@
       "integrity",
       "rag"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5021",
@@ -1199,7 +1199,7 @@
       "ai-for-secops",
       "prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5022",
@@ -1235,7 +1235,7 @@
       "vulnerability-register",
       "inventory"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5023",
@@ -1271,7 +1271,7 @@
       "prioritization",
       "kev"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5024",
@@ -1307,7 +1307,7 @@
       "patching",
       "aibom"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5025",
@@ -1336,14 +1336,14 @@
     "rationale": "An exploited flaw on an internet-facing service cannot wait three days, so the patch goes in as an emergency change with a quick functional check and a tested rollback, and the full evaluation follows afterward. The standard pipeline is the right path for a patch with no known exploitation, where its checks are worth the time. A monthly window leaves an exploited flaw open for weeks, and maintainers cannot vouch for every model's outputs.",
     "sources": [
       "Outline 5.4 'patch management for AI pipelines, dependencies, and open-source components'.",
-      "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning (emergency versus routine maintenance).",
+      "NIST SP 800-40 Rev. 4, Section 3.5 (routine patching versus emergency patching for a vulnerability being actively exploited).",
       "CISA, Known Exploited Vulnerabilities catalog (cisa.gov/known-exploited-vulnerabilities)."
     ],
     "tags": [
       "patching",
       "pipeline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5026",
@@ -1378,7 +1378,7 @@
       "legacy-models",
       "risk-exception"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5027",
@@ -1413,7 +1413,7 @@
       "legacy-models",
       "model-extraction"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5028",
@@ -1448,7 +1448,7 @@
       "metrics",
       "posture"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5029",
@@ -1484,7 +1484,7 @@
       "triage",
       "jailbreak"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5030",
@@ -1520,7 +1520,7 @@
       "triage",
       "data-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5031",
@@ -1555,7 +1555,7 @@
       "escalation",
       "privacy"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5032",
@@ -1585,13 +1585,13 @@
     "sources": [
       "Outline 5.5 'preservation of investigative artifacts (e.g., model states, weights, configurations, dataset snapshots)'.",
       "MITRE ATLAS release 2026.10, AML.T0011.000 Unsafe AI Artifacts (under AML.T0011 User Execution).",
-      "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (collect volatile data first)."
+      "NIST SP 800-86, Section 5.2 (volatile OS data is collected before the computer is powered down)."
     ],
     "tags": [
       "evidence-preservation",
       "forensics"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5033",
@@ -1626,7 +1626,7 @@
       "containment",
       "rate-limiting"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5034",
@@ -1661,7 +1661,7 @@
       "pipeline-suspension",
       "data-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5035",
@@ -1696,7 +1696,7 @@
       "regulatory-reporting",
       "eu-ai-act"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5036",
@@ -1731,7 +1731,7 @@
       "lineage",
       "data-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5037",
@@ -1766,20 +1766,20 @@
       "kill-chain",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5038",
     "subdomain": "5.6",
-    "stem": "A draft root cause analysis for a poisoning incident finds that the training bucket accepted writes from any internal account and that nothing checked record provenance before training. The fixes cover this pipeline. Why is the analysis still INCOMPLETE?",
+    "stem": "A draft root cause analysis for a poisoning incident finds that the training bucket accepted writes from any internal account and that nothing checked record provenance, because the bucket was built from an old template that skipped security review. The fixes cover this pipeline and the template. Why is the analysis still INCOMPLETE?",
     "options": [
       {
         "id": "a",
-        "text": "It names the trigger, not the control gaps that let it succeed"
+        "text": "It does not give an owner and a due date for each fix"
       },
       {
         "id": "b",
-        "text": "It does not check other pipelines for the same weaknesses",
+        "text": "It does not check other pipelines built from the old template",
         "correct": true
       },
       {
@@ -1792,7 +1792,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Root cause analysis should look for the same class of weakness elsewhere, because other pipelines built the same way are exposed to the same attack. SSDF practice RV.3.3 makes this explicit: review for similar vulnerabilities and fix the class, not just the instance. This draft already names the control gaps, so a criticism that it names only the trigger does not apply. Attribution is optional, and an impact estimate belongs in the incident record but is not part of explaining or preventing the failure.",
+    "rationale": "Fixing one pipeline and its template does not finish the analysis while other pipelines built from the same template may carry the same gaps. SSDF practice RV.3.3 makes this explicit: review for similar weaknesses and remove the class, not just the instance. An owner and due date for each fix belong in the corrective action plan, which follows from the analysis rather than completing it. Attribution is optional, and an impact estimate belongs in the incident record but does not explain or prevent the failure.",
     "sources": [
       "Outline 5.6 'root cause analysis (RCA), forensics, and timeline tracking'.",
       "NIST SP 800-218 (SSDF v1.1), RV.3 Analyze Vulnerabilities to Identify Their Root Causes (RV.3.1 to RV.3.4).",
@@ -1801,7 +1801,7 @@
     "tags": [
       "rca"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5039",
@@ -1837,7 +1837,7 @@
       "timeline",
       "forensics"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5040",
@@ -1872,7 +1872,7 @@
       "forensics",
       "reproducibility"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5041",
@@ -1906,7 +1906,7 @@
     "tags": [
       "attribution"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5042",
@@ -1941,7 +1941,7 @@
       "eradication",
       "agent-persistence"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5043",
@@ -1976,7 +1976,7 @@
       "recovery",
       "rollback"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5044",
@@ -2012,7 +2012,7 @@
       "recovery",
       "vector-store"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5045",
@@ -2047,7 +2047,7 @@
       "circuit-breaker",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5046",
@@ -2082,7 +2082,7 @@
       "kill-switch",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5047",
@@ -2117,7 +2117,7 @@
       "bcdr",
       "dependency-mapping"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5048",
@@ -2153,7 +2153,7 @@
       "post-incident-review",
       "ttp-register"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5049",
@@ -2188,6 +2188,6 @@
       "machine-unlearning",
       "remediation"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
