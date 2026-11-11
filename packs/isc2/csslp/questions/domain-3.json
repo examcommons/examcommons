@@ -94,6 +94,7 @@
     "rationale": "45 CFR 164.302 states that a covered entity or business associate must comply with the Security Rule's standards and implementation specifications for electronic protected health information, so the vendor has its own regulatory duty in addition to the agreement. The contract-only view is the strongest distractor; it describes how vendors were treated before the 2013 rule change that made business associates directly subject to the Security Rule. HHS does not certify products for HIPAA compliance, and the definition of a business associate covers creating, receiving, maintaining or transmitting the information.",
     "sources": [
       "45 CFR 164.302 (Applicability), read through the eCFR API, current text",
+      "45 CFR 160.103, definition of business associate (creates, receives, maintains or transmits PHI)",
       "45 CFR 164.314(a) (business associate contracts)"
     ],
     "tags": [
