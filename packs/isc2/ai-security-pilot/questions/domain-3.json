@@ -460,5 +460,1622 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3001",
+    "subdomain": "3.1",
+    "stem": "Your company uses a SaaS AI assistant under a data processing agreement. The vendor announces that it will start using customer prompts to train its own general-purpose models. Under the GDPR, how is the vendor's role for that training BEST described?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A controller for that processing, because it alone sets the purpose",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A processor, because it acts on your company's documented instructions"
+      },
+      {
+        "id": "c",
+        "text": "A joint controller, because both companies set the purpose together"
+      },
+      {
+        "id": "d",
+        "text": "A sub-processor, because another processor engaged it on your behalf"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A party that decides on its own to use personal data for its own purpose, here training its general models, determines the purposes and means of that processing and is a controller for it (GDPR Art. 4(7); Art. 28(10)). It needs its own lawful basis and transparency, while it remains a processor for the contracted service. Joint controllership would require the two companies to decide the purpose together, and your company did not decide on the vendor's training. A processor acts only on the controller's documented instructions, and a sub-processor is a processor engaged by another processor.",
+    "sources": [
+      "GDPR Article 4(7) and (8) (controller and processor) and Article 28(10) (processor that determines purposes and means is a controller for that processing); EDPB Guidelines 07/2020 on the concepts of controller and processor."
+    ],
+    "tags": [
+      "controller-processor"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3002",
+    "subdomain": "3.1",
+    "stem": "A regulator requires a bank's customer data to stay in the EU. The hosted LLM provider contractually commits that data sent to its EU-region endpoint, logs included, stays in the EU, while its global endpoint may route requests to any region. Many teams will build applications on the service. Which control BEST ensures the requirement is met?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Get a contractual commitment that abuse-monitoring logs also stay in the EU"
+      },
+      {
+        "id": "b",
+        "text": "Allow only the EU endpoint through the egress proxy and block the global one",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Pseudonymize customer identifiers in prompts before they leave the bank"
+      },
+      {
+        "id": "d",
+        "text": "Enforce mutually authenticated TLS between the bank and the provider"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The contract already keeps data sent to the EU endpoint in the EU, logs included, so the remaining risk is a team calling the global endpoint, which may process data in any region. Allowing only the EU endpoint at the egress proxy enforces the requirement for every application, whoever builds it. A commitment covering abuse-monitoring logs is the right fix when a provider's logs leave the region, but this contract already covers them. Pseudonymized data is still personal data under the GDPR (Recital 26), and TLS protects data in transit, not where it is processed.",
+    "sources": [
+      "GDPR Recital 26 (pseudonymised data remains personal data) and Chapter V (Articles 44-49, transfers); CISA, NSA, FBI and partners, 'AI Data Security: Best Practices for Securing Data Used to Train and Operate AI Systems' (May 2025)."
+    ],
+    "tags": [
+      "data-residency"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3003",
+    "subdomain": "3.1",
+    "stem": "A company tags each dataset with its permitted uses, and its training pipeline checks the tags, but an audit finds the check only logs a warning and lets every job run. Restricted datasets reached two models this way. Which control BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have derived datasets inherit the most restrictive tags of their sources"
+      },
+      {
+        "id": "b",
+        "text": "Have the project lead check each dataset's terms before every run"
+      },
+      {
+        "id": "c",
+        "text": "Make the pipeline refuse any dataset whose tags exclude training",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Apply DLP rules that block restricted datasets from leaving the data lake"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The tags are right, but a check that only warns is not a control. Making the pipeline refuse any dataset whose tags exclude training turns the existing tags into an enforced gate for every job. A project lead's check is a real control, but it relies on each lead knowing every dataset's terms and adds a manual step where an automated one already exists. Tag inheritance for derived datasets is the fix when tags are lost in transformation, which is not what happened here, and DLP addresses data leaving the environment, not its use inside it.",
+    "sources": [
+      "ISO/IEC 42001:2023 Annex A.7 (data for AI systems); CISA and partners, 'AI Data Security' (May 2025), data classification and access controls."
+    ],
+    "tags": [
+      "classification-tagging"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3004",
+    "subdomain": "3.1",
+    "stem": "An HR department wants to train a model on employee performance reviews and sick-leave records to predict which staff will resign. Its DPIA is complete and concludes that a high risk remains that the company cannot mitigate. What must happen before processing begins?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pseudonymize the employee identifiers in every record before training"
+      },
+      {
+        "id": "b",
+        "text": "Update the staff privacy notice to describe the new use of records"
+      },
+      {
+        "id": "c",
+        "text": "Carry out a data protection impact assessment of the processing"
+      },
+      {
+        "id": "d",
+        "text": "Consult the supervisory authority before the processing starts",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Where a DPIA shows that processing would result in a high risk the controller cannot mitigate, the GDPR requires the controller to consult the supervisory authority before processing (Art. 36(1)). Carrying out a DPIA is the right first step for such processing, but it has already been done, and its finding is what triggers prior consultation. Pseudonymization and an updated notice are measures the DPIA has already weighed, and they did not reduce the risk enough.",
+    "sources": [
+      "GDPR Article 35(1) (assessment prior to the processing), Article 36(1) (prior consultation where a DPIA indicates high risk) and Article 9 (special categories, including health data); Article 29 Working Party, Guidelines on Data Protection Impact Assessment (WP248 rev.01, endorsed by the EDPB)."
+    ],
+    "tags": [
+      "sensitive-data-impact-assessment"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3005",
+    "subdomain": "3.1",
+    "stem": "Auditors who are not engineers are reviewing a fraud model trained on a mix of real and synthetic transactions. They ask what share of the training data is synthetic, why it was added and what its known limits are. Which practice answers this BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Publish a dataset card on the synthetic share, its purpose and limits",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Mark each record as real or synthetic, with the generator's version"
+      },
+      {
+        "id": "c",
+        "text": "Store real and synthetic records in separate buckets with own access"
+      },
+      {
+        "id": "d",
+        "text": "Register the generator model and its version in the model registry"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The auditors want documentation of the dataset's composition, purpose and limits in a form non-engineers can review, which is what a dataset card or datasheet provides. Record-level real-or-synthetic flags with the generator version are the right control when someone must identify individual records, but they do not explain why synthetic data was added or its limits. Separate buckets and a registered generator record storage and tooling, not the dataset's composition and rationale.",
+    "sources": [
+      "Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021; ISO/IEC 42001:2023 Annex A.7 (data for AI systems, including provenance)."
+    ],
+    "tags": [
+      "provenance-synthetic"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3006",
+    "subdomain": "3.1",
+    "stem": "An external firm receives a dataset, labels it and sends it back. A model trained on it may later support decisions that are challenged in court. Which control BEST establishes chain of custody for the dataset?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require the firm to keep signed access logs and attest to them on return"
+      },
+      {
+        "id": "b",
+        "text": "Hash the dataset at each handoff and log who held it, when, and what changed",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Encrypt every transfer to and from the firm with mutually authenticated TLS"
+      },
+      {
+        "id": "d",
+        "text": "Restrict access at the firm to named labelers using MFA and session recording"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Chain of custody is a documented, tamper-evident record of every transfer and change. A hash taken at each handoff proves that what was received is what was sent, and the custody log shows who was responsible at each point, which is what a court will ask for. The firm's own signed logs and attestation are useful evidence of access, but they are produced by one party and cannot show whether the data changed between handoffs. Mutually authenticated TLS protects the transfer, and MFA with session recording limits and observes access; neither records custody or integrity across the whole path.",
+    "sources": [
+      "NIST SP 800-86, 'Guide to Integrating Forensic Techniques into Incident Response' (chain of custody); CISA and partners, 'AI Data Security' (May 2025), data provenance and integrity."
+    ],
+    "tags": [
+      "chain-of-custody"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3007",
+    "subdomain": "3.1",
+    "stem": "A lender kept the exact datasets used to train a retired credit model for the ten years a regulation required. That period has now ended, and no legal hold, audit or dispute applies. Which action BEST fits the AI data lifecycle?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Archive them to restricted, immutable storage with a deletion date"
+      },
+      {
+        "id": "b",
+        "text": "Keep them in the versioned training store for future retraining"
+      },
+      {
+        "id": "c",
+        "text": "Delete them securely and record when and how they were deleted",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Move them to a cold storage tier with tightly restricted access"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The retention obligation has ended and nothing else requires the data, so the lifecycle's final stage applies: secure deletion, recorded so the organization can show it happened. Personal data must not be kept longer than its purpose requires (GDPR Art. 5(1)(e)). Restricted, immutable archiving is the right stage while a retention period runs, but that period is over. Keeping the data for future retraining or in a cold tier keeps exposure with no purpose.",
+    "sources": [
+      "GDPR Article 5(1)(e) (storage limitation); NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (2025) (sanitization records); ISO/IEC 42001:2023 Annex A.7 (data for AI systems)."
+    ],
+    "tags": [
+      "data-lifecycle-archiving"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3008",
+    "subdomain": "3.2",
+    "stem": "Transaction data was collected and processed for fraud detection. The marketing team wants to use it to train a model that targets offers, and the privacy team has documented that this further use is compatible with the original purpose. What should the company do before training begins?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pseudonymize the transactions before the marketing team receives them"
+      },
+      {
+        "id": "b",
+        "text": "Assess whether marketing is a compatible purpose for the fraud data"
+      },
+      {
+        "id": "c",
+        "text": "Train the targeting model with differential privacy from the start"
+      },
+      {
+        "id": "d",
+        "text": "Inform customers about the marketing purpose before training begins",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Before personal data is further processed for a new purpose, the controller must give data subjects information about that purpose (GDPR Art. 13(3)). The compatibility assessment, the right first step, is already done, so transparency is the step still missing before training. Pseudonymization and differential privacy are useful safeguards, but neither replaces the duty to inform customers.",
+    "sources": [
+      "GDPR Article 5(1)(b) (purpose limitation), Article 6(4) (compatibility of further processing) and Article 13(3) (information before further processing for another purpose)."
+    ],
+    "tags": [
+      "purpose-limitation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3009",
+    "subdomain": "3.2",
+    "stem": "A support copilot already sends an external LLM only the fields each question needs, including the customer's name and delivery address, which its drafted replies must quote exactly. The provider keeps prompts for 30 days by default and offers a zero-retention option for approved customers. Which change BEST applies Privacy by Design next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enroll the copilot's traffic in the provider's zero-retention option",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Require the provider to encrypt stored prompts with customer-managed keys"
+      },
+      {
+        "id": "c",
+        "text": "Show agents a banner reminding them not to paste extra personal data"
+      },
+      {
+        "id": "d",
+        "text": "Mask names and contact details in the fields before they are sent"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Minimization is already in place, so the next gap is retention: data protection by default covers how long personal data is stored, and prompts that are never retained cannot leak or be reused (GDPR Art. 25(2); Art. 5(1)(e)). Customer-managed encryption protects stored prompts and is worthwhile, but the prompts would still be kept for 30 days. Masking would remove the name and address the replies must quote, and a banner relies on agent behavior.",
+    "sources": [
+      "GDPR Article 5(1)(c) and (e) (data minimization, storage limitation) and Article 25 (data protection by design and by default); Cavoukian, 'Privacy by Design: The 7 Foundational Principles'."
+    ],
+    "tags": [
+      "data-minimization"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3010",
+    "subdomain": "3.2",
+    "stem": "A released training dataset is meant to be 5-anonymous on age band, ZIP code prefix and sex, and every group holds several distinct diagnoses. A check finds three groups that contain only two records each. Which fix addresses this MOST directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enforce l-diversity so each group holds several distinct diagnoses"
+      },
+      {
+        "id": "b",
+        "text": "Suppress or further generalize the groups with fewer than five records",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Replace patient names and record numbers with random pseudonyms"
+      },
+      {
+        "id": "d",
+        "text": "Add random noise to the diagnosis field before the release"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The defect is a k-anonymity violation: groups of two let anyone who knows a person's age band, ZIP prefix and sex narrow them to one of two records. Suppressing those records or generalizing their quasi-identifiers until every group has at least five fixes it directly. l-diversity addresses a different weakness, homogeneous sensitive values within a group, and the groups already hold several diagnoses. Pseudonymizing direct identifiers leaves the quasi-identifiers untouched, and noise on the diagnosis does not make the small groups larger.",
+    "sources": [
+      "Machanavajjhala et al., 'l-Diversity: Privacy Beyond k-Anonymity', ACM Transactions on Knowledge Discovery from Data, 2007; Sweeney, 'k-Anonymity: A Model for Protecting Privacy', 2002; NIST SP 800-188, 'De-Identifying Government Datasets'."
+    ],
+    "tags": [
+      "anonymization-l-diversity"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3011",
+    "subdomain": "3.2",
+    "stem": "An analytics API answers queries about a sensitive dataset with differential privacy. It tracks each user's privacy budget and returns the same noisy answer when a query repeats. Analysts say answers about small clinics are often useless, while answers about large hospitals are fine. Which explanation is MOST likely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The privacy budget for queries about small clinics has run out"
+      },
+      {
+        "id": "b",
+        "text": "Users are averaging repeated answers to cancel out the noise"
+      },
+      {
+        "id": "c",
+        "text": "Noise of a set scale is large relative to the small clinics' counts",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Each analyst receives noise drawn from a different distribution"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Differential privacy adds noise scaled to the query, not to the size of the group, so the same noise is small relative to a large hospital's counts and large relative to a small clinic's. NIST notes that this affects smaller groups more than larger ones. An exhausted budget would stop answers rather than make them noisy, and budget is tracked per user, not per clinic. Repeated queries return the same cached answer, so averaging is not possible, and the noise distribution does not depend on the analyst.",
+    "sources": [
+      "NIST SP 800-226, 'Guidelines for Evaluating Differential Privacy Guarantees' (2025), Sec. 3.3.1 (noise impacts smaller groups more) and privacy budget; Dwork and Roth, 'The Algorithmic Foundations of Differential Privacy' (2014)."
+    ],
+    "tags": [
+      "noise-injection-dp"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3012",
+    "subdomain": "3.2",
+    "stem": "A hospital will share data with a university team for a readmission research study. The team needs exact admission and discharge dates, town and ZIP code, but no names, street addresses or record numbers. Which HIPAA mechanism fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Safe Harbor de-identification of the listed identifiers"
+      },
+      {
+        "id": "b",
+        "text": "Expert Determination that the risk of identification is very small"
+      },
+      {
+        "id": "c",
+        "text": "Pseudonymization, with the re-identification key held by the hospital"
+      },
+      {
+        "id": "d",
+        "text": "A limited data set disclosed under a data use agreement",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A limited data set excludes sixteen direct identifiers, such as names, street addresses and record numbers, but may keep dates and town, state and ZIP code, and it may be disclosed for research under a data use agreement (45 CFR 164.514(e)). That matches the study's needs exactly. Expert Determination de-identifies data when an expert finds the risk very small, but exact dates combined with ZIP codes make that finding hard to support, and the study does not need de-identified data. Safe Harbor removes all date elements except the year, and pseudonymization alone meets no HIPAA standard.",
+    "sources": [
+      "45 CFR 164.514(e) (limited data set and data use agreement), 164.514(b)(1) (Expert Determination) and 164.514(b)(2)(i)(C) (Safe Harbor dates); HHS OCR, 'Guidance Regarding Methods for De-identification of Protected Health Information' (2012)."
+    ],
+    "tags": [
+      "hipaa-deidentification"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3013",
+    "subdomain": "3.2",
+    "stem": "A retailer's support chatbot masks its security-code field, so transcripts never hold security codes, but they do hold full card numbers that customers type. Agents need only the last four digits to find an order, and the transcripts are later used to fine-tune the bot. Which action is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Truncate card numbers to the last four digits before logging",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Encrypt the transcript store and training data with AES-256"
+      },
+      {
+        "id": "c",
+        "text": "Exclude transcripts with card numbers from fine-tuning only"
+      },
+      {
+        "id": "d",
+        "text": "Mask card numbers whenever transcripts are displayed to agents"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "PCI DSS requires stored card numbers to be rendered unreadable, and truncation is one accepted method (Req. 3.5.1). Agents need only the last four digits, so truncating before logging keeps the full number out of the logs, the training data and the model while preserving what agents use. Masking limits what is displayed (Req. 3.4.1), but the full numbers stay in stored transcripts and flow into fine-tuning. Strong encryption satisfies Req. 3.5.1 but keeps full numbers throughout the AI pipeline, and excluding transcripts from training still stores the numbers in the logs.",
+    "sources": [
+      "PCI DSS v4.0.1, Requirement 3.4.1 (PAN masked when displayed), Requirement 3.5.1 (PAN rendered unreadable wherever stored; truncation and strong cryptography are accepted methods) and Requirement 3.3.1 (sensitive authentication data not stored after authorization)."
+    ],
+    "tags": [
+      "pci-dss"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3014",
+    "subdomain": "3.2",
+    "stem": "To protect privacy, a team removed race and sex from the data used to train a hiring model. Fairness reviewers now say they cannot test the model for bias. What is the BEST response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare selection rates across ZIP codes as stand-in groups"
+      },
+      {
+        "id": "b",
+        "text": "Hold the attributes in a separate store used only for bias testing",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Infer each applicant's race and sex from names and ZIP codes for testing"
+      },
+      {
+        "id": "d",
+        "text": "Retrain with differential privacy, which spreads noise evenly across groups"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Removing protected attributes does not stop a model from discriminating through proxies, and it removes the data needed to measure that. Keeping the attributes apart, under strict access and used only for bias measurement, allows real testing while limiting exposure. The EU AI Act, as amended in 2026, permits providers of high-risk AI systems, such as hiring systems, to process special categories of data where strictly necessary for bias detection and correction, under safeguards including strict access controls (Art. 4a(1), which replaced Art. 10(5)). Comparing proxy groups can reveal some disparities but cannot measure outcomes for the protected groups themselves. Inferring race and sex creates new, uncertain sensitive data, and differential privacy does not deliver fairness; its noise can hurt small groups most.",
+    "sources": [
+      "EU AI Act (Regulation (EU) 2024/1689), Article 4a as inserted by Regulation (EU) 2026/1744 (Digital Omnibus on AI), which also deleted Article 10(5); NIST SP 1270, 'Towards a Standard for Identifying and Managing Bias in Artificial Intelligence' (2022)."
+    ],
+    "tags": [
+      "bias-privacy-tradeoff"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3015",
+    "subdomain": "3.3",
+    "stem": "A training corpus is distributed as a list of image URLs with captions. Some of the listed domains have expired since the list was made. Which control BEST stops an attacker who buys those domains from poisoning your copy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Download each image over HTTPS and validate the server's certificate"
+      },
+      {
+        "id": "b",
+        "text": "Accept images only from domains on a reputation allow-list"
+      },
+      {
+        "id": "c",
+        "text": "Compare each download with a hash recorded when the list was built",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Check each image against its caption with an automated relevance model"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "This is split-view poisoning: the content a domain serves today can differ from what the curators saw. A hash recorded when the list was built lets the downloader reject anything that has changed, whoever now owns the domain. A reputation allow-list reflects a domain's history, and a newly bought domain can keep a clean reputation while serving poisoned images. HTTPS authenticates the current domain owner, who is now the attacker, and a caption check misses images crafted to match their captions.",
+    "sources": [
+      "Carlini et al., 'Poisoning Web-Scale Training Datasets is Practical' (2023, arXiv 2302.10149), split-view poisoning and integrity hashes; NIST AI 100-2 E2025 (poisoning attacks and mitigations)."
+    ],
+    "tags": [
+      "web-scale-poisoning"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3016",
+    "subdomain": "3.3",
+    "stem": "A labeling platform already scores outsourced labelers against gold-set items and overlapping work. An investigation finds that flipped labels came from labeler accounts that attackers took over using reused passwords. Which control BEST prevents a recurrence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retrain on freshly labeled data whenever production accuracy drops"
+      },
+      {
+        "id": "b",
+        "text": "Raise the share of overlapping items and gold-set checks per labeler"
+      },
+      {
+        "id": "c",
+        "text": "Restrict each labeler to assigned batches with least-privilege roles"
+      },
+      {
+        "id": "d",
+        "text": "Require MFA and per-user audit logging on the labeling platform",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The root cause is account takeover through reused passwords, and multi-factor authentication defeats that; per-user audit logs attribute any further misuse. More overlap and gold-set checks catch flipped labels sooner and are the right control against a dishonest labeler, but they still let attackers into the platform. Batch restrictions limit scope, not who controls an account, and retraining after a production failure is detection after the harm.",
+    "sources": [
+      "NIST SP 800-63B, 'Digital Identity Guidelines: Authentication and Lifecycle Management' (multi-factor authentication); NIST AI 100-2 E2025 (poisoning attacks, including label manipulation)."
+    ],
+    "tags": [
+      "label-modification"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3017",
+    "subdomain": "3.3",
+    "stem": "A public dataset repository offers a Python loading script for a dataset and, for the same data, an automatically converted Parquet copy. Which is the BEST way to load the data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Load the converted Parquet copy, so no publisher code is run",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Review the script, then run it in a sandbox with no secrets or network"
+      },
+      {
+        "id": "c",
+        "text": "Run the script after confirming the publisher's verified account"
+      },
+      {
+        "id": "d",
+        "text": "Run the script once, then scan the files it produces for malware"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A loading script is code that runs with the user's privileges, while Parquet is a data format that executes nothing on load. When the same data is available without running code, using it removes the risk rather than containing it. Reviewing and sandboxing the script is the right approach when the script is the only way to get the data, but here it adds effort and residual risk for no benefit. A verified account confirms who published the script, not that it is safe, and scanning the output happens after the code has run.",
+    "sources": [
+      "OWASP Machine Learning Security Top 10 (2023), ML06 AI Supply Chain Attacks; NIST AI 100-2 E2025 (supply chain attacks); MITRE ATLAS release 2026.10, AML.T0010 Supply Chain Compromise."
+    ],
+    "tags": [
+      "malicious-datasets"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3018",
+    "subdomain": "3.3",
+    "stem": "A model fine-tuned on support tickets sometimes reproduces customers' phone numbers word for word, because many tickets with phone numbers appear several times in its training set. Retraining on cleaned data is scheduled for next quarter. Which action BEST reduces exposure until then?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scrub PII from the tickets, deduplicate them, and fine-tune again"
+      },
+      {
+        "id": "b",
+        "text": "Add an output filter that blocks phone-number patterns in responses",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Lower the sampling temperature so the model's outputs vary less"
+      },
+      {
+        "id": "d",
+        "text": "Publish a notice that the model may reveal contact details"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Until the model is retrained, the memorized numbers stay in its weights, so the exposure has to be cut at the output: a filter that blocks phone-number patterns stops most verbatim leaks now. Scrubbing and deduplicating the data, then retraining, is the right fix for the root cause, but it is the retraining scheduled for next quarter. Lower temperature makes the most likely continuation, including a memorized number, more likely rather than less, and a notice does not reduce exposure.",
+    "sources": [
+      "Carlini et al., 'Extracting Training Data from Large Language Models' (USENIX Security 2021); Kandpal, Wallace and Raffel, 'Deduplicating Training Data Mitigates Privacy Risks in Language Models' (ICML 2022); OWASP Top 10 for LLM Applications, Sensitive Information Disclosure (output filtering)."
+    ],
+    "tags": [
+      "extraction-memorization"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3019",
+    "subdomain": "3.3",
+    "stem": "Data engineers must keep correcting an approved training dataset, but security needs proof that the data used in each training run is exactly what was approved. Which approach BEST meets both needs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Freeze the approved dataset as read-only and refuse later changes"
+      },
+      {
+        "id": "b",
+        "text": "Let two senior engineers edit in place, each reviewing the other's changes"
+      },
+      {
+        "id": "c",
+        "text": "Save each change as a new immutable version; train on approved hashes",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Keep a signed change log of every in-place edit made to the dataset"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Immutable versioning lets the data keep changing while every version stays fixed and identifiable: approval attaches to a specific version, and the pipeline checks its hash before training. A signed change log records edits well, but with in-place edits the data a given run read cannot be reconstructed or proven from the log alone. A read-only freeze blocks the corrections the engineers need, and two-person review reduces bad changes but still edits in place.",
+    "sources": [
+      "NIST AI 100-2 E2025 (poisoning mitigations: data provenance and integrity); CISA and partners, 'AI Data Security' (May 2025), data provenance tracking."
+    ],
+    "tags": [
+      "dataset-versioning"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3020",
+    "subdomain": "3.3",
+    "stem": "A support model's draft replies are saved into the ticket system, and every quarter the model is fine-tuned on the latest tickets. Which control BEST protects the quality of future training data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have reviewers correct the drafts before they are saved to tickets"
+      },
+      {
+        "id": "b",
+        "text": "Filter the training tickets with a quality classifier before each run"
+      },
+      {
+        "id": "c",
+        "text": "Weight the newest tickets more heavily during each fine-tuning run"
+      },
+      {
+        "id": "d",
+        "text": "Tag model-written text at save time and cap its share in training",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Training repeatedly on a model's own output narrows its view of real data and amplifies its errors, which can lead to model collapse. Tagging generated text when it is saved lets the pipeline separate it from human-written text, limit its share and keep human-origin data as an anchor. Human correction of drafts improves each reply, but corrected drafts are still largely model-written, and without an origin tag the pipeline cannot tell them apart. A quality classifier judges quality, not origin, and weighting new tickets strengthens the feedback loop.",
+    "sources": [
+      "Shumailov et al., 'AI models collapse when trained on recursively generated data', Nature 631 (2024); NIST AI 100-4, 'Reducing Risks Posed by Synthetic Content' (2024), provenance of synthetic content."
+    ],
+    "tags": [
+      "recursive-training"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3021",
+    "subdomain": "3.3",
+    "stem": "A team generated synthetic patient data, and a privacy review confirmed that no synthetic record closely matches or reveals a real patient. The data will now replace real data for training a readmission model. Which check is MOST important before use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Confirm statistics and key relationships match the real data",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Test again whether any synthetic record matches a real patient"
+      },
+      {
+        "id": "c",
+        "text": "Confirm the synthetic records keep the real schema and value ranges"
+      },
+      {
+        "id": "d",
+        "text": "Confirm the generator was trained on the newest patient data"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Privacy has been checked, so the open question is whether the data is trustworthy for training: a model learns relationships between fields, so the synthetic data must preserve the real data's distributions and relationships within a set tolerance. Matching schema and value ranges is necessary, but data can fit the schema while losing the relationships the model needs. Repeating the privacy test adds nothing, and the generator's training date says nothing about fidelity.",
+    "sources": [
+      "NIST SP 800-188, 'De-Identifying Government Datasets: Techniques and Governance' (2023) (synthetic data and its validation); NIST AI 100-4, 'Reducing Risks Posed by Synthetic Content' (2024)."
+    ],
+    "tags": [
+      "synthetic-data-trust"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3022",
+    "subdomain": "3.4",
+    "stem": "Training data sits in storage buckets across several cloud accounts. Leadership wants continuous checks that those accounts' buckets, network rules and IAM settings meet security baselines, such as no public buckets and no open management ports. Which tool category fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Data security posture management (DSPM)"
+      },
+      {
+        "id": "b",
+        "text": "Cloud security posture management (CSPM)",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Data loss prevention (DLP) on egress channels"
+      },
+      {
+        "id": "d",
+        "text": "An enterprise data catalog maintained by data owners"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "CSPM continuously assesses cloud resources such as storage, network rules and identity settings against security baselines and flags misconfigurations like public buckets and open ports. DSPM starts from the data: it discovers and classifies sensitive data and maps who can reach it, which would be the answer if the goal were finding where sensitive data sits; it does not check network port rules across accounts. DLP inspects data in motion, and a data catalog records what owners register.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-6 (Configuration Settings) and CM-12 (Information Location); CISA and partners, 'AI Data Security' (May 2025)."
+    ],
+    "tags": [
+      "dspm"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3023",
+    "subdomain": "3.4",
+    "stem": "Regex and keyword DLP rules on prompts to an approved AI assistant catch pasted account numbers, but staff can still paste paraphrased summaries of confidential merger documents. Which enhancement BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add project code names and deal terms to the DLP keyword lists"
+      },
+      {
+        "id": "b",
+        "text": "Fingerprint the merger documents for exact and partial matching"
+      },
+      {
+        "id": "c",
+        "text": "Add a semantic classifier that judges what each prompt is about",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Apply sensitivity labels to the documents and block labeled uploads"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Paraphrased or summarized content no longer matches patterns, keywords or fingerprints, so the control has to understand meaning. A semantic (ML or LLM-based) classifier can recognize confidential subject matter however it is worded. Document fingerprinting catches verbatim and partial copies, which is the right tool when text is pasted directly, but a paraphrase shares no fingerprint with its source. Extra keywords are easily avoided, and label-based blocking stops file uploads, not typed summaries.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Sensitive Information Disclosure (prevention: data sanitization and input validation)."
+    ],
+    "tags": [
+      "semantic-dlp"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3024",
+    "subdomain": "3.4",
+    "stem": "A team plans to store embeddings of confidential contracts in a vector database without encryption, arguing that embeddings are just numbers. Which statement about the embeddings is MOST accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Embeddings are one-way, like salted password hashes of the text"
+      },
+      {
+        "id": "b",
+        "text": "Embeddings can be read only by someone holding the model's weights"
+      },
+      {
+        "id": "c",
+        "text": "Embeddings reveal topics but cannot reveal names or numbers in the text"
+      },
+      {
+        "id": "d",
+        "text": "Embeddings can be inverted to recover much of the original text",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Research has shown that text embeddings can be inverted to recover much of the original text, including names, so a vector store of confidential documents is itself confidential and needs encryption at rest and access control like the source. The belief that embeddings keep only topics is common, but inversion attacks have recovered exact wording and personal details. Inversion needs only query access to the embedding model, which is often public or offered through an API, so it does not depend on the weights, and embeddings are not hashes.",
+    "sources": [
+      "Morris et al., 'Text Embeddings Reveal (Almost) As Much As Text' (EMNLP 2023); OWASP Top 10 for LLM Applications, Vector and Embedding Weaknesses (embedding inversion)."
+    ],
+    "tags": [
+      "encryption-at-rest-embeddings"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3025",
+    "subdomain": "3.4",
+    "stem": "A defense contractor will store training data with a cloud provider. Its policy requires that key material be generated in its own HSM and that it can make the key unusable at once. It accepts the key material residing in the provider's HSMs, but rejects any design where encryption depends on calls to a system outside the provider. Which approach meets this BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bring your own key, imported from the contractor's own HSM",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Customer-managed keys generated in the provider's KMS"
+      },
+      {
+        "id": "c",
+        "text": "An external key store that keeps keys in HSMs the contractor operates"
+      },
+      {
+        "id": "d",
+        "text": "Provider-managed keys in the provider's KMS, rotated automatically"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "With BYOK the contractor generates the key material in its own HSM and imports it into the provider's KMS, and it can delete the imported material at any time, which makes the key unusable at once. Encryption then runs inside the provider's service with no call to an outside system. An external key store keeps key material outside the provider, but the provider must call the contractor's key manager for each operation, and AWS documents that this shifts availability and latency risk to the customer, which the policy rejects. Provider-managed and customer-managed keys are generated by the provider, not in the contractor's HSM.",
+    "sources": [
+      "AWS Key Management Service Developer Guide, 'Importing key material for AWS KMS keys' and 'Delete imported key material'; AWS KMS Developer Guide, 'External key stores' (availability and latency responsibility); NIST SP 800-57 Part 1 Rev. 5, 'Recommendation for Key Management'."
+    ],
+    "tags": [
+      "byok-hyok"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3026",
+    "subdomain": "3.4",
+    "stem": "A developer finds an LLM provider API key hard-coded in a notebook pushed to a shared Git repository three weeks ago. Within the hour the key was revoked and replaced, with the new key kept in the secrets manager. What should be done NEXT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rewrite the repository history to remove every commit with the key"
+      },
+      {
+        "id": "b",
+        "text": "Review the provider's usage logs for calls made with the exposed key",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add a pre-commit secret scanner so the same mistake cannot recur"
+      },
+      {
+        "id": "d",
+        "text": "Revoke the key and issue a new one kept in the secrets manager"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Revocation contained the leak within the hour, so the next step is scoping: the key was exposed for three weeks, and the provider's usage logs show whether anyone used it, for what, and at what cost or data exposure. Revoking and replacing the key is the right first step, and it is already done. Rewriting history is worthwhile cleanup, but the revoked key can no longer be used and clones may already hold it, and a pre-commit scanner prevents the next leak.",
+    "sources": [
+      "GitHub Docs, 'Removing sensitive data from a repository' (revoke or rotate the credential first); OWASP Secrets Management Cheat Sheet."
+    ],
+    "tags": [
+      "secret-management"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3027",
+    "subdomain": "3.4",
+    "stem": "An organization will deploy separate AI agents for finance, HR and support. Each must discover and use only the datasets approved for its purpose. Which design BEST achieves this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A shared read-only account, with each agent's datasets named in its system prompt"
+      },
+      {
+        "id": "b",
+        "text": "A per-agent copy of its approved datasets, refreshed from production nightly"
+      },
+      {
+        "id": "c",
+        "text": "A catalog of each dataset's permitted purposes, enforced per agent identity",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Separate network segments per agent, with firewall rules to each data store"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Purpose-based access needs a record of what each dataset may be used for and enforcement tied to who is asking. A data catalog that registers datasets with their permitted purposes, with policy evaluated on each agent's own identity, limits what each agent can discover and read and leaves per-agent accountability. Per-agent copies do isolate agents, but they multiply sensitive data, drift from the source and must be rebuilt whenever approvals change. A shared account with instructions in the system prompt depends on the model obeying, and network segments control paths, not purposes.",
+    "sources": [
+      "NIST SP 800-162, 'Guide to Attribute Based Access Control (ABAC) Definition and Considerations'; OWASP Top 10 for Agentic Applications 2026, ASI03 Identity and Privilege Abuse."
+    ],
+    "tags": [
+      "purpose-based-access"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3028",
+    "subdomain": "3.4",
+    "stem": "Several NVMe self-encrypting drives from a GPU training cluster held restricted data. They work normally and will be reused in another internal cluster. Which method is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Overwrite each drive once with zeros through the operating system"
+      },
+      {
+        "id": "b",
+        "text": "Degauss each drive with an approved degausser"
+      },
+      {
+        "id": "c",
+        "text": "Destroy them by disintegration or incineration at an approved facility"
+      },
+      {
+        "id": "d",
+        "text": "Cryptographically erase them with the drive's sanitize command",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The drives work and will be reused, so a purge that leaves them usable is right. Cryptographic erase sanitizes the key that encrypts all stored data, which reaches every area of the drive quickly and with high assurance (NIST SP 800-88 Rev. 2, Sec. 3.2). An operating-system overwrite cannot address spare and over-provisioned flash cells, so data can remain (Sec. 3.1.1). Destruction is right for drives that fail or will not be reused, and degaussing has no effect on flash (Sec. 3.1.2).",
+    "sources": [
+      "NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (2025), Sec. 3.1.1 (overwriting and flash media), Sec. 3.1.2 (degaussing not for flash), Sec. 3.1.3 (destroy) and Sec. 3.2 (cryptographic erase)."
+    ],
+    "tags": [
+      "media-sanitization-destroy"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3029",
+    "subdomain": "3.5",
+    "stem": "A company has more than 200 models, from internal text summarizers to a credit-decision model, and a small review team. How should it structure model approvals?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Classify each model by risk and scale the required sign-offs to its tier",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Apply the full review to every model, since any model could become high risk"
+      },
+      {
+        "id": "c",
+        "text": "Fully review customer-facing models and let teams approve internal ones"
+      },
+      {
+        "id": "d",
+        "text": "Let teams approve against a risk checklist, with yearly sample audits"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Proportional governance sets the depth of review by risk, so the credit model gets full security, privacy, legal and ethics sign-off while low-risk tools get a lighter path (NIST AI RMF GOVERN 1.3). Splitting by customer exposure is a crude form of tiering, but exposure is not risk: internal models such as HR tools can be high risk. Reviewing everything fully overwhelms a small team and delays the high-risk work, and checklist self-approval lacks independent review for the high-risk models.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF 1.0), GOVERN 1.3 (level of risk management activities based on risk tolerance); ISO/IEC 42001:2023 clause 6.1 (actions to address risks)."
+    ],
+    "tags": [
+      "model-governance-risk-tiering"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3030",
+    "subdomain": "3.5",
+    "stem": "An inference service reads an LLM provider API key from an environment variable baked into its container image. The provider supports only static API keys. Which change BEST improves credential management in the deployment pipeline?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encrypt the key in the image and pass the decryption key at deploy time"
+      },
+      {
+        "id": "b",
+        "text": "Inject the key from a secrets manager at start-up, with scheduled rotation",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Use workload identity to get short-lived tokens from the provider"
+      },
+      {
+        "id": "d",
+        "text": "Mount the key from a config file kept out of source control"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "With static keys only, the best available design keeps the key out of the image entirely: a secrets manager supplies it at start-up, controls and audits access, and rotates it on a schedule. Workload identity with short-lived tokens is the stronger pattern, but the provider does not support it. Encrypting the key in the image moves the problem to the decryption key, and a mounted config file is still a static secret on disk without access control or rotation.",
+    "sources": [
+      "OWASP Secrets Management Cheat Sheet; UK NCSC, US CISA and partners, 'Guidelines for Secure AI System Development' (2023), secure deployment."
+    ],
+    "tags": [
+      "deployment-credentials"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3031",
+    "subdomain": "3.5",
+    "stem": "A support chatbot's answers are inserted as HTML into an agent console. A crafted customer message made the model emit a script tag that ran in an agent's browser. Which control BEST prevents a recurrence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Instruct the model in its system prompt never to produce HTML or scripts"
+      },
+      {
+        "id": "b",
+        "text": "Screen customer messages with a prompt-injection classifier first"
+      },
+      {
+        "id": "c",
+        "text": "Encode model output for the HTML context before the console renders it",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Pin the model version so the format of its output stays predictable"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Model output that reaches a browser is untrusted input to that browser. Encoding it for the context where it is rendered neutralizes markup whatever the model produces. A prompt-injection classifier is a useful layer against manipulation, but it is probabilistic and a crafted message that slips past it still produces a script. A system prompt instruction can be overridden by the same kind of injection, and pinning the version does not change what an injected prompt can make the model emit.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Improper Output Handling (context-aware output encoding); OWASP Cross Site Scripting Prevention Cheat Sheet."
+    ],
+    "tags": [
+      "output-sanitization"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3032",
+    "subdomain": "3.5",
+    "stem": "Each model is released with its preprocessing code, config and prompts as one tested version. Rollbacks work, but each takes four hours because the previous version must be redeployed from scratch. Which practice BEST shortens rollback?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep every earlier model's weights file in object storage for a year"
+      },
+      {
+        "id": "b",
+        "text": "Release the model, preprocessing, config and prompts as one version"
+      },
+      {
+        "id": "c",
+        "text": "Require two approvers to sign off on every model update"
+      },
+      {
+        "id": "d",
+        "text": "Keep the previous release running warm and switch traffic back to it",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Rollback is correct but slow because the old release must be rebuilt. Keeping the previous complete release deployed and warm (a blue-green pattern) turns rollback into a traffic switch. Releasing all components as one version is what makes rollback correct, and it is already in place; it does not make redeployment faster. Dual approval reduces bad updates without speeding recovery, and stored weights still need a full redeployment.",
+    "sources": [
+      "Google Cloud, 'MLOps: Continuous delivery and automation pipelines in machine learning'; AWS Well-Architected Framework, Reliability Pillar (deployment and rollback practices)."
+    ],
+    "tags": [
+      "updates-rollback"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3033",
+    "subdomain": "3.5",
+    "stem": "A loan-default model's true outcomes become known only 12 to 18 months after each decision. Which monitoring gives the EARLIEST warning that the model may be degrading?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Drift checks comparing live inputs with the training data",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Quarterly backtests on the loans whose outcomes are now known"
+      },
+      {
+        "id": "c",
+        "text": "Annual revalidation by an independent validation team"
+      },
+      {
+        "id": "d",
+        "text": "Monthly accuracy measured against confirmed default outcomes"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "When outcomes arrive more than a year late, any measure that needs those outcomes describes the model as it was, not as it is. A shift in the distribution of live inputs relative to the training data can be detected as soon as it happens and prompts investigation before labels arrive. Backtesting on matured loans is the right way to confirm performance, but it sees only loans decided 12 to 18 months ago. Monthly accuracy has the same lag, and annual revalidation is too infrequent for early warning.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF 1.0), MEASURE 2.4 (system behavior monitored in production); Google Cloud, 'MLOps: Continuous delivery and automation pipelines in machine learning' (monitoring)."
+    ],
+    "tags": [
+      "drift-monitoring"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3034",
+    "subdomain": "3.5",
+    "stem": "A fraud model's overall accuracy has held steady for a year, but a review finds its false positive rate for customers over 70 has tripled. Which monitoring practice would have caught this sooner?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Input drift checks on each feature against the training data"
+      },
+      {
+        "id": "b",
+        "text": "Per-subgroup error rates, each with its own alert threshold",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "An alert on any drop in overall accuracy beyond two points"
+      },
+      {
+        "id": "d",
+        "text": "An alert when daily alert volume exceeds the team's review capacity"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Aggregate metrics can stay flat while a small group's outcomes get much worse, because that group is a small share of the total. Disaggregated monitoring with per-group thresholds surfaces the change directly (NIST AI RMF MEASURE 2.11). Input drift checks catch changes in the incoming data, but the model can fail a subgroup without any input feature shifting. An overall accuracy alert never moves enough to trigger, and alert volume measures workload.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF 1.0), MEASURE 2.11 (fairness and bias evaluated and documented); NIST SP 1270 (2022)."
+    ],
+    "tags": [
+      "bias-tracking"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3035",
+    "subdomain": "3.5",
+    "stem": "Auditors want proof of which records each training job read. An engineer proposes logging a full copy of every record a job accesses. Which design BEST meets the need while preserving privacy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Full copies of each record read, in an encrypted log with tight access"
+      },
+      {
+        "id": "b",
+        "text": "Job start and end times, dataset name and the requesting user"
+      },
+      {
+        "id": "c",
+        "text": "Record IDs, dataset version, job identity and purpose, in tamper-evident logs",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Summary counts of records read per dataset and job, kept for the retention period"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "An audit trail must prove what happened without becoming another store of the sensitive data. Record identifiers and dataset versions let an auditor reconstruct exactly what each job read, and tamper-evident storage protects the evidence (NIST SP 800-53 AU-3(3), AU-9). Encrypted full copies would also prove it, but they duplicate the dataset, widening breach impact and erasure scope. Job-level times and counts cannot show which records were read.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AU-3(3) (limit personally identifiable information elements in audit records) and AU-9 (protection of audit information)."
+    ],
+    "tags": [
+      "privacy-preserving-audit"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3036",
+    "subdomain": "3.6",
+    "stem": "Leadership sees leaked model weights only as a loss of intellectual property. Which additional consequence BEST justifies strong protection of the weights?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Attackers can rebuild the complete training dataset from the weights"
+      },
+      {
+        "id": "b",
+        "text": "Attackers can read the API keys and credentials the model uses at run time"
+      },
+      {
+        "id": "c",
+        "text": "Attackers can change the outputs of the model running in production"
+      },
+      {
+        "id": "d",
+        "text": "Attackers can craft attacks offline and fine-tune away safety training",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With the weights, an attacker has white-box access: they can compute gradients to craft evasion inputs and jailbreaks offline, test them unseen, and fine-tune away safety behavior, then use what they learn against the deployed system. Some memorized training data can be extracted from a model, but not the complete dataset. Weights do not contain run-time credentials, and stealing a copy does not change the model in production.",
+    "sources": [
+      "NIST AI 100-2 E2025 (attacker knowledge: white-box, gray-box, black-box); Nevo et al., RAND, 'Securing AI Model Weights' (2024)."
+    ],
+    "tags": [
+      "model-confidentiality"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3037",
+    "subdomain": "3.6",
+    "stem": "Per-API-key quotas are in place, yet a model extraction campaign continues: hundreds of new free-tier accounts each send just under the quota. Which addition BEST counters this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Correlate behavior across accounts and verify identity at sign-up",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Lower the per-key quota for every account on the free tier"
+      },
+      {
+        "id": "c",
+        "text": "Return only top labels, without confidence scores, to all users"
+      },
+      {
+        "id": "d",
+        "text": "Watermark the model so that a stolen copy can be identified later"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The attacker is spreading one campaign across many identities, so per-account limits alone cannot see it. Correlating accounts by shared infrastructure, payment details or query patterns detects the campaign as a whole, and identity checks at sign-up raise the cost of each new account. Removing confidence scores reduces what each query reveals and is a sound extraction defense, but the campaign continues with more queries. Lower quotas hurt legitimate users while the attacker opens more accounts, and a watermark helps prove theft afterward without preventing it.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Unbounded Consumption (model extraction via API); NIST AI 100-2 E2025 (model extraction); MITRE ATLAS release 2026.10, AML.T0024 Exfiltration via AI Inference API."
+    ],
+    "tags": [
+      "model-extraction"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3038",
+    "subdomain": "3.6",
+    "stem": "A company suspects that a competitor's public model is a copy of its own. Nothing was embedded in its model before release. Which technique can still support the claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Trigger-set watermark verification with the company's secret inputs"
+      },
+      {
+        "id": "b",
+        "text": "Fingerprinting that compares distinctive behaviors of the two models",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Output watermark detection on text the suspect model generates"
+      },
+      {
+        "id": "d",
+        "text": "Verification of the suspect model file against the company's signing key"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Fingerprinting identifies a model by characteristics it already has, such as its responses to specially chosen inputs, so it needs no preparation before release. Trigger-set verification would be strong evidence, but only if a watermark had been embedded during training, which did not happen. Output watermarks are added by the company's own generation system, and a signature proves a file is unchanged; it says nothing about a copy someone else is serving.",
+    "sources": [
+      "Lukas, Zhang and Kerschbaum, 'Deep Neural Network Fingerprinting by Conferrable Adversarial Examples' (ICLR 2021); Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018)."
+    ],
+    "tags": [
+      "fingerprinting"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3039",
+    "subdomain": "3.6",
+    "stem": "A company's LLM service embeds a statistical watermark in the text it generates, detectable with the company's secret key. A competitor publishes articles that the company suspects were written by its service. How can the company BEST check this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Query the competitor's model with secret trigger inputs and check its replies"
+      },
+      {
+        "id": "b",
+        "text": "Obtain the competitor's model weights and compare them with the original"
+      },
+      {
+        "id": "c",
+        "text": "Run its watermark detector with the secret key over the published text",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Compare the competitor's articles with the company's own on a style benchmark"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "An output watermark is a statistical pattern placed in generated text, and the key holder can test any text for it: a strong detection score is evidence the text came from the company's service. Trigger-set queries verify a watermark embedded in a model's weights, which is the right test for a suspected copy of the model, but the claim here is about published text, and no model was copied. Weight comparison needs white-box access the company does not have, and style similarity is weak evidence.",
+    "sources": [
+      "Kirchenbauer et al., 'A Watermark for Large Language Models' (ICML 2023); Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018); NIST AI 100-4, 'Reducing Risks Posed by Synthetic Content' (2024), watermarking."
+    ],
+    "tags": [
+      "watermarking"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3040",
+    "subdomain": "3.6",
+    "stem": "A deployment job is meant to deploy models by immutable digest and verify each signature, but a review finds the job pulls whatever the \"production\" tag points to and only logs signature failures. An attacker with registry write access then swapped in a tampered build. Which control BEST prevents a recurrence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require MFA for every user and service account of the model registry"
+      },
+      {
+        "id": "b",
+        "text": "Mirror every model version into a second registry as a backup"
+      },
+      {
+        "id": "c",
+        "text": "Alert whenever the production tag is moved outside a change window"
+      },
+      {
+        "id": "d",
+        "text": "Deploy by digest and block any model that fails signature checks",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Mutable tags can be repointed by anyone with write access, and a signature check that only logs does not stop anything. Deploying a pinned digest and refusing any model whose signature fails verification means a substituted model is never loaded, even when the attacker can write to the registry. An alert on tag moves detects the change, but the job would already have pulled the tampered build. MFA protects against account takeover, while this attacker already had write access, and a backup registry supports recovery, not integrity.",
+    "sources": [
+      "OpenSSF Model Signing specification (Sigstore-based); SLSA v1.0, verifying artifacts."
+    ],
+    "tags": [
+      "model-integrity"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3041",
+    "subdomain": "3.6",
+    "stem": "An LLM service's latency has spiked. Logs show that a few clients now send thousands of small, distinct requests per minute, each well within normal input and output sizes. Which control MOST directly addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply per-client request rate limits at the API gateway",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Lower the caps on input size and output tokens per request"
+      },
+      {
+        "id": "c",
+        "text": "Add GPU nodes with autoscaling to absorb the extra load"
+      },
+      {
+        "id": "d",
+        "text": "Cache responses at the gateway so repeated prompts are served once"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The requests are small and normal in size, so the load comes from request volume, and per-client rate limits bound it directly. Tighter caps on input size and output tokens are the right control when individual requests are expensive, as with sponge-style inputs, but these are not. Autoscaling absorbs the load by spending more money, which can become denial of wallet, and caching does not help distinct prompts.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Unbounded Consumption (rate limiting, input size limits); Shumailov et al., 'Sponge Examples: Energy-Latency Attacks on Neural Networks' (IEEE EuroS&P 2021)."
+    ],
+    "tags": [
+      "availability-resource-limits"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3042",
+    "subdomain": "3.6",
+    "stem": "An AI shopping assistant falls back to a smaller model whenever its primary endpoint is throttled. Logs show most throttling lasts under two seconds, yet each event sends users to the weaker model. Which change BEST improves the experience?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Queue requests until the primary endpoint accepts traffic again"
+      },
+      {
+        "id": "b",
+        "text": "Retry with exponential backoff and jitter, with a short retry limit",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Fall back to a smaller model or plain search when throttled"
+      },
+      {
+        "id": "d",
+        "text": "Show a maintenance page until the provider stops throttling"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Most throttling clears within two seconds, so a short, limited retry with exponential backoff and jitter usually reaches the primary model, and the existing fallback still covers longer events. Falling back to a smaller model is the right degradation path, and it is already in place; the problem is that it triggers on events too brief to need it. Queuing every request removes the bound on waiting and builds a backlog, and a maintenance page is a full outage.",
+    "sources": [
+      "AWS Well-Architected Framework, Reliability Pillar, REL05-BP03 'Control and limit retry calls' and REL05-BP01 'Implement graceful degradation to transform applicable hard dependencies into soft dependencies'; OWASP Top 10 for LLM Applications, Unbounded Consumption."
+    ],
+    "tags": [
+      "graceful-degradation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3043",
+    "subdomain": "3.7",
+    "stem": "Procurement wants a repeatable way to approve third-party and open datasets for model training. Which approach is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rate each dataset's publisher on reputation, certifications and incidents, yearly"
+      },
+      {
+        "id": "b",
+        "text": "Test each dataset for outliers and label noise before each run"
+      },
+      {
+        "id": "c",
+        "text": "Assess each dataset's origin, consent, license, integrity and content",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Scan each dataset for malware, personal data and copyrighted text before each run"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Datasets are supply chain components and need a structured assessment of where the data came from, how it was collected and under what consent and license, whether it is verifiable, and what it contains, repeated when it changes (NIST AI RMF GOVERN 6.1). Content scanning finds some personal and copyrighted material, which is valuable, but it cannot establish consent, license terms or provenance. Publisher ratings assess the supplier rather than the dataset, and statistical tests catch quality problems, not rights or origin.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF 1.0), GOVERN 6.1 (policies for third-party AI risks); Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021."
+    ],
+    "tags": [
+      "dataset-risk-assessment"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3044",
+    "subdomain": "3.7",
+    "stem": "A vendor will host a licensed dataset of labeled customer service conversations and give your team query access to it. Your security architect, not the data science team, must judge whether the vendor will protect the hosted data. Which vendor-supplied evidence is MOST useful to the architect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A datasheet on collection, consent, composition, labeling and limits"
+      },
+      {
+        "id": "b",
+        "text": "A 500-record sample that the vendor chose to show labeling quality"
+      },
+      {
+        "id": "c",
+        "text": "Accuracy results from models the vendor trained on the dataset"
+      },
+      {
+        "id": "d",
+        "text": "The vendor's ISO/IEC 27001 certificate and Statement of Applicability",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The architect's question is how the vendor protects data it hosts, and an ISO/IEC 27001 certificate with its Statement of Applicability shows an audited information security management system and which controls are in scope. A datasheet is the best evidence about the dataset itself, its origin, consent and labeling, which is the data science team's question, but it says nothing about the vendor's security controls. A vendor-chosen sample and accuracy results speak to quality, not protection.",
+    "sources": [
+      "ISO/IEC 27001:2022 (ISMS certification scope and Statement of Applicability, clause 6.1.3); Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021; NIST AI 100-1 (AI RMF 1.0), GOVERN 6.1."
+    ],
+    "tags": [
+      "dataset-vendor-evidence"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3045",
+    "subdomain": "3.7",
+    "stem": "A vendor delivers a fine-tuned model and says it was built from a named open base model using only your approved data. Which evidence BEST verifies this claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Signed build provenance that links the model's hash to its inputs",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The vendor's SOC 2 Type II report for its development environment"
+      },
+      {
+        "id": "c",
+        "text": "A model card from the vendor naming the base model and datasets"
+      },
+      {
+        "id": "d",
+        "text": "Strong results from the model on your own evaluation set"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Build provenance attestations, as defined by SLSA and in-toto, are signed statements that tie the output artifact's digest to the exact inputs, such as the base model and dataset hashes, and to the build process, so the claim can be checked rather than trusted. A model card is useful documentation, but it is the vendor's own unverified statement. A SOC 2 report covers the vendor's general controls, not this artifact, and good performance does not prove what the model was built from.",
+    "sources": [
+      "SLSA v1.0, Build Provenance specification; in-toto Attestation Framework; OWASP Top 10 for LLM Applications, Supply Chain."
+    ],
+    "tags": [
+      "vendor-provenance"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3046",
+    "subdomain": "3.7",
+    "stem": "A production pipeline pins a verified revision hash of an open model and serves it from an internal mirror. The original publisher releases a new revision that fixes a serious flaw in the model's tokenizer configuration. Which action is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Load the model by its name so the hub serves the latest revision"
+      },
+      {
+        "id": "b",
+        "text": "Vet the new revision, then update the pin and the internal mirror",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Pin a verified revision hash and serve it from an internal mirror"
+      },
+      {
+        "id": "d",
+        "text": "Load the model by name in a non-root, network-isolated container"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The pipeline already pins a verified revision and serves it from a mirror, which is correct. A security fix needs a new revision, and that revision must go through the same vetting (provenance, scanning and evaluation) before the pin and mirror move to it. Keeping the old pin is the right default but leaves the known vulnerability in place. Loading by name, with or without a container, reintroduces the namespace-reuse risk the pin exists to prevent.",
+    "sources": [
+      "Palo Alto Networks Unit 42, 'Model Namespace Reuse' research (2025); OWASP Top 10 for LLM Applications, Supply Chain."
+    ],
+    "tags": [
+      "model-hub-namespace"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3047",
+    "subdomain": "3.7",
+    "stem": "An application pins a dated version of a hosted foundation model and gates every new version on its own safety evaluations. The provider announces that the pinned version will be retired in 30 days. What should the team do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the provider to keep the current version available indefinitely"
+      },
+      {
+        "id": "b",
+        "text": "Switch to the alias that always points to the provider's newest model"
+      },
+      {
+        "id": "c",
+        "text": "Evaluate the successor version with the safety suite, then migrate",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Pin a dated model version and gate new versions on safety evaluations"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Pinning controls when behavior changes, but providers retire versions, so the evaluation gate exists for exactly this moment: evaluate the successor and migrate on the team's schedule before the deadline. Pinning with an evaluation gate is the right control and is already in place; it does not by itself handle a retirement. Asking for an extension may buy time, but providers rarely keep versions indefinitely and the migration still has to happen, and switching to the alias gives up the evaluation gate.",
+    "sources": [
+      "NIST AI 600-1, 'Generative AI Profile' (2024), Value Chain and Component Integration risk; OWASP Top 10 for LLM Applications, Supply Chain."
+    ],
+    "tags": [
+      "foundation-model-updates"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3048",
+    "subdomain": "3.7",
+    "stem": "A team plans to adopt an open-weight base model of unclear origin, arguing that fine-tuning on its own clean data will remove any hidden malicious behavior. Which response is MOST accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Correct, because fine-tuning overwrites the weights where a backdoor would live"
+      },
+      {
+        "id": "b",
+        "text": "Incorrect, because fine-tuning on clean data can itself insert a new backdoor"
+      },
+      {
+        "id": "c",
+        "text": "Correct, if the clean fine-tuning dataset is large relative to the model's size"
+      },
+      {
+        "id": "d",
+        "text": "Incorrect, because backdoors can persist through fine-tuning and safety training",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Fine-tuning adjusts weights without erasing everything a model learned, and research has shown deliberately inserted backdoors surviving supervised fine-tuning, reinforcement learning and adversarial safety training. Every fine-tune inherits the base model's risks, so provenance checks, evaluation and red-teaming come before adoption. More clean data may weaken some behaviors, but it is no guarantee whatever the dataset size. Clean data does not insert a backdoor; the risk is the one already in the base model.",
+    "sources": [
+      "Hubinger et al., 'Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training' (2024, arXiv 2401.05566); NIST AI 100-2 E2025 (supply chain and model poisoning)."
+    ],
+    "tags": [
+      "pretrained-model-backdoors"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3049",
+    "subdomain": "3.7",
+    "stem": "Your company will build a product for the EU market on a third-party general-purpose AI (GPAI) model. Under the EU AI Act, what must the GPAI model provider make available to you as a downstream provider?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Technical documentation of the model's capabilities and limitations",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A copy of the full training dataset for bias and privacy checks"
+      },
+      {
+        "id": "c",
+        "text": "The model weights, so that you can test them for backdoors"
+      },
+      {
+        "id": "d",
+        "text": "A conformity certificate for the model issued by a notified body"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "GPAI model providers must give downstream providers information and documentation that lets them understand the model's capabilities and limitations and meet their own obligations; Annex XII lists what it covers (Art. 53(1)(b)). The Act requires a publicly available summary of the content used for training, not the full dataset (Art. 53(1)(d)). Weights are not required, and notified-body conformity assessment applies to certain high-risk AI systems, not to GPAI models.",
+    "sources": [
+      "EU AI Act (Regulation (EU) 2024/1689), Article 53(1)(b) and (d), and Annex XII."
+    ],
+    "tags": [
+      "gpai-downstream-information"
+    ],
+    "status": "reviewed"
   }
 ]
