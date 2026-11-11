@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0026",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0027",
@@ -97,7 +97,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0028",
@@ -130,7 +130,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0029",
@@ -163,7 +163,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0030",
@@ -196,7 +196,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0031",
@@ -229,7 +229,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0032",
@@ -263,7 +263,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0033",
@@ -297,7 +297,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0034",
@@ -331,7 +331,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0035",
@@ -364,7 +364,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0036",
@@ -397,6 +397,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

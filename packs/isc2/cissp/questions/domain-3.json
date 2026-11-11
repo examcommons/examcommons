@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0038",
@@ -63,7 +63,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0039",
@@ -96,7 +96,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0040",
@@ -129,7 +129,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0041",
@@ -162,7 +162,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0042",
@@ -195,7 +195,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0043",
@@ -229,7 +229,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0044",
@@ -262,7 +262,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0045",
@@ -295,7 +295,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0046",
@@ -328,7 +328,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0047",
@@ -356,13 +356,13 @@
     "strongestDistractor": "d",
     "rationale": "Adversaries can record encrypted traffic now and decrypt it once a cryptographically relevant quantum computer exists ('harvest now, decrypt later'), so key establishment protecting long-lived secrets is at risk today; FIPS 203 (ML-KEM) is the post-quantum key-encapsulation standard. NIST notes that authentication stays secure as long as its algorithms are secure when it takes place, so login signatures are less urgent. NIST does not expect to replace its approved symmetric algorithms and hash functions in the migration.",
     "sources": [
-      "NIST IR 8547 (Initial Public Draft), Transition to Post-Quantum Cryptography Standards, Section 3 and Section 4.1.3",
+      "NIST IR 8547, Transition to Post-Quantum Cryptography Standards (October 2026), Sections 1, 2.1.3, 3.1.2 and 3.1.3 (https://csrc.nist.gov/pubs/ir/8547/final)",
       "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0048",
@@ -395,7 +395,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0049",
@@ -428,7 +428,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0050",
@@ -461,7 +461,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0051",
@@ -494,7 +494,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0052",
@@ -527,7 +527,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0053",
@@ -560,7 +560,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0054",
@@ -593,7 +593,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0055",
@@ -626,7 +626,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0056",
@@ -660,6 +660,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

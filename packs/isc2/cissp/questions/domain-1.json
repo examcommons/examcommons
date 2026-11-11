@@ -22,15 +22,15 @@
         "text": "The employer and the fellow ISC2 member"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Diligent and competent service to principals is the third canon. The procedures accept complaints only from those who claim injury: any member of the public may complain about Canons I or II, only principals (those with an employer or contractor relationship with the member) about Canon III, and only other professionals about Canon IV. So only the employer has standing here. The strongest distractor applies the Canon I and II rule; the fellow member would have standing only for a Canon IV complaint.",
+    "strongestDistractor": "d",
+    "rationale": "Diligent and competent service to principals is the third canon. ISC2's published procedures accept complaints only from those who claim injury: any member of the public may complain about Canons I or II, only principals (those with an employer or contractor relationship with the member) about Canon III, and only other professionals about Canon IV. So only the employer has standing here. The strongest distractor adds the fellow member, but being a fellow professional gives standing only for a Canon IV complaint, not for a breach of duty to someone else's principal. The customer is a member of the public, with standing only under Canons I and II.",
     "sources": [
       "ISC2 Code of Ethics, Canons and Ethical Complaint Procedures, 'Standing of Complainant' (https://www.isc2.org/ethics)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0002",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0003",
@@ -98,7 +98,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0004",
@@ -131,7 +131,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0005",
@@ -164,7 +164,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0006",
@@ -198,7 +198,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0007",
@@ -231,7 +231,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0008",
@@ -264,7 +264,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0009",
@@ -297,7 +297,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0010",
@@ -330,7 +330,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0011",
@@ -363,7 +363,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0012",
@@ -397,7 +397,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0013",
@@ -430,12 +430,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0014",
     "subdomain": "1.7",
-    "stem": "A business impact analysis shows that payroll depends entirely on one external software-as-a-service provider, and payroll's recovery time objective is 48 hours. The provider's contract commits only to restoring service within five days, and the provider will not change that. What should the continuity manager do NEXT?",
+    "stem": "A business impact analysis shows that payroll depends entirely on one external software-as-a-service provider, and payroll's recovery time objective is 48 hours. The provider's contract commits only to restoring service within five days, and the provider will not change that. The risk committee has reviewed the gap and asked the continuity manager to close it. What should the continuity manager do NEXT?",
     "options": [
       {
         "id": "a",
@@ -456,7 +456,7 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The comparison is already done: a five-day commitment cannot meet a 48-hour RTO, and the provider will not improve it. The organization still owns its recovery objective, so it needs a recovery strategy of its own, such as an alternate provider or a manual payroll process. Checking the commitments was the right step before they were known. A testing clause does not shorten the provider's commitment, and reporting the risk without a strategy leaves the gap open.",
+    "rationale": "The comparison is already done: a five-day commitment cannot meet a 48-hour RTO, and the provider will not improve it. The organization still owns its recovery objective, so it needs a recovery strategy of its own, such as an alternate provider or a manual payroll process. Checking the commitments was the right step before they were known. A testing clause does not shorten the provider's commitment. Reporting the dependency as a key risk would be the next step if the committee did not yet know of it, but it has reviewed the gap and asked for it to be closed.",
     "sources": [
       "NIST SP 800-34 Rev. 1, Section 3.2 (BIA: resource requirements, recovery priorities) and Section 3.4 (recovery strategies)",
       "CISSP Exam Outline (effective April 15, 2027), subdomain 1.7: external dependencies"
@@ -464,7 +464,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0015",
@@ -497,7 +497,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0016",
@@ -531,7 +531,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0017",
@@ -564,12 +564,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0018",
     "subdomain": "1.9",
-    "stem": "A risk exceeds the organization's risk appetite. Reducing it further with controls would cost more than the potential loss, and the business activity cannot be stopped. Which response is MOST appropriate?",
+    "stem": "A private company faces a risk that exceeds its stated risk appetite. Reducing it further with controls would cost more than the potential loss, and the business activity cannot be stopped. Insurers offer cover for this loss at a premium well below the expected annual loss. Which response is MOST appropriate?",
     "options": [
       {
         "id": "a",
@@ -590,14 +590,14 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "NIST SP 800-39 describes risk transfer as shifting responsibility or liability to another organization, with insurance as the example. Transfer fits when mitigation is not cost-effective and the activity must continue. Acceptance is appropriate for risk within tolerance; this risk exceeds appetite, so accepting it as is would breach management's own limits. Spending more than the loss on controls is not sound risk management, and the stem rules out suspending the activity.",
+    "rationale": "NIST SP 800-39 says risk acceptance is the appropriate response when the risk is within the organization's risk tolerance, and risk transfer, with insurance as its example, is appropriate when the organization has the means to shift the liability to another organization. This risk is above appetite, so accepting it as is would breach management's own limit even though more controls are not cost-justified; affordable cover gives the company the means to transfer the financial impact. The strongest distractor applies the cost rule for acceptance without the appetite test. Spending more than the loss on controls is not sound risk management, and the stem rules out suspending the activity.",
     "sources": [
-      "NIST SP 800-39, Managing Information Security Risk, Section 3.3 (risk response: sharing or transfer)"
+      "NIST SP 800-39, Managing Information Security Risk, Section 3.3, Task 3-1 (Risk Acceptance; Risk Sharing or Transfer)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0019",
@@ -630,7 +630,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0020",
@@ -663,7 +663,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0021",
@@ -696,7 +696,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0022",
@@ -730,7 +730,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0023",
@@ -763,7 +763,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0024",
@@ -797,6 +797,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
