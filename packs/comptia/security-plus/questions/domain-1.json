@@ -1,0 +1,206 @@
+[
+  {
+    "id": "secplus-0001",
+    "subdomain": "1.1",
+    "stem": "A plant runs a legacy controller whose vendor forbids installing any agent on it, so it cannot get the EDR that every other host has. The security team moves the controller to its own VLAN, allows only the engineering workstation to reach it, and watches that traffic closely. Which control type BEST describes these measures?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Detective control, because the team watches the controller's traffic"
+      },
+      {
+        "id": "b",
+        "text": "Corrective control, because it restores protection after a failure"
+      },
+      {
+        "id": "c",
+        "text": "Compensating control, because it stands in for the required EDR",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Directive control, because it tells staff how to use the controller"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A compensating control is an alternative that gives comparable protection when the required control cannot be used, which is exactly the role the isolated VLAN, restricted access and monitoring play for the missing EDR. Detective loses because traffic monitoring is only one part of the arrangement; the segmentation and access restriction prevent rather than detect, and the arrangement as a whole exists to replace EDR. Corrective controls restore systems after an incident, and directive controls instruct people.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 1.1 (control types).",
+      "NIST CSRC Glossary, 'compensating security control' (from NIST SP 800-30): https://csrc.nist.gov/glossary/term/compensating_security_control"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0002",
+    "subdomain": "1.1",
+    "stem": "A finance application must give auditors proof that a specific manager approved each wire transfer, so that the manager cannot later deny the approval. Which mechanism BEST provides this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The manager signs each approval with a private key that only the manager holds",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The application writes each approval to a timestamped, append-only audit log"
+      },
+      {
+        "id": "c",
+        "text": "The manager must pass multifactor authentication before opening the approval page"
+      },
+      {
+        "id": "d",
+        "text": "The approval record is encrypted with a symmetric key shared with the bank"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A digital signature made with a private key only the signer holds lets any third party verify who signed, so the signer cannot credibly deny it; FIPS 186-5 calls this non-repudiation. An append-only audit log supports accounting, but it records whatever the application writes, and the application or its administrators could write a false entry, so it does not bind the approval to the manager. MFA proves who signed in, not who approved each transfer, and a shared symmetric key means either party could have produced the record.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 1.1 (non-repudiation; AAA).",
+      "FIPS 186-5, Digital Signature Standard, Abstract and Section 1: https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0003",
+    "subdomain": "1.2",
+    "stem": "A CAB-approved change upgrades firewall firmware during a two-hour maintenance window. Thirty minutes before the window closes, site-to-site VPN tunnels are still failing and the cause is unknown. What should the administrator do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep troubleshooting on the new firmware until the tunnels come back up"
+      },
+      {
+        "id": "b",
+        "text": "Ask the CAB for an emergency extension of the maintenance window"
+      },
+      {
+        "id": "c",
+        "text": "Update the network diagrams to show the new firmware version"
+      },
+      {
+        "id": "d",
+        "text": "Carry out the documented backout plan and restore the prior firmware",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The backout plan exists for exactly this case: the change has failed, the cause is unknown and the window is closing, so restoring the known-good state protects availability. Pressing on with the new firmware (failing forward) is reasonable only when the fix is known and quick; with no diagnosis it risks an outage that runs past the window. An extension delays the restore without fixing anything, and diagrams are updated only for changes that stay in place.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 1.2 (backout planning, fail forward, maintenance window).",
+      "NIST SP 800-53 Rev. 5, control CM-3 Configuration Change Control: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0004",
+    "subdomain": "1.2",
+    "stem": "Servers enforce application control that runs only approved executables. A change will upgrade the reporting application to a version that adds a new executable and a helper service. Which step in the change MOST directly prevents the upgrade from being blocked once it is deployed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Schedule a restart of the reporting service inside the approved maintenance window"
+      },
+      {
+        "id": "b",
+        "text": "Add the new binaries to the approved list and test the upgrade in staging",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Record sign-off from the application owner and stakeholders on the ticket"
+      },
+      {
+        "id": "d",
+        "text": "Update the procedures that describe how to run the monthly reports"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Application control blocks any executable that is not on its approved list, so the change must add the new binaries and prove in staging that they run. A planned service restart is a normal part of the change, but the restarted service would still be blocked. Stakeholder sign-off and procedure updates are good change practice and do nothing about the technical block.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 1.2 (allow lists/deny lists, test results, service restart).",
+      "NIST SP 800-167, Guide to Application Whitelisting: https://csrc.nist.gov/pubs/sp/800/167/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0005",
+    "subdomain": "1.3",
+    "stem": "A company installs a wildcard certificate issued for *.example.com on its web servers. Which hostname will clients FAIL to match against this certificate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "api.dev.example.com",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "dev.example.com"
+      },
+      {
+        "id": "c",
+        "text": "www.example.com"
+      },
+      {
+        "id": "d",
+        "text": "webmail.example.com"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Under RFC 9525, a wildcard may only be the complete left-most label and matches exactly one label, so *.example.com covers dev, www and webmail but not api.dev, which puts two labels in the wildcard's place. dev.example.com is the tempting choice because 'dev' also appears in the failing name, but on its own it is a single label and matches.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 1.3 (certificates: wildcard).",
+      "RFC 9525, Service Identity in TLS, Section 6.3: https://www.rfc-editor.org/rfc/rfc9525.html#section-6.3"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0006",
+    "subdomain": "1.3",
+    "stem": "A developer notices that two users who chose the same password have identical values in the password table. Which change BEST prevents this while keeping passwords verifiable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Switch the hash function from SHA-256 to SHA-512"
+      },
+      {
+        "id": "b",
+        "text": "Encrypt the password column with an AES key held by the application"
+      },
+      {
+        "id": "c",
+        "text": "Add a unique random salt to each password before hashing it",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Raise the iteration count of the password hashing function"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A unique random salt per password makes identical passwords produce different stored values and defeats precomputed tables; NIST SP 800-63B-4 requires passwords to be salted and hashed with a password hashing scheme. A higher iteration count makes each guess costlier, but the same password with no salt still yields the same output. SHA-512 is just as deterministic, and encryption makes every password recoverable by anyone who obtains the key.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 1.3 (salting, hashing algorithms).",
+      "NIST SP 800-63B-4, Section 3.1.1.2 Password Verifiers: https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
