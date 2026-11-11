@@ -1,0 +1,200 @@
+[
+  {
+    "id": "isc2ai-0001",
+    "subdomain": "1.1",
+    "stem": "A fraud team holds millions of payment transactions with no fraud labels. It wants a model that surfaces unusual groupings of transactions for analysts to review. Which machine learning paradigm is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Unsupervised learning, such as clustering or anomaly detection",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Reinforcement learning that rewards the model for each confirmed fraud case"
+      },
+      {
+        "id": "c",
+        "text": "Supervised classification trained on the transaction records"
+      },
+      {
+        "id": "d",
+        "text": "Evolutionary computation that breeds candidate fraud rules over generations"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Unsupervised methods find structure and outliers in unlabeled data, which is exactly the situation described. Supervised classification needs labeled examples of fraud and non-fraud, which the team does not have. Reinforcement learning needs an interactive reward signal, and evolutionary computation optimizes against a fitness function that would itself need labels.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 1 (ML method types); any ML text on learning paradigms."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0002",
+    "subdomain": "1.1",
+    "stem": "Which statement BEST explains why transformer architectures displaced recurrent neural networks (RNNs) for most language tasks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Self-attention links every token to every other token and trains in parallel, capturing long-range dependencies better",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Sliding convolution kernels over the token sequence capture local word order more cheaply than recurrence"
+      },
+      {
+        "id": "c",
+        "text": "A gated recurrent hidden state summarizes earlier tokens, which eliminates the vanishing-gradient problem"
+      },
+      {
+        "id": "d",
+        "text": "Attention cost grows linearly with sequence length, so long inputs need less memory than with RNNs"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Self-attention connects all positions in one step and removes the sequential dependency that made RNN training slow and long-range learning weak. The strongest distractor describes gated RNNs such as LSTMs and GRUs, not transformers. Standard self-attention cost grows quadratically with sequence length, and sliding kernels describe CNNs.",
+    "sources": [
+      "Vaswani et al., 'Attention Is All You Need' (2017); outline 1.1 neural network bullet."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0003",
+    "subdomain": "1.2",
+    "stem": "A team must adapt a 13-billion-parameter open-weight model to produce answers in the company's support-ticket format. It has one GPU and must be able to revert to the unmodified base model quickly. Which approach is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retraining the tokenizer so ticket field names become single tokens"
+      },
+      {
+        "id": "b",
+        "text": "Low-Rank Adaptation (LoRA) adapters trained while the base weights stay frozen",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Full-parameter fine-tuning of every model weight on historical support tickets"
+      },
+      {
+        "id": "d",
+        "text": "Raising the sampling temperature and adding formatting rules to each prompt"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "LoRA, a parameter-efficient fine-tuning (PEFT) method, trains a small set of low-rank weights on top of frozen base weights. It fits on modest hardware, and removing the adapter restores the base model. Full fine-tuning would teach the format but needs far more GPU memory and overwrites the base weights. Temperature changes add randomness rather than teaching a format, and retraining the tokenizer would invalidate the model's embeddings.",
+    "sources": [
+      "Hu et al., 'LoRA: Low-Rank Adaptation of Large Language Models' (2021); Hugging Face PEFT documentation."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0004",
+    "subdomain": "1.2",
+    "stem": "In a typical Retrieval-Augmented Generation (RAG) application, what does the vector database store and how is it queried at run time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prior conversation turns, replayed in full to extend the context window"
+      },
+      {
+        "id": "b",
+        "text": "Tokenized documents, searched by exact keyword match against the raw user prompt"
+      },
+      {
+        "id": "c",
+        "text": "The language model's weights, loaded on demand and cached for each retrieval request"
+      },
+      {
+        "id": "d",
+        "text": "Embeddings of document chunks, searched for nearest neighbors of the embedded query",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "RAG indexes documents as embedding vectors and retrieves the chunks whose vectors are most similar to the query's embedding, then places them in the prompt. The vector store does not hold model weights; the model is served separately. Exact keyword search describes a lexical index, and replaying conversation history is a memory pattern, not the RAG retrieval mechanism.",
+    "sources": [
+      "Lewis et al., 'Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks' (2020); OWASP LLM08:2025 Vector and Embedding Weaknesses."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0005",
+    "subdomain": "1.3",
+    "stem": "A vendor plans to train its next model mostly on web text collected in 2026, much of which was produced by earlier generative models. Which risk is MOST specific to this plan?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Catastrophic forgetting of capabilities learned in earlier training"
+      },
+      {
+        "id": "b",
+        "text": "Data drift between the training corpus and production inputs"
+      },
+      {
+        "id": "c",
+        "text": "Overfitting caused by memorizing a training set that is too small"
+      },
+      {
+        "id": "d",
+        "text": "Model collapse from recursive training on generated content",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Model collapse is the degradation seen when models train on the outputs of earlier models: tails of the distribution disappear and quality falls over generations. Data drift is a real operational risk, but it concerns the gap between training and production inputs, not the provenance of the training corpus. Catastrophic forgetting is a fine-tuning effect, and a web-scale corpus is not too small.",
+    "sources": [
+      "Shumailov et al., 'AI models collapse when trained on recursively generated data', Nature 631 (2024)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0006",
+    "subdomain": "1.3",
+    "stem": "A malware detector sees about one malicious file per 1,000 files scanned. The team reports 99.9% accuracy and proposes full automation. Which evidence BEST shows whether the model is actually useful?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Perplexity of the model on a held-out sample of files"
+      },
+      {
+        "id": "b",
+        "text": "Accuracy recomputed on a test set ten times larger"
+      },
+      {
+        "id": "c",
+        "text": "Average inference latency per file under production load"
+      },
+      {
+        "id": "d",
+        "text": "Precision and recall measured on the malicious class",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "With a 0.1% base rate, a model that labels everything benign scores 99.9% accuracy while catching nothing. Precision and recall on the minority class show how many detections are real and how many threats are found. A larger test set gives a more stable accuracy number but leaves the base-rate problem intact. Perplexity is a language-model metric, and latency says nothing about detection quality.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF), Measure function; any evaluation-metrics reference on class imbalance."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

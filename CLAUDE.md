@@ -18,7 +18,8 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
 - `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
 - `docs/BACKLOG.md`: known issues and checks still to run. Remove an entry in the change that fixes it.
-- `packs/example/`: a small fictional pack. It is the default pack, the test fixture and the demo.
+- `packs/<provider>/<exam>/`: the community catalog of exam packs.
+- `packs/example/`: a small fictional pack, used as the demo and the test fixture.
 - `Dockerfile`, `docker-compose.yml`: the optional container (multi-stage, non-root). Compose mounts `./packs-local` and `./data`.
 - `tests/`: Vitest, with supertest for the API. `tests/fixtures/packs/` holds fictional packs that exist only to test the app.
 
@@ -40,8 +41,14 @@ Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAM_PREP_
 
 1. **No answers before answering.** For an unanswered question, the client must never receive `correct`, `rationale`, `sources` or `strongestDistractor`, in any mode or from any endpoint. Pack option ids never reach the client at all: it sees per-attempt tokens, and results use display letters. The server grades. `tests/api.test.ts` and `tests/leak.test.ts` (with the always-`a` fixture in `tests/fixtures/packs/skewed`) enforce this; extend them whenever you add an endpoint or a field.
 2. **The core stays exam-agnostic.** No exam names, domain lists or question text in code, tests or docs. Exam-specific behavior belongs in `pack.json` settings. If a pack needs something new, add a generic setting to the schema and document it in DESIGN.md.
-3. **No real exam content in the repo.** Only fictional fixtures go in `packs/`, and real packs live outside the repo. Never copy a user's pack into the repo, even temporarily.
-4. **Public-repository hygiene.** This repo may be published. Tracked files and commit messages contain no real people's names, no machine-specific paths and no private project names. Before committing, run `git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"` (the brackets keep this line from matching itself); it should find nothing.
+3. **Packs in the repo meet the contribution bar.** Exam packs live in `packs/<provider>/<exam>/`, and fictional packs live only in `packs/example` and `tests/fixtures/`. A pack in the repo must:
+   - be built from public information only (rule 7);
+   - contain original questions;
+   - pass `validate-pack` and `check-links`;
+   - carry a `disclaimer`.
+
+   New questions arrive as `draft` and become `reviewed` only after someone other than their author reviews them. Never copy an official outline PDF, a copyrighted question bank or a book excerpt into the repo; link to it instead.
+4. **Public-repository hygiene.** This repo may be published. Tracked files and commit messages contain no private people's names, no machine-specific paths and no private project names. Published authors and organizations cited as sources are fine. Before committing, run `git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"` (the brackets keep this line from matching itself); it should find nothing.
 5. **Attempt records are a stable contract.** Other tools read them. Add fields freely, but rename or remove one only with a `schemaVersion` bump and a migration note in DESIGN.md. Writes stay atomic (temp file, then rename).
 6. **Pack schema changes are backward compatible within a `schemaVersion`.** `validate-pack` must report every error at once, with the file and field.
 7. **Public information only.** Every question, guide page and resource must come from publicly available information:
@@ -60,7 +67,7 @@ Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAM_PREP_
 - **UI consistency:** use the existing styles in `web/src/styles.css` and the existing page patterns. Do not add one-off styles or new UI libraries without a reason recorded in DESIGN.md.
 - Update `README.md` (user-facing) and `docs/DESIGN.md` (spec) when behavior changes.
 
-## Working on question banks (in packs outside the repo)
+## Working on question banks
 
 - One defensible best answer, plausible distractors, no length or wording tells, a rationale that names why the strongest distractor loses, and sources.
 - Check every specific fact (a standard's clause, a regulation's date, a list's item names) against a primary source. Leave out or mark `draft` anything that cannot be checked.

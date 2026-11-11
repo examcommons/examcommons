@@ -1,0 +1,464 @@
+[
+  {
+    "id": "isc2ai-0007",
+    "subdomain": "2.1",
+    "stem": "An organization is starting an AI risk program. It has no defined risk tolerance, no AI policies, and no assigned accountability for AI systems. Under the NIST AI Risk Management Framework, which function addresses these gaps?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Measure"
+      },
+      {
+        "id": "b",
+        "text": "Manage"
+      },
+      {
+        "id": "c",
+        "text": "Map"
+      },
+      {
+        "id": "d",
+        "text": "Govern",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Govern is the cross-cutting function that establishes policies, accountability, risk tolerance and culture, and it informs the other three functions. Map establishes the context and categorizes risks for a specific AI system, which presumes the governance structure already exists. Measure analyzes and tracks risks, and Manage prioritizes and treats them.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Section 5.1 (Govern)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0008",
+    "subdomain": "2.1",
+    "stem": "A company wants an AI governance standard that an accredited body can certify, that customers can audit against, and that fits beside its existing ISO/IEC 27001 program. Which is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "EU AI Act conformity assessment"
+      },
+      {
+        "id": "b",
+        "text": "NIST AI Risk Management Framework"
+      },
+      {
+        "id": "c",
+        "text": "ISO/IEC 42001",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "ISO/IEC 23894"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "ISO/IEC 42001 specifies requirements for an AI management system, uses the same harmonized clause structure as ISO/IEC 27001, and supports third-party certification. The NIST AI RMF is a strong voluntary framework but has no certification scheme. ISO/IEC 23894 is guidance on AI risk management, not a certifiable requirements standard, and EU conformity assessment is a legal obligation for specific high-risk systems, not an organization-wide program.",
+    "sources": [
+      "ISO/IEC 42001:2023 (iso.org overview); ISO/IEC 23894:2023 scope statement."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0009",
+    "subdomain": "2.2",
+    "stem": "A lender's credit model does not use race as an input, yet approval rates differ sharply by race. Analysis shows applicant ZIP code is one of the strongest features. What is the MOST appropriate conclusion?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The model should be retrained on a larger sample of the same historical lending data"
+      },
+      {
+        "id": "b",
+        "text": "ZIP code may act as a proxy for race; measure outcomes by group and mitigate the proxy",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The gap is acceptable if overall accuracy exceeds that of the previous scorecard"
+      },
+      {
+        "id": "d",
+        "text": "Excluding race makes the model fair, so the gap reflects legitimate differences in risk"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Removing a protected attribute does not remove bias when correlated features such as ZIP code reconstruct it. The right step is to measure fairness across protected groups and mitigate the proxy. The strongest distractor describes 'fairness through unawareness', which this evidence directly contradicts. More data from the same biased history reproduces the pattern, and higher accuracy does not justify disparate outcomes.",
+    "sources": [
+      "NIST SP 1270, 'Towards a Standard for Identifying and Managing Bias in AI'; NIST AI 100-1 trustworthiness characteristic 'Fair, with harmful bias managed'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0010",
+    "subdomain": "2.2",
+    "stem": "A hospital deploys a deep learning model that flags patients for sepsis review. Clinicians ignore its alerts because they cannot tell why a patient was flagged. Which action BEST addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Publish the model architecture, training code and hyperparameters on the hospital's clinical intranet"
+      },
+      {
+        "id": "b",
+        "text": "Raise the alert threshold so only the most confident predictions reach clinicians"
+      },
+      {
+        "id": "c",
+        "text": "Replace the model with a rule-based score, whatever the change in detection performance"
+      },
+      {
+        "id": "d",
+        "text": "Provide per-prediction explanations of the main contributing factors, with known limitations",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The problem is explainability at the point of decision: clinicians need to know which factors drove each alert. Local explanations with stated limitations build appropriate trust. Publishing architecture and code is transparency about the system, but it does not explain individual predictions to a clinician. Raising the threshold hides the problem and misses cases, and abandoning the model ignores the patient-safety trade-off.",
+    "sources": [
+      "NIST IR 8312, 'Four Principles of Explainable Artificial Intelligence'; NIST AI 100-1, 'Explainable and interpretable'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0011",
+    "subdomain": "2.3",
+    "stem": "Your customer chatbot runs on a vendor's foundation model and passed your AI risk assessment six months ago. The vendor announces it will move all customers to a new model version next month. What is the MOST appropriate response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Treat it as a reassessment trigger and re-run your evaluations on the new version before it goes live",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Wait for the next scheduled annual review and monitor customer complaints meanwhile"
+      },
+      {
+        "id": "c",
+        "text": "End the vendor relationship, because unilateral model changes are unacceptable"
+      },
+      {
+        "id": "d",
+        "text": "Rely on the vendor's release notes and SOC 2 report, since the vendor is accountable for model quality"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Model updates are a standard reassessment trigger, because behavior, safety and security properties can change even when the interface does not. You keep accountability for your deployment. Vendor release notes and a SOC 2 report are useful inputs but do not test the new model against your use case and risk tolerance. Waiting a year accepts untested risk, and terminating the vendor is disproportionate.",
+    "sources": [
+      "NIST AI 100-1, Manage 4.1 and Measure 2.x (ongoing monitoring and reassessment); NIST AI 600-1 (GenAI Profile)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0012",
+    "subdomain": "2.3",
+    "stem": "An organization assigns AI use cases to risk tiers based on human impact and technical complexity. Which use case MOST warrants the highest tier?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An agent that approves or denies insurance claims without human review",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A code-completion assistant whose suggestions developers merge after peer review"
+      },
+      {
+        "id": "c",
+        "text": "A marketing-copy generator whose drafts editors revise before publication"
+      },
+      {
+        "id": "d",
+        "text": "A meeting summarizer that internal staff use for their own notes"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Autonomous decisions that directly affect people's access to financial services combine high human impact with no oversight, which places them in the top tier. The code assistant carries real supply chain and quality risk, but peer review is a human control and the impact on individuals is indirect. The other two have human review or low impact.",
+    "sources": [
+      "NIST AI 100-1, Map 1.5 and Map 5.1 (risk tolerance; likelihood and magnitude of impacts); outline 2.3 'use-case risk tiers'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0013",
+    "subdomain": "2.4",
+    "stem": "A team fine-tuned a model on support transcripts and later discovered that the transcripts contained protected health information (PHI). The model is already used across the enterprise. What is the PRIMARY concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the transcripts are in scope, because model weights do not contain the original records"
+      },
+      {
+        "id": "b",
+        "text": "The transcripts should be encrypted at rest so the original records stay protected"
+      },
+      {
+        "id": "c",
+        "text": "Every affected customer must be notified at once, before exposure is assessed"
+      },
+      {
+        "id": "d",
+        "text": "The model may now carry PHI obligations, since training data can be memorized and extracted",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Regulated data used in training can contaminate the derived artifact: models can memorize and reproduce training records, so the model and its outputs must be treated as potentially in scope until assessed and remediated. The strongest distractor is the common misconception that weights are free of data. Notification follows an assessment rather than preceding it, and encrypting the transcripts does nothing about the model already in use.",
+    "sources": [
+      "Carlini et al., 'Extracting Training Data from Large Language Models' (USENIX Security 2021); HHS HIPAA guidance; outline 2.4 'regulatory contamination'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0014",
+    "subdomain": "2.4",
+    "stem": "A startup plans to train a model on publicly accessible social media posts by EU residents. The founders argue that public data needs no legal basis. Which statement is MOST accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Honoring each site's robots.txt file provides the lawful basis for collecting the posts"
+      },
+      {
+        "id": "b",
+        "text": "GDPR stops applying once the posts are pseudonymized after collection"
+      },
+      {
+        "id": "c",
+        "text": "Public availability does not remove GDPR duties; a lawful basis and transparency are still required",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Only special-category data in the posts needs consent; other public personal data needs no legal basis"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Under GDPR, personal data remains personal data whether or not it is public, so processing requires a lawful basis (often legitimate interests with a balancing test) plus transparency and purpose limitation. The strongest distractor mixes up the extra conditions for special categories with the general requirement for a lawful basis. Robots.txt is a technical convention, not a legal basis, and pseudonymized data is still personal data under GDPR.",
+    "sources": [
+      "GDPR Articles 5, 6 and 9, and Recital 26 (eur-lex.europa.eu); EDPB Opinion 28/2024 on AI models."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0015",
+    "subdomain": "2.5",
+    "stem": "Legal is negotiating a contract with an LLM API provider that will process customer support conversations. Which provision is MOST important for the security team to secure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A price lock on per-token rates for the full contract term, including renewals"
+      },
+      {
+        "id": "b",
+        "text": "A 99.99% uptime commitment with service credits for any missed availability"
+      },
+      {
+        "id": "c",
+        "text": "The right to choose which model version serves each request"
+      },
+      {
+        "id": "d",
+        "text": "A ban on training with customer prompts, plus a defined breach notification timeline",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The largest risks in this arrangement are the provider reusing confidential customer data and the customer learning of a breach late. Data-use restrictions and incident notification rights address both. An availability SLA matters for operations, but service credits do not protect confidentiality or support breach response. Pricing and version choice are commercial or engineering concerns.",
+    "sources": [
+      "NIST AI 600-1 (Generative AI Profile), actions under Govern 6 (third-party risk); CSA AI Controls Matrix, supply chain domain."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0016",
+    "subdomain": "2.5",
+    "stem": "Your company builds a RAG application on a managed foundation model service from a cloud provider. Under a typical shared responsibility model, which item is the CUSTOMER's responsibility?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Physical security and power for the GPU hosts in the provider's data centers"
+      },
+      {
+        "id": "b",
+        "text": "Protecting the provider's model weights and the security of its foundation-model training pipeline"
+      },
+      {
+        "id": "c",
+        "text": "Access controls on the retrieved documents and handling of model outputs in the app",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Patching the hypervisor that isolates tenants on the shared inference fleet"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "In a managed model service, the provider secures the model, the platform and the facility, while the customer owns its data, identities, application logic and how outputs are used. Protecting the provider's weights and training pipeline sits with the provider, though it feels close to the customer's concerns because the customer depends on it. Physical security and hypervisor patching are classic provider duties.",
+    "sources": [
+      "Microsoft Learn, 'Artificial intelligence (AI) shared responsibility model'; CSA AI Controls Matrix."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0017",
+    "subdomain": "2.6",
+    "stem": "An AI system automatically changes firewall rules when it detects an attack. An analyst watches a dashboard of every change and can reverse any of them, but does not approve changes beforehand. Which oversight model is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Human-out-of-the-loop"
+      },
+      {
+        "id": "b",
+        "text": "Human-on-the-loop",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Dual control"
+      },
+      {
+        "id": "d",
+        "text": "Human-in-the-loop"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Human-on-the-loop means the system acts on its own while a human supervises and can intervene or override. Human-in-the-loop would require the analyst to approve each change before it takes effect. Out-of-the-loop would mean no human supervision at all, and dual control requires two people to act together.",
+    "sources": [
+      "EU AI Act Article 14 (human oversight); NIST AI 100-1, Govern 3.2 and Map 3.5."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0018",
+    "subdomain": "2.6",
+    "stem": "A DLP review finds that employees in several departments paste source code and customer data into a public AI chatbot. What is the BEST initial response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Provide an approved AI tool with a clear usage policy and keep monitoring",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Start disciplinary action against the employees named in the DLP findings"
+      },
+      {
+        "id": "c",
+        "text": "Take no action, since no confirmed breach has resulted from the activity"
+      },
+      {
+        "id": "d",
+        "text": "Block all generative AI domains at the web proxy until a policy is written"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Shadow AI shows unmet business demand. The durable fix is a sanctioned alternative with a policy that says what is allowed, continued monitoring, and an inventory of the use cases. A blanket block reduces exposure in the short term but tends to push use to personal devices where it is invisible. Discipline without a policy is unfair and ineffective, and ignoring the activity accepts an unassessed risk.",
+    "sources": [
+      "NIST AI 100-1, Govern 1.6 (AI system inventory); ISO/IEC 42001 Annex A (AI policy and system inventory controls)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0019",
+    "subdomain": "2.7",
+    "stem": "Six months after launching an AI security awareness program, the CISO asks for evidence that behavior has changed. Which metric BEST provides it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The number of AI security courses available in the learning platform"
+      },
+      {
+        "id": "b",
+        "text": "The average score on the end-of-module knowledge checks across all staff"
+      },
+      {
+        "id": "c",
+        "text": "A sustained drop in DLP detections of sensitive data sent to unapproved AI tools",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The percentage of staff who have completed all of the required AI security training modules"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Behavior change shows up in operational outcomes, such as fewer risky submissions to unapproved AI tools. Completion rate is the most common program metric, but it measures participation, not behavior. Course counts measure supply, and quiz scores measure short-term knowledge.",
+    "sources": [
+      "NIST SP 800-50 Rev. 1, 'Building a Cybersecurity and Privacy Learning Program' (program metrics)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0020",
+    "subdomain": "2.7",
+    "stem": "A company is rolling out agentic AI tools to software developers, data scientists and HR staff. Which approach to AI security training is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Giving each tool's users the vendor's product documentation to read"
+      },
+      {
+        "id": "b",
+        "text": "Training only the security team, which then reviews all AI usage"
+      },
+      {
+        "id": "c",
+        "text": "One mandatory annual AI security course completed by every employee"
+      },
+      {
+        "id": "d",
+        "text": "Role-based training built on a skills gap analysis for each role",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The three groups face different risks: developers grant tool permissions, data scientists handle training data, and HR uses AI for decisions about people. A gap analysis followed by role-based content addresses each. A single course is a reasonable baseline but cannot cover role-specific risks in useful depth. Training only security staff does not scale, and vendor documentation is not security training.",
+    "sources": [
+      "NIST SP 800-50 Rev. 1 (role-based training); EU AI Act Article 4 (AI literacy)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

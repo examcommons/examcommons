@@ -50,7 +50,7 @@ docker compose down         # stops it
 
 Packs and data stay on your machine. `docker-compose.yml` mounts `./packs-local` (put your own packs there, one folder per pack) at `/packs`, and `./data` (your attempt records) at `/data`. The image holds only the example pack, runs as a non-root user and is published on `127.0.0.1` only. On Linux, make `./data` writable by uid 1000 (`chown 1000 data`).
 
-The repo ships a small fictional pack, `packs/example`, so the app works straight away. Point the app at your own packs with `EXAM_PREP_PACKS_DIR` (see below).
+The app loads every pack under `packs/`, a growing catalog of community-built exam packs grouped by provider (`packs/<provider>/<exam>/`), plus a small fictional demo pack, `packs/example`. To add packs you are still drafting, point `EXAM_PREP_PACKS_DIR` at them (see below).
 
 For development, `npm run dev` runs the API on port 5317 and Vite on port 5318. Open http://localhost:5318, which proxies `/api` to the server.
 
@@ -70,7 +70,7 @@ EXAM_PREP_PACKS_DIR=./packs:/path/to/my/packs
 EXAM_PREP_DATA_DIR=/path/to/my/attempts
 ```
 
-Keep packs you write for a real exam outside this repository, and point `EXAM_PREP_PACKS_DIR` at them.
+Packs in `packs/` ship with the repo. Keep drafts and personal packs anywhere else and add that folder to `EXAM_PREP_PACKS_DIR`. Folders whose names start with `_` or `.` are skipped.
 
 ## Content packs
 
@@ -171,6 +171,19 @@ npm run lint
 ```
 
 Change code and tests together, then run the app and use the change in a browser before calling it done. [CLAUDE.md](CLAUDE.md) holds the project's conventions. It is written for AI coding agents, and the same rules apply to people.
+
+## Contributing
+
+**We would love your help.** Add a new exam to the catalog, add questions to an existing bank, fix a fact, or improve a study guide, by opening a pull request. The more exams and well-reviewed questions the catalog has, the more useful it is to everyone studying.
+
+- **A new exam:** copy `packs/example` to `packs/<provider>/<exam>/`, then fill in the outline's domains and weights, the study resources, the guide pages and a first batch of questions.
+- **More questions:** add them to an existing pack's `questions/` folder as `draft`. Another contributor reviews them and marks them `reviewed`.
+- **Every pack must:**
+  - be built from public information only;
+  - contain original questions;
+  - pass `npm run validate-pack` and `npm run check-links`.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the step-by-step guide, the question-writing standard and the review checklist.
 
 ## Disclaimer
 

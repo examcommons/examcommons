@@ -73,6 +73,16 @@ describe("pack validation", () => {
     expect(r.invalid.map((i) => i.dir)).toEqual(["broken", "example"]);
     expect(r.invalid[1]?.errors[0]).toContain("duplicate pack id");
   });
+  it("finds packs grouped one level under a provider folder, and no deeper", () => {
+    const root = tmpDir();
+    fs.cpSync(examplePackDir, path.join(root, "some-body", "exam-a"), { recursive: true });
+    fs.cpSync(examplePackDir, path.join(root, "a", "b", "too-deep"), { recursive: true });
+    fs.cpSync(examplePackDir, path.join(root, "_drafts", "hidden"), { recursive: true });
+    const r = scanPackDirs([root]);
+    expect([...r.packs.keys()]).toEqual(["example"]);
+    expect(r.packs.get("example")?.dir).toBe(path.join(root, "some-body", "exam-a"));
+    expect(r.invalid).toEqual([]);
+  });
 });
 
 describe("provider, exam identity and resources", () => {

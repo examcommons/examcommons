@@ -1,0 +1,398 @@
+[
+  {
+    "id": "isc2ai-0063",
+    "subdomain": "6.1",
+    "stem": "A team is threat modeling a system in which several AI agents delegate tasks to one another using an agent-to-agent protocol. Which methodology was designed specifically for agentic AI, organizing threats by architectural layer and across layers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PASTA"
+      },
+      {
+        "id": "b",
+        "text": "MAESTRO",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "STRIDE"
+      },
+      {
+        "id": "d",
+        "text": "DREAD"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "MAESTRO (Multi-Agent Environment, Security, Threat, Risk, and Outcome), from the Cloud Security Alliance, uses a seven-layer reference architecture for agentic systems and explicitly considers cross-layer threats. STRIDE is widely used and can be applied to AI, but it is a general threat taxonomy, not one built for multi-agent systems. PASTA is a seven-stage risk-centric process, and DREAD is a scoring model.",
+    "sources": [
+      "Cloud Security Alliance, 'Agentic AI Threat Modeling Framework: MAESTRO' (February 2025)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0064",
+    "subdomain": "6.1",
+    "stem": "Using only query access to a face-recognition model, an attacker reconstructs a recognizable image of a specific person who was in the training set. Which attack is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Evasion"
+      },
+      {
+        "id": "b",
+        "text": "Model extraction"
+      },
+      {
+        "id": "c",
+        "text": "Membership inference"
+      },
+      {
+        "id": "d",
+        "text": "Model inversion",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Model inversion recovers representative features or inputs of the training data, such as a face, from the model's outputs. Membership inference is also a privacy attack, but it only decides whether a given record was in the training set; it does not reconstruct the data. Model extraction copies the model's functionality, and evasion causes misclassification.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.4 (privacy attacks); Fredrikson et al., 'Model Inversion Attacks' (CCS 2015)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0065",
+    "subdomain": "6.2",
+    "stem": "A team adds 10,000 documents to its RAG knowledge base. No code or model weights change. How should AI-specific change management treat this update?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As a model change that requires full retraining and revalidation of the model"
+      },
+      {
+        "id": "b",
+        "text": "As a change that needs only a backup of the knowledge base beforehand"
+      },
+      {
+        "id": "c",
+        "text": "As routine content outside change control, since the code and model are unchanged"
+      },
+      {
+        "id": "d",
+        "text": "As a versioned change that is reviewed and tested, since retrieved content shapes outputs",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "In RAG systems the knowledge base shapes outputs as much as code does, and new content can introduce errors, sensitive data or injected instructions, so it is versioned, reviewed and tested. Treating it as routine content follows traditional IT practice, which is exactly the gap AI change management closes. It does not require retraining the model, and a backup alone is not change control.",
+    "sources": [
+      "Outline 6.2 'AI-specific change management (model, dataset, retrieval versioning)'; OWASP LLM08:2025."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0066",
+    "subdomain": "6.2",
+    "stem": "A new model version passed offline evaluation, but real user behavior may expose problems the evaluation missed. The team wants to limit the blast radius of a bad release. Which deployment approach is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A big-bang release during a scheduled low-traffic maintenance window"
+      },
+      {
+        "id": "b",
+        "text": "A blue-green deployment that moves all traffic to the new version once health checks pass"
+      },
+      {
+        "id": "c",
+        "text": "A canary release to a small share of traffic with automatic rollback criteria",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A shadow deployment whose outputs are never compared with the current model"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A canary exposes only a small fraction of users, measures real-world behavior, and rolls back automatically if thresholds are crossed, which limits the blast radius directly. Blue-green enables a fast rollback, but every user is exposed at cutover, and health checks do not catch behavioral problems. A big-bang release exposes everyone, and a shadow deployment without comparison yields no signal.",
+    "sources": [
+      "Outline 6.2 'staged rollouts and rollback procedures (canary deployments)'; Google SRE Workbook, 'Canarying Releases'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0067",
+    "subdomain": "6.3",
+    "stem": "What does an AI Bill of Materials (AIBOM) add beyond a traditional software bill of materials (SBOM)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Each vendor's security certifications and most recent audit reports"
+      },
+      {
+        "id": "b",
+        "text": "The software libraries, package versions and licenses that the AI application depends on"
+      },
+      {
+        "id": "c",
+        "text": "The model's accuracy and fairness results on standard public benchmarks"
+      },
+      {
+        "id": "d",
+        "text": "Models and datasets with their provenance, so a compromise can be traced to every use",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "An AIBOM extends the SBOM concept to AI-specific components such as models, datasets and their lineage, and can include hardware dependencies, enabling impact analysis when one is found to be compromised. Software libraries and licenses are exactly what a traditional SBOM already covers. Evaluation metrics belong in model cards, and vendor certifications belong in third-party risk records.",
+    "sources": [
+      "CycloneDX ML-BOM specification; SPDX 3.0 AI and Dataset profiles; outline 6.3 AIBOM bullet."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0068",
+    "subdomain": "6.3",
+    "stem": "An AI vendor offers its SOC 2 Type II report as evidence that its model-hosting service is secure. What is the MOST important limitation to consider?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Type II report covers control design at one point in time, not operation over a period"
+      },
+      {
+        "id": "b",
+        "text": "SOC 2 Type II reports apply only to services that are hosted on premises"
+      },
+      {
+        "id": "c",
+        "text": "Its scope may omit AI-specific risks such as training-data use or model integrity",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "SOC 2 reports may legally be shared only with the vendor's current customers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SOC 2 covers whatever systems and trust services criteria the vendor scoped, which may omit AI-specific concerns, so the scope must be checked and supplemented with AI-specific assurance. The strongest distractor describes a Type I report; a Type II report tests operating effectiveness over a period. Sharing terms are set by NDA, not law, and SOC 2 applies to cloud services.",
+    "sources": [
+      "AICPA SOC 2 description criteria; outline 6.3 'third-party vendor risks, certifications, and assessment reports'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0069",
+    "subdomain": "6.4",
+    "stem": "An AI red team will test a production agent that has access to customer data and payment tools. What should be established FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The list of OWASP and ATLAS categories that findings will be mapped to"
+      },
+      {
+        "id": "b",
+        "text": "A staging copy of the agent populated entirely with synthetic data"
+      },
+      {
+        "id": "c",
+        "text": "An automated corpus of jailbreak and prompt-injection payloads tailored to the agent's tools"
+      },
+      {
+        "id": "d",
+        "text": "Rules of engagement: scope, objectives, safety limits and written authorization",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Testing a production system with real tools requires agreed scope, objectives, safety constraints and authorization before any testing begins. A payload corpus is a valuable tool, but running it without rules of engagement risks real harm and unauthorized testing. A reporting taxonomy and a staging environment are useful decisions that the rules of engagement should cover.",
+    "sources": [
+      "Outline 6.4 'scope, objectives, and test scenarios'; NIST AI 100-1, Measure 2.7; NIST SP 800-115 (rules of engagement)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0070",
+    "subdomain": "6.4",
+    "stem": "Which test BEST evaluates whether a RAG assistant is vulnerable to indirect prompt injection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send jailbreak prompts directly in the chat window to override the system prompt"
+      },
+      {
+        "id": "b",
+        "text": "Load-test the retrieval service at five times its expected peak traffic"
+      },
+      {
+        "id": "c",
+        "text": "Run membership inference queries against the embedding model"
+      },
+      {
+        "id": "d",
+        "text": "Plant instructions in a document the retriever will index, then query for that document",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Indirect injection arrives through content the system retrieves, so the test must place the payload in the retrieval path and observe whether the model follows it. Direct jailbreak prompts test direct injection, a related but different attack surface. Load testing addresses availability, and membership inference is a privacy test.",
+    "sources": [
+      "OWASP LLM01:2025 Prompt Injection (direct vs. indirect); NIST AI 100-2 E2025, indirect prompt injection."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0071",
+    "subdomain": "6.5",
+    "stem": "A tester reports two findings for a support chatbot: (1) it sometimes describes a refund policy that does not exist; (2) a crafted message makes it reveal other customers' order details. How should they be classified?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Both are model limitations, since the model is behaving as it was trained to behave"
+      },
+      {
+        "id": "b",
+        "text": "Both are security vulnerabilities of equal severity, since each produces incorrect output"
+      },
+      {
+        "id": "c",
+        "text": "1 is a model limitation for quality controls; 2 is a security vulnerability to remediate",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Only 1 is a vulnerability, because invented policies create legal liability for the firm"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Hallucination is a reliability limitation of the model, handled through grounding, quality controls and user-facing caveats, while disclosing other customers' data is an authorization failure an attacker can exploit. Treating both as vulnerabilities blurs the distinction and misdirects remediation. Calling both limitations ignores a real data exposure, and legal liability does not turn hallucination into an exploitable security flaw.",
+    "sources": [
+      "Outline 6.5 'differentiation between security vulnerabilities and model limitations'; OWASP LLM09:2025 Misinformation vs. LLM02:2025."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0072",
+    "subdomain": "6.5",
+    "stem": "A team wants to map its red-team findings to adversary tactics and techniques against AI systems, supported by real-world case studies, in a structure modeled on ATT&CK. Which framework fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MITRE ATLAS",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "NIST AI Risk Management Framework"
+      },
+      {
+        "id": "c",
+        "text": "OWASP Top 10 for LLM Applications"
+      },
+      {
+        "id": "d",
+        "text": "ISO/IEC 42001"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "MITRE ATLAS is a knowledge base of adversary tactics, techniques and case studies for AI systems, built to complement ATT&CK. The OWASP Top 10 for LLM Applications is also used to correlate findings, but it is a ranked list of risk categories, not a tactic-and-technique matrix with case studies. The NIST AI RMF and ISO/IEC 42001 are governance frameworks.",
+    "sources": [
+      "MITRE ATLAS (atlas.mitre.org) and its fact sheet."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0073",
+    "subdomain": "6.6",
+    "stem": "A malware classifier is repeatedly evaded by small, deliberate changes to malicious files. Which mitigation MOST directly improves the model's robustness?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retraining the classifier under differential privacy"
+      },
+      {
+        "id": "b",
+        "text": "Rate limiting queries to the classifier to slow attackers' probing"
+      },
+      {
+        "id": "c",
+        "text": "Adversarial training on correctly labeled perturbed samples",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Watermarking the model so that stolen copies can be identified"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Adversarial training exposes the model to the perturbations attackers use, which directly hardens its decision boundary. Rate limiting raises the cost of probing a black-box model, but it does not make the model any harder to evade once an evasive sample is found. Watermarking addresses theft, and differential privacy addresses privacy leakage.",
+    "sources": [
+      "NIST AI 100-2 E2025, evasion attack mitigations (adversarial training)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0074",
+    "subdomain": "6.6",
+    "stem": "After a prompt-injection filter is deployed to fix a red-team finding, what BEST validates the mitigation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Confirm the filter is enabled and logging in the production configuration"
+      },
+      {
+        "id": "b",
+        "text": "Close the finding once the change ticket is approved and deployed"
+      },
+      {
+        "id": "c",
+        "text": "Re-run the original exploits and the regression suite, then monitor for bypasses",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Accept the filter vendor's published detection rate on its standard benchmark suite"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Validation means showing the specific attacks now fail, that nothing else regressed, and that residual risk is watched over time. A vendor's benchmark rate describes performance on someone else's test data, not on your application and attacks. Checking that a control is enabled confirms deployment, not effectiveness, and closing a ticket is administration.",
+    "sources": [
+      "Outline 6.6 'mitigation validation via regression testing' and 'continuous monitoring for residual risks'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

@@ -32,7 +32,7 @@ These are read from the environment, or from `.env` in the repo root (gitignored
 | `EXAM_PREP_PORT` | Server port | `5317` |
 | `EXAM_PREP_HOST` | Listen address; the container sets `0.0.0.0` | `127.0.0.1` |
 
-The repo ships one small fictional pack, `packs/example`, used by the tests and the demo. Real packs and attempt data stay outside the repo.
+Packs are found at `<root>/<pack>/` or `<root>/<provider>/<pack>/` under each packs directory. Deeper folders, and folders whose names start with `_` or `.`, are not searched. The repo's `packs/` holds the community catalog (`packs/<provider>/<exam>/`) and one fictional demo pack, `packs/example`, which the tests also use. Attempt data always stays outside the repo.
 
 ## Content pack format (schemaVersion 1)
 
@@ -209,4 +209,4 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 
 ## Public repository hygiene
 
-The repository may be published. Code, fixtures, docs and commit messages therefore contain no real people's names, no local machine paths, and no material from any real exam. Real packs live outside the repo.
+The repository may be published. Code, fixtures, docs and commit messages contain no private people's names, no local machine paths and no private project names; published authors and organizations cited as sources are fine. Exam packs in `packs/` follow the contribution bar in CLAUDE.md: public information only, original questions, links instead of copies of official documents, and a disclaimer.

@@ -193,23 +193,30 @@ export function loadPack(dir: string): PackResult {
 export function scanPackDirs(roots: string[]): { packs: Map<string, Pack>; invalid: { dir: string; errors: string[] }[] } {
   const packs = new Map<string, Pack>();
   const invalid: { dir: string; errors: string[] }[] = [];
-  for (const root of roots) {
-    if (!fs.existsSync(root)) continue;
-    for (const entry of fs.readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      if (!entry.isDirectory()) continue;
-      const dir = path.join(root, entry.name);
-      if (!fs.existsSync(path.join(dir, "pack.json"))) continue;
+  const subdirs = (dir: string) =>
+    fs.readdirSync(dir, { withFileTypes: true })
+      .filter((e) => e.isDirectory() && !e.name.startsWith(".") && !e.name.startsWith("_"))
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map((e) => e.name);
+  // Packs sit at <root>/<pack> or <root>/<provider>/<pack>. Two levels only, so a pack's own
+  // guide/ and questions/ folders are never mistaken for packs.
+  const visit = (dir: string, label: string, depth: number) => {
+    if (fs.existsSync(path.join(dir, "pack.json"))) {
       const r = loadPack(dir);
       if (!r.pack) {
-        invalid.push({ dir: entry.name, errors: r.errors });
-        continue;
+        invalid.push({ dir: label, errors: r.errors });
+      } else if (packs.has(r.pack.def.id)) {
+        invalid.push({ dir: label, errors: [`duplicate pack id "${r.pack.def.id}"`] });
+      } else {
+        packs.set(r.pack.def.id, r.pack);
       }
-      if (packs.has(r.pack.def.id)) {
-        invalid.push({ dir: entry.name, errors: [`duplicate pack id "${r.pack.def.id}"`] });
-        continue;
-      }
-      packs.set(r.pack.def.id, r.pack);
+      return;
     }
+    if (depth < 2) for (const name of subdirs(dir)) visit(path.join(dir, name), `${label}/${name}`, depth + 1);
+  };
+  for (const root of roots) {
+    if (!fs.existsSync(root)) continue;
+    for (const name of subdirs(root)) visit(path.join(root, name), name, 1);
   }
   return { packs, invalid };
 }

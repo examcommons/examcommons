@@ -1,0 +1,464 @@
+[
+  {
+    "id": "isc2ai-0021",
+    "subdomain": "3.1",
+    "stem": "A product team wants to use a customer dataset to train a recommendation model. Who is ultimately accountable for approving that use and setting the data's classification?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The ML engineer who builds the model"
+      },
+      {
+        "id": "b",
+        "text": "The data custodian"
+      },
+      {
+        "id": "c",
+        "text": "The data owner",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The data steward"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The data owner (information owner) is the accountable business role that classifies the data and authorizes its uses. The data steward manages quality, metadata and day-to-day policy application on the owner's behalf but does not hold final accountability. The custodian operates the technical controls, and the engineer is a data consumer.",
+    "sources": [
+      "DAMA-DMBOK (data governance roles); ISC2 CISSP CBK Domain 2 (asset security roles)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0022",
+    "subdomain": "3.1",
+    "stem": "A multinational wants to consolidate training data from its EU, Indian and Chinese subsidiaries into one cloud region in the United States. What should be done FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pseudonymize all records before they leave each subsidiary's systems"
+      },
+      {
+        "id": "b",
+        "text": "Encrypt the data in transit and at rest in the target US region"
+      },
+      {
+        "id": "c",
+        "text": "Identify the residency and transfer rules that apply in each jurisdiction",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Sign Standard Contractual Clauses with each of the three subsidiaries"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Whether the transfer is lawful at all depends on each jurisdiction's residency and transfer rules, so these must be identified before any architecture decision. Encryption is a necessary control but does not make a prohibited transfer lawful. Pseudonymized data is still regulated in many regimes, and Standard Contractual Clauses are an EU mechanism that does not address Chinese or Indian requirements.",
+    "sources": [
+      "GDPR Chapter V (Articles 44-50); China PIPL Chapter III; India DPDP Act 2023, Section 16."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0023",
+    "subdomain": "3.2",
+    "stem": "A research group will release aggregate statistics and train models on a sensitive health dataset. It needs a mathematically provable limit on how much any one person's record can change the output. Which technique fits this requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Differential privacy",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Format-preserving tokenization"
+      },
+      {
+        "id": "c",
+        "text": "Static data masking"
+      },
+      {
+        "id": "d",
+        "text": "k-anonymity with generalization"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Differential privacy gives a formal, provable bound (set by epsilon) on how much any single record can influence the result, and it applies to both statistics and model training, for example with DP-SGD. k-anonymity is a well-known de-identification method, but it is a syntactic property with no provable bound, and it is vulnerable to homogeneity and background-knowledge attacks. Tokenization and masking protect stored values but give no guarantee about outputs.",
+    "sources": [
+      "NIST SP 800-226, 'Guidelines for Evaluating Differential Privacy Guarantees'; Dwork and Roth, 'The Algorithmic Foundations of Differential Privacy'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0024",
+    "subdomain": "3.2",
+    "stem": "An EU data subject exercises the right to erasure. Their records were part of the training data for a model now in production. What is the MOST appropriate response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Erase it from the source and training datasets only; the deployed model falls outside the request's scope"
+      },
+      {
+        "id": "b",
+        "text": "Erase it from the datasets, then assess whether the model retains it and retrain or unlearn as documented",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add an output filter so the person's name never appears in model responses"
+      },
+      {
+        "id": "d",
+        "text": "Decline, because model training is a legitimate interest that overrides the erasure right"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Erasure clearly covers the stored datasets, and because models can memorize training data, the organization must also assess the model and act on it according to a documented approach. The strongest distractor handles the datasets but assumes the model cannot hold personal data, which is not safe to assume. Legitimate interest does not automatically override erasure, and an output filter hides the data rather than erasing it.",
+    "sources": [
+      "GDPR Article 17; EDPB Opinion 28/2024 on personal data in AI models; outline 3.2 'right to erasure'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0025",
+    "subdomain": "3.3",
+    "stem": "A vision model performs well on test data but labels any stop sign carrying a small yellow sticker as a speed-limit sign. Investigators find 200 training images of stickered stop signs labeled as speed-limit signs. What does this MOST likely indicate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A model inversion attack that reconstructed private training images"
+      },
+      {
+        "id": "b",
+        "text": "An availability poisoning attack meant to degrade overall accuracy"
+      },
+      {
+        "id": "c",
+        "text": "A backdoor poisoning attack that uses the sticker as its trigger",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "An evasion attack crafted against the deployed model at inference time"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Normal accuracy on clean inputs, targeted misbehavior only when a specific trigger is present, and planted mislabeled training samples together are the signature of a backdoor (trojan) attack. Availability poisoning also corrupts training data, but its aim is to degrade performance broadly, which is not what is observed. Evasion happens at inference without changing the training data, and model inversion is a privacy attack.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.3 (poisoning attacks, backdoor poisoning); Gu et al., 'BadNets' (2017)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0026",
+    "subdomain": "3.3",
+    "stem": "Which control BEST lets a team detect unauthorized changes to a training dataset and reproduce exactly which data trained a given model version?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Role-based access control on the storage bucket that holds the dataset"
+      },
+      {
+        "id": "b",
+        "text": "Nightly backups of the dataset to a separate, access-restricted storage account"
+      },
+      {
+        "id": "c",
+        "text": "Immutable dataset versions with hashes recorded in each model's lineage",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Data loss prevention scanning on the bucket that stores the dataset"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Hashing immutable dataset versions and recording them in model lineage both reveals tampering and ties each model to the exact data used. Access control reduces the chance of unauthorized change but neither detects a change made with valid credentials nor records what trained a model. Backups help recovery but do not identify the trusted version, and DLP looks for data leaving, not data altered.",
+    "sources": [
+      "NIST AI 100-2 E2025, poisoning mitigations; OWASP LLM04:2025 Data and Model Poisoning (prevention)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0027",
+    "subdomain": "3.4",
+    "stem": "A hospital wants to run model inference on patient data in a public cloud and must protect that data while it is being processed, including from the cloud operator's administrators. Which control BEST addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Customer-managed encryption keys (BYOK) for the volumes that store the data"
+      },
+      {
+        "id": "b",
+        "text": "Tokenizing patient identifiers before any data is stored in the cloud"
+      },
+      {
+        "id": "c",
+        "text": "TLS 1.3 on every connection between the application and the inference endpoint"
+      },
+      {
+        "id": "d",
+        "text": "Confidential computing in trusted execution environments, with remote attestation",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Data in use is protected by trusted execution environments that encrypt memory and isolate the workload from the host, with attestation proving the environment is genuine. Customer-managed keys strengthen protection at rest, but data must be decrypted into ordinary memory to be processed. TLS protects data in transit, and tokenizing identifiers does not protect the clinical content the model processes.",
+    "sources": [
+      "Confidential Computing Consortium, 'A Technical Analysis of Confidential Computing'; NIST IR 8320 (hardware-enabled security)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0028",
+    "subdomain": "3.4",
+    "stem": "A lab is retiring arrays of self-encrypting NVMe SSDs that held sensitive training data. The drives will be resold. Which sanitization method is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Degaussing each drive with an approved degausser before resale"
+      },
+      {
+        "id": "b",
+        "text": "A multi-pass overwrite of every logical block address on each drive, verified by readback"
+      },
+      {
+        "id": "c",
+        "text": "Cryptographic erase of the self-encrypting drives, then verification",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Deleting all files and performing a full reformat of each drive"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "On SSDs, wear leveling and over-provisioning leave data in cells that logical overwrites never reach, so purging by cryptographic erase (destroying the media encryption key) is the recommended method when the media will be reused. Multi-pass overwrite is a familiar method for magnetic disks but is unreliable on flash. Degaussing does not affect flash memory, and deleting and reformatting leaves recoverable data.",
+    "sources": [
+      "NIST SP 800-88, 'Guidelines for Media Sanitization' (flash media and cryptographic erase)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0029",
+    "subdomain": "3.5",
+    "stem": "Which control BEST ensures that only reviewed and approved models reach production?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Peer review of the training scripts in the code repository before merge"
+      },
+      {
+        "id": "b",
+        "text": "A naming convention that marks which model versions are production-ready"
+      },
+      {
+        "id": "c",
+        "text": "A model card written and reviewed by the risk team for every model before it is deployed"
+      },
+      {
+        "id": "d",
+        "text": "A model registry approval workflow, with the pipeline deploying only approved versions",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A registry with an approval workflow, enforced by a pipeline that deploys only approved entries, turns governance into a technical gate. Model cards are valuable documentation for reviewers, but writing one does not stop an unapproved model from being deployed. Naming conventions are easy to bypass, and reviewing training code does not review the resulting model.",
+    "sources": [
+      "NIST AI 100-1, Govern 1.6 and Manage 2 (inventory and deployment decisions); Google Cloud, 'MLOps: Continuous delivery and automation pipelines in machine learning'."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0030",
+    "subdomain": "3.5",
+    "stem": "A risk reviewer must decide whether an internal model can be reused for a new business purpose. Which content in the model's model card is MOST useful for this decision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Intended and out-of-scope uses, results across relevant groups, and known limitations",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The names of the engineers who trained, validated and deployed the model"
+      },
+      {
+        "id": "c",
+        "text": "The cloud cost and GPU hours consumed during each training run"
+      },
+      {
+        "id": "d",
+        "text": "Network architecture, parameter count, and the training hyperparameters used"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Model cards exist to tell downstream users what a model is for, where it should not be used, how it performed and for whom, and what its limits are, which is exactly what a reuse decision needs. Architecture and hyperparameters are useful to engineers but do not tell a reviewer whether the new purpose is appropriate. Names and costs do not bear on fitness for purpose.",
+    "sources": [
+      "Mitchell et al., 'Model Cards for Model Reporting' (FAT* 2019)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0031",
+    "subdomain": "3.6",
+    "stem": "Logs show one API key sending hundreds of thousands of systematically varied queries to a proprietary classifier and storing the full confidence scores. Which control MOST directly reduces this risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retrain the model with adversarial examples to improve its robustness"
+      },
+      {
+        "id": "b",
+        "text": "Return only the top label or coarse scores, and enforce per-client query quotas",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Embed a robust watermark in the model so that a stolen copy can be identified and proven later"
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the model weights at rest on every node of the serving cluster"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The pattern is a model extraction attack through the public interface. Limiting output detail removes the signal attackers use to train a substitute, and quotas with monitoring slow and expose the campaign. Watermarking helps prove theft after the fact but does not prevent extraction. Encrypting weights at rest is irrelevant to black-box querying, and adversarial training addresses evasion, not extraction.",
+    "sources": [
+      "NIST AI 100-2 E2025, model extraction and its mitigations; Tramer et al., 'Stealing Machine Learning Models via Prediction APIs' (2016)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0032",
+    "subdomain": "3.6",
+    "stem": "How can a model-serving platform BEST verify that the model file it is about to load is exactly the artifact the training team approved?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare the file to a SHA-256 checksum stored beside it in the same storage bucket"
+      },
+      {
+        "id": "b",
+        "text": "Verify a digital signature over the artifact, made with the approving team's key",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Download the artifact only over an authenticated, TLS-protected connection"
+      },
+      {
+        "id": "d",
+        "text": "Check the model for its embedded watermark before loading it into memory"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A signature binds the artifact to an identity whose key the attacker does not hold, so tampering or substitution is detected before load. A checksum stored alongside the file detects accidental corruption, but an attacker who can replace the file can usually replace the checksum too. A watermark identifies a model's origin but does not prove the file is unmodified, and TLS protects only the transfer.",
+    "sources": [
+      "OpenSSF Model Signing specification (Sigstore-based); NIST SP 800-218A (SSDF Community Profile for generative AI)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0033",
+    "subdomain": "3.7",
+    "stem": "A data scientist wants to use a popular pre-trained model from a public model hub. It is distributed as a pickle-based PyTorch checkpoint. Which risk is MOST immediate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The model may reflect biases present in its undisclosed training data"
+      },
+      {
+        "id": "b",
+        "text": "The model may contain a hidden backdoor that activates on specific inputs"
+      },
+      {
+        "id": "c",
+        "text": "The model's license may restrict commercial use of its outputs"
+      },
+      {
+        "id": "d",
+        "text": "Loading the file can run arbitrary code embedded in the serialized data",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Python pickle deserialization can run arbitrary code at load time, so simply opening the file can compromise the workstation. Safer formats such as safetensors, scanning, and loading inside a sandbox address this. A backdoor is a real pre-trained model risk, but it only matters once the model is used in production, so it is not the most immediate. Licensing and bias matter but do not compromise the host.",
+    "sources": [
+      "OWASP LLM03:2025 Supply Chain; Python documentation, pickle module security warning; Hugging Face safetensors documentation."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-0034",
+    "subdomain": "3.7",
+    "stem": "A team finds a dataset on a mirror site that claims to be a copy of a well-known public benchmark. What should the team do FIRST before using it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Confirm that the benchmark's license permits commercial use"
+      },
+      {
+        "id": "b",
+        "text": "Scan the downloaded files with the organization's anti-malware tooling"
+      },
+      {
+        "id": "c",
+        "text": "Verify the copy against the original publisher's published hashes or signatures",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Train a quick baseline model to confirm the accuracy matches published results"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Authenticity and integrity come first: a mirror copy may be altered or poisoned, and comparing it to the publisher's hashes or signatures establishes provenance. Malware scanning is prudent but would not detect altered labels or poisoned samples. Matching benchmark accuracy does not rule out a targeted backdoor, and licensing is a separate check after authenticity.",
+    "sources": [
+      "NIST AI 100-2 E2025, data poisoning and supply chain mitigations; OWASP LLM03:2025 Supply Chain."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
