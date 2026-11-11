@@ -1,0 +1,476 @@
+[
+  {
+    "id": "ccsp-0041",
+    "subdomain": "4.1",
+    "stem": "During a test of a SaaS billing platform's API, a tester signed in with an ordinary customer account calls DELETE /api/v2/admin/members/5521, an endpoint the customer interface never exposes and that only the platform's support administrators should be able to use. The call succeeds and removes a member of another customer's account. Under the OWASP API Security Top 10 (2023), which risk does this finding belong to?",
+    "options": [
+      {
+        "id": "a",
+        "text": "API5:2023 Broken Function Level Authorization",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "API3:2023 Broken Object Property Level Authorization"
+      },
+      {
+        "id": "c",
+        "text": "API1:2023 Broken Object Level Authorization"
+      },
+      {
+        "id": "d",
+        "text": "API6:2023 Unrestricted Access to Sensitive Business Flows"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "An ordinary user reached an administrative function that their role should never be able to call, which is Broken Function Level Authorization (API5:2023): OWASP describes it as unclear separation between administrative and regular functions letting attackers reach administrative functions. Broken Object Level Authorization is the strongest distractor because another customer's object was affected, but BOLA describes a caller using a function they are allowed to use with someone else's object ID; here the function itself was off limits to the role. Broken Object Property Level Authorization concerns individual fields of an object, and Unrestricted Access to Sensitive Business Flows concerns automated, excessive use of a legitimate flow.",
+    "sources": [
+      "OWASP API Security Top 10 2023, https://owasp.org/API-Security/editions/2023/en/0x11-t10/ (API1, API3, API5 and API6 descriptions)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0042",
+    "subdomain": "4.1",
+    "stem": "A company's cloud development team has grown from 10 to 60 developers in a year, and most of the new hires have never had security training. The application security manager is planning a one-hour annual awareness session that introduces all web developers to the most critical categories of web application security risk, using a short, widely recognized list they can remember. Which resource fits that purpose best?",
+    "options": [
+      {
+        "id": "a",
+        "text": "OWASP Application Security Verification Standard (ASVS)"
+      },
+      {
+        "id": "b",
+        "text": "CWE Top 25 Most Dangerous Software Weaknesses"
+      },
+      {
+        "id": "c",
+        "text": "OWASP Top 10:2025 list of web application risks",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "OWASP Top 10 for Large Language Model Applications"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "OWASP describes its Top 10 as a standard awareness document for developers that represents broad consensus about the most critical web application security risks, which is exactly the purpose of the session. The ASVS is the strongest distractor because it is the more rigorous resource, but it is a detailed set of verification requirements in three levels, suited to defining and testing requirements, for example in procurement, not to a one-hour introduction. The CWE Top 25 ranks individual weakness types rather than risk categories, and the LLM Top 10 applies only to applications built on large language models.",
+    "sources": [
+      "OWASP Top 10:2025, https://owasp.org/Top10/2025/ (\"a standard awareness document for developers\")",
+      "OWASP ASVS 5.0, chapter \"What is the ASVS\" (verification levels; use in procurement)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0043",
+    "subdomain": "4.2",
+    "stem": "A team is building the cloud back end of a regulated medical device. Its quality system requires a waterfall model: the complete design is reviewed and frozen before any coding starts, and any change after the freeze needs formal re-approval and re-verification. Where should the security architect concentrate effort to have the most influence on the system's security requirements and design?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A security review of the complete design before it is frozen",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A penetration test of the finished system before its release"
+      },
+      {
+        "id": "c",
+        "text": "A separate backlog of security stories ranked against features"
+      },
+      {
+        "id": "d",
+        "text": "Security acceptance criteria written into each user story"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "In this waterfall model the whole design exists and is approved before coding, and changing it afterwards is costly, so a security review of the complete design before the freeze is where requirements and design can still be shaped. Security acceptance criteria in each user story are the strongest distractor because they are the right place in agile delivery, where design emerges story by story, but this project has a frozen design rather than a flow of stories. A penetration test of the finished system finds problems when fixing them requires re-approval, and a ranked security backlog is also an agile construct.",
+    "sources": [
+      "NIST SP 800-218 (SSDF) v1.1, Section 1 (practices can be added to any SDLC model, including waterfall and agile) and practice PO.1 (security requirements known at all times throughout the SDLC)",
+      "OWASP Cheat Sheet Series, Abuse Case Cheat Sheet (security requirements in sprint user stories and acceptance criteria in agile projects)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0044",
+    "subdomain": "4.2",
+    "stem": "An in-house records system has been in production for three years. A regulator finds that it never deletes customer records, although the law requires deletion seven years after an account closes. The project audit shows that the approved requirements specification included that deletion requirement, but the approved design document contains no component, job or data flow for deletion, and the code faithfully implements the design. In which SDLC phase did the failure originate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Requirements gathering"
+      },
+      {
+        "id": "b",
+        "text": "Design",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Implementation"
+      },
+      {
+        "id": "d",
+        "text": "Testing"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The requirement was captured in the approved specification, but the design never translated it into any component, so the gap began in design and the code faithfully carried it forward. Requirements gathering is the strongest distractor because missing legal requirements are a common root cause, and the SSDF expects requirements from laws and regulations to be captured, but this specification did contain the requirement. Implementation matched the design. Testing should also have caught the gap, which makes it a second failure, but it is not where the defect originated.",
+    "sources": [
+      "NIST SP 800-218 (SSDF) v1.1, practice PO.1 (requirements from internal sources and external sources such as applicable laws and regulations) and PW.1 (design software to meet security requirements)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0045",
+    "subdomain": "4.3",
+    "stem": "A cloud product team has finished a STRIDE analysis of its new service, producing 40 threats, each tied to an element of the data flow diagram. The steering committee now wants the threats put in priority order so it can choose which to fix this quarter. Engineers will rate each threat from 1 to 10 on a handful of fixed factors, including how much damage it could do and how many users it would affect, and average the ratings. Which method describes this step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PASTA"
+      },
+      {
+        "id": "b",
+        "text": "ATASM"
+      },
+      {
+        "id": "c",
+        "text": "DREAD",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Attack trees"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "DREAD rates each threat on five criteria (damage, reproducibility, exploitability, affected users and discoverability), typically 1 to 10 each, and averages them to rank threats, which is exactly the step described after STRIDE has identified the threats. PASTA is the strongest distractor because it is risk-centric and ends in prioritized countermeasures, but it is a full multi-stage process that starts from business objectives, not a scoring step applied to an existing threat list. ATASM is an architecture-led process for finding threats, attack surfaces and mitigations. Attack trees decompose how a goal could be reached; they do not produce the averaged factor score described.",
+    "sources": [
+      "Microsoft Learn, Threat modeling for drivers, \"The DREAD approach to threat assessment\"",
+      "OWASP Community, Threat Modeling Process (STRIDE as a threat categorization; threat trees)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0046",
+    "subdomain": "4.3",
+    "stem": "Six months after release 4.2 of a containerized service shipped, a customer reports a defect. The team rebuilds 4.2 from the tagged commit in version control, but the new image differs from the one in production. The investigation finds that the Dockerfile's FROM line named the base image by a tag, and the publisher has since moved that tag to a newer build; the application's own library versions were resolved identically. Which practice would have let the team rebuild exactly what shipped?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Committing a lock file that fixes every library's exact version"
+      },
+      {
+        "id": "b",
+        "text": "Pinning the base image by digest in the versioned Dockerfile",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Archiving each built image in a write-once release repository"
+      },
+      {
+        "id": "d",
+        "text": "Recording the compiler and build tool versions used for each build"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The difference came from the base image tag, which can be moved, whereas a digest is an immutable content hash; pinning the base image by digest in the versioned Dockerfile makes a rebuild from the same commit pull the same base image. Archiving the built image is the strongest distractor because the SSDF does ask teams to archive each release, and it would preserve the shipped image for analysis, but it does not let the team rebuild it from source. A lock file fixes library versions, which the stem says already matched, and recording tool versions does not stop the base image changing.",
+    "sources": [
+      "Docker Docs, Building best practices, \"Pin base image versions\" (pinning to a digest guarantees the same image even if the tag is moved)",
+      "Docker Docs, Image digests (a digest is immutable; tags can be reused or changed)",
+      "NIST SP 800-218 (SSDF) v1.1, PS.3.1 (archive the files and supporting data needed for each software release)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0047",
+    "subdomain": "4.4",
+    "stem": "A company licenses a vendor's web application and hosts it in its own cloud account. The license forbids decompiling the software and adding third-party agents or libraries to it, and the vendor will not share source code. Before go-live, the security team wants to find injection and session-handling flaws in the running application in staging. Which testing approach can the team use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Static application security testing (SAST)"
+      },
+      {
+        "id": "b",
+        "text": "Dynamic application security testing (DAST)",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Interactive application security testing (IAST)"
+      },
+      {
+        "id": "d",
+        "text": "Software composition analysis (SCA)"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "DAST works like a black-box scanner: it sends requests to the running application and judges its responses, needing neither source code nor changes to the application, so it fits every constraint in the stem. IAST is the strongest distractor because it also tests the running application and is more precise, but its sensor modules are libraries included in the application, which the license forbids. SAST needs source code. SCA identifies third-party components and their known vulnerabilities from manifests or binaries; it does not find injection flaws in the vendor's own code, and inspecting the binaries may breach the decompiling ban.",
+    "sources": [
+      "OWASP DevSecOps Guideline, Interactive Application Security Testing (IAST sensor modules are libraries included in the application; DAST is a black-box scanner; SAST examines source code)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0048",
+    "subdomain": "4.4",
+    "stem": "A team's release pipeline already runs SAST, SCA and authenticated DAST on every build, plus abuse-case tests for each new feature, and all of them passed on the latest release. After that release, every functional requirement still worked, but under normal daily traffic the API's 95th-percentile response time tripled, breaching the customer SLA. Which addition to the pipeline would have caught this before release?",
+    "options": [
+      {
+        "id": "a",
+        "text": "More abuse-case tests that model attackers misusing the API"
+      },
+      {
+        "id": "b",
+        "text": "Interactive testing sensors to see the code path of each request"
+      },
+      {
+        "id": "c",
+        "text": "A stricter SAST rule set with a lower severity threshold for failure"
+      },
+      {
+        "id": "d",
+        "text": "Automated load tests with response time thresholds as a release gate",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Response time under load is a non-functional requirement. Functional tests and security scans do not measure it, so an automated load test in the CI/CD pipeline with a response time threshold that fails the release is what would have caught the regression. More abuse-case tests are the strongest distractor because abuse cases catch problems that ordinary functional tests miss, but they test misuse of features, not performance under normal traffic. IAST and stricter SAST rules look for security weaknesses in code, not latency.",
+    "sources": [
+      "ISC2 CCSP Exam Outline (effective August 1, 2026), Domain 4.4 (functional and non-functional testing in CI/CD processes)",
+      "OWASP Cheat Sheet Series, Abuse Case Cheat Sheet (an abuse case is a way to use a feature that was not expected by the implementer)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0049",
+    "subdomain": "4.5",
+    "stem": "A software composition analysis scan of a company's SaaS product finds a library licensed under the GNU General Public License version 3 (GPL-3.0), not the Affero variant. The team has modified the library. Customers use the product only through their browsers, and the company never gives anyone a copy of the software. Under the license terms, what obligation does this use create?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Offering users who interact with the modified version over the network its corresponding source"
+      },
+      {
+        "id": "b",
+        "text": "Including the library's copyright and license notice in the product's user documentation"
+      },
+      {
+        "id": "c",
+        "text": "None of the source obligations, because users interact with it without receiving a copy of it",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Withdrawing the product, because the license forbids use of the library in a commercial service"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "GPL-3.0's source obligations attach to conveying the program, and the license states that mere interaction with a user through a computer network, with no transfer of a copy, is not conveying. A SaaS product that never distributes copies therefore triggers none of them. The network-interaction duty is the strongest distractor because it is exactly what the AGPL-3.0 adds in its Section 13, but the stem names the ordinary GPL. Notices in documentation are the main duty under permissive licenses such as MIT, and neither GPL license forbids commercial use. This explains the license text as general information, not legal advice.",
+    "sources": [
+      "GNU General Public License v3, https://www.gnu.org/licenses/gpl-3.0.en.html, Section 0 (definition of convey)",
+      "GNU Affero General Public License v3, https://www.gnu.org/licenses/agpl-3.0.en.html, Section 13 (Remote Network Interaction)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0050",
+    "subdomain": "4.5",
+    "stem": "Attackers copied a software vendor's code-signing private key from a file on a release engineer's workstation. They used it to sign their own malware, which customers' systems accepted as a genuine vendor update. The vendor's source repository and build servers were never touched. Which practice at the vendor would most likely have prevented this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Generating and keeping the code-signing key inside a hardware security module",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Independently rebuilding each release and comparing the outputs bit for bit"
+      },
+      {
+        "id": "c",
+        "text": "Scanning every release with several antivirus engines before it is signed"
+      },
+      {
+        "id": "d",
+        "text": "Requiring two reviewers to approve every change made in the repository"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The attack worked because the private key existed as a copyable file. A hardware security module generates and keeps the key inside a tamper-resistant device that performs signing without exporting the key, so there would have been no file to copy. Reproducible builds are the strongest distractor because they are the key defense when a build server is altered, but the malware here never went through the vendor's build, so comparing the vendor's own builds reveals nothing. Antivirus scanning of the vendor's releases and code review protect the vendor's own pipeline, which was not attacked.",
+    "sources": [
+      "AWS CloudHSM User Guide, What is AWS CloudHSM? (single-tenant HSMs validated to FIPS 140-2 or 140-3 level 3)",
+      "Reproducible Builds project, Definitions, https://reproducible-builds.org/docs/definition/",
+      "NIST SP 800-218 (SSDF) v1.1, PO.3.2 Example 4 (reproducible builds)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0051",
+    "subdomain": "4.6",
+    "stem": "An auditor requires real-time alerts whenever anyone, database administrators included, runs bulk queries against the customer table of a self-managed database on a cloud VM. Some administrators reach the data through the application tier behind a web application firewall, some connect to the database port from a bastion host, and one runs scripts locally on the database server. Which component meets the requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A web application firewall in front of the application tier"
+      },
+      {
+        "id": "b",
+        "text": "Database activity monitoring of every session on the server",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "An API gateway in front of the application's service endpoints"
+      },
+      {
+        "id": "d",
+        "text": "An XML firewall that inspects the application's SOAP messages"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Database activity monitoring watches the queries the database itself executes, whatever path the session took, and is designed to cover privileged insiders; AWS, for example, describes its database activity streams as protection against internal threats that database administrators cannot switch off. The web application firewall is the strongest distractor because it inspects traffic to the application in real time, but sessions from the bastion host and local scripts never pass through it. An API gateway and an XML firewall also sit only on the application path.",
+    "sources": [
+      "Amazon Aurora User Guide, Monitoring Amazon Aurora with Database Activity Streams (protection against internal threats; DBAs have no access to the stream)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0052",
+    "subdomain": "4.6",
+    "stem": "A SaaS platform with about 4,000 small customers lets each customer upload scripts that the platform runs in containers on shared Kubernetes nodes. The architect must reduce the risk that a kernel exploit in one customer's script compromises a node and the other customers' workloads on it. The budget rules out giving each customer dedicated nodes or a dedicated cluster. What should the architect add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A dedicated node pool for each customer's workloads"
+      },
+      {
+        "id": "b",
+        "text": "A dedicated Kubernetes cluster for each customer"
+      },
+      {
+        "id": "c",
+        "text": "A separate Kubernetes namespace for each customer"
+      },
+      {
+        "id": "d",
+        "text": "A sandboxed runtime per pod, like gVisor or a microVM",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Ordinary containers share the node's kernel, so a kernel exploit escapes to the host. A sandboxed runtime such as gVisor or a microVM puts another kernel layer between the untrusted code and the host kernel while still sharing nodes; Google's GKE Sandbox documentation describes exactly this protection for untrusted code. Separate namespaces are the strongest distractor because they are the usual tenant boundary and cost nothing, but they divide names, policies and quotas while still sharing one kernel. Dedicated node pools or clusters would isolate kernels, but the budget rules them out for 4,000 customers.",
+    "sources": [
+      "Google Kubernetes Engine documentation, About GKE Sandbox (protects the host kernel from untrusted code with gVisor; sole-tenant nodes as an alternative isolation)",
+      "NIST SP 800-190, Application Container Security Guide (containers share the host OS kernel)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0053",
+    "subdomain": "4.7",
+    "stem": "Employees on company-managed laptops are uploading customer files to personal accounts on file-sharing services the company has not sanctioned. Those services do not sign users in through the company's identity provider. The company's CASB already has API connections to its sanctioned collaboration tenant. Which additional CASB capability stops these uploads as they happen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "API-based scanning of files already stored in the sanctioned tenant"
+      },
+      {
+        "id": "b",
+        "text": "Discovery reports built from firewall and web proxy traffic logs"
+      },
+      {
+        "id": "c",
+        "text": "Inline control on the managed laptops, by forward proxy or agent",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A reverse proxy for sessions that sign in through the company IdP"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Only an inline control on the path from the managed device to the internet sees traffic to arbitrary unsanctioned services and can block it in real time; Microsoft's CASB, for example, blocks unsanctioned apps on endpoints through its endpoint integration. The reverse proxy is the strongest distractor because it also acts in real time, but it works by redirecting sessions that sign in through the company's identity provider, and these personal accounts never do. API connectors act on data at rest in connected, sanctioned tenants. Log-based discovery reports shadow IT after the fact without blocking it.",
+    "sources": [
+      "Microsoft Learn, Defender for Cloud Apps: Govern discovered apps using Microsoft Defender for Endpoint (blocking unsanctioned apps on endpoints)",
+      "Microsoft Learn, Defender for Cloud Apps: Conditional Access app control overview (reverse proxy through the identity provider)",
+      "Microsoft Learn, Defender for Cloud Apps: Connect apps with API connectors"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0054",
+    "subdomain": "4.7",
+    "stem": "Attackers holding stolen passwords sent dozens of MFA push prompts to employees' phones until one employee tapped Approve. The company uses simple approve-or-deny push notifications. Its budget allows no new hardware this year, and its fleet of older devices rules out phishing-resistant MFA. Which change should the security manager make now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "FIDO2/WebAuthn security keys or platform authenticators"
+      },
+      {
+        "id": "b",
+        "text": "Moving the remaining SMS users to authenticator app codes"
+      },
+      {
+        "id": "c",
+        "text": "Push notifications that require number matching",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Hardware tokens that display a new one-time code"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "This is push bombing. CISA's fact sheet lists push with number matching as resistant to push bombing and names it, with app or token OTP, among the best options for organizations that cannot yet implement phishing-resistant MFA. FIDO2/WebAuthn is the strongest distractor because CISA calls phishing-resistant MFA the gold standard, but the stem rules it out for this year. Hardware OTP tokens would also end push approvals, and CISA groups token OTP with number matching, but they are new hardware the budget rules out; number matching is a setting on the push service already in use. Moving SMS users to app codes addresses SIM swap and SS7 interception, not the push prompts.",
+    "sources": [
+      "CISA, Implementing Phishing-Resistant MFA fact sheet (threat table: number matching resistant to push bombing; best options for organizations that cannot immediately implement phishing-resistant MFA)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
