@@ -1,0 +1,665 @@
+[
+  {
+    "id": "cissp-0037",
+    "subdomain": "3.1",
+    "stem": "A developer can write code, approve their own change request and deploy it to production with no one else involved. Which principle is MOST directly violated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Least privilege"
+      },
+      {
+        "id": "b",
+        "text": "Separation of duties",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Defense in depth"
+      },
+      {
+        "id": "d",
+        "text": "Secure defaults"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Separation of duties divides a sensitive process among different people so that no one can complete it alone and abuse requires collusion. Here one person controls the whole change process. Least privilege is about giving each person only the access their role needs; the developer may need each of these permissions in some role, but no single person should hold all of them for the same change.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-5 Separation of Duties (Discussion)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0038",
+    "subdomain": "3.1",
+    "stem": "Which statement BEST reflects the zero trust principle described in NIST SP 800-207?",
+    "options": [
+      {
+        "id": "a",
+        "text": "All traffic is encrypted, so the internal network can be treated as trusted"
+      },
+      {
+        "id": "b",
+        "text": "Perimeter firewalls are replaced by host-based firewalls on each endpoint"
+      },
+      {
+        "id": "c",
+        "text": "Users inside the corporate network are verified once a day before they are given access to resources"
+      },
+      {
+        "id": "d",
+        "text": "No trust comes from network location alone; each access request is authenticated and authorized",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-207 states that zero trust assumes no implicit trust is granted to assets or accounts based solely on their physical or network location, and that access to resources is granted per session after authentication and authorization. Verifying internal users once a day still grants trust for the rest of the day based on being inside. Encryption protects traffic but does not decide who may reach a resource.",
+    "sources": [
+      "NIST SP 800-207, Zero Trust Architecture, Section 2 and Section 2.1 (tenets)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0039",
+    "subdomain": "3.2",
+    "stem": "In a system that enforces the Bell-LaPadula model, a process running at Secret tries to write to a file labeled Confidential. What happens, and why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It is denied, because the star property forbids writing down to a lower level",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "It is allowed, because Bell-LaPadula restricts only reading, not writing"
+      },
+      {
+        "id": "c",
+        "text": "It is denied, because the simple security property forbids writing to a lower level"
+      },
+      {
+        "id": "d",
+        "text": "It is allowed, because a subject may always write to objects it dominates"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Bell-LaPadula protects confidentiality with two rules: the simple security property (a subject may view only objects at or below its level: no read up) and the star property (an untrusted subject may alter only objects at or above its level: no write down). Writing Secret information into a Confidential file would leak it downward, so the star property denies it. The strongest distractor reaches the right outcome but names the wrong rule; the simple security property governs reading.",
+    "sources": [
+      "D. E. Bell, 'Looking Back at the Bell-La Padula Model', ACSAC 2005 (https://www.acsac.org/2005/papers/Bell.pdf)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0040",
+    "subdomain": "3.2",
+    "stem": "A manufacturer must ensure that low-integrity data from an untrusted sensor feed cannot corrupt its high-integrity process control records. Which security model addresses this goal MOST directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bell-LaPadula"
+      },
+      {
+        "id": "b",
+        "text": "Brewer-Nash"
+      },
+      {
+        "id": "c",
+        "text": "Biba",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Take-Grant"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Biba is an integrity model that prevents information from flowing from lower-integrity to higher-integrity objects. Bell-LaPadula has a similar lattice structure but protects confidentiality, controlling flow from higher to lower classification. Brewer-Nash addresses conflicts of interest, and Take-Grant models how access rights propagate.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-3(3) Mandatory Access Control (Discussion: Bell-LaPadula for confidentiality, Biba for integrity)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0041",
+    "subdomain": "3.3",
+    "stem": "A project team wants to start choosing security controls for a new system. In the NIST Risk Management Framework, what must the team do BEFORE selecting controls?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Implement the organization's standard baseline and test it on the system"
+      },
+      {
+        "id": "b",
+        "text": "Obtain an authorization to operate from the authorizing official"
+      },
+      {
+        "id": "c",
+        "text": "Categorize the system by the impact of losing confidentiality, integrity or availability",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Assess the security controls that the hosting provider already offers to all its tenants"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The RMF orders its steps so that controls follow requirements: after Prepare comes Categorize, which determines the system's impact level, and the categorization then drives the baseline chosen in Select. Assessing a provider's controls is part of deciding which controls can be inherited, but which ones are needed depends on the categorization. Implementation, assessment and authorization all come after selection.",
+    "sources": [
+      "NIST SP 800-37 Rev. 2, Section 2.2 (RMF steps) and Chapter 3 (Categorize, Select)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0042",
+    "subdomain": "3.3",
+    "stem": "A new application is hosted in the company data center, where facilities staff already run the physical access and fire protection controls for every system there. In NIST terms, how are those controls treated for the application?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As common controls that the application inherits",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "As system-specific controls documented only in its own plan"
+      },
+      {
+        "id": "c",
+        "text": "As compensating controls for the application's weaknesses"
+      },
+      {
+        "id": "d",
+        "text": "As hybrid controls that the application team must implement"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A common control is one that is inherited by multiple systems; the provider implements, assesses and monitors it, and each system documents the inheritance. Compensating controls substitute for a required control that cannot be implemented, which is not the case here. A hybrid control is partly common and partly system-specific, but the application team does not implement the facility's controls.",
+    "sources": [
+      "NIST SP 800-37 Rev. 2, Task P-5 (Common Control Identification) and Appendix B glossary: common control"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0043",
+    "subdomain": "3.4",
+    "stem": "A certificate authority needs tamper-resistant hardware to protect its signing keys and to handle large volumes of signing requests from several servers over the network. Which component BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Trusted Platform Module (TPM)"
+      },
+      {
+        "id": "b",
+        "text": "A self-encrypting drive (SED)"
+      },
+      {
+        "id": "c",
+        "text": "A software key vault on a hardened server"
+      },
+      {
+        "id": "d",
+        "text": "A hardware security module (HSM)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "An HSM is a dedicated, tamper-evident and intrusion-resistant device that safeguards and manages keys and performs cryptographic processing, and network-attached HSMs serve many hosts. A TPM is a chip on one computer's motherboard that protects small amounts of sensitive data such as keys for that platform; it is not built to be a shared, high-volume signing service. A self-encrypting drive protects data at rest, and a software vault lacks hardware tamper resistance.",
+    "sources": [
+      "NIST CSRC Glossary, 'hardware security module (HSM)' (NIST SP 800-57 Part 2 Rev. 1)",
+      "NIST CSRC Glossary, 'trusted platform module' (NIST SP 800-147)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0044",
+    "subdomain": "3.4",
+    "stem": "Which memory protection capability stops injected code from running in memory regions, such as the stack, that are meant to hold only data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Process isolation through separate virtual address spaces"
+      },
+      {
+        "id": "b",
+        "text": "Data execution prevention (non-executable memory)",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Processor-based encryption of main memory"
+      },
+      {
+        "id": "d",
+        "text": "Address space layout randomization (ASLR)"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Data execution prevention marks pages of memory as non-executable, so code placed there by a buffer overflow cannot run. ASLR randomizes where code and data are loaded, which makes exploits harder to aim but does not stop code in a data region from executing. Process isolation keeps processes apart from each other, not code from data within one process.",
+    "sources": [
+      "Microsoft Learn, Data Execution Prevention (https://learn.microsoft.com/en-us/windows/win32/memory/data-execution-prevention)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0045",
+    "subdomain": "3.5",
+    "stem": "A vendor releases a security patch for the controllers that run a plant's continuous production line. What should the OT security manager do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Install it on one production controller and watch that controller for a week"
+      },
+      {
+        "id": "b",
+        "text": "Apply the patch to every controller at once, since unpatched OT systems are a leading risk"
+      },
+      {
+        "id": "c",
+        "text": "Skip the patch, since the OT network is not connected to the internet"
+      },
+      {
+        "id": "d",
+        "text": "Test the patch in a representative environment and plan it for a maintenance window",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "NIST SP 800-82 Rev. 3 says OT patches need testing and validation so they do not affect operations or safety, ideally on a test system first, and should be applied in scheduled maintenance windows with a recovery plan. Patching every controller at once risks halting the line or creating a safety hazard if the patch misbehaves. Isolation reduces exposure but is not a reason to leave known vulnerabilities in place, and testing on a live controller puts production at risk.",
+    "sources": [
+      "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security, Section 5.2.5.2 (Patching)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0046",
+    "subdomain": "3.5",
+    "stem": "An architect is deciding whether to run several customers' workloads as containers on one host or in separate virtual machines. Which security difference matters MOST to the decision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Container images cannot be scanned for vulnerabilities, but VM images can"
+      },
+      {
+        "id": "b",
+        "text": "Containers share the host kernel, so their isolation is weaker than that between VMs",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "VMs share one kernel, so a single kernel flaw affects all of them"
+      },
+      {
+        "id": "d",
+        "text": "Containers keep no persistent data, so they cannot leak customer data"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-190 explains that containers on a host share the same OS kernel, so the segmentation between them is far less than a hypervisor provides between VMs; a kernel flaw or misconfiguration can expose one tenant to another. That makes VMs (or dedicated hosts) the stronger boundary between different customers. Container images can and should be scanned, and the other two statements are false.",
+    "sources": [
+      "NIST SP 800-190, Application Container Security Guide, Section 2 (containers and VMs) and Section 3.5.2 (shared kernel)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0047",
+    "subdomain": "3.6",
+    "stem": "An organization begins planning its migration to post-quantum cryptography. Which uses should it generally prioritize FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AES-256 encryption of data at rest in the backup system"
+      },
+      {
+        "id": "b",
+        "text": "Hash functions used to check file integrity after download"
+      },
+      {
+        "id": "c",
+        "text": "Key establishment that protects data which must stay confidential for many years",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Digital signatures used for short-lived user authentication"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Adversaries can record encrypted traffic now and decrypt it once a cryptographically relevant quantum computer exists ('harvest now, decrypt later'), so key establishment protecting long-lived secrets is at risk today; FIPS 203 (ML-KEM) is the post-quantum key-encapsulation standard for it. NIST notes that authentication stays secure as long as its algorithms are secure when the authentication takes place, so short-lived authentication is less urgent. NIST does not expect to move away from its approved symmetric algorithms and hash functions, which are much less vulnerable to known quantum attacks.",
+    "sources": [
+      "NIST IR 8547 (Initial Public Draft), Transition to Post-Quantum Cryptography Standards, Section 3 and Section 4.1.3",
+      "FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0048",
+    "subdomain": "3.6",
+    "stem": "Alice must send Bob a message that only Bob can read and that Bob can prove came from Alice. Which use of keys achieves both?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sign with Alice's private key, then encrypt for Bob with Bob's public key",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Encrypt with a symmetric key that Alice and Bob already share"
+      },
+      {
+        "id": "c",
+        "text": "Encrypt with Bob's public key and attach a SHA-256 hash of the message text"
+      },
+      {
+        "id": "d",
+        "text": "Sign with Alice's public key, then encrypt with Bob's private key"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A digital signature is generated with the signer's private key and verified with the matching public key, which proves the message came from Alice. Encrypting for Bob with Bob's public key means only Bob's private key can decrypt it. Encrypting with Bob's public key and adding a hash gives confidentiality, but anyone can compute a hash, so it proves nothing about the sender. A shared symmetric key cannot show which of the two holders created the message.",
+    "sources": [
+      "FIPS 186-5, Digital Signature Standard, Explanation statement (signature generation uses the private key, verification the public key)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0049",
+    "subdomain": "3.7",
+    "stem": "An analyst has many intercepted ciphertexts and knows the exact plaintext of several of them, because every message begins with the same fixed header. Which type of attack does this make possible?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Known-plaintext attack",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Chosen-plaintext attack"
+      },
+      {
+        "id": "c",
+        "text": "Ciphertext-only attack"
+      },
+      {
+        "id": "d",
+        "text": "Chosen-ciphertext attack"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "In a known-plaintext attack the adversary has some plaintext and its corresponding ciphertext. In a chosen-plaintext attack the adversary picks the plaintext and obtains its encryption; the analyst here cannot choose the header, only knows it. A ciphertext-only attack works from ciphertext alone, and a chosen-ciphertext attack requires obtaining decryptions of ciphertexts the attacker picks.",
+    "sources": [
+      "Menezes, van Oorschot and Vanstone, Handbook of Applied Cryptography, Chapter 1, Section 1.13.1 (attacks on encryption schemes) (https://cacr.uwaterloo.ca/hac/)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0050",
+    "subdomain": "3.7",
+    "stem": "After a phishing compromise, attackers reused a captured password hash for the shared local administrator account to log on to many workstations. Which control would MOST reduce this lateral movement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enable full-disk encryption on every workstation"
+      },
+      {
+        "id": "b",
+        "text": "Make users change their own passwords every 30 days"
+      },
+      {
+        "id": "c",
+        "text": "Give each workstation's local administrator account a unique password",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Require a longer, more complex password for the local administrator account"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Pass the hash authenticates with the captured hash itself, so the attacker never needs the cleartext password. MITRE ATT&CK's mitigations for this technique include limiting credential overlap across systems; a unique local administrator password on each workstation means a hash taken from one machine works nowhere else. A longer, more complex password produces a different hash but the same shared one is still reused everywhere. Disk encryption and user password changes do not affect the shared administrator account.",
+    "sources": [
+      "MITRE ATT&CK T1550.002, Use Alternate Authentication Material: Pass the Hash, Mitigations M1026 and M1018 (https://attack.mitre.org/techniques/T1550/002/)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0051",
+    "subdomain": "3.8",
+    "stem": "Which design is MOST appropriate for the electronic lock on a data center's emergency exit door?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It opens from inside only after a badge and PIN are presented"
+      },
+      {
+        "id": "b",
+        "text": "It fails safe, so people inside can always open the door",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "It fails secure, so the room stays locked to protect equipment"
+      },
+      {
+        "id": "d",
+        "text": "It stays locked until the security desk releases it remotely"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Life safety comes before asset protection. US OSHA rules require that employees can open an exit route door from the inside at all times without keys, tools or special knowledge, and that exit doors be free of any device that could restrict emergency use if the device fails. A fail-secure lock protects equipment during a power failure but could trap people in a fire. Remote release and badge-plus-PIN egress both depend on systems that may fail in an emergency.",
+    "sources": [
+      "29 CFR 1910.36(d)(1) and (d)(2), Exit routes (https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.36)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0052",
+    "subdomain": "3.8",
+    "stem": "A company is choosing where to put a new server room in its multistory office building. Which location is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A basement room, since it is the easiest to secure against intruders"
+      },
+      {
+        "id": "b",
+        "text": "A ground-floor room beside the lobby, for fast emergency access"
+      },
+      {
+        "id": "c",
+        "text": "A top-floor room under the roof, out of the way of foot traffic"
+      },
+      {
+        "id": "d",
+        "text": "An interior room on a middle floor, away from public entrances and water pipes",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-53 PE-18 calls for positioning system components to minimize damage from physical and environmental hazards, such as floods and fires, and to minimize opportunities for unauthorized access, including from people near entry points. An interior room on a middle floor avoids basement flooding, roof leaks and the exposure of a lobby. A basement may limit entry points, but it is the most exposed location to flooding.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PE-18 Location of System Components"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0053",
+    "subdomain": "3.9",
+    "stem": "A data center's backup generator takes about 15 seconds to start after a utility failure, and servers crash during that gap. Which addition BEST solves this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A surge protector installed on each server rack"
+      },
+      {
+        "id": "b",
+        "text": "An uninterruptible power supply that carries the load until the generator runs",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A second utility feed from the same substation"
+      },
+      {
+        "id": "d",
+        "text": "A second generator that starts at the same time as the first one"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "NIST SP 800-53 PE-11 describes a UPS as providing near-instantaneous protection from power interruptions, unlike a backup generator, and supports transition to long-term alternate power. A UPS covers exactly the seconds before the generator takes the load. A second generator would have the same start-up delay, and a second feed from the same substation fails with the first in many outages.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PE-11 Emergency Power (Discussion)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0054",
+    "subdomain": "3.9",
+    "stem": "An intermediate distribution frame (IDF) closet on a shared office floor holds network switches and patch panels. Which control BEST protects it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Leave the spare jacks live so that office moves can happen quickly"
+      },
+      {
+        "id": "b",
+        "text": "Label every cable and port so that unauthorized changes are easier to see"
+      },
+      {
+        "id": "c",
+        "text": "Install a camera in the hallway that records the closet door"
+      },
+      {
+        "id": "d",
+        "text": "Keep it locked, limit access to authorized staff and log each entry",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "NIST SP 800-53 PE-4 lists locked wiring closets and disconnected or locked spare jacks among the controls that protect distribution and transmission lines from tampering and eavesdropping; restricted, logged access prevents the problem rather than noticing it later. Labels and a hallway camera help detect or investigate changes but do not stop an unauthorized person from reaching the equipment. Live spare jacks are the opposite of the guidance.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PE-4 Access Control for Transmission",
+      "NIST SP 800-53 Rev. 5, PE-3 Physical Access Control"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0055",
+    "subdomain": "3.10",
+    "stem": "Testing shows that a new claims system meets every requirement in its specification. In user trials, staff find it cannot support how they actually process claims. Which life cycle activity is designed to catch this kind of problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validation",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Verification"
+      },
+      {
+        "id": "c",
+        "text": "Integration"
+      },
+      {
+        "id": "d",
+        "text": "Transition"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Validation confirms that the system fulfils the requirements for its intended use, meeting stakeholder needs in its operating environment: 'the right system was built'. Verification confirms that specified requirements have been met, which is exactly what the testing already showed. The gap lies between the specification and the stakeholders' real needs, which only validation checks.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems, Appendix B glossary: validation; verification"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0056",
+    "subdomain": "3.10",
+    "stem": "A project manager plans to add security controls after integration testing so that development is not slowed down. What is the BEST advice?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run a penetration test before deployment and fix whatever it finds"
+      },
+      {
+        "id": "b",
+        "text": "Accept the plan, but require a security review before go-live"
+      },
+      {
+        "id": "c",
+        "text": "Define security needs with stakeholders during requirements analysis and carry them into the design",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Add the controls during integration testing instead, so that they are tested with the system"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "NIST SP 800-160 builds security into the life cycle from the start: the stakeholder needs and requirements definition process captures security needs, and they flow through requirements analysis and architectural design. Controls added late are costlier, often bolted on and may force redesign. Moving them to integration testing is still too late to shape the architecture, and a penetration test or review before go-live finds problems without preventing them.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Appendix H.2 (Stakeholder Needs and Requirements Definition) and life cycle processes"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
