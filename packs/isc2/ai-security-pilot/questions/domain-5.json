@@ -642,36 +642,36 @@
   {
     "id": "isc2ai-5006",
     "subdomain": "5.1",
-    "stem": "An application calls a provider-hosted LLM pinned to a dated model version, a change made after an unannounced alias update broke it last year. The provider will retire the pinned version in 30 days. What is the BEST way to handle this?",
+    "stem": "During an outage last month, an engineer raised the output-token limit and turned off a content filter directly on two of six inference nodes. The change was never recorded, and both nodes still run that way. All other serving configuration is defined in a Git repository and applied by the deployment pipeline. Which practice would have caught this SOONEST?",
     "options": [
       {
         "id": "a",
-        "text": "Keep the pinned version and ask the provider to extend its support"
+        "text": "Require an approved change ticket for every commit to the Git repository"
       },
       {
         "id": "b",
-        "text": "Pin a dated model version instead of relying on a floating alias"
+        "text": "Audit the inference nodes' configuration by hand every quarter"
       },
       {
         "id": "c",
-        "text": "Test the new version, then switch to it through change control",
+        "text": "Compare each node's live configuration with the Git baseline continuously",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Move to the provider's 'latest' alias on the retirement date"
+        "text": "Rebuild every node from the pipeline at each weekly release"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "The application is already pinned, so the open question is how to move to the successor safely. Running the application's regression and safety tests against the new version, then switching through change control, keeps the change inside the configuration baseline and ahead of the deadline. Pinning a dated version is the right fix for an application on a floating alias, which this one no longer is. Moving to the 'latest' alias reintroduces the uncontrolled updates that broke it before, and asking for an extension only delays the same change.",
+    "strongestDistractor": "d",
+    "rationale": "The change was made outside Git, so only a check of what the nodes actually run can see it. Comparing each node's live configuration with the approved baseline flags the drift within minutes and names the two nodes. A weekly rebuild from the pipeline would overwrite the change within days, but it never detects or records the drift, so nobody learns a filter was off. A quarterly manual audit finds it months late, and change tickets on Git commits cannot see an edit that never went through Git.",
     "sources": [
       "Outline 5.1 'configuration management (CM), automated model updates, and configuration drift tracking'.",
-      "NIST SP 800-128 (configuration baselines and configuration change control).",
-      "NIST AI 600-1, risk 12 Value Chain and Component Integration."
+      "NIST SP 800-53 Rev. 5, CM-2 (Baseline Configuration) and CM-6(1) (Configuration Settings: Automated Management, Application, and Verification).",
+      "NIST SP 800-128 (security-focused configuration management, monitoring phase)."
     ],
     "tags": [
       "configuration-management",
-      "third-party-model"
+      "configuration-drift"
     ],
     "status": "reviewed"
   },
@@ -682,7 +682,7 @@
     "options": [
       {
         "id": "a",
-        "text": "An automated gate that evaluates each candidate before promotion"
+        "text": "Weekly retraining, with an owner's sign-off before each promotion"
       },
       {
         "id": "b",
@@ -699,7 +699,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The offline gate is already in place and passed a model that hurt users, so the gap is in production. A canary sends a small share of traffic to the new model and rolls back automatically when live metrics fall, which limits both how many users see a bad retrain and for how long. An offline evaluation gate is the right control where none exists, but here it has been shown not to catch this failure. Data validation catches malformed batches, not a model that trains cleanly and behaves badly, and a weekly review finds the problem days late.",
+    "rationale": "The offline gate is already in place and passed a model that hurt users, so the gap is in production. A canary sends a small share of traffic to the new model and rolls back automatically when live metrics fall, which limits both how many users see a bad retrain and for how long. Weekly retraining with an owner's sign-off reduces how often a bad model can ship, but the owner sees the same offline results the gate saw and would likely have passed this one too. Data validation catches malformed batches, not a model that trains cleanly and behaves badly, and a weekly review finds the problem days late.",
     "sources": [
       "Outline 5.1 'release requirements' and 'automated model updates'.",
       "NIST AI 100-1 (AI RMF 1.0), MANAGE 4.1 (post-deployment monitoring plans include change management and recovery)."
@@ -857,7 +857,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Stream the logs in real time to the central SIEM"
+        "text": "Restrict SIEM administration to a smaller named group"
       },
       {
         "id": "b",
@@ -874,7 +874,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The insider administers the place where the logs now live, so the evidence needs a second copy outside that person's control. Write-once storage administered by someone else keeps an unalterable record even if SIEM entries are deleted. Two-person approval for retention changes stops one way of destroying logs, but an administrator can still delete individual entries directly. Streaming to the SIEM is the right control against a server administrator, and it is already in place, and a hash chain on the local files does not protect the SIEM copy.",
+    "rationale": "The insider administers the place where the logs now live, so the evidence needs a second copy outside that person's control. Write-once storage administered by someone else keeps an unalterable record even if SIEM entries are deleted. Two-person approval for retention changes stops one way of destroying logs, but an administrator can still delete individual entries directly. A smaller admin group lowers the number of people who could do this, but this insider may well stay in it, and a hash chain on the local files does not protect the SIEM copy.",
     "sources": [
       "Outline 5.2 'log integrity and evidence documentation'.",
       "NIST SP 800-92, Guide to Computer Security Log Management (centralized log management and log protection)."
@@ -888,11 +888,11 @@
   {
     "id": "isc2ai-5013",
     "subdomain": "5.2",
-    "stem": "Legal counsel issues a legal hold for an incident in which a chatbot disclosed customer data. The security team has already suspended automated deletion for the relevant prompt and completion logs. What should it do NEXT to support the hold?",
+    "stem": "Legal counsel issues a legal hold for an incident in which a chatbot disclosed customer data. The security team stopped the deletion job for the relevant prompt and completion logs, but a check shows the logging platform's archive tier still purges records older than 30 days on its own schedule, and the oldest relevant logs are 27 days old. What should the team do FIRST to support the hold?",
     "options": [
       {
         "id": "a",
-        "text": "Suspend automated deletion for the relevant logs"
+        "text": "Record the scope, location, hashes and custodians of the held logs"
       },
       {
         "id": "b",
@@ -904,12 +904,12 @@
       },
       {
         "id": "d",
-        "text": "Record the scope, location, hashes and custodians of the held logs",
+        "text": "Suspend automated deletion for the relevant logs",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "With deletion stopped, the hold needs documentation: what was preserved, where it is, who can access it, and hashes that let the team show later that it was not altered. That record is what makes the preserved logs usable as evidence. Suspending deletion is the right first step and is already done. Masking alters the evidence the hold is meant to preserve, and raising retention for all telemetry keeps far more personal data than the hold requires.",
+    "rationale": "Preservation comes before documentation. The archive tier will purge the oldest relevant logs within days, so the hold is not in effect until every automated deletion that touches those logs is stopped. Recording scope, location, hashes and custodians is the next step and makes the preserved logs usable as evidence, but documenting logs that are about to be purged does not preserve them. Masking alters the evidence the hold is meant to preserve, and raising retention for all telemetry keeps far more personal data than the hold requires.",
     "sources": [
       "Outline 5.2 'log integrity and evidence documentation'.",
       "NIST CSWP 29 (CSF 2.0), RS.AN-07 (incident data and metadata are collected, and their integrity and provenance are preserved)."
@@ -923,35 +923,36 @@
   {
     "id": "isc2ai-5014",
     "subdomain": "5.2",
-    "stem": "Ground-truth labels for a production claims-triage model arrive about six weeks after each prediction. Which monitoring gives the EARLIEST warning that performance may be drifting?",
+    "stem": "The SOC will keep full prompt and completion telemetry from a customer chatbot for 90 days to investigate abuse. Prompts often contain customer names and account numbers. Analysts must be able to tell when two sessions involve the same account, but they almost never need the raw values. Which approach BEST meets both needs?",
     "options": [
       {
         "id": "a",
-        "text": "Accuracy against ground-truth labels, computed as each batch of labels arrives"
+        "text": "Mask every personal field at ingestion with one fixed placeholder"
       },
       {
         "id": "b",
-        "text": "Accuracy on a fixed, labeled holdout set, measured every week"
+        "text": "Encrypt the telemetry store at rest under customer-managed keys"
       },
       {
         "id": "c",
-        "text": "Inference latency and error rates on the serving endpoint"
+        "text": "Keep only session metadata, dropping the prompt and completion text"
       },
       {
         "id": "d",
-        "text": "Input and prediction distributions compared with the training baseline",
+        "text": "Replace account numbers with keyed-hash tokens and mask names at ingestion",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "When labels arrive six weeks late, shifts in the input data and in the model's prediction distribution, compared with the training baseline, are the earliest signals that performance may be degrading. Accuracy against the arriving labels is the most direct measure, and the right one when labels come quickly, but here it reports six weeks after the fact. A fixed holdout set never changes, so it cannot reveal drift in production data, and latency and error rates track service health, not model quality.",
+    "rationale": "A keyed hash turns each account number into the same token every time, so analysts can link sessions for one account without seeing the number, and nobody without the secret key can work back from the token. Masking every field with one placeholder protects privacy as well, but it erases the link between sessions that the analysts need. Dropping the text removes the content an abuse investigation depends on, and encryption at rest protects against theft of the store, not against everyone who can query it.",
     "sources": [
-      "Outline 5.2 'real-time monitoring of AI behavior, performance drift, and agent actions'.",
-      "NIST AI 100-1 (AI RMF 1.0), MEASURE 2.4 (functionality and behavior are monitored in production)."
+      "Outline 5.2 'privacy-preserving telemetry masking'.",
+      "NIST SP 800-188 (De-Identifying Government Datasets), Sec. 4.3.1 (masking, keyed hashing and other ways to transform direct identifiers; keyed hashing is a pseudonymization technique) and Sec. 2.2 (pseudonymization lets multiple observations of one individual be matched).",
+      "GDPR Article 4(5) (pseudonymisation)."
     ],
     "tags": [
-      "drift",
-      "monitoring"
+      "telemetry-masking",
+      "privacy"
     ],
     "status": "reviewed"
   },
@@ -994,7 +995,7 @@
   {
     "id": "isc2ai-5016",
     "subdomain": "5.3",
-    "stem": "On a health insurer's public prediction API, one customer key sends a few thousand queries over a week. Each query is a different, real person's full record, sent once, with full confidence scores requested. What is the MOST likely activity?",
+    "stem": "On a health insurer's public prediction API, one customer key sends a few thousand queries over a week. Each query is a different, real person's full record, sent once, with full confidence scores requested, and every person queried works for one employer that recently ended its group policy with the insurer. What is the MOST likely activity?",
     "options": [
       {
         "id": "a",
@@ -1208,7 +1209,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Build a register of AI findings linked to the AI inventory"
+        "text": "Track each finding's age against its remediation due date"
       },
       {
         "id": "b",
@@ -1225,7 +1226,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The register exists, but ranking by CVSS alone measures severity, not exposure. Adding each system's reachability, the data it can reach and the tools it can call lets the register separate an internal chatbot from an internet-facing agent with real agency. Building a register is the right step where none exists, but it is done. An IT scanner lacks fields for model-specific weaknesses and agency, and a monthly presentation is a snapshot, not a ranking.",
+    "rationale": "The register exists, but ranking by CVSS alone measures severity, not exposure. Adding each system's reachability, the data it can reach and the tools it can call lets the register separate an internal chatbot from an internet-facing agent with real agency. Tracking each finding's age against its due date shows which findings are late, not which systems are most exposed. An IT scanner lacks fields for model-specific weaknesses and agency, and a monthly presentation is a snapshot, not a ranking.",
     "sources": [
       "Outline 5.4 'model vulnerability and exposure registers'.",
       "NIST AI 100-1 (AI RMF 1.0), GOVERN 1.6 (mechanisms to inventory AI systems).",
@@ -1383,11 +1384,11 @@
   {
     "id": "isc2ai-5027",
     "subdomain": "5.4",
-    "stem": "A legacy image classifier that cannot be retrained is vulnerable to model extraction. Its public API already returns only the top label and caps each key's daily queries, but attackers keep creating free keys to spread their queries. Paying customers must keep using it. Which usage restriction BEST reduces the risk?",
+    "stem": "A legacy image classifier that cannot be retrained is vulnerable to model extraction. Its public API is meant to return only the top label and caps each key's daily queries, but a review finds it still returns a confidence score for every class. One paying customer's key ran an extraction attempt that stayed under the cap. Paying customers use only the top label and must keep their access. Which usage restriction BEST reduces the risk?",
     "options": [
       {
         "id": "a",
-        "text": "Return only the top label and cap each key's daily query volume"
+        "text": "Issue keys only to vetted, contracted customers"
       },
       {
         "id": "b",
@@ -1395,7 +1396,7 @@
       },
       {
         "id": "c",
-        "text": "Issue keys only to vetted, contracted customers",
+        "text": "Return only the top label and cap each key's daily query volume",
         "correct": true
       },
       {
@@ -1404,10 +1405,11 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Output limits and per-key caps are already in place, and the attackers defeat the caps with free keys. Issuing keys only to vetted, contracted customers removes the supply of throwaway keys while paying customers keep their access. Label-only output and query caps are the right first restrictions, but they are done. Watermarking helps prove theft afterward without reducing it, and differential privacy needs retraining, which the stem rules out.",
+    "rationale": "The intended output restriction is not working. Full confidence scores give an extraction attack far more information per query than a label, which is how one key could make progress under the cap. Enforcing label-only output, with the cap kept, cuts what each query reveals while paying customers keep the top label they use. Limiting keys to vetted, contracted customers would not have stopped this attempt, which came from a paying customer. Watermarking helps prove theft afterward without reducing it, and differential privacy needs retraining, which the stem rules out.",
     "sources": [
       "Outline 5.4 'compensating controls and strict usage restrictions for legacy models'.",
-      "OWASP Top 10 for LLM Applications 2025, LLM10 Unbounded Consumption (limit exposure of logits and logprobs; rate limiting; access controls)."
+      "OWASP Top 10 for LLM Applications 2025, LLM10 Unbounded Consumption (limit exposure of logits and logprobs; rate limiting; access controls).",
+      "Tramer et al., 'Stealing Machine Learning Models via Prediction APIs', USENIX Security 2016 (confidence values make extraction far more efficient than labels alone)."
     ],
     "tags": [
       "legacy-models",
@@ -1600,7 +1602,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Tighten per-account and per-network quotas, and block known accounts"
+        "text": "Block the address ranges of the residential proxy networks"
       },
       {
         "id": "b",
@@ -1617,7 +1619,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Quotas and blocks are in place, and the attackers defeat them by creating accounts faster than they are blocked, from more networks than quotas can track. Requiring verified identity before a new account gets access cuts off that supply while existing users keep the service. Tightening quotas and blocking accounts is the right first containment, and it is done. Removing log probabilities limits what each response reveals, but an LLM can still be copied from its generated text, and suspending the API fails the availability requirement.",
+    "rationale": "Quotas and blocks are in place, and the attackers defeat them by creating accounts faster than they are blocked, from more networks than quotas can track. Requiring verified identity before a new account gets access cuts off that supply while existing users keep the service. Blocking residential proxy ranges would also cut off ordinary customers whose home connections share those addresses, which fails the availability requirement. Removing log probabilities limits what each response reveals, but an LLM can still be copied from its generated text, and suspending the API fails the availability requirement outright.",
     "sources": [
       "Outline 5.5 'AI-specific containment actions (e.g., model rollback, endpoint isolation, rate limiting)'.",
       "OWASP Top 10 for LLM Applications 2025, LLM10 Unbounded Consumption (rate limiting; model extraction via API)."
@@ -1635,7 +1637,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Suspend the pipelines and snapshot the feature store"
+        "text": "Retrain tonight on the store with the poisoned records removed"
       },
       {
         "id": "b",
@@ -1652,7 +1654,7 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The pipelines are stopped and the evidence preserved, but a poisoned model is still serving users, so the next step is to roll back to the last model trained before the poisoning. Notifying consumers may follow once the impact is understood, but it does not stop the harm. Suspending the pipelines and snapshotting the store are the right first steps, and they are complete. Deleting the poisoned records is eradication, which comes after scoping.",
+    "rationale": "The pipelines are stopped and the evidence preserved, but a poisoned model is still serving users, so the next step is to roll back to the last model trained before the poisoning. Notifying consumers may follow once the impact is understood, but it does not stop the harm. Retraining on a cleaned store and deleting the poisoned records are eradication steps that need the poisoning scoped first, and until then the poisoned model keeps serving.",
     "sources": [
       "Outline 5.5 'pipeline suspension and agent termination' and 'preservation of investigative artifacts'.",
       "NIST CSWP 29 (CSF 2.0), RS.MI-01 (incidents are contained) and RS.AN-07 (incident data collected with integrity and provenance preserved)."
@@ -1842,11 +1844,11 @@
   {
     "id": "isc2ai-5040",
     "subdomain": "5.6",
-    "stem": "Investigators replay a logged prompt against the preserved model version, system prompt and retrieved context, with the original sampling settings. The harmful response appears on only some replays. What should they do NEXT to characterize the behavior?",
+    "stem": "Investigators replay a logged harmful prompt against the current production model, which was updated last week, with today's system prompt and a fresh retrieval. They cannot reproduce the harmful response. The original model version, system prompt and retrieved context were preserved. What should they do NEXT to characterize the behavior?",
     "options": [
       {
         "id": "a",
-        "text": "Replay on the preserved model, system prompt and retrieved context"
+        "text": "Replay many times on the current model and count recurrences"
       },
       {
         "id": "b",
@@ -1858,12 +1860,12 @@
       },
       {
         "id": "d",
-        "text": "Replay many times with original settings and count recurrences",
+        "text": "Replay on the preserved model, system prompt and retrieved context",
         "correct": true
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "The setup is already faithful, so the variation comes from sampling, and the question becomes how likely the harmful response is under real conditions. Many replays with the original settings measure that rate, which tells the team how often users could have seen it. A single replay at temperature zero gives one repeatable answer, but it changes the sampling the incident happened under and may not show the harmful response at all. Replaying against the preserved artifacts is the right first step, and it is done, and a model's account of its own output is not evidence.",
+    "strongestDistractor": "a",
+    "rationale": "The replay did not reproduce the incident's conditions. A different model version, system prompt or retrieved context can each change the output, so a miss says nothing about the original behavior. Replaying against the preserved model, system prompt and context, with the original sampling settings, is the step that makes any later measurement meaningful. Many replays on the current model measure a different system, a single replay at temperature zero changes the sampling the incident happened under, and a model's account of its own output is not evidence.",
     "sources": [
       "Outline 5.6 'root cause analysis (RCA), forensics, and timeline tracking'.",
       "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response (examination and analysis of preserved data)."
@@ -2061,7 +2063,7 @@
       },
       {
         "id": "b",
-        "text": "Make the switch stop every execution path and revoke credentials"
+        "text": "Add a backup paging channel to reach the head of trading"
       },
       {
         "id": "c",
@@ -2073,7 +2075,7 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "A kill switch is only useful if someone with authority can trigger it at any hour, and here the one authorized person was unreachable for two hours. Giving the on-call operations lead the authority to use it closes that gap. Two-person approval adds control but makes an emergency stop harder still. The switch's technical scope is already complete, and a chat confirmation addresses individual trades, not an emergency stop.",
+    "rationale": "A kill switch is only useful if someone with authority can trigger it at any hour, and here the one authorized person was unreachable for two hours. Giving the on-call operations lead the authority to use it closes that gap. Two-person approval adds control but makes an emergency stop harder still. A backup paging channel makes the one authorized person easier to reach, but the authority still rests with a single person who may be unavailable, and a chat confirmation addresses individual trades, not an emergency stop.",
     "sources": [
       "Outline 5.7 'AI circuit breakers and kill switches'.",
       "NIST AI 100-1 (AI RMF 1.0), MANAGE 2.4 (mechanisms are in place, and responsibilities are assigned and understood, to supersede, disengage or deactivate AI systems)."
