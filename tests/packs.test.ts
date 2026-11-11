@@ -68,7 +68,11 @@ describe("pack validation", () => {
     fs.mkdirSync(path.join(root, "notes"));
     fs.cpSync(examplePackDir, path.join(root, "broken"), { recursive: true });
     fs.writeFileSync(path.join(root, "broken/pack.json"), "{}");
-    const r = scanPackDirs([root, packsRoot]);
+    // A second root holding another copy of the example pack produces the duplicate id. It stays
+    // separate from the repo's packs/ so that adding a real pack never changes this result.
+    const second = tmpDir();
+    fs.cpSync(examplePackDir, path.join(second, "example"), { recursive: true });
+    const r = scanPackDirs([root, second]);
     expect(r.packs.has("example")).toBe(true);
     expect(r.invalid.map((i) => i.dir)).toEqual(["broken", "example"]);
     expect(r.invalid[1]?.errors[0]).toContain("duplicate pack id");
@@ -145,5 +149,14 @@ describe("provider, exam identity and resources", () => {
     });
     const { errors } = loadPack(dir);
     expect(errors).toEqual(['pack.json: resources.0.subdomains: unknown subdomain "9.9" in "A source"']);
+  });
+});
+
+describe("the repository's packs", () => {
+  // Every pack in packs/ ships in the catalog, so each must load without errors (CONTRIBUTING.md).
+  it("all load without errors", () => {
+    const r = scanPackDirs([packsRoot]);
+    expect(r.invalid.map((i) => `${i.dir}: ${i.errors.join("; ")}`)).toEqual([]);
+    expect(r.packs.has("example")).toBe(true);
   });
 });
