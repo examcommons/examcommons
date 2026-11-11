@@ -29,9 +29,9 @@ export async function checkUrl(url: string, { timeoutMs = 10_000, fetchImpl = fe
     return res;
   };
   const describe = (e: unknown) => {
-    const err = e as Error & { cause?: { code?: string; errors?: { code?: string }[] } };
+    const err = e as Error & { cause?: { code?: string; message?: string; errors?: { code?: string }[] } };
     if (err.name === "TimeoutError" || err.name === "AbortError") return `timed out after ${timeoutMs} ms`;
-    return err.cause?.code ?? err.cause?.errors?.[0]?.code ?? err.message;
+    return err.cause?.code ?? err.cause?.errors?.[0]?.code ?? err.cause?.message ?? err.message;
   };
   let res: Response | null = null;
   let error: string | null = null;
