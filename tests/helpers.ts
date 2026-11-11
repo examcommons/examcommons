@@ -1,0 +1,35 @@
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadPack } from "../server/packs";
+
+export const examplePackDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../packs/example");
+export const packsRoot = path.dirname(examplePackDir);
+
+export function tmpDir(): string {
+  return fs.mkdtempSync(path.join(os.tmpdir(), "exam-prep-test-"));
+}
+
+export function examplePack() {
+  const r = loadPack(examplePackDir);
+  if (!r.pack) throw new Error(r.errors.join("\n"));
+  return r.pack;
+}
+
+/** Copies the example pack into a temp dir so a test can break it. Returns the pack dir. */
+export function copyExample(): string {
+  const dir = path.join(tmpDir(), "p");
+  fs.cpSync(examplePackDir, dir, { recursive: true });
+  return dir;
+}
+
+export function mulberry32(seed: number) {
+  let a = seed;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
