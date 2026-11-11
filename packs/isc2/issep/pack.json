@@ -790,5 +790,54 @@
       "note": "A free, open-source MBSE tool for practicing functional analysis, allocation and traceability on a real model.",
       "lastChecked": "2026-11-11"
     }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "38 items, two per subdomain across all five domains, interleaved by domain, at the real exam's pace of 180 minutes for 125 items. Take it before studying to see which domains and subdomains need the most work.",
+      "questionIds": [
+        "issep-0001",
+        "issep-0013",
+        "issep-0019",
+        "issep-0027",
+        "issep-0031",
+        "issep-0002",
+        "issep-0014",
+        "issep-0020",
+        "issep-0028",
+        "issep-0032",
+        "issep-0003",
+        "issep-0015",
+        "issep-0021",
+        "issep-0029",
+        "issep-0033",
+        "issep-0004",
+        "issep-0016",
+        "issep-0022",
+        "issep-0030",
+        "issep-0034",
+        "issep-0005",
+        "issep-0017",
+        "issep-0023",
+        "issep-0035",
+        "issep-0006",
+        "issep-0018",
+        "issep-0024",
+        "issep-0036",
+        "issep-0007",
+        "issep-0025",
+        "issep-0037",
+        "issep-0008",
+        "issep-0026",
+        "issep-0038",
+        "issep-0009",
+        "issep-0010",
+        "issep-0011",
+        "issep-0012"
+      ],
+      "timeLimitMinutes": 55,
+      "linear": true
+    }
   ]
 }
