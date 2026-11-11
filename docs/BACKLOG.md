@@ -47,6 +47,15 @@ These items were found by the independent v0.2 verify (November 11, 2026). Each 
 - **Where:** `server/app.ts` (attempt start), `web/src/pages/Run.tsx`, DESIGN.md "pack.json".
 - **Suggested fix:** either document `exam.linear` as descriptive only and drop the mode wording from DESIGN.md, or implement a Back button for exams whose pack sets `linear: false`, with tests that a linear attempt still refuses to go back.
 
+### Debt remaining from the Network+ pack review
+
+These were found by the independent review of the Network+ baseline (November 11, 2026). Each is LOW.
+- **Mock exam with no reviewed items.** When every question in a pack is `draft` and "Include draft questions" is off, the mock exam button reads "Mock exam 0 items" and is still clickable. Disable it and say why.
+- **Pack switcher.** Long pack titles are truncated with no way to read them in full (also listed under the v0.2 items).
+- **Resources page wording.** The blurb for the Official category mentions a "reference list", which not every provider publishes. Make it generic.
+- **Guide placeholders.** A pack's how-to-use page can refer to objective pages that do not exist yet. Either hide those links until the page exists or have `validate-pack` warn about links to missing guide pages.
+- **Untagged objectives.** Five Network+ objectives have no tagged resource. `validate-pack` could warn about subdomains with no resource.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
