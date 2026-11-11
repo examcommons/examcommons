@@ -1,0 +1,202 @@
+[
+  {
+    "id": "netplus-0035",
+    "subdomain": "4.1",
+    "stem": "A company wants central AAA for administrators who log in to its routers and switches. It must authorize each command an administrator enters and keep a separate accounting record of the session. Which protocol is BEST suited?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SAML"
+      },
+      {
+        "id": "b",
+        "text": "RADIUS"
+      },
+      {
+        "id": "c",
+        "text": "LDAP over TLS"
+      },
+      {
+        "id": "d",
+        "text": "TACACS+",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "TACACS+ runs authentication, authorization and accounting as separate exchanges over TCP port 49, and a device can send an authorization request for each command (the cmd argument). The strongest distractor, RADIUS, returns authorization attributes inside the authentication reply and is used mostly for network access, so it has no per-command authorization exchange. LDAP over TLS is a directory protocol, and SAML is for web single sign-on.",
+    "sources": [
+      "RFC 8907, The TACACS+ Protocol, Section 3.4 (TCP port 49), Sections 5 to 7 (separate authentication, authorization and accounting) and Section 8.2 (cmd argument): https://www.rfc-editor.org/rfc/rfc8907",
+      "RFC 2865, Remote Authentication Dial In User Service (RADIUS): https://www.rfc-editor.org/rfc/rfc2865"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0036",
+    "subdomain": "4.1",
+    "stem": "A plant's building automation controllers and PLCs share a flat network with office PCs. Many of the controllers cannot be patched or run endpoint agents. Which control BEST reduces the risk to these controllers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Place a honeypot on the flat network to detect attackers"
+      },
+      {
+        "id": "b",
+        "text": "Install endpoint antivirus on the office PCs"
+      },
+      {
+        "id": "c",
+        "text": "Segment them and permit only required flows",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Require MFA for the office users' email accounts"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST's OT guidance uses network segmentation to group devices by function and isolation devices such as firewalls to permit only the communications each segment needs, which protects controllers that cannot protect themselves. The strongest distractor, a honeypot, is a deception tool that can reveal an attacker but does not block access to the controllers. Antivirus on PCs and MFA on email reduce some risk but leave the controllers reachable from every office host.",
+    "sources": [
+      "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security, Section 5 (network architecture) and Section 6.2.1.3 (network segmentation and isolation): https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0037",
+    "subdomain": "4.2",
+    "stem": "Users on one VLAN report slow, intermittent connections. On an affected workstation, the arp -a output maps the default gateway's IP address to a MAC address that also appears for another workstation's IP address on the same VLAN. Which attack is MOST likely under way?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ARP poisoning to place an attacker on the path",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "DNS poisoning of the internal resolver"
+      },
+      {
+        "id": "c",
+        "text": "VLAN hopping with double-tagged frames"
+      },
+      {
+        "id": "d",
+        "text": "MAC flooding to overflow the switch's MAC table"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "In ARP cache poisoning, an attacker sends ARP replies that tie a legitimate IP address, often the gateway's, to the attacker's MAC address so traffic flows through the attacker. A workstation's MAC answering for the gateway's IP is the telltale sign. The strongest distractor targets the switch's MAC table and makes the switch flood frames, but it does not change the hosts' ARP caches. DNS poisoning corrupts name resolution, and VLAN hopping reaches another VLAN.",
+    "sources": [
+      "MITRE ATT&CK, Adversary-in-the-Middle: ARP Cache Poisoning (T1557.002): https://attack.mitre.org/techniques/T1557/002/"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0038",
+    "subdomain": "4.2",
+    "stem": "Employees in a company's lobby report that the Wi-Fi asks them to re-enter their corporate credentials on an unfamiliar login page. A Wi-Fi analyzer shows two APs advertising the company's SSID, and one has a BSSID that is not in the company's AP inventory. Which attack does this describe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MAC flooding of the lobby switch"
+      },
+      {
+        "id": "b",
+        "text": "A rogue DHCP server"
+      },
+      {
+        "id": "c",
+        "text": "An evil twin access point",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "DNS spoofing of the public resolver"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "An evil twin is a rogue AP set up to look like part of the organization's WLAN; clients that connect to it let the attacker view and manipulate their traffic, here to harvest credentials. The unknown BSSID advertising the real SSID is the sign. The strongest distractor hands out bad network settings on a network the victim has already joined but does not advertise an SSID. DNS spoofing and MAC flooding do not create a second AP.",
+    "sources": [
+      "NIST SP 800-153, Guidelines for Securing Wireless Local Area Networks, Section 3.1.1 (rogue WLAN devices): https://csrc.nist.gov/pubs/sp/800/153/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0039",
+    "subdomain": "4.3",
+    "stem": "Conference room wall jacks are live, and visitors have plugged in personal laptops to reach internal servers. The company wants every device on those jacks to authenticate with a user's directory credentials before it gets network access. Which control BEST meets this need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MAC filtering with a list of approved laptops"
+      },
+      {
+        "id": "b",
+        "text": "802.1X port-based authentication with a RADIUS server",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Port security that allows one MAC address per jack"
+      },
+      {
+        "id": "d",
+        "text": "Disabling the unused switch ports in the conference room"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "802.1X holds a switch port closed until the device authenticates, and the switch checks the user's credentials with a RADIUS server tied to the directory. The strongest distractor identifies devices only by MAC address, which is easy to spoof and involves no user credentials. Port security limits how many MAC addresses a port learns, not who the user is, and disabling ports would remove jacks that are needed.",
+    "sources": [
+      "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines, Section 1: https://www.rfc-editor.org/rfc/rfc3580",
+      "IEEE 802.1X, Port-Based Network Access Control, free through the IEEE GET program: https://ieeexplore.ieee.org/browse/standards/get-program/page/series?id=68"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0040",
+    "subdomain": "4.3",
+    "stem": "A company is adding a public web server that internet users must reach. If the server is compromised, the attacker must not gain direct access to internal hosts. Where should the technician place the server?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Outside the firewall, connected directly to the ISP router"
+      },
+      {
+        "id": "b",
+        "text": "On the guest wireless network with client isolation"
+      },
+      {
+        "id": "c",
+        "text": "On the internal LAN, with a port forward from the internet"
+      },
+      {
+        "id": "d",
+        "text": "In a screened subnet (DMZ) on the perimeter firewall",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Public-facing servers such as web and email servers commonly sit in a DMZ, also called a screened subnet, and traffic from the DMZ to the internal network still passes through the firewall's policy. The strongest distractor makes the server reachable, but a compromised server on the internal LAN sits beside the hosts it should be kept from. A server outside the firewall has no protection, and a guest wireless network is the wrong zone for a production server.",
+    "sources": [
+      "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, Section 3.1 (DMZ): https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
