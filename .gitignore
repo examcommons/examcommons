@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+# Real content packs and attempt data live outside the repo (see docs/DESIGN.md).
+packs-local/
+data/
+*.log
+.DS_Store
+coverage/
