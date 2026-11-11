@@ -1,0 +1,204 @@
+[
+  {
+    "id": "cissp-0057",
+    "subdomain": "4.1",
+    "stem": "After a breach, investigators find that once the attacker compromised one web server, they moved freely to other servers inside the data center. Which design change BEST limits this in the future?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Faster links so that the intrusion detection system can inspect more traffic"
+      },
+      {
+        "id": "b",
+        "text": "A stronger perimeter firewall for north-south traffic at the internet edge of the site"
+      },
+      {
+        "id": "c",
+        "text": "Micro-segmentation that enforces policy on east-west traffic between workloads",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "One larger VLAN that groups all servers so that monitoring is simpler"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Lateral movement between servers is east-west traffic. Micro-segmentation places enforcement points in front of individual resources or small groups so that each connection is checked, which NIST SP 800-207 describes as one way to deploy zero trust. The perimeter firewall governs traffic entering and leaving the data center, and the attacker was already past it. A single large VLAN removes segmentation, and faster links do not block anything.",
+    "sources": [
+      "NIST SP 800-207, Section 3.1.2 (ZTA Using Micro-Segmentation)",
+      "CISSP Exam Outline (effective April 15, 2027), subdomain 4.1: traffic flows and micro-segmentation"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0058",
+    "subdomain": "4.1",
+    "stem": "A site-to-site IPsec connection must keep the payload of each packet confidential. Which protocol provides this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encapsulating Security Payload (ESP)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Authentication Header (AH)"
+      },
+      {
+        "id": "c",
+        "text": "Internet Key Exchange version 2 (IKEv2)"
+      },
+      {
+        "id": "d",
+        "text": "Generic Routing Encapsulation (GRE)"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "ESP provides confidentiality (encryption) as well as integrity, data origin authentication and anti-replay. AH provides integrity, data origin authentication and anti-replay, and covers more of the IP header than ESP, but it does not encrypt anything. IKE negotiates the keys and security associations that ESP uses, and GRE is an unencrypted tunneling protocol.",
+    "sources": [
+      "RFC 4303, IP Encapsulating Security Payload (ESP), Section 1",
+      "RFC 4302, IP Authentication Header, Section 1"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0059",
+    "subdomain": "4.2",
+    "stem": "Visitors have been plugging personal laptops into open wired network ports in conference rooms. Which control BEST prevents unknown devices from getting network access?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A separate VLAN for each conference room's ports"
+      },
+      {
+        "id": "b",
+        "text": "An IDS that alerts when a new device appears"
+      },
+      {
+        "id": "c",
+        "text": "MAC address filtering on the conference room switch ports"
+      },
+      {
+        "id": "d",
+        "text": "Port-based network access control using IEEE 802.1X",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "IEEE 802.1X with EAP authenticates a device before the switch port passes its traffic, which NIST SP 800-53 IA-3 names as an organizational device authentication solution. MAC filtering relies on shared known information that is visible on the network and easily copied by an attacker, so it identifies devices without authenticating them. A separate VLAN still gives the device access to that VLAN, and an IDS alert detects the device after it is connected.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, IA-3 Device Identification and Authentication (Discussion)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0060",
+    "subdomain": "4.2",
+    "stem": "Sales staff often connect their laptops to hotel and airport Wi-Fi. Which control BEST protects the laptops against attacks from other devices on those networks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A network access control check when the laptop returns to the office"
+      },
+      {
+        "id": "b",
+        "text": "A host-based firewall on each laptop, managed through central policy",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The corporate perimeter firewall and its intrusion prevention system rules"
+      },
+      {
+        "id": "d",
+        "text": "WPA3 encryption on the corporate wireless network"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A host-based or personal firewall runs on the device and monitors and controls its incoming and outgoing traffic, so it protects the laptop on any network, including untrusted ones and the same subnet as an attacker. The corporate perimeter firewall protects nothing while the laptop is on hotel Wi-Fi. WPA3 secures the corporate wireless network only, and a NAC check on return happens after the exposure.",
+    "sources": [
+      "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy, Section 2.2.1 (Host-Based Firewalls and Personal Firewalls)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0061",
+    "subdomain": "4.3",
+    "stem": "Administrators need remote access to manage servers in the data center. Which design is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Expose remote desktop on each server, protected by long passwords and account lockout rules"
+      },
+      {
+        "id": "b",
+        "text": "Allow access only from each administrator's home IP address, with no other gateway"
+      },
+      {
+        "id": "c",
+        "text": "Give each administrator a permanent site-to-site VPN from home to the data center"
+      },
+      {
+        "id": "d",
+        "text": "Route access through a managed gateway or jump host that requires multifactor authentication",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-53 AC-17(3) routes remote access through authorized, managed access control points, which limits the attack surface, and IA-2(1) requires multifactor authentication for privileged accounts. Exposing remote desktop on every server multiplies the entry points, and passwords alone remain open to phishing and credential theft. Home IP addresses change and can be shared, and a permanent site-to-site VPN extends the data center network to home networks.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-17(3) Remote Access: Managed Access Control Points",
+      "NIST SP 800-53 Rev. 5, IA-2(1) Multi-factor Authentication to Privileged Accounts"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0062",
+    "subdomain": "4.3",
+    "stem": "An organization wants to encrypt the voice streams of its VoIP calls. Which protocol is designed for this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Real-time Transport Control Protocol (RTCP)"
+      },
+      {
+        "id": "b",
+        "text": "Secure Real-time Transport Protocol (SRTP)",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Simple Network Management Protocol version 3 (SNMPv3)"
+      },
+      {
+        "id": "d",
+        "text": "SIP over TLS (SIPS)"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SRTP is a profile of RTP that provides confidentiality, message authentication and replay protection for RTP media traffic and its RTCP control traffic. SIP over TLS protects the call signaling, but RFC 3261 notes that the media packets generally take a different path from the SIP signaling, so securing SIP does not encrypt the voice. RTCP carries control and statistics, and SNMPv3 secures network management traffic.",
+    "sources": [
+      "RFC 3711, The Secure Real-time Transport Protocol (SRTP), Abstract",
+      "RFC 3261, SIP: Session Initiation Protocol, Section 4 (media path)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
