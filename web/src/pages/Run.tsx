@@ -58,7 +58,6 @@ export default function Run() {
       setGuess(false);
       setFeedback(null);
       shownAt.current = Date.now();
-      setTimeout(() => heading.current?.focus(), 0);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -72,10 +71,20 @@ export default function Run() {
   const last = cur ? cur.index === cur.attempt.total - 1 : false;
   usePageTitle(cur ? `${cur.attempt.title}: question ${cur.index + 1} of ${cur.attempt.total}` : null, { focus: false });
 
+  // Each new question puts focus on its stem, so the keys and screen readers start there.
+  const questionKey = cur ? `${cur.attempt.id}/${cur.index}` : null;
+  useEffect(() => {
+    if (questionKey) heading.current?.focus();
+  }, [questionKey]);
+
   // Feedback appears below the options, often below the fold on a phone: bring it into view and
   // put focus on its heading, where Enter moves on.
   useEffect(() => {
-    if (feedback) feedbackHeading.current?.focus();
+    const h = feedbackHeading.current;
+    if (!feedback || !h) return;
+    h.focus({ preventScroll: true });
+    // "nearest" shows the whole section when it fits, keeping as much of the marked options above it as possible.
+    h.parentElement?.scrollIntoView({ block: "nearest" });
   }, [feedback]);
 
   // The confirmation replaces "End early": focus its first button, and return to "End early" on cancel.

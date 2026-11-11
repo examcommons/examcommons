@@ -31,21 +31,23 @@ export const api = {
 
 export interface Loaded<T> { data: T | null; error: string | null }
 
-/** Loads once per key; `key` null skips loading. */
+/**
+ * Loads once per key; `key` null skips loading. Data loaded for an earlier key is never returned,
+ * so a page cannot render (or take focus on) the previous route's content while the new one loads.
+ */
 export function useLoad<T>(load: () => Promise<T>, key: string | null): Loaded<T> {
-  const [state, setState] = useState<Loaded<T>>({ data: null, error: null });
+  const [state, setState] = useState<Loaded<T> & { key: string | null }>({ key: null, data: null, error: null });
   useEffect(() => {
     if (key === null) return;
     let live = true;
-    setState({ data: null, error: null });
     load().then(
-      (data) => live && setState({ data, error: null }),
-      (e: Error) => live && setState({ data: null, error: e.message }),
+      (data) => live && setState({ key, data, error: null }),
+      (e: Error) => live && setState({ key, data: null, error: e.message }),
     );
     return () => {
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
-  return state;
+  return state.key === key ? { data: state.data, error: state.error } : { data: null, error: null };
 }

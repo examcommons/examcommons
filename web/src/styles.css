@@ -18,7 +18,7 @@ a { color: var(--accent); }
 .skip { position: absolute; left: -999px; } .skip:focus { min-height: 44px; left: 8px; top: 8px; background: #fff; padding: 8px; z-index: 10; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* Headings take focus only to mark where a new page or section starts; they are not controls. */
-h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outline: none; }
 .nowrap { white-space: nowrap; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }

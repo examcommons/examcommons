@@ -10,7 +10,7 @@ let firstPageShown = false;
  * to the page's h1 (or main), so keyboard and screen reader users start at the new content.
  * Pages that manage their own focus pass `focus: false`.
  */
-export function usePageTitle(title: string | null, { focus = true }: { focus?: boolean } = {}) {
+export function usePageTitle(title: string | null, { focus = true, target = "main h1" }: { focus?: boolean; target?: string } = {}) {
   const { pathname } = useLocation();
   const focused = useRef<string | null>(null);
   useEffect(() => {
@@ -23,12 +23,12 @@ export function usePageTitle(title: string | null, { focus = true }: { focus?: b
       return;
     }
     if (!focus) return;
-    const target = document.querySelector<HTMLElement>("main h1") ?? document.querySelector<HTMLElement>("main");
-    if (target) {
-      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
-      target.focus();
+    const el = document.querySelector<HTMLElement>(target) ?? document.querySelector<HTMLElement>("main");
+    if (el) {
+      if (!el.hasAttribute("tabindex")) el.tabIndex = -1;
+      el.focus();
     }
-  }, [title, pathname, focus]);
+  }, [title, pathname, focus, target]);
 }
 
 /** Share of the exam's domain weight that a summary covers: 1 for a full exam, less for a focused quiz. */

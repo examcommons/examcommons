@@ -20,7 +20,10 @@ export default function Guide() {
   useEffect(() => {
     if (!wide()) setOpen(false);
   }, [kind, id]);
-  usePageTitle(p ? (cur && page.data ? `${page.data.title}: ${p.title} guide` : !cur ? `${p.title} guide` : null) : null);
+  // Guide pages may start at any heading level, so focus goes to the article's first heading.
+  usePageTitle(p ? (cur && page.data ? `${page.data.title}: ${p.title} guide` : !cur ? `${p.title} guide` : null) : null, {
+    target: ".guide article :is(h1, h2, h3)",
+  });
 
   if (!p) return <Loading error={pack.error} />;
   const base = `/p/${packId}/guide`;

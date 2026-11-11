@@ -75,7 +75,9 @@ export default function Home() {
             <ol className="plain">
               {latest.summary.studyNext.slice(0, 5).map((s) => (
                 <li key={s.subdomain}>
-                  <Link to={`/p/${packId}/guide/subdomain/${s.subdomain}`}>{subdomainTitle(p, s.subdomain)}</Link>{" "}
+                  {p.guide.subdomains.includes(s.subdomain)
+                    ? <Link to={`/p/${packId}/guide/subdomain/${s.subdomain}`}>{subdomainTitle(p, s.subdomain)}</Link>
+                    : subdomainTitle(p, s.subdomain)}{" "}
                   <RatingBadge rating={s.rating} />
                 </li>
               ))}
