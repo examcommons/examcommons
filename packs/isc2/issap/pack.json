@@ -773,5 +773,38 @@
         }
       ]
     }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "22 items, two per subdomain across all four domains, interleaved by domain, at the real exam's pace of 180 minutes for 125 items. Take it before studying to see which domains and subdomains need the most work.",
+      "questionIds": [
+        "issap-0001",
+        "issap-0005",
+        "issap-0009",
+        "issap-0015",
+        "issap-0002",
+        "issap-0006",
+        "issap-0010",
+        "issap-0016",
+        "issap-0003",
+        "issap-0007",
+        "issap-0011",
+        "issap-0017",
+        "issap-0004",
+        "issap-0008",
+        "issap-0012",
+        "issap-0018",
+        "issap-0013",
+        "issap-0019",
+        "issap-0014",
+        "issap-0020",
+        "issap-0021",
+        "issap-0022"
+      ],
+      "timeLimitMinutes": 35,
+      "linear": true
+    }
   ]
 }
