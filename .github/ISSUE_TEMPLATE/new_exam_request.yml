@@ -1,0 +1,39 @@
+name: New exam request
+description: Ask for a pack for an exam that does not have one yet.
+labels: ["new-exam"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A pack can only be built from a public exam outline. If the exam has no public outline, it cannot have a pack. Do not describe or share anything from a real exam.
+  - type: input
+    id: provider
+    attributes:
+      label: Provider
+      description: The certifying body.
+    validations:
+      required: true
+  - type: input
+    id: exam
+    attributes:
+      label: Exam
+      description: The exam name and code.
+    validations:
+      required: true
+  - type: input
+    id: outline
+    attributes:
+      label: Link to the public outline
+      description: The provider's published exam outline or objectives.
+    validations:
+      required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Can you help build it?
+      options:
+        - I want to build it
+        - I can review questions
+        - I am only requesting it
+    validations:
+      required: true

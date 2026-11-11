@@ -1,0 +1,100 @@
+name: Claude Code
+
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+  issues:
+    types: [opened, assigned]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  contents: read
+
+jobs:
+  claude:
+    # Write access is the bar: only the owner, organization members and
+    # collaborators can invoke the bot. A past contributor (CONTRIBUTOR) cannot.
+    if: |
+      (
+        github.event_name == 'issue_comment' &&
+        contains(github.event.comment.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      ) || (
+        github.event_name == 'pull_request_review_comment' &&
+        contains(github.event.comment.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+      ) || (
+        github.event_name == 'pull_request_review' &&
+        contains(github.event.review.body, '@claude') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association)
+      ) || (
+        github.event_name == 'issues' &&
+        (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')) &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      # The author_association gate above checks who commented, not whose code
+      # the bot would read. On a pull request from a fork the action would work
+      # on fork-controlled files with a write token and the OAuth secret, so
+      # cross-repository pull requests are skipped. Issues have no PR and stay
+      # supported. The action restores .claude/, .mcp.json and CLAUDE.md from
+      # the base branch on PRs, but that covers only some paths, so it is a
+      # second layer and not a substitute for this check.
+      - name: Skip cross-repository pull requests
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          ISSUE_IS_PR: ${{ github.event.issue.pull_request != null }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          n=""
+          case "$EVENT" in
+            issue_comment) [ "$ISSUE_IS_PR" = "true" ] && n="$ISSUE_NUMBER" ;;
+            pull_request_review_comment|pull_request_review) n="$PR_NUMBER" ;;
+          esac
+          if [ -z "$n" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A failed lookup fails the job, so an unknown PR is never trusted.
+          cross=$(gh pr view "$n" --repo "$REPO" --json isCrossRepository --jq .isCrossRepository)
+          echo "pull request $n isCrossRepository=$cross"
+          if [ "$cross" = "false" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The @claude bot does not run on pull requests from forks."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out the repository
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Run Claude Code
+        id: claude
+        if: ${{ steps.guard.outputs.skip != 'true' }}
+        uses: anthropics/claude-code-action@4036a180cf690f49529f5d8c79c998855287f590 # v1.0.230
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          include_fix_links: true
+          track_progress: true
+          additional_permissions: |
+            actions: read

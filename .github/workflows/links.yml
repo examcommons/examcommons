@@ -1,0 +1,45 @@
+name: Check pack links
+
+# Scheduled, never on pull requests: it reaches out to the network, and a
+# third-party site being down must not block an unrelated change.
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # The run fails when any pack has a broken link, so the maintainer sees red.
+      # packs/example is fictional and its links are placeholders.
+      - name: Check every pack's links
+        run: |
+          set -u
+          failed=0
+          packs=$(find packs -name pack.json -not -path 'packs/example/*' -exec dirname {} \; | sort)
+          [ -n "$packs" ] || { echo "::error::No packs found under packs/"; exit 1; }
+          for dir in $packs; do
+            echo "::group::check-links $dir"
+            npm run --silent check-links "$dir" || { echo "::error::Broken links in $dir"; failed=1; }
+            echo "::endgroup::"
+          done
+          exit "$failed"

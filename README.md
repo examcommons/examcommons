@@ -7,6 +7,8 @@
 
 # Exam Commons
 
+[![CI](https://github.com/examcommons/examcommons/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/examcommons/examcommons/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/github/license/examcommons/examcommons)](LICENSE)
+
 A local web app for preparing for a certification exam. You take timed practice exams that behave like the real thing, run focus quizzes with immediate feedback, see results by domain and subdomain, follow your trend over time, and read a study guide, all in one place.
 
 It is a commons: a shared study resource that its community builds from public knowledge, for any certification and any provider. The app knows nothing about any particular exam. Everything exam-specific comes from a **content pack**: a folder of JSON questions and Markdown study pages. To prepare for a different exam, write or load a different pack. All data stays on your machine.

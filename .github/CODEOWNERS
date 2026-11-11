@@ -1,0 +1,15 @@
+# Every path below needs a review from the maintainer before it can merge.
+/.github/               @daniel-pittman
+/server/                @daniel-pittman
+/shared/                @daniel-pittman
+/web/                   @daniel-pittman
+/packs/                 @daniel-pittman
+/Dockerfile             @daniel-pittman
+/docker-compose.yml     @daniel-pittman
+/package.json           @daniel-pittman
+/package-lock.json      @daniel-pittman
+/start.sh               @daniel-pittman
+/CLAUDE.md              @daniel-pittman
+/CONTRIBUTING.md        @daniel-pittman
+/SECURITY.md            @daniel-pittman
+/LICENSE                @daniel-pittman
