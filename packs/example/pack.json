@@ -4,10 +4,19 @@
   "title": "Example Networking Basics",
   "description": "A small fictional pack that ships with the app. It shows the pack format and powers the tests and the demo.",
   "disclaimer": "Fictional practice material for demonstration. Not affiliated with any certifying body.",
+  "provider": {
+    "id": "example-body",
+    "name": "Example Certification Body",
+    "url": "https://example.org"
+  },
   "exam": {
     "itemCount": 10,
     "timeLimitMinutes": 12,
-    "linear": true
+    "linear": true,
+    "code": "EX-101",
+    "name": "Example Networking Practitioner",
+    "outlineVersion": "2026-01-01",
+    "officialUrl": "https://example.org/exams/ex-101"
   },
   "rating": {
     "thresholds": [
@@ -63,6 +72,69 @@
       ],
       "timeLimitMinutes": 8,
       "linear": true
+    }
+  ],
+  "resources": [
+    {
+      "title": "Example exam outline",
+      "url": "https://example.org/exams/ex-101/outline.pdf",
+      "category": "official",
+      "cost": "free",
+      "note": "The source of truth for the domains and weights.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Fictional Addressing Handbook",
+      "url": "https://example.org/handbooks/addressing",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.2"
+      ],
+      "note": "A free walk through subnets and address planning.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "The Imaginary Protocol Book",
+      "url": "https://example.com/books/imaginary-protocols",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "1.1"
+      ],
+      "note": "A plain-language tour of the layered model.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Network Troubleshooting Video Course",
+      "url": "https://example.com/courses/troubleshooting",
+      "category": "course",
+      "cost": "mixed",
+      "subdomains": [
+        "2.1",
+        "2.2"
+      ],
+      "note": "Free lectures, paid labs. Covers the troubleshooting method.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Example Study Forum",
+      "url": "https://example.org/forum",
+      "category": "community",
+      "cost": "free",
+      "note": "Ask questions and read other candidates' study plans.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Fictional Packet Viewer",
+      "url": "https://example.com/tools/packet-viewer",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "2.1"
+      ],
+      "note": "Practice reading captures for the core services.",
+      "lastChecked": "2026-11-11"
     }
   ]
 }

@@ -39,6 +39,43 @@ const formSchema = z.object({
   linear: z.boolean().optional(),
 });
 
+const httpsUrl = z.string().refine((u) => {
+  try {
+    return new URL(u).protocol === "https:";
+  } catch {
+    return false;
+  }
+}, "must be a valid https URL");
+
+/** A real calendar date written YYYY-MM-DD. */
+const isoDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "must be a date written YYYY-MM-DD")
+  .refine((d) => {
+    const t = new Date(`${d}T00:00:00Z`);
+    return !Number.isNaN(t.getTime()) && t.toISOString().startsWith(d);
+  }, "is not a real calendar date");
+
+export const RESOURCE_CATEGORIES = ["official", "free", "book", "course", "community", "tool"] as const;
+export const RESOURCE_COSTS = ["free", "paid", "mixed"] as const;
+
+const providerSchema = z.object({
+  id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "must be lowercase letters, digits and dashes"),
+  name: z.string().min(1),
+  url: httpsUrl.optional(),
+});
+
+const resourceSchema = z.object({
+  title: z.string().min(1),
+  url: httpsUrl,
+  category: z.enum(RESOURCE_CATEGORIES),
+  cost: z.enum(RESOURCE_COSTS),
+  note: z.string().default(""),
+  subdomains: z.array(z.string().min(1)).default([]),
+  lastChecked: isoDate.optional(),
+});
+export type Resource = z.infer<typeof resourceSchema>;
+
 export const packSchema = z.object({
   schemaVersion: z.literal(1),
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "must be lowercase letters, digits and dashes"),
@@ -49,7 +86,13 @@ export const packSchema = z.object({
     itemCount: z.number().int().positive(),
     timeLimitMinutes: z.number().positive(),
     linear: z.boolean().default(true),
+    code: z.string().min(1).optional(),
+    name: z.string().min(1).optional(),
+    outlineVersion: z.string().min(1).optional(),
+    officialUrl: httpsUrl.optional(),
   }),
+  provider: providerSchema.optional(),
+  resources: z.array(resourceSchema).default([]),
   rating: z
     .object({
       thresholds: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]),

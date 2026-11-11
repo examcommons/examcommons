@@ -12,10 +12,32 @@ export interface GuideIndex {
   domains: string[];
   subdomains: string[];
 }
-export interface PackSummary { id: string; title: string; description: string; disclaimer: string; questionCount: number }
+export type ResourceCategory = "official" | "free" | "book" | "course" | "community" | "tool";
+export type ResourceCost = "free" | "paid" | "mixed";
+export interface ProviderInfo { id: string; name: string; url?: string }
+export interface ResourceItem {
+  title: string;
+  url: string;
+  category: ResourceCategory;
+  cost: ResourceCost;
+  note: string;
+  subdomains: string[];
+  lastChecked?: string;
+}
+export interface PackSummary {
+  id: string;
+  title: string;
+  description: string;
+  disclaimer: string;
+  questionCount: number;
+  provider: ProviderInfo | null;
+  examCode: string | null;
+  examName: string | null;
+}
 export interface PackListResponse { packs: PackSummary[]; invalid: { dir: string; errors: string[] }[] }
 export interface PackMeta extends PackSummary {
-  exam: { itemCount: number; timeLimitMinutes: number; linear: boolean };
+  exam: { itemCount: number; timeLimitMinutes: number; linear: boolean; code?: string; name?: string; outlineVersion?: string; officialUrl?: string };
+  resources: ResourceItem[];
   rating: { thresholds: [number, number]; guessCredit: number };
   domains: DomainMeta[];
   /** What a mock exam drawn now would hold, with reviewed questions only and with drafts too. */
@@ -24,6 +46,7 @@ export interface PackMeta extends PackSummary {
   guide: GuideIndex;
 }
 export interface MockPlan { itemCount: number; timeLimitMinutes: number; short: boolean }
+export interface AboutResponse { notice: string }
 export interface GuidePage { title: string; markdown: string }
 
 export interface StartRequest {

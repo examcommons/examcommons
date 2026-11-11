@@ -3,6 +3,7 @@ import path from "node:path";
 import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../server/app";
+import { APP_NOTICE, APP_NOTICE_SHORT } from "../shared/notice";
 import { mulberry32, packsRoot, tmpDir } from "./helpers";
 
 function setup(now: () => Date = () => new Date()) {
@@ -125,5 +126,46 @@ describe("quiz flow", () => {
     const { app } = setup();
     await request(app).post("/api/attempts").send({ packId: "example", mode: "quiz", subdomains: ["9.9"] }).expect(400);
     await request(app).post("/api/attempts").send({ packId: "example", mode: "exam" }).expect(400);
+  });
+});
+
+describe("catalog, resources and notice", () => {
+  it("lists provider and exam identity, and serves resources with the pack meta", async () => {
+    const { app } = setup();
+    const list = await request(app).get("/api/packs").expect(200);
+    expect(list.body.packs[0]).toMatchObject({
+      provider: { id: "example-body", name: "Example Certification Body" },
+      examCode: "EX-101",
+      examName: "Example Networking Practitioner",
+    });
+    const meta = await request(app).get("/api/packs/example").expect(200);
+    expect(meta.body.resources.length).toBeGreaterThanOrEqual(4);
+    expect(meta.body.resources[0]).toMatchObject({ category: "official", cost: "free" });
+  });
+  it("lists a pack with an invalid resource as invalid, with its errors, instead of failing", async () => {
+    const dir = tmpDir();
+    fs.cpSync(path.join(packsRoot, "example"), path.join(dir, "broken"), { recursive: true });
+    const file = path.join(dir, "broken/pack.json");
+    const j = JSON.parse(fs.readFileSync(file, "utf8"));
+    j.resources[0].url = "http://example.org/x";
+    fs.writeFileSync(file, JSON.stringify(j));
+    const app = createApp({ packsDirs: [dir], dataDir: tmpDir() });
+    const list = await request(app).get("/api/packs").expect(200);
+    expect(list.body.packs).toEqual([]);
+    expect(list.body.invalid[0].dir).toBe("broken");
+    expect(list.body.invalid[0].errors.join("\n")).toContain("resources.0.url");
+  });
+  it("serves the full app-wide notice from the About route, the same text DESIGN.md and README carry", async () => {
+    const { app } = setup();
+    const about = await request(app).get("/api/about").expect(200);
+    expect(about.body.notice).toBe(APP_NOTICE);
+    for (const doc of ["docs/DESIGN.md", "README.md"]) {
+      expect(fs.readFileSync(path.join(packsRoot, "..", doc), "utf8")).toContain(`> ${APP_NOTICE}`);
+    }
+  });
+  it("shortens the footer notice to its first sentence, which is a prefix of the full text", () => {
+    expect(APP_NOTICE.startsWith(APP_NOTICE_SHORT)).toBe(true);
+    expect(APP_NOTICE_SHORT.endsWith("exam questions.")).toBe(true);
+    expect(APP_NOTICE_SHORT.length).toBeLessThan(APP_NOTICE.length / 2);
   });
 });

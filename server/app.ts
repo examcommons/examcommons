@@ -7,8 +7,9 @@ import { scanPackDirs, pageTitle, type Pack } from "./packs";
 import { mockExam, mockPlan, mockTimeLimit, quizSelection, shuffle, type Rng } from "./sampling";
 import { summarize } from "./scoring";
 import type { Attempt, AttemptItem } from "./schema";
+import { APP_NOTICE } from "../shared/notice";
 import type {
-  AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, PackListResponse, PackMeta,
+  AboutResponse, AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, PackListResponse, PackMeta,
   ResultsResponse, ReviewItem, StartRequest,
 } from "../shared/types";
 
@@ -95,12 +96,18 @@ export function createApp(opts: AppOptions) {
   const api = express.Router();
   app.use("/api", api);
 
+  api.get("/about", (_req, res) => {
+    const body: AboutResponse = { notice: APP_NOTICE };
+    res.json(body);
+  });
+
   api.get("/packs", (_req, res) => {
     registry = scanPackDirs(opts.packsDirs);
     const body: PackListResponse = {
       packs: [...registry.packs.values()].map((p) => ({
         id: p.def.id, title: p.def.title, description: p.def.description,
         disclaimer: p.def.disclaimer, questionCount: p.questions.length,
+        provider: p.def.provider ?? null, examCode: p.def.exam.code ?? null, examName: p.def.exam.name ?? null,
       })),
       invalid: registry.invalid,
     };
@@ -112,7 +119,8 @@ export function createApp(opts: AppOptions) {
     const count = (sid: string, status: string) => p.questions.filter((q) => q.subdomain === sid && q.status === status).length;
     const body: PackMeta = {
       id: p.def.id, title: p.def.title, description: p.def.description, disclaimer: p.def.disclaimer,
-      questionCount: p.questions.length, exam: p.def.exam, rating: p.def.rating,
+      questionCount: p.questions.length, exam: p.def.exam, rating: p.def.rating, resources: p.def.resources,
+      provider: p.def.provider ?? null, examCode: p.def.exam.code ?? null, examName: p.def.exam.name ?? null,
       domains: p.def.domains.map((d) => ({
         id: d.id, title: d.title, weight: d.weight,
         subdomains: d.subdomains.map((s) => ({ id: s.id, title: s.title, reviewed: count(s.id, "reviewed"), draft: count(s.id, "draft") })),

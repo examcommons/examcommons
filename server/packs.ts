@@ -81,6 +81,12 @@ export function loadPack(dir: string): PackResult {
     }
   }
 
+  d.resources.forEach((r, i) => {
+    for (const sid of r.subdomains) {
+      if (!subdomainDomain.has(sid)) errors.push(`pack.json: resources.${i}.subdomains: unknown subdomain "${sid}" in "${r.title}"`);
+    }
+  });
+
   const questions: Question[] = [];
   const byId = new Map<string, Question>();
   const qdir = path.join(dir, "questions");

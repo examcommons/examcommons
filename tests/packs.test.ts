@@ -74,3 +74,66 @@ describe("pack validation", () => {
     expect(r.invalid[1]?.errors[0]).toContain("duplicate pack id");
   });
 });
+
+describe("provider, exam identity and resources", () => {
+  const resource = { title: "A source", url: "https://example.org/a", category: "free", cost: "free", note: "n", lastChecked: "2026-11-11" };
+
+  it("accepts the example pack's provider, exam fields and resources", () => {
+    const r = loadPack(examplePackDir);
+    expect(r.pack?.def.provider?.id).toBe("example-body");
+    expect(r.pack?.def.exam.code).toBe("EX-101");
+    expect(r.pack?.def.resources.length).toBeGreaterThanOrEqual(4);
+  });
+  it("keeps a pack without provider or resources valid", () => {
+    const dir = copyExample();
+    edit(path.join(dir, "pack.json"), (p) => {
+      delete p.provider;
+      delete p.resources;
+      delete p.exam.code;
+      delete p.exam.name;
+      delete p.exam.outlineVersion;
+      delete p.exam.officialUrl;
+    });
+    const r = loadPack(dir);
+    expect(r.errors).toEqual([]);
+    expect(r.pack?.def.resources).toEqual([]);
+    expect(r.pack?.def.provider).toBeUndefined();
+  });
+  it("reports every resource, provider and exam error at once", () => {
+    const dir = copyExample();
+    edit(path.join(dir, "pack.json"), (p) => {
+      p.provider = { id: "Bad Id", name: "", url: "http://example.org" };
+      p.exam.officialUrl = "ftp://example.org/x";
+      p.resources = [
+        { ...resource, url: "http://example.org/plain" },
+        { ...resource, url: "not a url" },
+        { ...resource, category: "blog", cost: "cheap" },
+        { ...resource, lastChecked: "2026-13-45" },
+        { ...resource, lastChecked: "yesterday" },
+        { ...resource, subdomains: ["1.1", "9.9"] },
+        { url: "https://example.org/no-title" },
+      ];
+    });
+    const text = loadPack(dir).errors.join("\n");
+    expect(text).toContain("provider.id");
+    expect(text).toContain("provider.name");
+    expect(text).toContain("provider.url");
+    expect(text).toContain("exam.officialUrl");
+    expect(text).toContain("resources.0.url: must be a valid https URL");
+    expect(text).toContain("resources.1.url");
+    expect(text).toContain("resources.2.category");
+    expect(text).toContain("resources.2.cost");
+    expect(text).toContain("resources.3.lastChecked");
+    expect(text).toContain("resources.4.lastChecked");
+    expect(text).toContain("resources.6.title");
+    expect(text).toContain("resources.6.category");
+  });
+  it("rejects a resource tagged with a subdomain the pack lacks, and names it", () => {
+    const dir = copyExample();
+    edit(path.join(dir, "pack.json"), (p) => {
+      p.resources = [{ ...resource, subdomains: ["1.1", "9.9"] }];
+    });
+    const { errors } = loadPack(dir);
+    expect(errors).toEqual(['pack.json: resources.0.subdomains: unknown subdomain "9.9" in "A source"']);
+  });
+});
