@@ -2,7 +2,7 @@
   {
     "id": "ccsp-0041",
     "subdomain": "4.1",
-    "stem": "During a test of a SaaS billing platform's API, a tester signed in with an ordinary customer account calls DELETE /api/v2/admin/users/5521, an endpoint the customer interface never exposes and that only the platform's support administrators should be able to use. The call succeeds and removes another customer's user. Under the OWASP API Security Top 10 (2023), which risk does this finding belong to?",
+    "stem": "During a test of a SaaS billing platform's API, a tester signed in with an ordinary customer account calls DELETE /api/v2/admin/members/5521, an endpoint the customer interface never exposes and that only the platform's support administrators should be able to use. The call succeeds and removes a member of another customer's account. Under the OWASP API Security Top 10 (2023), which risk does this finding belong to?",
     "options": [
       {
         "id": "a",
