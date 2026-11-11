@@ -1384,5 +1384,467 @@
       "media-sanitization-destroy"
     ],
     "status": "draft"
+  },
+  {
+    "id": "isc2ai-3029",
+    "subdomain": "3.5",
+    "stem": "A company has more than 200 models, from internal text summarizers to a credit-decision model, and a small review team. How should it structure model approvals?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply the same full security, legal and ethics review to every model before it is deployed"
+      },
+      {
+        "id": "b",
+        "text": "Delegate approval to development teams and audit a sample each year"
+      },
+      {
+        "id": "c",
+        "text": "Review only customer-facing models and exempt all internal ones"
+      },
+      {
+        "id": "d",
+        "text": "Classify each model by risk and scale the required sign-offs to its tier",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Proportional governance sets the depth of review by risk, so the credit model gets full security, privacy, legal and ethics sign-off while low-risk tools get a lighter path. Applying the full review to everything sounds rigorous but overwhelms a small team and delays the high-risk work that needs attention most. Self-approval lacks independence, and internal models such as HR tools can be high risk.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF 1.0), GOVERN 1.3 (level of risk management activities based on risk tolerance); ISO/IEC 42001:2023 clause 6.1 (actions to address risks)."
+    ],
+    "tags": [
+      "model-governance-risk-tiering"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3030",
+    "subdomain": "3.5",
+    "stem": "An inference service reads an LLM provider API key from an environment variable baked into its container image. Which change BEST improves credential management in the deployment pipeline?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Base64-encode the key so it no longer appears in plain text in the image"
+      },
+      {
+        "id": "b",
+        "text": "Move the key into a configuration file that is excluded from source control"
+      },
+      {
+        "id": "c",
+        "text": "Use workload identity to obtain short-lived tokens from a vault at run time",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Rotate the baked-in key each quarter, rebuilding and redeploying the image after every rotation"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Anyone who can pull the image can read a secret baked into it. Workload identity lets the running service authenticate as itself and receive short-lived, scoped credentials from a vault, so no secret lives in the artifact, rotation is automatic and use is audited. Quarterly rotation shortens exposure but every image copy still carries a live key for months. A config file is still deployed alongside the service, and Base64 is encoding, not protection.",
+    "sources": [
+      "UK NCSC, US CISA and partners, 'Guidelines for Secure AI System Development' (2023), secure deployment; OWASP Secrets Management Cheat Sheet."
+    ],
+    "tags": [
+      "deployment-credentials"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3031",
+    "subdomain": "3.5",
+    "stem": "A support chatbot's answers are inserted as HTML into an agent console. A crafted customer message made the model emit a script tag that ran in an agent's browser. Which control BEST prevents a recurrence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Treat model output as untrusted and apply context-aware encoding before rendering",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Add a system prompt instruction that forbids the model from ever producing HTML or scripts"
+      },
+      {
+        "id": "c",
+        "text": "Filter customer messages for the word \"script\" before they reach the model"
+      },
+      {
+        "id": "d",
+        "text": "Switch to a larger model that is less likely to follow injected instructions"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Model output that reaches a browser is untrusted input to that browser. Encoding it for the context where it is rendered neutralizes markup whatever the model produces. A system prompt instruction can be overridden by the same kind of injection that caused the incident. Keyword filtering is trivially evaded, and a larger model may resist injection better but gives no guarantee.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Improper Output Handling (context-aware output encoding); OWASP Cross Site Scripting Prevention Cheat Sheet."
+    ],
+    "tags": [
+      "output-sanitization"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3032",
+    "subdomain": "3.5",
+    "stem": "After a bad model update the team tried to roll back, but the previous model failed because the feature pipeline and prompt templates had also changed. Which practice BEST ensures future rollbacks work?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retain every earlier model's weights file in object storage for a full year"
+      },
+      {
+        "id": "b",
+        "text": "Release the model with its preprocessing, config and prompts as one tested version",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Require two approvers to sign off on every model update before deployment"
+      },
+      {
+        "id": "d",
+        "text": "Plan to retrain the previous model version from scratch whenever a rollback is needed"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A model works only together with the code, configuration and prompts it was released with, so rollback must restore that whole known-good release, and the procedure must be rehearsed to prove it works. Keeping old weights is necessary but, as this incident shows, not sufficient. Dual approval may reduce bad updates but does nothing to make rollback work, and retraining from scratch is slow and may not reproduce the old model.",
+    "sources": [
+      "Google Cloud, 'MLOps: Continuous delivery and automation pipelines in machine learning'; NIST SP 800-218A (SSDF Community Profile for generative AI), protecting and versioning all components."
+    ],
+    "tags": [
+      "updates-rollback"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3033",
+    "subdomain": "3.5",
+    "stem": "A loan-default model's true outcomes become known only 12 to 18 months after each decision. Which monitoring gives the EARLIEST warning that the model may be degrading?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Monthly accuracy measured against confirmed default outcomes"
+      },
+      {
+        "id": "b",
+        "text": "Annual revalidation of the model by an independent validation team"
+      },
+      {
+        "id": "c",
+        "text": "A count of complaints received from rejected loan applicants"
+      },
+      {
+        "id": "d",
+        "text": "Statistical drift checks comparing live inputs with the training data",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "When outcomes arrive more than a year late, accuracy against confirmed outcomes describes the model as it was, not as it is. A shift in the distribution of live inputs relative to the training data can be detected as soon as it happens and prompts investigation before labels arrive. Annual revalidation is too infrequent for early warning, and complaints are slow and noisy signals.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF 1.0), MEASURE 2.4 (system behavior monitored in production); Google Cloud, 'MLOps: Continuous delivery and automation pipelines in machine learning' (monitoring)."
+    ],
+    "tags": [
+      "drift-monitoring"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3034",
+    "subdomain": "3.5",
+    "stem": "A fraud model's overall accuracy has held steady for a year, but a review finds its false positive rate for customers over 70 has tripled. Which monitoring practice would have caught this sooner?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An alert on any drop in overall accuracy of more than two percentage points"
+      },
+      {
+        "id": "b",
+        "text": "Tracking total alert volume against the fraud team's daily review capacity"
+      },
+      {
+        "id": "c",
+        "text": "Tracking error rates for each customer subgroup, with a threshold for each",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Retraining the model every quarter on the most recent transaction data"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Aggregate metrics can stay flat while a small group's outcomes get much worse, because that group is a small share of the total. Disaggregated monitoring with per-group thresholds surfaces the change directly. An overall accuracy alert is a sensible control, but this failure never moves the aggregate enough to trigger it. Alert volume measures workload, and scheduled retraining is not monitoring and could entrench the problem.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF 1.0), MEASURE 2.11 (fairness and bias evaluated and documented); NIST SP 1270 (2022)."
+    ],
+    "tags": [
+      "bias-tracking"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3035",
+    "subdomain": "3.5",
+    "stem": "Auditors want proof of which records each training job read. An engineer proposes logging a full copy of every record a job accesses. Which design BEST meets the need while preserving privacy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Log record IDs, dataset version, and job identity and purpose in tamper-evident storage",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Log the full records as proposed, but encrypt the log store and strictly restrict who can read it"
+      },
+      {
+        "id": "c",
+        "text": "Log only that each job ran, with its start and end times and the dataset's name"
+      },
+      {
+        "id": "d",
+        "text": "Log the full records for 30 days, then purge them and keep only summary counts"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "An audit trail must prove what happened without becoming another store of the sensitive data. Record identifiers and dataset versions let an auditor reconstruct exactly what each job read, and tamper-evident storage protects the evidence. Encrypted full copies still duplicate the dataset, widening breach impact and erasure scope. Job-level logs cannot show which records were read, and keeping full copies for 30 days and then only counts fails both privacy and the audit need.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AU-3(3) (limit personally identifiable information elements in audit records) and AU-9 (protection of audit information)."
+    ],
+    "tags": [
+      "privacy-preserving-audit"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3036",
+    "subdomain": "3.6",
+    "stem": "Leadership sees leaked model weights only as a loss of intellectual property. Which additional consequence BEST justifies strong protection of the weights?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Attackers can recover the complete original training dataset directly from the leaked weights"
+      },
+      {
+        "id": "b",
+        "text": "White-box access lets attackers craft attacks offline and strip out safety tuning",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The weights reveal the API keys and credentials the model uses at run time"
+      },
+      {
+        "id": "d",
+        "text": "Attackers can use the leaked copy to alter the model running in production"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With the weights, an attacker has white-box access: they can compute gradients to craft evasion inputs and jailbreaks offline, test them without being seen, and fine-tune away safety behavior, then use what they learn against the deployed system. Some memorized training data can be extracted from a model, but not the complete dataset. Weights do not contain run-time credentials, and stealing a copy does not change the model in production.",
+    "sources": [
+      "NIST AI 100-2 E2025 (attacker knowledge: white-box, gray-box, black-box); Nevo et al., RAND, 'Securing AI Model Weights' (2024)."
+    ],
+    "tags": [
+      "model-confidentiality"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3037",
+    "subdomain": "3.6",
+    "stem": "Per-API-key quotas are in place, yet a model extraction campaign continues: hundreds of new free-tier accounts each send just under the quota. Which addition BEST counters this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Halve the query quota for every account on the free tier"
+      },
+      {
+        "id": "b",
+        "text": "Return full confidence scores only to paying customers"
+      },
+      {
+        "id": "c",
+        "text": "Embed a watermark so a stolen copy can be identified later"
+      },
+      {
+        "id": "d",
+        "text": "Correlate behavior across accounts and add identity checks at sign-up",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The attacker is spreading one campaign across many identities, so per-account limits alone cannot see it. Correlating accounts by shared infrastructure, payment details or query patterns detects the campaign as a whole, and stronger sign-up checks raise the cost of each new account. Halving quotas hurts legitimate users while the attacker simply opens more accounts. Reducing output detail helps but does not address the campaign, and a watermark helps prove theft afterward without preventing it.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Unbounded Consumption (model extraction via API); NIST AI 100-2 E2025 (model extraction); MITRE ATLAS, Exfiltration via AI Inference API."
+    ],
+    "tags": [
+      "model-extraction"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3038",
+    "subdomain": "3.6",
+    "stem": "A company suspects that a competitor's public model is a copy of its own. Nothing was embedded in its model before release. Which technique can still support the claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fingerprinting, comparing distinctive behaviors of the suspect and original models",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Trigger-set watermark verification, using the company's own secret set of trigger inputs"
+      },
+      {
+        "id": "c",
+        "text": "Output watermark detection on text that the suspect model generates"
+      },
+      {
+        "id": "d",
+        "text": "Verifying the suspect model file against the company's signing key"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fingerprinting identifies a model by characteristics it already has, such as its responses to specially chosen inputs, so it needs no preparation before release. Trigger-set watermark verification would be strong evidence, but only if a watermark had been embedded during training, which did not happen. Output watermarks are added by the company's own generation system, and a signature proves a file is unchanged; it says nothing about a copy someone else is serving.",
+    "sources": [
+      "Lukas, Zhang and Kerschbaum, 'Deep Neural Network Fingerprinting by Conferrable Adversarial Examples' (ICLR 2021); Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018)."
+    ],
+    "tags": [
+      "fingerprinting"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3039",
+    "subdomain": "3.6",
+    "stem": "A company embedded a trigger-set watermark in its image classifier before release. A suspected copy is reachable only through a third party's prediction API. How can the company check for its watermark?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Obtain the suspect model's weights and compare them with the original weights"
+      },
+      {
+        "id": "b",
+        "text": "Compare the suspect model's accuracy on a public benchmark with the original's"
+      },
+      {
+        "id": "c",
+        "text": "Query the API with the secret trigger inputs and check for the pre-set labels",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Inspect the API's response headers for an embedded ownership identifier"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A trigger-set watermark is a set of secret inputs the model was trained to label in unusual, pre-chosen ways, and it can be checked through black-box queries alone: a high match rate is strong evidence of copying. Weight comparison would be powerful but needs white-box access the company does not have. Many independent models reach similar benchmark accuracy, and the third party controls its own response headers.",
+    "sources": [
+      "Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018)."
+    ],
+    "tags": [
+      "watermarking"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3040",
+    "subdomain": "3.6",
+    "stem": "An attacker with write access to the model registry replaced the model tagged \"production\" with a tampered build. The deployment job pulls whatever that tag points to. Which control BEST prevents this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require multi-factor authentication for every user and service account of the model registry"
+      },
+      {
+        "id": "b",
+        "text": "Deploy by immutable version digest and verify the signature before loading",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Keep a copy of every model version in a second registry as a backup"
+      },
+      {
+        "id": "d",
+        "text": "Run a weekly job that compares registry contents with the deployment log"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Mutable tags can be repointed by anyone with write access. Deploying a pinned digest and verifying a signature made by the approval process means a substituted model fails verification even when the attacker can write to the registry. Multi-factor authentication helps against account takeover, but this attacker already had write access. A backup registry supports recovery, and a weekly comparison detects the problem after it has been deployed.",
+    "sources": [
+      "OpenSSF Model Signing specification (Sigstore-based); SLSA v1.0, verifying artifacts."
+    ],
+    "tags": [
+      "model-integrity"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3041",
+    "subdomain": "3.6",
+    "stem": "An LLM service's latency and GPU cost have spiked, yet request counts are normal. A few clients send very long inputs that also ask for maximum-length outputs. Which control MOST directly addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lower the request rate limit for every client of the service"
+      },
+      {
+        "id": "b",
+        "text": "Add GPU nodes with autoscaling to absorb the extra load"
+      },
+      {
+        "id": "c",
+        "text": "Put the service behind a content delivery network with caching"
+      },
+      {
+        "id": "d",
+        "text": "Cap input size and output tokens, and meter quotas by compute per tenant",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The cost is in each request, not in the number of requests, so limits must apply to input size, output length and compute consumed. Request rate limits are a standard availability control, but here the abusive clients already send few requests. Autoscaling absorbs the load by spending more money, which can become denial of wallet, and caching does not help unique prompts.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Unbounded Consumption (input size limits, resource management); Shumailov et al., 'Sponge Examples: Energy-Latency Attacks on Neural Networks' (IEEE EuroS&P 2021)."
+    ],
+    "tags": [
+      "availability-resource-limits"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3042",
+    "subdomain": "3.6",
+    "stem": "During peak demand, a retailer's AI shopping assistant times out for every user whenever its primary model endpoint is throttled. Which design BEST maintains availability?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Queue every request until the primary endpoint accepts traffic again"
+      },
+      {
+        "id": "b",
+        "text": "Raise the client timeout so requests wait longer for the endpoint"
+      },
+      {
+        "id": "c",
+        "text": "Fall back to a smaller model or a non-AI search path when throttled",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Show a maintenance page until the provider stops throttling"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Graceful degradation keeps a reduced but useful service running when a dependency is constrained, here by switching to a cheaper model or a conventional search. Queuing every request turns throttling into growing latency and a backlog, so users still wait or give up. Longer timeouts hold resources and make the experience worse, and a maintenance page is a full outage.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Unbounded Consumption (graceful degradation); AWS Well-Architected Framework, Reliability Pillar, REL05-BP01 'Implement graceful degradation to transform applicable hard dependencies into soft dependencies'."
+    ],
+    "tags": [
+      "graceful-degradation"
+    ],
+    "status": "draft"
   }
 ]
