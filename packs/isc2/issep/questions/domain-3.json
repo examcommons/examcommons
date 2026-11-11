@@ -2,28 +2,28 @@
   {
     "id": "issep-0019",
     "subdomain": "3.1",
-    "stem": "An engineer is preparing the security validation plan for a new tactical messaging system. Which activity belongs in that plan rather than in the verification plan?",
+    "stem": "An engineer is splitting activities between the security verification plan and the security validation plan for a new tactical messaging system. Which activity belongs in the verification plan rather than the validation plan?",
     "options": [
       {
         "id": "a",
-        "text": "Inspecting the build to confirm that every security requirement maps to a passed test"
+        "text": "Field operators running mission threads in a representative setting against a red team"
       },
       {
         "id": "b",
-        "text": "Testing in the lab that the system rejects messages with invalid signatures"
+        "text": "Commanders confirming in an exercise that the system supports their reporting procedures"
       },
       {
         "id": "c",
-        "text": "Analyzing the design to show that every message path passes through the guard"
+        "text": "Measuring in a field exercise whether messages arrive within operational timelines under jamming"
       },
       {
         "id": "d",
-        "text": "Operators running mission threads in a representative setting against a red team",
+        "text": "Inspecting the build records to confirm that every security requirement maps to a passed test",
         "correct": true
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "Verification asks whether the system was built to its specified requirements; validation asks whether it meets stakeholder needs in its intended operational environment. Operators running mission threads in a representative setting against an adversary is validation. The strongest distractor, confirming that each requirement maps to a passed test, is a verification closure activity: it proves the requirements were met, not that meeting them satisfies the mission. Lab signature testing and design analysis are also verification techniques against stated requirements.",
+    "strongestDistractor": "c",
+    "rationale": "Verification asks whether the system was built to its specified requirements; validation asks whether it meets stakeholder needs in its intended operational environment. Confirming that every security requirement maps to a passed test is verification closure. The strongest distractor, measuring delivery times under jamming in a field exercise, uses measurement but judges the system against operational needs in a realistic environment, which is validation. Operators running mission threads against a red team, and commanders confirming the system supports their procedures, are also validation.",
     "sources": [
       "SEBoK, System Verification, pitfall 'Confusion between verification and validation' (https://sebokwiki.org/wiki/System_Verification)",
       "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix H.9 Verification and H.11 Validation"
@@ -36,16 +36,16 @@
   {
     "id": "issep-0020",
     "subdomain": "3.1",
-    "stem": "During requirements analysis, the engineer recorded an assumption that only cleared government employees would administer the system, and several security requirements depend on it. Midway through design, the program decides to contract system administration to an uncleared vendor. What should the engineer do FIRST?",
+    "stem": "The engineer recorded an assumption that only cleared government employees would administer the system. When the program decided to contract administration to a vendor, the engineer marked the assumption invalid and reanalyzed the dependent requirements. The analysis concluded that vendor administrators must meet the same screening as the employees they replace, and that no design change is needed. What should the engineer do next?",
     "options": [
       {
         "id": "a",
-        "text": "Mark the assumption invalid and reanalyze the requirements that depend on it",
+        "text": "Have the screening requirement written into the vendor's contract and its compliance monitored",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Add contract clauses requiring background checks for the vendor's administrators"
+        "text": "Mark the assumption invalid and reanalyze the security requirements that depend on it"
       },
       {
         "id": "c",
@@ -53,13 +53,14 @@
       },
       {
         "id": "d",
-        "text": "Ask the authorizing official to accept the risk of uncleared administrators"
+        "text": "Ask the authorizing official to accept the risk of administration by vendor staff"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "SP 800-160 treats security-relevant assumptions as something to identify and validate, notes that an assumption that cannot be validated is uncertainty and potential risk, and says a change in the assumptions behind a requirement requires reassessment. The assumption is now false, so the first step is to mark it invalid and reanalyze the requirements built on it; only then is it clear which controls are needed. The strongest distractor, background checks, may well be one outcome of that analysis, but choosing it first presumes the answer. Monitoring is the same kind of premature fix, and asking for risk acceptance comes after the risk has been analyzed.",
+    "strongestDistractor": "c",
+    "rationale": "The analysis is done and its result is a personnel security requirement for an external provider. SP 800-53 PS-7 calls for establishing and documenting personnel security requirements for external providers, requiring them to comply, and monitoring that compliance, and its discussion says organizations put those requirements in acquisition documents. The strongest distractor, privileged user monitoring, would be the next step if the analysis had found that screening alone could not restore the assumption; here it concluded no design change is needed. Re-marking the assumption repeats completed work, and there is no residual risk to accept once the screening requirement is met.",
     "sources": [
-      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E.27 note on reassessment when assumptions change, and Appendix H.6 System Analysis, SA-1.9"
+      "NIST SP 800-53 Rev. 5, Security and Privacy Controls, PS-7 External Personnel Security",
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix H.6 System Analysis, SA-1.9 (identify and validate security-relevant assumptions)"
     ],
     "tags": [
       "baseline"

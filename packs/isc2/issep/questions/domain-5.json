@@ -134,11 +134,11 @@
   {
     "id": "issep-0035",
     "subdomain": "5.3",
-    "stem": "A system replaces its cryptographic module, which the organization treats as a significant change, and the authorizing official starts an authorization action. The system's other controls were assessed eight months ago with no findings and have not changed. What scope of assessment does SP 800-37 Rev. 2 call for?",
+    "stem": "A system replaces its cryptographic module, which the organization treats as a significant change, and the authorizing official starts an authorization action. The system's other controls were last assessed by the development team eight months ago. Since then the authorizing official has ruled that assessments for this system must be performed by independent assessors. What scope of assessment fits?",
     "options": [
       {
         "id": "a",
-        "text": "Reassess every control, since a significant change invalidates earlier results"
+        "text": "Assess the controls the change affects, and reuse the earlier results for the rest"
       },
       {
         "id": "b",
@@ -146,18 +146,18 @@
       },
       {
         "id": "c",
-        "text": "Defer assessment to the next annual cycle and note the change in the POA&M"
+        "text": "Defer the assessment to the next annual cycle and note the change in the POA&M"
       },
       {
         "id": "d",
-        "text": "Assess the controls the change affects, and reuse earlier results for the rest",
+        "text": "Have independent assessors assess all the controls, since the earlier results cannot be reused",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "SP 800-37 Rev. 2 (Appendix F) lists modifications to cryptographic modules among significant changes, and says that when an authorization action is initiated the organization targets only the specific controls affected by the change and reuses previous assessment results wherever possible. The strongest distractor, a full reassessment, is thorough but contrary to that guidance when prior results are current and the other controls are unchanged. Checking only the certificate ignores the controls the module supports, such as key management and protected communications, and deferring leaves a significant change unassessed.",
+    "rationale": "SP 800-37 Rev. 2 says an authorization action triggered by a significant change targets the affected controls and reuses earlier results wherever possible, but it allows reuse of results that are current, relevant and obtained by assessors with the required degree of independence, which the authorizing official determines. The development team's results do not meet the independence the official now requires, so every control needs an independent assessment. The strongest distractor is the normal answer for a significant change and would be right if the earlier results had come from qualified, independent assessors. Checking only the certificate ignores the controls the module supports, and deferring leaves a significant change unassessed.",
     "sources": [
-      "NIST SP 800-37 Rev. 2, Risk Management Framework (December 2018), Appendix F, Event-Driven Triggers and Significant Changes"
+      "NIST SP 800-37 Rev. 2, Risk Management Framework (December 2018), Appendix F (Event-Driven Triggers and Significant Changes), Task A-1 Discussion and Task M-2 Discussion (reuse of assessment results)"
     ],
     "tags": [
       "baseline"
@@ -200,30 +200,30 @@
   {
     "id": "issep-0037",
     "subdomain": "5.4",
-    "stem": "A system that processes information with a high confidentiality impact is being retired. Its solid-state drives will be reissued to another program in the same organization and will stay under organizational control. Following the SP 800-88 Rev. 2 decision flow, which action fits?",
+    "stem": "A system that processes information with a high confidentiality impact is being retired. Its solid-state drives still work and will go to an outside electronics recycler, which will resell them; they will not come back to the organization. Following the SP 800-88 Rev. 2 decision flow, which action fits?",
     "options": [
       {
         "id": "a",
-        "text": "Clear the drives, validate the result and document it before reissue"
+        "text": "Clear the drives, validate the result and document it before release"
       },
       {
         "id": "b",
-        "text": "Destroy the drives and document it, then buy new drives for the other program"
+        "text": "Purge the drives, validate the result and document it before release"
       },
       {
         "id": "c",
-        "text": "Purge the drives, validate the result and document it before reissue",
+        "text": "Destroy the drives instead of releasing them, then validate and document it",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Degauss the drives, validate the result and document it before reissue"
+        "text": "Degauss the drives, validate the result and document it before release"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "The SP 800-88 Rev. 2 decision flow (Fig. 1) sends media to be reused down the path for its confidentiality categorization: for high, media that stays under organizational control is purged, and media leaving organizational control is destroyed; the result is then validated and documented. Here the drives stay inside the organization, so purge. The strongest distractor, clear, is the path for low or moderate media staying in the organization. Destruction fits high media leaving control or media not reused, and degaussing should not be used on non-magnetic media such as SSDs.",
+    "strongestDistractor": "b",
+    "rationale": "In the SP 800-88 Rev. 2 decision flow (Fig. 1), media with a high confidentiality categorization that leaves organizational control is destroyed; purge applies to high media that stays under organizational control. Section 4.3.4 counts media resold outside the organization or sent to a recycler as leaving organizational control. The strongest distractor, purge, is right for the same drives reissued inside the organization. Clear is the path for low or moderate media that stays in, and degaussing should not be used on non-magnetic media such as SSDs.",
     "sources": [
-      "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (September 2025), Section 4.3, Fig. 1, and Section 3.1.2 Purge Sanitization Method (degaussing) (https://csrc.nist.gov/pubs/sp/800/88/r2/final)"
+      "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (September 2025), Section 4.3, Fig. 1 and Section 4.3.4 Control of Media, and Section 3.1.2 Purge Sanitization Method (degaussing) (https://csrc.nist.gov/pubs/sp/800/88/r2/final)"
     ],
     "tags": [
       "baseline"

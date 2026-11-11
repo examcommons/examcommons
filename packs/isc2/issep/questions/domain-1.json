@@ -103,30 +103,31 @@
   {
     "id": "issep-0004",
     "subdomain": "1.2",
-    "stem": "A platform will stay in service for about 25 years. Its owner has already been told that the public-key algorithms it uses for message protection must be replaced during that life, and the program cannot fund requalification of the whole platform when that happens. Which design concept BEST fits the message-protection subsystem?",
+    "stem": "A vendor proposes a message-protection scheme built on its own unpublished cipher, arguing that keeping the algorithm secret adds a layer of protection. The program's security requirements say the protection must hold even if an adversary obtains the complete design documentation. Which design concept BEST fits that requirement?",
     "options": [
       {
         "id": "a",
-        "text": "A modular design that isolates the cryptography behind a defined interface, replaceable on its own",
+        "text": "An open design built on published, standardized algorithms, whose security rests only on its keys",
         "correct": true
       },
       {
         "id": "b",
-        "text": "An integrated proprietary design from one vendor, whose contract covers future algorithm upgrades"
+        "text": "An integrated proprietary design from the vendor, whose contract covers future algorithm upgrades"
       },
       {
         "id": "c",
-        "text": "An open design that uses only published, standardized algorithms, so outsiders can review the scheme"
+        "text": "A modular design that isolates the cryptography behind a defined interface, replaceable on its own"
       },
       {
         "id": "d",
-        "text": "A fixed design that carries both the current and a candidate replacement algorithm from the start"
+        "text": "A proprietary design whose algorithm documentation is held under strict need-to-know controls"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The constraint is that a known future replacement must not force requalification of the whole platform. A modular design with a well-defined interface isolates the cryptographic function so the module can be replaced and requalified alone; SP 800-160 describes modularity as isolating functions into well-defined units (E.28) with simple, well-defined interfaces (E.2). The strongest distractor, open design, is sound practice and would be the best answer if the concern were reliance on secret algorithms, but publishing the algorithms does nothing to contain the cost of replacing them. An integrated single-vendor design ties the replacement to the whole product, and a fixed dual-algorithm design bets on knowing the successor today and still needs a redesign if that bet is wrong.",
+    "rationale": "The requirement is that protection survive full disclosure of the design. Saltzer and Schroeder's open design principle says the design should not be secret: mechanisms should depend on easily protected keys, not on attackers' ignorance, and secrecy is unrealistic for anything widely distributed. A published, standardized algorithm whose strength rests only on the key meets that requirement directly. The strongest distractor, a modular design that isolates the cryptography, is the right concept when the concern is replacing algorithms later without requalifying the whole system; it says nothing about whether the algorithm inside depends on secrecy. Holding the documentation under need-to-know, or contracting the vendor for upgrades, still makes protection depend on the design staying secret.",
     "sources": [
-      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E: E.2 Clear Abstractions and E.28 Structured Decomposition and Composition"
+      "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), Section I.A.3, principle (d) Open design (https://www.cs.virginia.edu/~evans/cs551/saltzer/)",
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E.28 Structured Decomposition and Composition (modularity)"
     ],
     "tags": [
       "baseline"
@@ -368,30 +369,30 @@
   {
     "id": "issep-0012",
     "subdomain": "1.6",
-    "stem": "A program has a detailed work breakdown structure, and each element has a low, most likely and high cost estimate from its engineers. The sponsor wants the budget figure that gives an 80 percent chance of not overrunning. Which approach BEST produces that figure?",
+    "stem": "A program is in its concept phase, with no work breakdown structure yet. The agency has no database of past programs from which to fit cost estimating relationships, but one fielded system is closely similar in design and operation. The sponsor needs a rough order-of-magnitude cost for a long-range plan due next week. Which approach BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "Simulate total cost from each element's range and read the 80th percentile",
+        "text": "Scale the actual cost of the similar fielded system, adjusting for known differences",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Sum the most likely values of all elements and add a fixed management reserve"
+        "text": "Sum the most likely costs of the planned work elements and add a fixed management reserve"
       },
       {
         "id": "c",
-        "text": "Scale the actual cost of the most similar past program for differences in size"
+        "text": "Simulate total cost from each element's cost range and read off the 80th percentile"
       },
       {
         "id": "d",
         "text": "Apply cost estimating relationships fitted to historical data from similar programs"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "The sponsor asks for a confidence level, which needs a distribution of total cost, not a point. A Monte Carlo simulation samples each element's range to build the cumulative distribution (the S-curve) from which the 80th percentile is read; the NASA Cost Estimating Handbook describes this cost-risk step for reaching a desired confidence level. The strongest distractor, summing most likely values plus a reserve, gives one number with no stated confidence, and the handbook notes that the sum of most likely estimates understates the most likely total. Analogy and parametric methods suit earlier phases with less definition; this program already has a detailed breakdown with ranges.",
+    "strongestDistractor": "c",
+    "rationale": "The NASA Cost Estimating Handbook lists early design, scarce data, rough order-of-magnitude estimates and long-range planning as applications of the analogy method, which adjusts the cost of a comparable fielded system for differences. That matches every fact in the stem. The strongest distractor, a Monte Carlo simulation, is the right tool when a detailed breakdown with cost ranges exists and the sponsor wants a confidence level; here there is no breakdown to simulate and no request for a percentile. Parametric estimating needs cost estimating relationships fitted to historical data, which the agency lacks, and summing element costs also needs the breakdown that does not exist yet.",
     "sources": [
-      "NASA Cost Estimating Handbook v4.0 (February 2015), Sections 2.3.1 and 2.3.2 and Tables 1 and 2 (https://www.nasa.gov/pdf/263676main_2008-NASA-Cost-Handbook-FINAL_v6.pdf)"
+      "NASA Cost Estimating Handbook v4.0 (February 2015), Section 2.3, Table 1 (analogy) and Table 2 (parametric), and Section 2.3.2 (cost risk assessment) (https://www.nasa.gov/pdf/263676main_2008-NASA-Cost-Handbook-FINAL_v6.pdf)"
     ],
     "tags": [
       "baseline"
