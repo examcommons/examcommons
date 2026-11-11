@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import Markdown from "../Markdown";
-import { Loading, usePageTitle } from "../util";
+import { Loading, ResourcesLink, usePageTitle } from "../util";
 
 const WIDE = "(min-width: 800px)";
 const wide = () => window.matchMedia(WIDE).matches;
@@ -59,7 +59,12 @@ export default function Guide() {
         {!cur ? <p className="muted">This pack has no guide pages.</p> : !page.data ? <Loading error={page.error} /> : (
           <>
             <Markdown>{page.data.markdown}</Markdown>
-            {cur.kind === "subdomain" && <p><Link className="btn" to={`/p/${packId}/quiz?sub=${cur.id}`}>Practice this subdomain</Link></p>}
+            {cur.kind === "subdomain" && (
+              <p className="actions">
+                <Link className="btn" to={`/p/${packId}/quiz?sub=${cur.id}`}>Practice this subdomain</Link>
+                <ResourcesLink pack={p} subdomainId={cur.id} />
+              </p>
+            )}
           </>
         )}
       </article>

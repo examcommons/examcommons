@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { PackMeta, ReviewItem } from "../../../shared/types";
-import { Loading, RatingBadge, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle } from "../util";
+import { Loading, RatingBadge, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle, ResourcesLink } from "../util";
 
 export default function Results() {
   const { id = "" } = useParams();
@@ -72,6 +72,7 @@ export default function Results() {
                     <strong>{x.id} {x.title}</strong>
                     <RatingBadge rating={r.rating} />
                     <small>{r.correct} of {r.asked} correct{r.guessed ? `, ${r.guessed} guessed` : ""} ({pct(r.score)})</small>
+                    <ResourcesLink pack={p} subdomainId={x.id} />
                   </li>
                 );
               })}

@@ -110,3 +110,21 @@ th { background: var(--panel); }
 @media (min-width: 800px) { .guide { grid-template-columns: 300px 1fr; } }
 .review p a, section ol a { display: inline-block; padding: 10px 0; }
 .check { min-height: 44px; align-items: center; }
+
+.site-foot { max-width: 980px; margin: 24px auto 0; padding: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.site-foot p { margin: 0 0 8px; }
+.site-foot a { display: inline-block; padding: 10px 0; }
+ul.catalog { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 16px; }
+ul.catalog > li.card { margin: 8px 0; }
+.catalog h3 { margin-top: 0; }
+.catalog p { margin: 0.4em 0; }
+.provider-site { font-weight: 400; font-size: 0.9rem; }
+.exam-id { margin: 0.2em 0; }
+.card.invalid { border-color: var(--bad); }
+.filter label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.filter .label-text { font-weight: 600; }
+.filter select { min-height: 44px; max-width: 100%; font: inherit; }
+.res-meta { margin: 0.4em 0 0; }
+.badge.cost { border-color: var(--control-line); font-weight: 600; }
+.res-link, .cell .res-link { display: inline-flex; align-items: center; min-height: 44px; }
+.actions .res-link { padding: 0 4px; }

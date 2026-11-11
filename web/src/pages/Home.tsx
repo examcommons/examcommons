@@ -44,7 +44,11 @@ export default function Home() {
     <>
       <h1>{p.title}</h1>
       <p>{p.description}</p>
-      {p.disclaimer && <p className="muted"><small>{p.disclaimer}</small></p>}
+      {(p.provider || p.examCode) && (
+        <p className="muted">
+          {[p.provider?.name, p.examCode, p.examName].filter(Boolean).join(" · ")}
+        </p>
+      )}
       {error && <p role="alert" className="error">{error}</p>}
 
       {inProgress.length > 0 && (
@@ -106,6 +110,7 @@ export default function Home() {
           </button>
           <Link className="btn" to={`/p/${packId}/quiz`}>Focus quiz</Link>
           <Link className="btn" to={`/p/${packId}/guide`}>Study guide</Link>
+          <Link className="btn" to={`/p/${packId}/resources`}>Study resources</Link>
         </div>
         {p.forms.map((f) => f.description && <p key={f.id} className="muted"><small><strong>{f.title}:</strong> {f.description}</small></p>)}
         {draftCount > 0 && (

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type {
-  AnswerRequest, AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, GuidePage,
+  AboutResponse, AnswerRequest, AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, GuidePage,
   PackListResponse, PackMeta, ResultsResponse, StartRequest,
 } from "../../shared/types";
 
@@ -17,6 +17,7 @@ const post = <T,>(path: string, body?: unknown) =>
   call<T>(path, { method: "POST", body: JSON.stringify(body ?? {}) });
 
 export const api = {
+  about: () => call<AboutResponse>("/about"),
   packs: () => call<PackListResponse>("/packs"),
   pack: (id: string) => call<PackMeta>(`/packs/${id}`),
   guide: (pack: string, kind: string, id: string) => call<GuidePage>(`/packs/${pack}/guide/${kind}/${id}`),

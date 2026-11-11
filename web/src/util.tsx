@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
-import type { PackMeta, Rating, Summary } from "../../shared/types";
+import { Link } from "react-router-dom";
+import type { PackMeta, Rating, ResourceItem, Summary } from "../../shared/types";
 
 // The first page of a visit leaves focus alone so the skip link stays first in the tab order.
 let firstPageShown = false;
@@ -74,4 +75,29 @@ export function fmtClock(totalSeconds: number): string {
 export function Loading({ error, children }: { error: string | null; children?: ReactNode }) {
   if (error) return <p role="alert" className="error">Something went wrong: {error}</p>;
   return <p className="muted" role="status">{children ?? "Loading..."}</p>;
+}
+
+/** A link that leaves the app: opens in a new tab and says so to screen readers. */
+export function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <span aria-hidden="true"> ↗</span>
+      <span className="sr-only"> (external link, opens in a new tab)</span>
+    </a>
+  );
+}
+
+export const resourcesFor = (pack: PackMeta, subdomainId: string): ResourceItem[] =>
+  pack.resources.filter((r) => r.subdomains.includes(subdomainId));
+
+/** Link to the resources tagged with a subdomain, or nothing when none are. `label` names the subdomain for screen readers. */
+export function ResourcesLink({ pack, subdomainId, label }: { pack: PackMeta; subdomainId: string; label?: string }) {
+  const n = resourcesFor(pack, subdomainId).length;
+  if (!n) return null;
+  return (
+    <Link className="res-link" to={`/p/${pack.id}/resources?sub=${encodeURIComponent(subdomainId)}`}>
+      Study resources ({n})<span className="sr-only"> for {label ?? subdomainTitle(pack, subdomainId)}</span>
+    </Link>
+  );
 }

@@ -1,0 +1,28 @@
+import { APP_NOTICE } from "../../../shared/notice";
+import { usePageTitle } from "../util";
+
+export default function About() {
+  usePageTitle("About");
+  return (
+    <div className="prose">
+      <h1>About exam-prep</h1>
+      <p>
+        exam-prep is a local app for preparing for a certification exam. It runs timed practice exams, focus quizzes and a study guide,
+        shows your results by domain and subdomain, and keeps every attempt on your own machine.
+      </p>
+      <p>
+        The app knows nothing about any one exam. Each exam comes from a <strong>content pack</strong>: a folder of questions, study pages
+        and a curated list of public study resources. Packs sit outside the app and are checked against a schema when the app starts.
+      </p>
+      <h2>Notice</h2>
+      <p className="notice">{APP_NOTICE}</p>
+      <p className="muted">A pack may add its own disclaimer, which appears beside this notice on that pack's pages. It cannot replace or hide this one.</p>
+      <h2>How packs are built</h2>
+      <ul>
+        <li>Questions are original, with one defensible best answer, a rationale and sources.</li>
+        <li>Every source and every study resource is publicly available. Resource links carry the date someone last checked them.</li>
+        <li>Option ids and answers stay on the server until you answer, so a practice exam stays honest.</li>
+      </ul>
+    </div>
+  );
+}
