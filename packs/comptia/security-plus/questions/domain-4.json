@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0028",
@@ -60,12 +60,13 @@
     "rationale": "A captive portal holds a new device at a web page until the user accepts the terms and enters the code, which matches the guest requirement. 802.1X is the right control for corporate devices and is already in use, but visitors have no directory credentials to present. MAC filtering needs each device registered in advance, and a WIPS detects rogue access points rather than admitting guests.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.1 (network access control: captive portals, 802.1X).",
-      "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines, Section 1.1 terminology: https://www.rfc-editor.org/rfc/rfc3580.html"
+      "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines, Section 1.1 terminology: https://www.rfc-editor.org/rfc/rfc3580.html",
+      "RFC 8952, Captive Portal Architecture, Section 1 Introduction: https://www.rfc-editor.org/rfc/rfc8952.html"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0029",
@@ -99,7 +100,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0030",
@@ -133,12 +134,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0031",
     "subdomain": "4.3",
-    "stem": "A critical flaw affects the payroll servers. The vendor's patch is 60 days away, payroll cannot be taken offline, and the vendor has published a configuration change that blocks the known attack. What should the team do now?",
+    "stem": "A critical flaw affects the service that runs the payroll application. The vendor's patch is 60 days away, payroll cannot be taken offline, and the vendor has published a configuration change that blocks the known attack. What should the team do now?",
     "options": [
       {
         "id": "a",
@@ -167,7 +168,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0032",
@@ -201,7 +202,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0033",
@@ -235,7 +236,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0034",
@@ -261,14 +262,14 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The alerts are valid and the work is repetitive enrichment, which orchestration (a monitoring tool, as the SY0-801 objectives define it) automates while the detection stays intact. Tuning is the right fix for false positives, but the exclusion is already in place and the remaining alerts are real. Lowering severity or disabling the rule reduces work by reducing detection.",
+    "rationale": "The alerts are valid and the work is repetitive enrichment, which orchestration (listed among the monitoring tools in SY0-801 objective 4.4) automates while the detection stays intact. Tuning is the right fix for false positives, but the exclusion is already in place and the remaining alerts are real. Lowering severity or disabling the rule reduces work by reducing detection.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.4 (activities: alerting, alert tuning; tools: SIEM, orchestration)."
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0035",
@@ -302,7 +303,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0036",
@@ -336,7 +337,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0037",
@@ -370,7 +371,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0038",
@@ -404,7 +405,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0039",
@@ -438,7 +439,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0040",
@@ -472,7 +473,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0041",
@@ -506,7 +507,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0042",
@@ -540,6 +541,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

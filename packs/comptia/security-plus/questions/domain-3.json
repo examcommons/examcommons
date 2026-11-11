@@ -32,7 +32,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0020",
@@ -58,15 +58,16 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "With no network path, every update must be brought in manually and checked, so patching falls behind, which is what the audit found. Removable media is the classic air-gap risk, but the stem says it is already controlled, and the finding concerns missing fixes, not infection. Lost remote support and delayed monitoring are real costs of an air gap, but neither explains a year of missing fixes.",
+    "rationale": "With no network path, every update must be brought in manually and checked, so patching falls behind, which is what the audit found; SP 800-82 Rev. 3 notes that OT patching is often pushed to planned downtime and that isolated systems may not be patched promptly. Removable media is the classic air-gap risk, but the stem says it is already controlled, and the finding concerns missing fixes, not infection. Lost remote support and delayed monitoring are real costs of an air gap, but neither explains a year of missing fixes.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.1 (OT, air-gapped network; technical considerations: ease of recovery).",
-      "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security (air gaps alone are not enough; Section 6.2.7 Media Protection): https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+      "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security (air gaps alone are not enough; Section 6.2.7 Media Protection): https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "NIST SP 800-82 Rev. 3, Appendix C, Table 16 (configuration and maintenance vulnerabilities: lack of a vulnerability management program): https://csrc.nist.gov/pubs/sp/800/82/r3/final"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0021",
@@ -100,7 +101,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0022",
@@ -134,7 +135,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0023",
@@ -168,7 +169,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0024",
@@ -202,7 +203,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0025",
@@ -236,7 +237,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "secplus-0026",
@@ -270,6 +271,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
