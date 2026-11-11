@@ -1846,5 +1846,236 @@
       "graceful-degradation"
     ],
     "status": "draft"
+  },
+  {
+    "id": "isc2ai-3043",
+    "subdomain": "3.7",
+    "stem": "Procurement wants a repeatable way to approve third-party and open datasets for model training. Which approach is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Assess each dataset's origin, consent, license, integrity and content, and redo it on change",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Automatic approval of any dataset published by a well-known company, university or research institute"
+      },
+      {
+        "id": "c",
+        "text": "Approval for any dataset whose sampled records pass a manual quality inspection"
+      },
+      {
+        "id": "d",
+        "text": "Approval for any dataset that passes a malware scan and a file-format check"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Datasets are supply chain components and need the same structured assessment as a vendor: where the data came from, how it was collected and under what consent and license, whether it is versioned and verifiable, and whether it holds personal, copyrighted or harmful content, with a new review when it changes. Publisher reputation does not establish any of these; well-known public datasets have been found to contain harmful or unlicensed material. Sampling misses rare poisoned records, and malware scans do not judge content.",
+    "sources": [
+      "NIST AI 100-1 (AI RMF 1.0), GOVERN 6.1 (policies for third-party AI risks); Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021."
+    ],
+    "tags": [
+      "dataset-risk-assessment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3044",
+    "subdomain": "3.7",
+    "stem": "A vendor offers a licensed dataset of labeled customer service conversations. Which vendor-supplied evidence is MOST useful for assessing its supply chain risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A sample of 500 records that the vendor picked to show labeling quality"
+      },
+      {
+        "id": "b",
+        "text": "A datasheet on its collection, consent basis, composition, labeling and limits",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The vendor's ISO/IEC 27001 certificate for its security management system"
+      },
+      {
+        "id": "d",
+        "text": "Accuracy results from models the vendor itself trained on the dataset"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A datasheet answers the questions a dataset risk assessment needs: how and from whom the data was collected, on what consent basis, what it contains, how it was labeled and its known limits. An ISO/IEC 27001 certificate shows the vendor runs an information security management system, but it says nothing about the dataset's origin or rights. A vendor-chosen sample is selected to impress, and accuracy results do not reveal provenance or poisoning.",
+    "sources": [
+      "Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021; ISO/IEC 27001:2022 (scope of an ISMS certification)."
+    ],
+    "tags": [
+      "dataset-vendor-evidence"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3045",
+    "subdomain": "3.7",
+    "stem": "A vendor delivers a fine-tuned model and says it was built from a named open base model using only your approved data. Which evidence BEST verifies this claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The vendor's SOC 2 Type II report covering its development environment"
+      },
+      {
+        "id": "b",
+        "text": "A model card written by the vendor that names the base model and datasets"
+      },
+      {
+        "id": "c",
+        "text": "A demonstration that the model performs well on your own evaluation set"
+      },
+      {
+        "id": "d",
+        "text": "Signed build provenance attestations that link the model to its inputs",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Build provenance attestations, as defined by SLSA and in-toto, are signed statements that tie the output artifact's digest to the exact inputs, such as the base model and dataset hashes, and to the build process, so the claim can be checked rather than trusted. A model card is useful documentation, but it is the vendor's own unverified statement. A SOC 2 report covers the vendor's general controls, not this artifact, and good performance does not prove what the model was built from.",
+    "sources": [
+      "SLSA v1.0, Build Provenance specification; in-toto Attestation Framework; OWASP Top 10 for LLM Applications, Supply Chain."
+    ],
+    "tags": [
+      "vendor-provenance"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3046",
+    "subdomain": "3.7",
+    "stem": "Production code loads an open model from a public hub by its \"organization/model\" name. The original organization has deleted its account, and anyone can now register that name. Which control BEST protects the pipeline?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check that the model page still shows a high download count before each pull"
+      },
+      {
+        "id": "b",
+        "text": "Scan each downloaded model with the antivirus engine after every pull"
+      },
+      {
+        "id": "c",
+        "text": "Pin a specific revision hash, verify it, and serve the model from an internal registry",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Keep loading the model by name, but only inside a hardened container that runs without root"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A name resolves to whoever controls the namespace now, so an attacker who re-registers it can serve a malicious model to every pipeline that pulls by name. Pinning an immutable revision, verifying it, and mirroring the vetted copy internally means the pipeline gets only what was approved. A non-root container limits the damage from malicious code but still runs the attacker's model. Antivirus engines do not detect poisoned weights, and download counts are not evidence of safety.",
+    "sources": [
+      "Palo Alto Networks Unit 42, 'Model Namespace Reuse' research (2025); OWASP Top 10 for LLM Applications, Supply Chain."
+    ],
+    "tags": [
+      "model-hub-namespace"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3047",
+    "subdomain": "3.7",
+    "stem": "An application calls a hosted foundation model through an alias that always points to the provider's newest version. After an unannounced update, the application's safety checks start missing harmful outputs. Which control would BEST have prevented this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pin a dated model version and rerun your evaluations before adopting a new one",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Subscribe to the provider's status page to receive alerts about service outages"
+      },
+      {
+        "id": "c",
+        "text": "Have the provider agree to give 30 days' notice of model changes in its terms"
+      },
+      {
+        "id": "d",
+        "text": "Add a second, independent provider and split the traffic evenly between them"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Pinning a specific version puts the organization in control of when model behavior changes, and an evaluation gate checks safety before any new version is adopted. A notice period is a useful contract term, but notice alone does not test anything and depends on the provider honoring it. Status pages report outages, not behavior changes, and a second provider adds another model that can change without warning.",
+    "sources": [
+      "NIST AI 600-1, 'Generative AI Profile' (2024), Value Chain and Component Integration risk; OWASP Top 10 for LLM Applications, Supply Chain."
+    ],
+    "tags": [
+      "foundation-model-updates"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3048",
+    "subdomain": "3.7",
+    "stem": "A team plans to adopt an open-weight base model of unclear origin, arguing that fine-tuning on its own clean data will remove any hidden malicious behavior. Which response is MOST accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Correct, because fine-tuning overwrites the weights where a backdoor would live"
+      },
+      {
+        "id": "b",
+        "text": "Incorrect, because backdoors can persist through fine-tuning, so vet the base model first",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Correct, as long as the clean fine-tuning dataset is large relative to the base model's size"
+      },
+      {
+        "id": "d",
+        "text": "Incorrect, because open-weight model licenses generally prohibit fine-tuning"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Fine-tuning adjusts weights without erasing everything a model learned, and research has shown deliberately inserted backdoors surviving supervised fine-tuning, reinforcement learning and adversarial safety training. Every fine-tune inherits the base model's risks, so provenance checks, evaluation and red-teaming come before adoption. Fine-tuning on clean data may weaken some behaviors, but it is no guarantee, whatever the dataset size. Many open-weight licenses allow fine-tuning.",
+    "sources": [
+      "Hubinger et al., 'Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training' (2024, arXiv 2401.05566); NIST AI 100-2 E2025 (supply chain and model poisoning)."
+    ],
+    "tags": [
+      "pretrained-model-backdoors"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3049",
+    "subdomain": "3.7",
+    "stem": "Your company will build a product for the EU market on a third-party general-purpose AI (GPAI) model. Under the EU AI Act, what must the GPAI model provider make available to you as a downstream provider?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The full training dataset, so that you can check it for bias and personal data"
+      },
+      {
+        "id": "b",
+        "text": "The model weights, so that you can test them for backdoors before integration"
+      },
+      {
+        "id": "c",
+        "text": "A conformity assessment certificate for the model, issued by a notified body after an audit"
+      },
+      {
+        "id": "d",
+        "text": "Documentation of the model's capabilities and limits to help you meet your obligations",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "GPAI model providers must prepare and give downstream providers information and documentation that lets them understand the model's capabilities and limitations and meet their own obligations; Annex XII lists what it covers. The Act requires a publicly available summary of the content used for training, not the full dataset. Weights are not required, and notified-body conformity assessment applies to certain high-risk AI systems, not to GPAI models.",
+    "sources": [
+      "EU AI Act (Regulation (EU) 2024/1689), Article 53(1)(b) and (d), and Annex XII."
+    ],
+    "tags": [
+      "gpai-downstream-information"
+    ],
+    "status": "draft"
   }
 ]
