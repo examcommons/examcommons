@@ -460,5 +460,498 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-5001",
+    "subdomain": "5.1",
+    "stem": "An ML engineer on the fraud team can train a model, register it, and promote it to production in the model registry without anyone else's involvement. Which change BEST addresses the operational risk this creates?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require a second, independent approver before any model is promoted to production",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Log every promotion event and review the registry logs during the quarterly audit"
+      },
+      {
+        "id": "c",
+        "text": "Require the engineer to sign each model artifact before it can be promoted"
+      },
+      {
+        "id": "d",
+        "text": "Restrict registry access to members of the fraud team and their manager"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "One person who can build and also release a model is a separation of duties failure: a mistake or a deliberate backdoor reaches production with no independent check. An independent approver closes that gap before release. Logging with a quarterly review is detective and late, since the model may run for months before anyone looks. Signing proves who produced the artifact, not that anyone else reviewed it, and limiting access to the team leaves the same person able to do both steps.",
+    "sources": [
+      "Outline 5.1 'core security principles in AI operations (e.g., PoLP, SoD)'.",
+      "NIST SP 800-53 Rev. 5, AC-5 Separation of Duties."
+    ],
+    "tags": [
+      "separation-of-duties",
+      "model-registry"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5002",
+    "subdomain": "5.1",
+    "stem": "Operations wants an AI agent to restart failed inference pods in one Kubernetes namespace overnight. The platform team proposes giving the agent's service account cluster-admin rights so it 'never gets stuck'. What is the MOST appropriate response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Approve cluster-admin, provided every action the agent takes is logged to the SIEM"
+      },
+      {
+        "id": "b",
+        "text": "Grant a role that can only restart deployments in that one namespace",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Approve cluster-admin for a 30-day pilot, then trim it to what the agent used"
+      },
+      {
+        "id": "d",
+        "text": "Have a human approve every restart, so the agent holds no permissions at all"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Least privilege gives the agent exactly what the task needs: restart rights scoped to one namespace. If the agent is manipulated or its credential is stolen, the damage stays small. A 30-day pilot with cluster-admin exposes the whole cluster for the length of the pilot, and the right scope is already known from the task. Logging records misuse but does not limit it. Human approval for each restart defeats the purpose of unattended overnight recovery.",
+    "sources": [
+      "Outline 5.1 'core security principles in AI operations (e.g., PoLP, SoD)'.",
+      "NIST SP 800-53 Rev. 5, AC-6 Least Privilege.",
+      "OWASP Top 10 for LLM Applications 2025, LLM06 Excessive Agency (excessive permissions)."
+    ],
+    "tags": [
+      "least-privilege",
+      "agents"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5003",
+    "subdomain": "5.1",
+    "stem": "Monitoring shows a production credit-scoring model has fallen below its approved accuracy threshold for one applicant segment. Data science estimates a fix will take two weeks. Who should decide whether the model stays in production in the meantime?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The data owner for the applicant data the model was trained on"
+      },
+      {
+        "id": "b",
+        "text": "The SOC manager, because the alert came from production monitoring"
+      },
+      {
+        "id": "c",
+        "text": "The model owner, accountable for the model's lifecycle decisions",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The lead data scientist, who best understands the cause of the drop"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The model owner is accountable for the model's performance and risk and makes decisions such as keeping, restricting or withdrawing it. The AI RMF expects responsibility for disengaging or deactivating a system to be assigned in advance. The lead data scientist should advise on cause and fix but is not the accountable decision maker. The data owner is accountable for the data, not for how the model is used, and the SOC monitors and escalates rather than deciding business risk.",
+    "sources": [
+      "Outline 5.1 'AI operational roles and responsibilities (e.g., model owners, data owners)'.",
+      "NIST AI 100-1 (AI RMF 1.0), GOVERN 2.1 (roles documented) and MANAGE 2.4 (responsibilities assigned to supersede, disengage or deactivate AI systems)."
+    ],
+    "tags": [
+      "roles",
+      "model-owner"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5004",
+    "subdomain": "5.1",
+    "stem": "A new RAG assistant will index documents from the HR department's file shares. Who should approve which HR documents may be indexed and which employees may retrieve them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The assistant's model owner, who is accountable for its answers"
+      },
+      {
+        "id": "b",
+        "text": "The platform administrator who configures the vector database"
+      },
+      {
+        "id": "c",
+        "text": "The CISO, who sets the information security policy"
+      },
+      {
+        "id": "d",
+        "text": "The owner of the HR data, accountable for its classification",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The data owner decides how their data is classified and who may access it, and that authority does not move to whoever builds an AI system on top of it. The model owner is accountable for the assistant's behavior, but must obtain the data owner's approval to use HR data and must enforce the access decisions in retrieval. The platform administrator implements the decision, and the CISO sets policy rather than approving individual datasets.",
+    "sources": [
+      "Outline 5.1 'AI operational roles and responsibilities (e.g., model owners, data owners)'.",
+      "NIST AI 100-1 (AI RMF 1.0), GOVERN 2.1 (roles and responsibilities documented and clear)."
+    ],
+    "tags": [
+      "roles",
+      "data-owner",
+      "rag"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5005",
+    "subdomain": "5.1",
+    "stem": "The organization has just written a playbook for data poisoning discovered in a production model. Before any technical drill, leadership wants to confirm that participants know their roles, who may authorize taking the model offline, and whom to notify. What is the BEST next step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run a full-interruption test that takes the production model offline"
+      },
+      {
+        "id": "b",
+        "text": "Hold a facilitated tabletop exercise with the teams in the playbook",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Commission a red team to attempt poisoning of the training pipeline"
+      },
+      {
+        "id": "d",
+        "text": "Have the CISO review the playbook and formally approve it"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A tabletop exercise is discussion-based: a facilitator walks the participants through a scenario and they talk through their roles and responses. It is the right tool for checking authority, contacts and escalation before a functional drill. A red team tests the pipeline's technical defenses, not whether people understand the playbook. Formal approval does not show that anyone can execute it, and a full-interruption test is costly and risky as a first exercise.",
+    "sources": [
+      "Outline 5.1 'operational playbooks, runbooks, and tabletop simulations (e.g., data poisoning, model tampering)'.",
+      "NIST SP 800-84, Executive Summary and Sections 4 and 5 (tabletop exercises are discussion-based; functional exercises have staff perform their duties in a simulated environment)."
+    ],
+    "tags": [
+      "tabletop",
+      "playbook"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5006",
+    "subdomain": "5.1",
+    "stem": "An application calls a provider-hosted LLM through the model alias 'latest'. Overnight its refusal rate doubled and the output format changed, with no change on the company's side. Which control would BEST have prevented this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Alerting on refusal-rate changes against the release baseline"
+      },
+      {
+        "id": "b",
+        "text": "A contract clause requiring advance notice of provider model changes"
+      },
+      {
+        "id": "c",
+        "text": "Pinning a model version and changing versions only through change control",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Retesting the application each week against the provider's current model"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A floating alias lets the provider change the model, which is part of the system's configuration, outside the organization's control. Pinning a specific version and moving to a new one only after evaluation and change approval keeps the model within the configuration baseline. Refusal-rate alerting would detect the change quickly but not prevent it. A notice clause depends on the provider and still allows unreviewed changes, and weekly retesting finds the problem days after users do.",
+    "sources": [
+      "Outline 5.1 'configuration management (CM), automated model updates, and configuration drift tracking'.",
+      "NIST SP 800-128 (configuration baselines and configuration change control).",
+      "NIST AI 600-1, risk 12 Value Chain and Component Integration."
+    ],
+    "tags": [
+      "configuration-management",
+      "third-party-model"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5007",
+    "subdomain": "5.1",
+    "stem": "A recommendation model retrains every night on fresh data and deploys automatically. Which control MOST reduces the risk that a bad retrain reaches users?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A promotion gate on release thresholds, with automatic rollback",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Keeping every nightly model version in the registry for at least 90 days"
+      },
+      {
+        "id": "c",
+        "text": "Reviewing the quality of the training data once each quarter"
+      },
+      {
+        "id": "d",
+        "text": "Emailing the MLOps team whenever a nightly deployment completes"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Automated model updates are acceptable only behind a gate: the candidate must meet the defined release criteria (accuracy, safety, reject and override rates) before promotion, and a failed release rolls back automatically. Keeping old versions makes rollback possible but does nothing to stop a bad model from deploying. A quarterly data review is far too slow for nightly retraining, and a completion email reports that a deployment happened, not whether it was any good.",
+    "sources": [
+      "Outline 5.1 'release requirements' and 'automated model updates'.",
+      "NIST AI 100-1 (AI RMF 1.0), MANAGE 4.1 (post-deployment monitoring plans include change management and recovery)."
+    ],
+    "tags": [
+      "automated-updates",
+      "release-criteria"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5008",
+    "subdomain": "5.2",
+    "stem": "A team is designing telemetry for a RAG assistant. Investigators want to know, for any answer, exactly which content shaped it, without storing more sensitive data than needed. What should each request's log record about retrieval?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The full embedding vector of the query and of each retrieved chunk"
+      },
+      {
+        "id": "b",
+        "text": "The number of chunks retrieved and the total retrieval latency"
+      },
+      {
+        "id": "c",
+        "text": "Only the final answer, since retrieval can be reconstructed later"
+      },
+      {
+        "id": "d",
+        "text": "The IDs, versions and sources of retrieved chunks, tied to the trace",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Chunk IDs, document versions and sources, linked to the prompt by a trace ID, let investigators pull up exactly what the model saw, at little storage or privacy cost. Raw embedding vectors are bulky, cannot be read by an analyst, and can themselves leak the underlying text through embedding inversion. Counts and latency say nothing about content. Retrieval cannot be reconstructed reliably later, because the index and documents change.",
+    "sources": [
+      "Outline 5.2 'AI telemetry data (e.g., prompts, completions, embeddings, tool calls, API traffic)'.",
+      "OWASP Top 10 for LLM Applications 2025, LLM08 Vector and Embedding Weaknesses (embedding inversion)."
+    ],
+    "tags": [
+      "telemetry",
+      "rag"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5009",
+    "subdomain": "5.2",
+    "stem": "The LLM gateway raises a jailbreak alert on an employee's account. The analyst must decide whether the account itself is compromised. Which telemetry, correlated in the SIEM, is MOST useful for that decision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Identity provider sign-ins and later data access for the same account",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The model's completions for the flagged prompts, to see if the jailbreak worked"
+      },
+      {
+        "id": "c",
+        "text": "Threat intelligence on where the jailbreak string was first published"
+      },
+      {
+        "id": "d",
+        "text": "The rate of jailbreak alerts across all users during the same week"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Whether the account is compromised is an identity question: unusual sign-in location, device or MFA events, and data access that does not fit the user, answer it. That is why AI telemetry belongs in the SIEM next to identity and data logs. The completions show whether the attack succeeded and what was exposed, which matters for impact but not for who was at the keyboard. Threat intelligence describes the technique, and the population-wide rate shows whether there is a broader campaign.",
+    "sources": [
+      "Outline 5.2 'AI event correlation across SIEM, SOAR, and threat intelligence pipelines'.",
+      "NIST CSWP 29 (CSF 2.0), DE.AE-03 (information is correlated from multiple sources)."
+    ],
+    "tags": [
+      "siem",
+      "correlation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5010",
+    "subdomain": "5.2",
+    "stem": "When a high-confidence exfiltration alert fires for an AI agent at night, the team wants the agent's tokens revoked within a minute and a case opened for the on-call analyst. Which capability BEST meets this requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A SIEM correlation rule that raises the alert's severity to critical"
+      },
+      {
+        "id": "b",
+        "text": "A SOAR playbook that runs the containment steps automatically",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "UEBA that baselines the agent's behavior and scores the deviation"
+      },
+      {
+        "id": "d",
+        "text": "A threat intelligence platform that enriches the alert with indicators"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SOAR (security orchestration, automation and response) executes predefined response actions, such as revoking credentials and opening a case, as soon as a trigger fires, which is what a one-minute target at night requires. A SIEM rule improves detection and prioritization, but someone still has to act. UEBA and threat intelligence improve the quality of the alert, not the speed of the response.",
+    "sources": [
+      "Outline 5.2 'AI event correlation across SIEM, SOAR, and threat intelligence pipelines'.",
+      "NIST CSWP 29 (CSF 2.0), RS.MI-01 (incidents are contained)."
+    ],
+    "tags": [
+      "soar",
+      "agents"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5011",
+    "subdomain": "5.2",
+    "stem": "A threat intelligence feed reports the hash of a malicious model file circulating on a public model hub, along with a new family of jailbreak prompts. What is the MOST effective way to use this intelligence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Email the report to data science leads and ask them to watch for the file"
+      },
+      {
+        "id": "b",
+        "text": "Block all downloads from the public model hub until the campaign ends"
+      },
+      {
+        "id": "c",
+        "text": "Check the registry and AIBOMs for the hash; add the prompts to detections",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "File the report in the threat intelligence platform for future investigations"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Intelligence pays off when it is operationalized: matching the hash against the model registry and AIBOMs finds copies already in use, and turning the jailbreak prompts into gateway and SIEM detections catches attempts going forward. Blocking the whole hub is disruptive and does nothing about a file that was already downloaded. Emailing people relies on manual vigilance, and filing the report for later uses it only after an incident.",
+    "sources": [
+      "Outline 5.2 'AI event correlation across SIEM, SOAR, and threat intelligence pipelines'.",
+      "NIST CSWP 29 (CSF 2.0), ID.RA-02 (cyber threat intelligence is received) and DE.AE-07 (threat intelligence integrated into analysis)."
+    ],
+    "tags": [
+      "threat-intelligence",
+      "aibom"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5012",
+    "subdomain": "5.2",
+    "stem": "An insider with administrator rights on the inference servers could misuse the model and then delete the prompt logs stored on those servers. Which control BEST protects the integrity of this evidence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stream logs in near real time to append-only storage run by another team",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Encrypt the log files on each inference server's local disk with a managed key"
+      },
+      {
+        "id": "c",
+        "text": "Back up the local log directory to object storage at the end of every night"
+      },
+      {
+        "id": "d",
+        "text": "Lengthen local log retention on the servers from 30 to 365 days"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Shipping logs off the host as they are written, into write-once or append-only storage administered by a different team, means the server administrator cannot alter or delete them. Log management guidance stresses centralized collection and protection of log integrity. A nightly backup leaves a window of up to a day in which the insider can change the logs before they are copied. Local encryption protects confidentiality, not integrity against someone who controls the host, and longer local retention keeps the logs within the insider's reach.",
+    "sources": [
+      "Outline 5.2 'log integrity and evidence documentation'.",
+      "NIST SP 800-92, Guide to Computer Security Log Management (centralized log management and log protection)."
+    ],
+    "tags": [
+      "log-integrity",
+      "insider"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5013",
+    "subdomain": "5.2",
+    "stem": "Legal counsel issues a legal hold for an incident in which a chatbot disclosed customer data. The telemetry platform automatically deletes prompt and completion logs after 30 days. What should the security team do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Export the relevant logs to a spreadsheet and send them to counsel"
+      },
+      {
+        "id": "b",
+        "text": "Change the global retention setting so all telemetry is kept seven years"
+      },
+      {
+        "id": "c",
+        "text": "Mask the personal data in the relevant logs before anyone reviews them"
+      },
+      {
+        "id": "d",
+        "text": "Suspend automated deletion for the relevant logs and record what is held",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A legal hold requires the relevant records to be preserved, so the first step is to stop the automatic deletion that would destroy them and to document what was preserved. Changing retention for all telemetry keeps far more personal data than the hold requires and conflicts with storage limitation. Masking alters the evidence, and exporting to a spreadsheet breaks integrity and chain of custody.",
+    "sources": [
+      "Outline 5.2 'log integrity and evidence documentation'.",
+      "NIST CSWP 29 (CSF 2.0), RS.AN-07 (incident data and metadata are collected, and their integrity and provenance are preserved)."
+    ],
+    "tags": [
+      "evidence",
+      "retention"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-5014",
+    "subdomain": "5.2",
+    "stem": "Ground-truth labels for a production claims-triage model arrive about six weeks after each prediction. Which monitoring gives the EARLIEST reliable warning of performance drift?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Measuring accuracy against the ground-truth labels as each batch of labels arrives"
+      },
+      {
+        "id": "b",
+        "text": "Tracking input and prediction distributions against the training baseline",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Monitoring inference latency and error rates on the serving endpoint"
+      },
+      {
+        "id": "d",
+        "text": "Retraining the model every month regardless of its performance"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "When labels lag, shifts in the input data and in the distribution of the model's predictions, compared with the training baseline, are the earliest real-time signals that performance may be degrading. Accuracy against labels is the most direct measure, but it arrives six weeks late. Latency and error rates track service health, not model quality, and blind monthly retraining can make things worse if the new data is drifting or poisoned.",
+    "sources": [
+      "Outline 5.2 'real-time monitoring of AI behavior, performance drift, and agent actions'.",
+      "NIST AI 100-1 (AI RMF 1.0), MEASURE 2.4 (functionality and behavior are monitored in production)."
+    ],
+    "tags": [
+      "drift",
+      "monitoring"
+    ],
+    "status": "draft"
   }
 ]
