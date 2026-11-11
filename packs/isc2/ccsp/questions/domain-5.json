@@ -1,0 +1,408 @@
+[
+  {
+    "id": "ccsp-0055",
+    "subdomain": "5.1",
+    "stem": "A private cloud's internal certificate authority needs its root signing key generated and kept inside a tamper-resistant, FIPS-validated device. Issuing services on several hosts must be able to request signatures over the network, and no host may ever hold a copy of the key. Which hardware component meets this requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A Trusted Platform Module on each host running an issuing service"
+      },
+      {
+        "id": "b",
+        "text": "A network-attached hardware security module cluster",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "UEFI Secure Boot configured with the platform owner's own keys"
+      },
+      {
+        "id": "d",
+        "text": "The baseboard management controller on each issuing host"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A network-attached HSM generates and keeps keys inside a tamper-resistant, validated device and performs signing for many clients over the network, so no host ever holds the key; AWS CloudHSM, for example, offers single-tenant HSMs validated to FIPS 140-2 or 140-3 level 3. A TPM is the strongest distractor because it is also a tamper-resistant crypto-processor, but it is bound to one host and serves that host, for example by recording its boot measurements, so it cannot be a shared root for several hosts. Secure Boot controls which boot code runs, and a BMC manages the server's hardware.",
+    "sources": [
+      "AWS CloudHSM User Guide, What is AWS CloudHSM?",
+      "Microsoft Learn, Trusted Platform Module technology overview (a TPM chip is a tamper-resistant secure crypto-processor)",
+      "NIST Cryptographic Module Validation Program, https://csrc.nist.gov/projects/cryptographic-module-validation-program"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0056",
+    "subdomain": "5.1",
+    "stem": "Field trainers must run three virtual machines with different operating systems on their company laptops at customer sites that have no network access. Each laptop must keep running its standard corporate operating system and applications alongside the VMs. Which virtualization approach fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A type 1 (bare metal) hypervisor installed on each laptop"
+      },
+      {
+        "id": "b",
+        "text": "Virtual desktops in the company's cloud, used through a client"
+      },
+      {
+        "id": "c",
+        "text": "Containers running on each laptop's corporate operating system"
+      },
+      {
+        "id": "d",
+        "text": "A type 2 (hosted) hypervisor running on the corporate OS",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A hosted (type 2) hypervisor runs on top of the host operating system, and NIST notes that hosted virtualization lets users run ordinary applications alongside the VMs, which is the requirement here, with no network needed. A bare metal (type 1) hypervisor is the strongest distractor because it has the smaller attack surface and is what servers usually use, but it replaces the host OS, so the corporate OS and applications could run only inside VMs. Cloud virtual desktops need the network the sites lack. Containers share the host's kernel, so they cannot run three different operating systems.",
+    "sources": [
+      "NIST SP 800-125, Guide to Security for Full Virtualization Technologies, Section 2.2 Types of Full Virtualization (bare metal and hosted)",
+      "NIST SP 800-190, Application Container Security Guide (containers share the host OS kernel)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0057",
+    "subdomain": "5.2",
+    "stem": "A company's recursive resolvers already perform DNSSEC validation, and its laptops send every DNS query to those resolvers over DNS over HTTPS. Even so, an attacker poisoned the resolvers' cache with a forged address for the company's own public domain, and the resolvers accepted it. The registrar confirms that the parent zone holds no DS record for the company's domain. What should the company do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sign its zone and publish the DS record in the parent zone",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Switch the laptops from DNS over HTTPS to DNS over TLS"
+      },
+      {
+        "id": "c",
+        "text": "Turn on DNSSEC validation in each laptop's stub resolver"
+      },
+      {
+        "id": "d",
+        "text": "Enable DHCP snooping on all of the office network switches"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Validation can only authenticate data from signed zones linked by a chain of trust. With no DS record at the parent, the company's zone is provably insecure, so validating resolvers accept its answers unauthenticated. Signing the zone and publishing the DS record completes the deployment the resolvers already support. Validation on the laptops is the strongest distractor because it extends DNSSEC checking, but it fails for the same reason: there are no signatures to check. DoH and DoT protect the channel between client and resolver, not the integrity of DNS data, and the poisoning happened in the resolver's cache. DHCP snooping stops rogue DHCP servers.",
+    "sources": [
+      "RFC 4033, DNS Security Introduction and Requirements, Section 3.1 (data origin authentication and data integrity) and Section 5 (definition of Insecure)",
+      "RFC 8484, DNS Queries over HTTPS, Section 10 (HTTPS does not provide the response integrity that DNSSEC provides)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0058",
+    "subdomain": "5.2",
+    "stem": "A host in a virtualization cluster lost power. About three minutes later, the virtual machines that had been running on it were running again on other hosts in the cluster, after booting from shared storage. Users of those VMs saw a three-minute outage. Which cluster feature produced this behavior?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fault tolerance"
+      },
+      {
+        "id": "b",
+        "text": "Distributed resource scheduling"
+      },
+      {
+        "id": "c",
+        "text": "High availability",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Maintenance mode"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "High availability monitors the hosts in a cluster and, when one fails, restarts its virtual machines on other hosts, so users see an outage lasting as long as the restart. Fault tolerance is the strongest distractor because it also protects against host failure, but it keeps an identical secondary VM continuously ready to take over, so users would not have seen a three-minute outage. Distributed resource scheduling moves running VMs to balance load. Maintenance mode evacuates a host before planned work, not after an unplanned failure.",
+    "sources": [
+      "Broadcom TechDocs, vSphere Availability 8.0, How vSphere HA Works (VMs on a failed host are restarted on alternate hosts)",
+      "Broadcom TechDocs, vSphere Availability 8.0, How Fault Tolerance Works (continuous availability through an identical secondary VM)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0059",
+    "subdomain": "5.3",
+    "stem": "A company's disaster recovery plan fails its production workloads, which use 350 vCPUs, over to a second region of its IaaS provider. In a failover test, instances totaling only 200 vCPUs launched; every further launch in that region failed with an InstanceLimitExceeded error. The application tier is otherwise healthy. What should the operations manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add more instance types and zones to the auto scaling groups"
+      },
+      {
+        "id": "b",
+        "text": "Buy capacity reservations for the recovery region's instances"
+      },
+      {
+        "id": "c",
+        "text": "Send part of the failover load to a third region of the provider"
+      },
+      {
+        "id": "d",
+        "text": "Raise the recovery region's instance quotas, then repeat the test",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "InstanceLimitExceeded means the account has reached its per-region limit on instances, and the fix is a quota increase in that region, confirmed by a repeat test; capacity planning for contingency operations means confirming this before a real failover. Capacity reservations are the strongest distractor because they guarantee capacity in advance, but AWS counts reservations against the same On-Demand quota, so they would hit the limit too. More instance types and zones address InsufficientInstanceCapacity, a provider capacity shortage, not an account limit. A third region adds another set of default quotas and another untested site.",
+    "sources": [
+      "Amazon EC2 User Guide, Troubleshoot instance launch issues (InstanceLimitExceeded is a per-Region limit; InsufficientInstanceCapacity is a provider capacity shortage)",
+      "Amazon EC2 User Guide, On-Demand Capacity Reservations, Quotas (reservations count towards the On-Demand Instance quota)",
+      "NIST SP 800-53 Rev. 5, CP-2(2) Contingency Plan: Capacity Planning"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0060",
+    "subdomain": "5.3",
+    "stem": "After an outage, engineers could not tell which of the 30 settings on the company's cloud load balancers differed from what had been intended, because no approved record of those settings existed. Every change made in the past year had a ticket approved by the change advisory board. Which practice was missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change management, reviewing and approving each change"
+      },
+      {
+        "id": "b",
+        "text": "Configuration management, keeping a documented baseline",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Release management, bundling changes into scheduled releases"
+      },
+      {
+        "id": "d",
+        "text": "Incident management, restoring service after the outage"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Configuration management maintains a documented, reviewed and agreed baseline configuration for each system, which is the record of intended settings the engineers needed to compare against (NIST SP 800-53 CM-2). Change management is the strongest distractor because it governs configuration, but the stem shows it worked: each change was reviewed and approved (CM-3). Without a baseline, approved changes accumulate with nothing to measure drift against. Release management packages changes for deployment, and incident management restores service; neither keeps the record of intended settings.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-2 Baseline Configuration and CM-3 Configuration Change Control"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0061",
+    "subdomain": "5.4",
+    "stem": "An IaaS virtual machine was believed to be running malware. Before the forensic team arrived, the provider's automated remediation stopped the instance, which keeps its attached volumes but discards the contents of memory. The account's management API logs are retained centrally for one year. What should the forensic team do first?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restart the instance to capture its memory"
+      },
+      {
+        "id": "b",
+        "text": "Terminate the instance to stop the threat"
+      },
+      {
+        "id": "c",
+        "text": "Snapshot the instance's attached volumes",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Export the account's management API logs"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Evidence is collected from the most volatile source to the least volatile, but the memory is already gone, so the most volatile evidence left is on the attached volumes. Snapshotting them preserves the disk state before anything else changes it. Restarting the instance to capture memory is the strongest distractor because memory normally comes first, but a restart produces fresh memory, not the memory of the incident, and it changes the disk by running the possibly malicious code again. Terminating the instance may delete its volumes, and the API logs are already retained centrally for a year.",
+    "sources": [
+      "RFC 3227, Guidelines for Evidence Collection and Archiving, Section 2.1 Order of Volatility",
+      "NIST SP 800-86, Section 3.1 (volatile data is available only until the system is shut down or rebooted)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0062",
+    "subdomain": "5.4",
+    "stem": "A company suspects that an insider is exfiltrating and then destroying files on its SaaS document platform. The platform's activity logs already stream to the company's SIEM, where they are kept for two years. The insider has begun deleting files from their own account, and the platform permanently purges deleted files after 14 days. What should the company's investigators do first to preserve evidence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the provider for forensic images of the servers holding the company's files"
+      },
+      {
+        "id": "b",
+        "text": "Ask the provider's incident response team to investigate and report"
+      },
+      {
+        "id": "c",
+        "text": "Export the platform's activity logs and record hashes of the export"
+      },
+      {
+        "id": "d",
+        "text": "Place a legal hold on the content of the insider's account",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The evidence at risk is the file content, which the platform will purge 14 days after deletion. A legal hold preserves the account's content, including deleted items, so it is the urgent step. Exporting and hashing the activity logs is the strongest distractor because in SaaS the logs are often the evidence most at risk, but these logs already stream to the SIEM with two-year retention. Providers do not image shared multi-tenant servers for one customer, and the provider's conclusions do not replace preserving the primary evidence.",
+    "sources": [
+      "ISO/IEC 27037:2012 iso.org abstract (identification, collection, acquisition and preservation of digital evidence)",
+      "Microsoft Learn, Learn about retention policies and retention labels (eDiscovery holds preserve content until an administrator releases them)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0063",
+    "subdomain": "5.5",
+    "stem": "A SaaS provider that processes EU customers' employee data as a processor under the GDPR discovers that an attacker accessed one customer's tenant and its personal data. The customer is the controller. Under the GDPR, what must the provider do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Notify the competent supervisory authority within 72 hours of becoming aware"
+      },
+      {
+        "id": "b",
+        "text": "Notify the customer without undue delay after becoming aware of the breach",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Notify the affected employees directly, without undue delay, of the breach"
+      },
+      {
+        "id": "d",
+        "text": "Notify the customer once its investigation has confirmed the root cause"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 33(2) requires a processor to notify the controller without undue delay after becoming aware of a personal data breach. Notifying the supervisory authority within 72 hours is the strongest distractor because it is the best-known GDPR deadline, but Article 33(1) places that duty on the controller. Telling data subjects is also the controller's duty, under Article 34, and only when the breach is likely to result in a high risk. Waiting for the root cause delays a notification that must come without undue delay.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 33(1) and (2), and Article 34(1)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0064",
+    "subdomain": "5.5",
+    "stem": "A critical vulnerability is published in a hypervisor family that the company's IaaS provider uses. The provider's security bulletin, published the same day, names the compute service the company uses and states that every host running it, in every region, was patched before disclosure and that no customer data was exposed. The company runs only guest VMs. Customers of the company's hosted service are asking whether their data was affected. What should the company's security manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Patch the hypervisor on the hosts in the company's account at the next window"
+      },
+      {
+        "id": "b",
+        "text": "Open a support case asking the provider whether the service was affected"
+      },
+      {
+        "id": "c",
+        "text": "Answer customers from the provider's bulletin, citing it as the source",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Move all workloads to another region until the provider confirms a fix"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "In IaaS the provider operates the host operating system and virtualization layer, so its statement is the authoritative source on host exposure, and here it has already been published. The manager should answer customers promptly, citing the bulletin so customers can see where the facts come from. Opening a support case is the strongest distractor because asking the provider is the right first step when it has said nothing, but the bulletin already answers the question. The customer cannot patch the provider's hypervisor, and moving regions addresses a risk the provider says was already fixed.",
+    "sources": [
+      "AWS Shared Responsibility Model, https://aws.amazon.com/compliance/shared-responsibility-model/ (AWS operates the host operating system and virtualization layer)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0065",
+    "subdomain": "5.6",
+    "stem": "The board wants a monthly report showing how many known critical and high-severity weaknesses exist across the company's 400 internet-facing cloud hosts, and whether that number is falling. It does not need to know whether the weaknesses could be chained into an attack. What should the CISO set up to produce this report?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Authenticated vulnerability scanning of every host each month",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A configuration compliance scan against the CIS Benchmarks"
+      },
+      {
+        "id": "c",
+        "text": "A penetration test that chains weaknesses from the web tier inward"
+      },
+      {
+        "id": "d",
+        "text": "A review of the SIEM correlation rules covering those hosts"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Vulnerability scanning identifies hosts and their known vulnerabilities across many systems at once and can be repeated on a schedule, which gives the board a monthly count and trend by severity. A penetration test is the strongest distractor because it gives deeper assurance, but it mimics attacks against chosen targets to show how weaknesses combine, which the board said it does not need, and it is not suited to counting every weakness on 400 hosts every month. A CIS compliance scan measures settings against a benchmark, not known vulnerabilities, and a SIEM rule review tests detection.",
+    "sources": [
+      "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment, Section 4.3 Vulnerability Scanning and Section 5.2 Penetration Testing"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0066",
+    "subdomain": "5.6",
+    "stem": "A company worries that employees in its finance team may be gradually copying customer records they are allowed to read to personal storage. They use their own valid credentials and only data their roles can reach. The SOC has data scientists who can tune analytics and analysts who can triage a moderate number of alerts. What should the SOC deploy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Decoy credentials and storage objects that no legitimate process ever uses"
+      },
+      {
+        "id": "b",
+        "text": "Intrusion prevention signatures on the internet-facing network segments"
+      },
+      {
+        "id": "c",
+        "text": "Machine learning baselines of each user's activity that flag deviations",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "An internet-facing honeypot that records attackers' scans and exploit attempts"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Insiders misusing access they legitimately hold look normal to access controls; what changes is their behavior compared with their own history and their peers. Entity behavior analytics build baselines with machine learning and flag deviations, such as unusual volumes copied, and the SOC has the staff to tune and triage them. Decoys are the strongest distractor because any touch of a decoy is a near-certain alert, but these insiders work only with real data their roles can reach, so they have no reason to touch decoys. Network signatures and internet-facing honeypots watch outside attackers.",
+    "sources": [
+      "Microsoft Learn, Microsoft Sentinel: Identify advanced threats with User and Entity Behavior Analytics (behavioral baselines; insider attacks)",
+      "NIST SP 800-53 Rev. 5, SC-26 Decoys"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
