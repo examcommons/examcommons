@@ -1,0 +1,339 @@
+[
+  {
+    "id": "cissp-0075",
+    "subdomain": "6.1",
+    "stem": "The audit committee wants this year's assessment of payroll system controls to be independent of the IT department that runs payroll. No regulation requires an outside firm, and the budget request for one was refused. Which assessor BEST meets the requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An external audit firm under a new contract"
+      },
+      {
+        "id": "b",
+        "text": "The IT department's own control self-assessment"
+      },
+      {
+        "id": "c",
+        "text": "A consultant already managing the payroll upgrade"
+      },
+      {
+        "id": "d",
+        "text": "The company's internal audit function",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Independence means freedom from conflicts with the development, operation or management of the system, and SP 800-53 notes that independent assessments can come from elements within the organization or from outside it. Internal audit, which does not run payroll, gives that independence within the budget. An external firm is the best answer when a regulator requires one or funds allow, which the stem rules out. The IT self-assessment and the upgrade consultant would be assessing work they are part of.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CA-2(1) (Independent Assessors), discussion"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0076",
+    "subdomain": "6.1",
+    "stem": "The owner of a customer portal has signed rules of engagement for an external penetration test. The portal runs on the company's own servers in a colocation facility, but its public traffic passes through a content delivery network run by another company, and the testers plan to send attack traffic through that network. Which step is required before testing starts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Notice of the test dates to the security operations center"
+      },
+      {
+        "id": "b",
+        "text": "A credentialed vulnerability scan run by the testers first"
+      },
+      {
+        "id": "c",
+        "text": "Written consent to the test plan from the CDN operator",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A second signature from the portal owner on the rules"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The portal owner can authorize testing only of what the company controls. SP 800-115 says that where part of the environment is on a third party's network, the owner of that network usually must also consent in writing to the assessment plan. Telling the SOC is good practice and the best next step when all assets are the company's own, but it does not authorize traffic through someone else's network. A prior scan and a second signature do not address the third party.",
+    "sources": [
+      "NIST SP 800-115, Section 6.5 (Assessment Plan Development)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0077",
+    "subdomain": "6.2",
+    "stem": "Weekly authenticated vulnerability scans already cover every internet-facing host, and configuration checks run monthly. The board now asks whether an outside attacker could combine weaknesses to reach payroll data. Which activity BEST answers that question?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An authenticated vulnerability scan of all hosts"
+      },
+      {
+        "id": "b",
+        "text": "A penetration test aimed at the payroll data",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A configuration compliance check against benchmarks"
+      },
+      {
+        "id": "d",
+        "text": "A review of perimeter firewall and IDS logs"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Penetration testing mimics real attacks and looks for combinations of vulnerabilities that give more access than any single one, which is the board's question. A broader scan is the best answer when the goal is an inventory of known flaws, and scans already run weekly; they report weaknesses without showing whether they chain. Configuration checks find drift, and log review shows past attempts rather than what an attacker could achieve.",
+    "sources": [
+      "NIST SP 800-115, Section 5.2 (Penetration Testing)",
+      "NIST SP 800-53 Rev. 5, CA-8 (Penetration Testing), discussion"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0078",
+    "subdomain": "6.2",
+    "stem": "The customer portal's login and payment flow sometimes fails overnight, and the team learns of it only from complaints the next morning. Real-user monitoring is in place, but almost no customers use the portal between midnight and 6 a.m. Which testing technique BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scheduled synthetic transactions on both flows",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Real-user monitoring extended to every page and API"
+      },
+      {
+        "id": "c",
+        "text": "A daily review of the application error logs"
+      },
+      {
+        "id": "d",
+        "text": "A monthly load test of the payment flow"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Synthetic transactions are scripted runs that follow the same routes and actions as a customer on a schedule, so they detect a broken flow even when there is no customer traffic. Real-user monitoring depends on real users, who are absent at night. A daily log review is the best answer when the question is why failures happened, but it reports them the next day, which is the gap the stem describes. A load test checks capacity, not overnight availability.",
+    "sources": [
+      "Amazon CloudWatch User Guide, Synthetic monitoring (canaries) (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0079",
+    "subdomain": "6.3",
+    "stem": "Policy says access for departing staff is removed within one business day. The auditor wants evidence that this happened for every departure in the past year, not just the departures the help desk was told about. Which data BEST supports that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Help desk tickets closed for account removals"
+      },
+      {
+        "id": "b",
+        "text": "The approved access management policy and standard"
+      },
+      {
+        "id": "c",
+        "text": "Managers' sign-offs from the semiannual access review"
+      },
+      {
+        "id": "d",
+        "text": "HR departure dates matched to account-disable times",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Matching the full HR list of departures against the time each account was disabled tests the PS-4 requirement for every case, including departures that never reached the help desk. Tickets show only the requests that were raised, which is the gap the auditor named; they are the best evidence when the question is how quickly the help desk acts. The policy shows the requirement, not whether it was met, and review sign-offs happen twice a year, so they cannot show one-day removal.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PS-4 (Personnel Termination), item a",
+      "NIST SP 800-53 Rev. 5, AC-2 (Account Management), items h and l"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0080",
+    "subdomain": "6.3",
+    "stem": "Quarterly test restores of the finance backups succeed and are documented. This year the auditor's question is narrower: policy requires a copy of each night's backup to leave the building by 8 a.m., and the auditor wants evidence that it does. Which record BEST answers the question?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The quarterly test-restore results"
+      },
+      {
+        "id": "b",
+        "text": "The vault's signed receipt for each pickup",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The nightly backup job completion reports and alerts"
+      },
+      {
+        "id": "d",
+        "text": "The backup encryption key escrow records"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The question is whether a copy reaches separate storage every day, and the vault's dated receipts show each copy leaving the building and arriving. Job completion reports are the best evidence that the backup ran, but not that a copy left the site. Test-restore results answer the integrity and recoverability question (CP-9(1)), which the stem says is already covered. Key escrow shows the backups could be decrypted.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CP-6 (Alternate Storage Site)",
+      "NIST SP 800-53 Rev. 5, CP-9(1) (Testing for Reliability and Integrity)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0081",
+    "subdomain": "6.4",
+    "stem": "During your penetration test, the testers found an exploitable flaw in an open-source library that your portal uses. The flaw is in the library's own code, not your configuration. The project publishes a security contact in a security.txt file and has a record of answering reports within days. What should you do with the finding FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Report it privately to the maintainers through the published contact",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Publish an advisory so other users of the library can protect themselves"
+      },
+      {
+        "id": "c",
+        "text": "Report it to a national coordination center to manage the disclosure"
+      },
+      {
+        "id": "d",
+        "text": "Patch your local copy of the library and close the finding"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Responsible disclosure means telling the party that can fix the flaw, privately, through the channel it publishes, so a fix can be ready before details are public; security.txt (RFC 9116) exists so researchers can find that channel. A national coordinator such as CISA's CVD program is the best route when the vendor cannot be reached or does not respond, which the stem rules out. Publishing first exposes every user before a fix exists, and a private local patch leaves everyone else exposed.",
+    "sources": [
+      "RFC 9116, A File Format to Aid in Security Vulnerability Disclosure, Section 1",
+      "CISA, Coordinated Vulnerability Disclosure Program (https://www.cisa.gov/coordinated-vulnerability-disclosure-process)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0082",
+    "subdomain": "6.4",
+    "stem": "A test report lists four findings. The payroll portal is internet-facing, and its flaw is listed in CISA's Known Exploited Vulnerabilities catalog. The lab server is isolated and holds no production data. The file server and the HR application are reachable only from the internal network, and neither flaw has known exploitation. Which finding should the report recommend fixing FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "CVSS 9.8 on the isolated lab server"
+      },
+      {
+        "id": "b",
+        "text": "CVSS 7.5 on the internal file server"
+      },
+      {
+        "id": "c",
+        "text": "CVSS 6.5 on the payroll portal",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "CVSS 8.1 on the internal HR application"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Remediation priority should reflect the importance of both the vulnerability and the asset, including threat intelligence about exploitation, not the base score alone. A known-exploited flaw on an internet-facing payroll system carries the highest risk despite its lower score. The 9.8 finding is the best answer when scores are compared in isolation, but the lab server is isolated and holds no production data, so its exposure and impact are low.",
+    "sources": [
+      "NIST SP 800-40r4, Section 3.6 (Choose Actionable Enterprise-Level Patching Metrics)",
+      "CISA Known Exploited Vulnerabilities Catalog (https://www.cisa.gov/known-exploited-vulnerabilities-catalog)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0083",
+    "subdomain": "6.5",
+    "stem": "Payroll processing is outsourced to a small provider that has no independent attestation report and says it cannot afford one. It will accept visits from customers' auditors. The contract renews next month. Which approach BEST gives the company assurance over the provider's controls?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A SOC 2 Type II report required before renewal"
+      },
+      {
+        "id": "b",
+        "text": "An annual security questionnaire signed by the provider"
+      },
+      {
+        "id": "c",
+        "text": "Cyber insurance that names the company as beneficiary"
+      },
+      {
+        "id": "d",
+        "text": "A right-to-audit clause, then an audit you commission",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With no attestation available, the company gets independent evidence by securing the contractual right to audit and then auditing the provider itself or through a firm it hires, which supports the supplier assessments SR-6 and the ongoing monitoring SA-9 call for. Requiring an attestation report is the best answer when a provider can produce one, but the stem says this one cannot. A questionnaire is self-reported, and insurance transfers some financial loss without giving any assurance.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SR-6 (Supplier Assessments and Reviews)",
+      "NIST SP 800-53 Rev. 5, SA-9 (External System Services), item c"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0084",
+    "subdomain": "6.5",
+    "stem": "Internal audit is auditing the company's ERP, which runs on virtual machines from an IaaS provider. The provider does not allow customer visits to its data centers but publishes independent audit reports on its own controls. How should the audit cover the ERP's controls?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rely on the provider's reports for every layer of the ERP"
+      },
+      {
+        "id": "b",
+        "text": "Test guest OS and access settings directly; use provider reports for its layers",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Test every layer directly, including the provider's facilities"
+      },
+      {
+        "id": "d",
+        "text": "Leave the cloud-hosted layers out of this year's scope"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Under IaaS the provider is responsible for the host, virtualization and facilities, and the customer is responsible for the guest operating system, applications and their configuration. The audit should test the customer's layers directly and rely on the provider's independent reports for the provider's layers. Relying on the reports for everything is the right answer only for layers the provider runs; the provider's reports do not cover the company's own settings. Direct testing of the facilities is not permitted, and dropping the cloud layers leaves the audit incomplete.",
+    "sources": [
+      "AWS Shared Responsibility Model (https://aws.amazon.com/compliance/shared-responsibility-model/)",
+      "NIST SP 800-53 Rev. 5, SA-9 (External System Services)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]

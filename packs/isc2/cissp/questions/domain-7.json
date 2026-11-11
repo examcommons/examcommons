@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "cissp-0085",
+    "subdomain": "7.1",
+    "stem": "A responder is collecting evidence from a running compromised server. Memory, including the process table and network connections, has already been captured. Following RFC 3227's order of volatility, what should be collected NEXT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Temporary file systems",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The contents of the server's disks"
+      },
+      {
+        "id": "c",
+        "text": "Logs held on the remote log server"
+      },
+      {
+        "id": "d",
+        "text": "Backup tapes from the archive"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "RFC 3227 orders collection from most to least volatile: registers and cache; routing table, ARP cache, process table, kernel statistics and memory; temporary file systems; disk; remote logging and monitoring data; physical configuration and topology; archival media. With memory done, temporary file systems come next. Disk is the strongest distractor because it is the usual next thought, but it comes after temporary file systems, and remote logs and archives come later still.",
+    "sources": [
+      "RFC 3227, Guidelines for Evidence Collection and Archiving, Section 2.1 (Order of Volatility)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0086",
+    "subdomain": "7.1",
+    "stem": "Investigators seize a suspect's locked, powered-on phone and have reason to think an accomplice may try to wipe it remotely. The examiner on scene is not familiar with this model, and powering the phone off would mean a passcode is required at restart. Which step BEST preserves the evidence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Power it off to stop any network connection"
+      },
+      {
+        "id": "b",
+        "text": "Put it in airplane mode from its settings"
+      },
+      {
+        "id": "c",
+        "text": "Keep it on, sealed in a shielded container",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Start a logical acquisition on site right away"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-101r1 gives three ways to isolate a phone from radio networks, each with a drawback: airplane mode requires interacting with the device, which is riskier when the examiner does not know the model; turning it off may activate authentication codes needed to access it; a shielded container keeps it on but radio-isolated. The stem rules out the first two, leaving the shielded container. Airplane mode is the best choice when the examiner knows the device and documents each step. Acquiring on site while the phone is still connected leaves the remote wipe threat open.",
+    "sources": [
+      "NIST SP 800-101r1, Section 4.3 (Isolation)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0087",
+    "subdomain": "7.2",
+    "stem": "SIEM correlation already turns reported phishing emails into a single alert per campaign. Analysts then spend about twenty minutes on each alert doing the same steps: looking up the sender and URLs in threat feeds, finding every mailbox that received the message, and purging it. Which capability BEST reduces this workload?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UEBA to profile each recipient's normal behavior"
+      },
+      {
+        "id": "b",
+        "text": "More SIEM correlation rules for phishing campaigns"
+      },
+      {
+        "id": "c",
+        "text": "Egress DLP rules on outbound email"
+      },
+      {
+        "id": "d",
+        "text": "SOAR playbooks that run the lookups and purges",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The work left is a repeatable response procedure, and security orchestration, automation and response (SOAR) exists to automate incident response steps. More correlation rules are the best answer when alerts are duplicated or missed, but the stem says correlation already produces one alert per campaign. UEBA detects anomalous user behavior, and egress DLP watches outbound data; neither performs the lookups or purges.",
+    "sources": [
+      "NIST SP 800-215, Section 3.4.1 (Network Monitoring and Observability Tools)",
+      "NIST SP 800-61r3, Table 3, DE.AE-02 (R1: SIEM and SOAR tools)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0088",
+    "subdomain": "7.2",
+    "stem": "During an investigation, analysts could not put events from the firewall, the VPN and the domain controllers into a reliable sequence. All logs were present, complete and unaltered, but the devices' timestamps disagreed by up to several minutes. Which log management change BEST prevents this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Extending the retention period for all security logs"
+      },
+      {
+        "id": "b",
+        "text": "Hashing each log file when the collector receives it"
+      },
+      {
+        "id": "c",
+        "text": "Syncing every clock to an authoritative time source",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Forwarding all logs over TLS to the central collector"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The logs were complete and intact; the problem was inconsistent time. SC-45(1) calls for comparing system clocks with an authoritative time source and synchronizing them, which gives uniform timestamps across networked systems. Hashing on receipt is the best answer when log integrity is in doubt, which the stem rules out. Longer retention helps when old logs are missing, and TLS protects logs in transit; neither aligns timestamps.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SC-45 (System Time Synchronization) and SC-45(1)",
+      "NIST SP 800-53 Rev. 5, AU-8 (Time Stamps)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0089",
+    "subdomain": "7.3",
+    "stem": "Database servers are built from an approved hardened baseline, and every change already requires a ticket. Audits still find settings drifting from the baseline over months, often from quick fixes made during incidents. The servers hold large stateful databases and cannot easily be rebuilt. Which control BEST addresses the drift?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Automated checks against the baseline that alert and correct",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Rebuilding each server from the hardened baseline image quarterly"
+      },
+      {
+        "id": "c",
+        "text": "Annual review and re-approval of the baseline document"
+      },
+      {
+        "id": "d",
+        "text": "A second approver on every server change ticket"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Automated configuration management tools keep systems consistent with the baseline, and CM-6 requires monitoring and controlling changes to settings, which catches drift whatever its source. Scheduled rebuilds from the image are the best answer for stateless servers, but the stem says these cannot easily be rebuilt. Reviewing the baseline document does not detect drift on servers, and a second approver does not help when the drift comes from changes made outside the ticket process during incidents.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-2(2) (Automation Support for Accuracy and Currency)",
+      "NIST SP 800-53 Rev. 5, CM-6 (Configuration Settings), item d"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0090",
+    "subdomain": "7.3",
+    "stem": "A new server baseline adopts a published hardening benchmark in full. Testing shows two of its settings break a legacy payroll application that will be retired in 18 months, and the business owner accepts the risk of relaxing those two settings on the payroll servers only. How should the baseline handle this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove the two settings from the baseline for every server"
+      },
+      {
+        "id": "b",
+        "text": "Record an approved deviation for the payroll servers only",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Apply every setting and bring forward the application's retirement"
+      },
+      {
+        "id": "d",
+        "text": "Exclude the payroll servers from configuration scanning"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "CM-6 requires identifying, documenting and approving deviations from established configuration settings for specific components, which keeps the full benchmark everywhere else and records the accepted exception where it applies. Removing the settings for every server is the best answer when they break something across the estate, but here only the payroll servers are affected. Forcing the settings breaks payroll for 18 months, and excluding the servers from scanning would hide drift in all their other settings.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-6 (Configuration Settings), item c"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0091",
+    "subdomain": "7.4",
+    "stem": "An analyst holds a clearance at the same level as a classified project's files and has signed the required nondisclosure agreement. The analyst asks for access to the files out of interest; the analyst's own work does not involve the project. What should the custodian do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Grant access, because the clearance matches the files' level"
+      },
+      {
+        "id": "b",
+        "text": "Grant read-only access with each file access logged"
+      },
+      {
+        "id": "c",
+        "text": "Deny access, because the analyst has no need to know",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Refer the analyst for a new eligibility review first"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Executive Order 13526 allows access to classified information only when three conditions are all met: a favorable eligibility determination, a signed nondisclosure agreement, and a need to know. The first two are met, the third is not. A matching clearance is the strongest distractor because it is necessary, but it is not sufficient. Read-only access with logging still discloses the information, and eligibility is not in question.",
+    "sources": [
+      "Executive Order 13526, Section 4.1(a) (General Restrictions on Access)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0092",
+    "subdomain": "7.4",
+    "stem": "A ransomware tabletop shows that if an attacker disables the EDR agent on a phished workstation, nothing else would stop encryption of the file servers. Users' share permissions are already limited to their own departments, and admin duties are already split across teams. Which principle does the finding show is missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Least privilege"
+      },
+      {
+        "id": "b",
+        "text": "Defense in depth",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Separation of duties"
+      },
+      {
+        "id": "d",
+        "text": "Fail secure"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Defense in depth integrates people, technology and operations to set barriers across multiple layers, so the failure of one control does not leave the asset unprotected. The finding is a single point of failure: one agent stands between the attacker and the file servers. Least privilege is the best answer when users can reach more data than they need, but the stem says share permissions are already limited. Duties are already separated, and fail secure concerns how a control behaves when it fails, not whether there is another layer.",
+    "sources": [
+      "NIST Glossary, defense-in-depth (from CNSSI 4009, used in NIST SP 800-39 and SP 800-30 Rev. 1)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0093",
+    "subdomain": "7.5",
+    "stem": "An analytics workload in a public cloud must compute on real customer values, and the data must stay protected even from the cloud provider's administrators while it is being processed. Encryption at rest and TLS between services are already in place. Which control addresses the remaining gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tokenizing the values before they are uploaded"
+      },
+      {
+        "id": "b",
+        "text": "Customer-managed keys for storage encryption"
+      },
+      {
+        "id": "c",
+        "text": "Mutual TLS between every microservice"
+      },
+      {
+        "id": "d",
+        "text": "A trusted execution environment for the workload",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The gap is data in use. NIST IR 8320 describes confidential computing as using hardware-enabled features to isolate and process encrypted data in memory, reducing exposure to the underlying platform, through trusted execution environments. Tokenizing is the best answer when the analytics can work on surrogate values, but the stem says it must compute on real ones. Customer-managed keys protect data at rest, and mutual TLS protects data in transit; both states are already covered.",
+    "sources": [
+      "NIST IR 8320, Section 5 (Data Protection and Confidential Computing)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0094",
+    "subdomain": "7.5",
+    "stem": "Leased laptops with SSDs that held confidential data go back to the leasing company next month, and the lease requires the drives to be returned in working order. Which NIST SP 800-88 sanitization method fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Purge, by cryptographic or block erase",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Clear, by overwriting all user-addressable space"
+      },
+      {
+        "id": "c",
+        "text": "Destroy, by shredding the drives"
+      },
+      {
+        "id": "d",
+        "text": "Degauss the drives with a rated degausser"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The drives leave the organization's control and must stay usable. Purge makes recovery infeasible even with state-of-the-art laboratory techniques while preserving the media for reuse, and SP 800-88r2 names block erase and cryptographic erase among logical purge techniques. Clear is the strongest distractor: it protects only against simple, non-invasive recovery, and overwriting is infeasible on flash media with spare cells and wear leveling. Destroy fails the lease terms, and degaussing should not be used on SSDs.",
+    "sources": [
+      "NIST SP 800-88r2, Sections 3.1.1 (Clear) and 3.1.2 (Purge)",
+      "NIST SP 800-88r2, Section 4.3.3 (Reuse of Media)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0095",
+    "subdomain": "7.6",
+    "stem": "An attacker has a foothold on a single web server that holds no sensitive data and sits in its own isolated segment. Law enforcement has asked the company to watch the attacker's activity to help identify the group, and legal counsel has approved doing so. Which response strategy BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Disconnect the server from the network immediately"
+      },
+      {
+        "id": "b",
+        "text": "Keep it under close watch with exits blocked",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Shut the server down to preserve its disk"
+      },
+      {
+        "id": "d",
+        "text": "Rebuild the server from a known good image now"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-61r3 says response strategies balance quick recovery against the need to observe the attacker, that delaying containment to monitor an attacker should first be discussed with legal, and that the delay is dangerous because the attacker could escalate. Here legal has approved, the server holds nothing sensitive, and it is isolated, so monitored delay with exfiltration and lateral paths blocked fits. Immediate disconnection is the best answer when sensitive data or other systems are at risk, which the stem rules out.",
+    "sources": [
+      "NIST SP 800-61r3, Table 3, RS.MA-03 (R3 and N1) and RS.MI (R1)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0096",
+    "subdomain": "7.6",
+    "stem": "Another company's security team calls to say one of your servers is attacking theirs and gives an IP address. Your incident response plan is current, and nothing in your own monitoring has flagged that address. What should the incident handler do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Disconnect the named server from the network"
+      },
+      {
+        "id": "b",
+        "text": "Declare an incident and call in the full team"
+      },
+      {
+        "id": "c",
+        "text": "Ask legal counsel to respond to the caller"
+      },
+      {
+        "id": "d",
+        "text": "Validate the report against your own logs",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-61r3 says incident reports, including those from third parties, should be taken seriously and given a preliminary review to verify that an incident has occurred and estimate its severity. Declaring an incident and mobilizing the team is the best step once the report is confirmed, which it is not yet. Disconnecting a server on an unverified call may cut a production service for nothing, and legal involvement can follow once the facts are known.",
+    "sources": [
+      "NIST SP 800-61r3, Table 3, RS.MA-02 (R1 and R2) and DE.AE-08"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0097",
+    "subdomain": "7.7",
+    "stem": "A vendor web application has a SQL injection flaw. The vendor's fix is months away, and the code cannot be changed locally. Attack attempts against the vulnerable parameter are already showing up in the logs. Which measure BEST reduces exposure until the fix arrives?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A web application firewall rule acting as a virtual patch",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Application identification on the next-generation firewall"
+      },
+      {
+        "id": "c",
+        "text": "Sandboxing of files uploaded to the application"
+      },
+      {
+        "id": "d",
+        "text": "A honeypot copy of the application to study attackers"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "OWASP defines a virtual patch as a security policy enforcement layer that detects and blocks exploitation attempts against a known vulnerability without changing the vulnerable code, which suits a flaw that cannot be fixed yet. It reduces exposure but does not remove the flaw, so the vendor fix still has to follow. Application identification on a next-generation firewall controls which applications may pass, the best answer for blocking unwanted applications, but it does not inspect a permitted application's parameters for injection. Sandboxing and honeypots do not protect the vulnerable parameter.",
+    "sources": [
+      "OWASP Virtual Patching Cheat Sheet, Definition: Virtual Patching"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0098",
+    "subdomain": "7.7",
+    "stem": "Lobby kiosks run only a web browser in a locked-down session, yet malware keeps arriving on them from USB drives that visitors plug in. Signature-based anti-malware is installed and current, but each new variant runs before its signature exists. Which control BEST stops this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Endpoint detection and response alerting to the SOC"
+      },
+      {
+        "id": "b",
+        "text": "More frequent anti-malware signature updates"
+      },
+      {
+        "id": "c",
+        "text": "Allowlisting so only the browser can run",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Sandboxing of files opened from USB drives"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-167 gives a kiosk limited to a web browser as the example where application allowlisting is most readily used: everything other than the approved application is blocked from running, so a new variant fails whether or not a signature exists. EDR is the best answer on general-purpose endpoints where an allowlist is impractical, but it detects and alerts after the code runs. Faster signature updates still trail new variants, and sandboxing USB files leaves other executables free to run.",
+    "sources": [
+      "NIST SP 800-167, Guide to Application Whitelisting, Section 2.1 (kiosk example)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0099",
+    "subdomain": "7.8",
+    "stem": "The vendor of the company's internet-facing VPN appliance has released a patch for a flaw that CISA lists as exploited in the wild. The next routine maintenance window is three weeks away. Which approach BEST fits NIST SP 800-40r4?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Routine patching in the next maintenance window"
+      },
+      {
+        "id": "b",
+        "text": "Emergency mitigation until the patch is proven"
+      },
+      {
+        "id": "c",
+        "text": "Treating the appliance as unpatchable and isolating it"
+      },
+      {
+        "id": "d",
+        "text": "Emergency patching, after a brief canary deployment",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-40r4 describes emergency patching as the routine approach on a highly accelerated schedule, with a short canary deployment of minutes to hours to confirm the patch works before broad rollout. A patch exists and the flaw is exploited, so waiting three weeks is not acceptable. Emergency mitigation is the best answer when no patch is available yet, and the unpatchable-asset plan applies when no fix will ever come; neither is the case.",
+    "sources": [
+      "NIST SP 800-40r4, Sections 3.5.1 to 3.5.4 (maintenance plans for routine patching, emergency patching, emergency mitigation and unpatchable assets)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0100",
+    "subdomain": "7.8",
+    "stem": "The board receives one patching metric: the percentage of all vulnerabilities patched across the company, which has held at 90 percent for a year. Board members say it does not tell them whether the important systems are protected. Which metric BEST answers their concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Patched-by-deadline rates by asset and flaw importance",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The number of patches deployed each month"
+      },
+      {
+        "id": "c",
+        "text": "The average CVSS score of all open vulnerabilities"
+      },
+      {
+        "id": "d",
+        "text": "The share of hosts reporting to the patch tool"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-40r4 calls an organization-wide percentage patched overly simplistic and not actionable, and gives as an example a matrix of the percentage patched by the deadline, with mean and median times, broken down by asset importance and vulnerability importance. An average CVSS score is the strongest distractor because it reflects severity, but it ignores which assets the flaws sit on. Patch counts measure activity, and tool coverage measures reach, not protection of important systems.",
+    "sources": [
+      "NIST SP 800-40r4, Section 3.6 and Table 1 (Vulnerability Mitigation Time Summary Matrix)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0101",
+    "subdomain": "7.9",
+    "stem": "Every change goes to the change advisory board, which approves on business benefit, outage risk and rollback plans. Last month an approved firewall change, implemented exactly as approved, exposed a database to the internet. Which process change BEST prevents a repeat?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A tested rollback plan required in every change request"
+      },
+      {
+        "id": "b",
+        "text": "A security impact analysis before approval",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Weekly external scans for newly exposed services"
+      },
+      {
+        "id": "d",
+        "text": "Limiting firewall changes to two senior engineers"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The change was authorized and implemented as approved; what was missing was consideration of its security effect. CM-3 requires approving changes with explicit consideration of security and privacy impact analyses, and CM-4 requires analyzing changes for security impact before implementation. Weekly scans are the best answer for catching exposures from unauthorized changes, but they detect after the fact. Rollback plans already exist, and restricting who implements changes does not help when the approved design itself was wrong.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-3 (Configuration Change Control), item b",
+      "NIST SP 800-53 Rev. 5, CM-4 (Impact Analyses)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0102",
+    "subdomain": "7.9",
+    "stem": "During a 2 a.m. outage, an on-call engineer changed a load balancer setting under the documented emergency change procedure, which allows acting before approval. The change fixed the outage and is still in place. What should happen NEXT under change management?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Roll the change back until the board approves it"
+      },
+      {
+        "id": "b",
+        "text": "Reclassify the setting so future changes are pre-approved"
+      },
+      {
+        "id": "c",
+        "text": "Record the change and submit it for retrospective review",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Refer the engineer for bypassing normal approval"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Emergency procedures let urgent changes go ahead first, but the change still has to enter the record and be reviewed: CM-3 covers unscheduled changes and requires documenting change decisions and retaining records. Rolling back is the best answer when a change was made without authority or is causing harm, but this one followed the documented procedure and fixed the outage, so removing it would restore the outage. Pre-approval suits routine, low-risk changes, and the engineer followed procedure.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-3 (Configuration Change Control), items c and e, and discussion"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0103",
+    "subdomain": "7.10",
+    "stem": "The business impact analysis gives an order system a recovery time objective of three days. The budget request for a hot site was refused, and the vendor estimates that equipping an empty cold site would take about three weeks. Which alternate site type BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Warm site",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Hot site"
+      },
+      {
+        "id": "c",
+        "text": "Cold site"
+      },
+      {
+        "id": "d",
+        "text": "Mirrored site"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-34r1 describes a warm site as partially equipped space with some or all of the system hardware, software, telecommunications and power, between a cold site (space and infrastructure only) and a hot site (fully configured with staff). The cold site is the cheapest option and the strongest distractor, but it would take about three weeks to equip, far beyond the three-day objective. Hot and mirrored sites would meet the objective but exceed the approved budget.",
+    "sources": [
+      "NIST SP 800-34r1, Section 3.4.3 (Alternate Sites)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0104",
+    "subdomain": "7.10",
+    "stem": "Ransomware operators recently attacked a peer company by using stolen domain admin credentials to delete its online backups and the cloud copies that synced from them before encrypting its servers. Your backups are already encrypted and replicated nightly to a second cloud region managed through the same admin directory. Which change BEST protects recovery?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replication of backups to a third cloud region"
+      },
+      {
+        "id": "b",
+        "text": "Backups every hour instead of every night"
+      },
+      {
+        "id": "c",
+        "text": "Backup encryption with a longer key length"
+      },
+      {
+        "id": "d",
+        "text": "Copies held offline or immutable, beyond those credentials",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "CISA advises keeping offline, encrypted backups because ransomware actors hunt for credentials and use them to delete or encrypt any backups they can reach, and it notes that some cloud providers offer immutable storage. Another region managed with the same credentials is the strongest distractor: it protects against loss of a region, but the attacker could delete it the same way. More frequent backups improve the recovery point, and a longer key protects confidentiality; neither stops deletion.",
+    "sources": [
+      "CISA #StopRansomware Guide (October 2023), Part 1, Preparing for Ransomware and Data Extortion Incidents"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0105",
+    "subdomain": "7.11",
+    "stem": "Flooding hit the primary data center overnight. The DR plan's activation criteria depend on how long restoration at the primary site would take. Staff are safe, and the DR coordinator has been notified. What should happen FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Failover to the warm site at once"
+      },
+      {
+        "id": "b",
+        "text": "An outage assessment of damage and restore time",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Restoration of last night's backups at the primary site"
+      },
+      {
+        "id": "d",
+        "text": "Notice to customers that services are moving"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-34r1 puts outage assessment in the activation and notification phase: it determines the cause, the potential for further damage, the state of infrastructure and equipment, and the estimated time to restore normal services, which is what the activation criteria need. Immediate failover is the best answer when the activation criteria are plainly met, but here they depend on the restoration estimate. Restoring at the primary site and telling customers about a move both assume an answer the assessment has not yet given.",
+    "sources": [
+      "NIST SP 800-34r1, Section 4.2.3 (Outage Assessment)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0106",
+    "subdomain": "7.11",
+    "stem": "The order system is being rebuilt at the alternate site. Its application servers depend on the directory service for authentication, and the BIA ranks the order system above the reporting system. In what order should the recovery procedures restore these components?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Order application servers, directory service, reporting"
+      },
+      {
+        "id": "b",
+        "text": "Directory service, reporting, order application servers"
+      },
+      {
+        "id": "c",
+        "text": "Directory service, order application servers, reporting",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Reporting, directory service, order application servers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-34r1 says recovery procedures should reflect the priorities in the BIA and restore components in a logical, sequential order, for example the operating system before the application that runs on it. The application servers cannot authenticate users without the directory, so it comes first, then the higher-priority order system, then reporting. Starting with the order servers is the strongest distractor because the order system is the priority, but those servers would not work until the directory is back.",
+    "sources": [
+      "NIST SP 800-34r1, Section 4.3.1 (Sequence of Recovery Activities)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0107",
+    "subdomain": "7.12",
+    "stem": "The DR team has walked through the plan in two tabletop exercises this year. Management now wants evidence that staff can actually perform the recovery procedures and set up equipment at the alternate site, in a simulated environment that leaves production running. Which exercise type BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A functional exercise at the alternate site",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Another tabletop exercise with a new scenario"
+      },
+      {
+        "id": "c",
+        "text": "A full interruption test of production"
+      },
+      {
+        "id": "d",
+        "text": "A read-through review of the plan"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-34r1, drawing on SP 800-84, describes functional exercises as letting staff perform their duties, including equipment setup, in a simulated operational environment, while tabletop exercises are discussion only. SP 800-84 also expects tabletop exercises before functional ones, which the team has done. A full interruption test is the strongest distractor because it proves the most, but it shuts down production, which the stem rules out. A further tabletop or read-through would not show that staff can perform the procedures.",
+    "sources": [
+      "NIST SP 800-34r1, Section 3.5.3 (Exercises)",
+      "NIST SP 800-84, Section 5.1 (functional exercise planning)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0108",
+    "subdomain": "7.12",
+    "stem": "Last year's failover test of the public website went as planned technically, but customers flooded the call center and a regulator asked whether there had been an incident, because nobody outside IT knew a test was under way. The business accepts the outage window for this year's test. Which change BEST addresses last year's problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Moving the test to a night maintenance window"
+      },
+      {
+        "id": "b",
+        "text": "Advance notice to customers and the regulator",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A parallel test that keeps the production site up"
+      },
+      {
+        "id": "d",
+        "text": "Briefing internal IT staff from a written test script"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The failure was in external communication, a test element the CISSP outline names explicitly (internal and external communications in 2027; stakeholders, test status and regulators in 2024). Telling customers and the regulator in advance stops the test being mistaken for an incident. A parallel test is the best answer when an outage is not acceptable, but the business accepts it here. A night window reduces the impact without telling anyone, and briefing IT staff covers only internal communications.",
+    "sources": [
+      "ISC2 CISSP Certification Exam Outline (effective April 15, 2027), Domain 7.12",
+      "ISC2 CISSP Certification Exam Outline (effective April 15, 2024), Domain 7.12",
+      "NIST SP 800-84, Section 5.1 (managers notified and approval obtained before an exercise)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0109",
+    "subdomain": "7.13",
+    "stem": "The executive crisis team has never practiced the decisions it would make in a prolonged regional outage. Its members can give two hours together, the exercise must not touch any systems, and the goal is to test their roles, coordination and decision making. Which exercise type BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A functional exercise of the crisis procedures"
+      },
+      {
+        "id": "b",
+        "text": "A full-scale exercise with system failover"
+      },
+      {
+        "id": "c",
+        "text": "A facilitated tabletop exercise",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A plan read-through sent to each member"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A tabletop exercise is discussion-based: a facilitator presents a scenario and asks questions that draw out roles, responsibilities, coordination and decision making, without deploying equipment or other resources. A read-through is the strongest distractor because it is cheap and touches no systems, but members review the plan alone, so it does not test how they decide together. Functional and full-scale exercises have people perform their duties in a simulated or real environment, which the stem rules out.",
+    "sources": [
+      "NIST SP 800-34r1, Section 3.5.3 (Exercises)",
+      "NIST SP 800-84, Section 4 (tabletop exercises)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0110",
+    "subdomain": "7.13",
+    "stem": "A business continuity exercise has ended. The planners need a document that records how well each exercise objective was met against the evaluation criteria set beforehand, with recommendations for updating the plan. Which document is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The exercise plan"
+      },
+      {
+        "id": "b",
+        "text": "The business impact analysis"
+      },
+      {
+        "id": "c",
+        "text": "The continuity plan's change log"
+      },
+      {
+        "id": "d",
+        "text": "The after action report",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-84 describes the after action report as developed after the exercise from pre-identified evaluation criteria, showing how well objectives were met and recording recommendations, which the plan coordinator then uses to assign action items and update the plan. The exercise plan is the strongest distractor because it holds the objectives and criteria, but it is written before the exercise. The BIA sets recovery priorities, and the change log records edits after they are made.",
+    "sources": [
+      "NIST SP 800-84, Section 4.3 (exercise materials: After Action Report) and Section 4.5 (Evaluate the Tabletop Exercise)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0111",
+    "subdomain": "7.14",
+    "stem": "A risk assessment of headquarters finds that the glass lobby faces a straight public road, and the main threat scenario is a vehicle driven through the front at speed. Cameras and guards already cover the lobby. Which external control BEST reduces this risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A taller perimeter fence along the road"
+      },
+      {
+        "id": "b",
+        "text": "An access control vestibule at the lobby door"
+      },
+      {
+        "id": "c",
+        "text": "Brighter lighting along the building frontage"
+      },
+      {
+        "id": "d",
+        "text": "Crash-rated bollards set back from the glass",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "CISA's vehicle ramming guidance recommends establishing standoff with bollards and other passive or active barriers that stop a vehicle before it reaches people or the building. A fence is the strongest distractor because it is a perimeter barrier, but an ordinary fence deters people and is not designed to stop a vehicle at speed. A vestibule controls people at the door, and lighting supports the cameras and guards already in place.",
+    "sources": [
+      "CISA Vehicle Ramming Action Guide (December 2024) (https://www.cisa.gov/vehicle-ramming-attack-mitigation)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0112",
+    "subdomain": "7.14",
+    "stem": "Any employee's badge opens the server hall, because its door reader uses the same access group as the office floors. Cameras already record the hall door, and the lobby guard checks every badge at the building entrance. Which internal control BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its own reviewed access list at the hall door",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Live monitoring of the hall door camera by a guard"
+      },
+      {
+        "id": "c",
+        "text": "A second badge check by the lobby guard at shift change"
+      },
+      {
+        "id": "d",
+        "text": "Escorts for non-IT visitors on the server floor"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "PE-2 requires a list of individuals authorized for the area where the system resides, reviewed and kept current, and PE-3 notes that interior access points to systems may need supplemental access controls. Giving the hall its own authorization list closes the gap at the interior door. Live camera monitoring is the strongest distractor and the best answer where a door cannot be restricted, but it watches people walk in rather than stopping them. Lobby checks happen at the perimeter, and the problem is employees, not visitors.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PE-2 (Physical Access Authorizations)",
+      "NIST SP 800-53 Rev. 5, PE-3 (Physical Access Control), discussion"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0113",
+    "subdomain": "7.15",
+    "stem": "A senior executive will travel to a country the company rates high risk for device searches and intrusion. The trip needs only email, calendar and the slide deck being presented. The executive's usual laptop holds years of strategy files. Which measure BEST reduces the risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Full-disk encryption on the usual laptop's drive"
+      },
+      {
+        "id": "b",
+        "text": "A VPN for all traffic from the usual laptop"
+      },
+      {
+        "id": "c",
+        "text": "A travel device with only what the trip needs",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Keeping the usual laptop in carry-on luggage"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The Canadian Centre for Cyber Security advises organizations to consider issuing travel devices with limited functionality and data storage to high-profile travellers when the risk is significant. A device that holds only the trip's material limits what a search or intrusion can expose. Full-disk encryption is the strongest distractor and protects a device that is lost or stolen while powered off, but it does not help if the traveller is made to unlock it or the device is compromised while in use. A VPN protects traffic, not stored files.",
+    "sources": [
+      "Canadian Centre for Cyber Security, Mobile device guidance for high profile travellers (ITSAP.00.088), Travel devices"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0114",
+    "subdomain": "7.15",
+    "stem": "A fire alarm sounds in the data center. A storage administrator is halfway through a controlled shutdown that protects an array from data corruption, which will take ten more minutes. The emergency plan says all staff evacuate when the alarm sounds. What should the administrator do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Finish the shutdown, then evacuate"
+      },
+      {
+        "id": "b",
+        "text": "Evacuate now, leaving the shutdown unfinished",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Hand the shutdown to a colleague who stays"
+      },
+      {
+        "id": "d",
+        "text": "Check the fire panel to confirm the alarm first"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Personnel safety is the highest priority in contingency operations, as SP 800-34r1 states even for outage assessment, and the plan requires evacuation on the alarm. Data can be restored; people cannot. Finishing the shutdown is the strongest distractor because it protects the array, but it keeps a person in danger for ten minutes. Handing it to a colleague moves the same risk to someone else, and checking the panel delays evacuation.",
+    "sources": [
+      "NIST SP 800-34r1, Section 4.2.3 (Outage Assessment: personnel safety remaining the highest priority)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]

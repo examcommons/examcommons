@@ -1,0 +1,335 @@
+[
+  {
+    "id": "cissp-0115",
+    "subdomain": "8.1",
+    "stem": "A customer already receives the supplier's attestation that its development process follows NIST's Secure Software Development Framework. The customer now wants to check, each time a new CVE is published, whether the supplier's product contains the affected component and version. What should the customer ask the supplier for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An updated SSDF conformance attestation"
+      },
+      {
+        "id": "b",
+        "text": "The supplier's most recent penetration test report"
+      },
+      {
+        "id": "c",
+        "text": "A software bill of materials for each release",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "An ISO/IEC 27001 certificate for the supplier"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "An SBOM is a formal record of the components in a piece of software and their supply chain relationships, which lets a customer match new vulnerabilities to the components and versions it contains. The SSDF attestation is the strongest distractor and the right request when a customer wants assurance about the development process, which this one already has; it does not list components. A penetration test report and an ISMS certificate do not list components either.",
+    "sources": [
+      "NTIA, The Minimum Elements for a Software Bill of Materials (SBOM) (2021), definitions",
+      "CISA, Software Bill of Materials (https://www.cisa.gov/sbom)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0116",
+    "subdomain": "8.1",
+    "stem": "A software company wants an open model, specific to software security, that lets it score its current practices across governance, design, implementation, verification and operations, and then plan improvement level by level. Which model BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Capability Maturity Model (CMM)"
+      },
+      {
+        "id": "b",
+        "text": "NIST Secure Software Development Framework (SSDF)"
+      },
+      {
+        "id": "c",
+        "text": "Scaled Agile Framework (SAFe)"
+      },
+      {
+        "id": "d",
+        "text": "OWASP Software Assurance Maturity Model (SAMM)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "OWASP SAMM is an open, measurable maturity model for software security, organized into five business functions (governance, design, implementation, verification and operations) with fifteen security practices. The SSDF is the strongest distractor because it is software-security specific, but it is a set of practices rather than a maturity model with levels to score. CMM measures general process maturity, not software security, and SAFe is a delivery methodology.",
+    "sources": [
+      "OWASP SAMM, The Model (https://owaspsamm.org/model/)",
+      "OWASP SAMM, About (https://owaspsamm.org/about/)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0117",
+    "subdomain": "8.2",
+    "stem": "A network-facing parser written in C will be rewritten from scratch next quarter. Most of its past CVEs were buffer overflows and use-after-free bugs. Static analysis and fuzzing already run on the current code. Which decision for the rewrite BEST reduces this class of flaw?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Writing the new parser in a memory-safe language",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Compiling with stack canaries and hardening flags"
+      },
+      {
+        "id": "c",
+        "text": "Adding a second static analysis tool to the pipeline"
+      },
+      {
+        "id": "d",
+        "text": "Extending fuzzing to cover every input format"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "CISA and its partners state that memory-safe languages can eliminate memory safety vulnerabilities such as buffer overflows and use-after-free, and a planned rewrite is the moment to choose one. Compiler hardening is the strongest distractor and the best answer when the code must stay in C, but it makes exploitation harder rather than removing the bugs. More analysis and fuzzing find more instances but do not remove the class, and both already run.",
+    "sources": [
+      "CISA and partners, The Case for Memory Safe Roadmaps (December 2023)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0118",
+    "subdomain": "8.2",
+    "stem": "A team must test a web application built mostly from a vendor's compiled modules plus the team's own configuration. No source code is available for the vendor modules, and a full copy of the application is running in staging. Which application security testing method fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Static application security testing (SAST)"
+      },
+      {
+        "id": "b",
+        "text": "Dynamic application security testing (DAST)",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Software composition analysis (SCA)"
+      },
+      {
+        "id": "d",
+        "text": "Manual source code review"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Dynamic analysis tests the running application from the outside and needs no source code, which fits a staged copy built from compiled modules. Software composition analysis is the strongest distractor and the best answer when the goal is to inventory third-party components and their known vulnerabilities, but it does not test how the assembled application and its configuration behave. SAST and manual review both need the source code, which is not available.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SA-11(1) (Static Code Analysis) and SA-11(8) (Dynamic Code Analysis)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0119",
+    "subdomain": "8.3",
+    "stem": "After a malicious change reached production, investigators found that every commit to the repository is pushed by one shared build account whose credentials the whole team knows. Code owner review of every change is already required and was performed. Which control BEST restores accountability for changes?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Commit signing with a single team signing key"
+      },
+      {
+        "id": "b",
+        "text": "A second code owner review for each change"
+      },
+      {
+        "id": "c",
+        "text": "Longer retention of the repository's audit logs"
+      },
+      {
+        "id": "d",
+        "text": "Individual accounts for every commit and push",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The SSDF asks organizations to use the repository's version control to track every change with accountability to the individual account, which a shared push account defeats. Commit signing is the strongest distractor and a separate SSDF example, but one shared team key proves only that someone on the team signed. A second reviewer adds scrutiny, which already exists, and longer log retention keeps records that still name only the shared account.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PS.1.1, Examples 2 to 4"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0120",
+    "subdomain": "8.3",
+    "stem": "One week before a fixed release date, testing finds a high-severity authorization logic flaw in an optional export feature. The fix will take six weeks. A web application firewall cannot see the flaw, and the rest of the release is unaffected. Which risk response BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Release on time and fix the flaw next sprint"
+      },
+      {
+        "id": "b",
+        "text": "Release with the export feature turned off",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Delay the whole release by six weeks"
+      },
+      {
+        "id": "d",
+        "text": "Release behind a new web application firewall rule"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Disabling a vulnerable feature is one of the ways SP 800-40r4 lists to mitigate risk, and it removes the exposure while the rest of the release ships. Delaying the release is the strongest distractor and the best answer when the flaw sits in core functionality, but here the feature is optional. Shipping with the flaw accepts a high-severity risk, and the stem says a WAF rule cannot detect it.",
+    "sources": [
+      "NIST SP 800-40r4, Section 2.1 (Risk Responses)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0121",
+    "subdomain": "8.4",
+    "stem": "A team is moving a nightly job to a managed function-as-a-service platform, using one of the platform's managed language runtimes. Which division of security responsibility applies?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Provider: OS and runtime. Team: function code and permissions.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Provider: hardware and hypervisor. Team: OS, runtime, code and permissions."
+      },
+      {
+        "id": "c",
+        "text": "Provider: OS, runtime and application. Team: user access and data."
+      },
+      {
+        "id": "d",
+        "text": "Provider: OS. Team: runtime, function code and permissions."
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "For a managed FaaS such as AWS Lambda, the provider manages the infrastructure, operating system and application platform, including patching managed runtimes, and the customer secures its code and the access permissions for and within the function. The split where the team owns the runtime applies when the team supplies its own custom runtime, which the stem rules out. The hardware-and-hypervisor split describes IaaS, and the split where the provider runs the application describes SaaS.",
+    "sources": [
+      "AWS, Security Overview of AWS Lambda (whitepaper), The Shared Responsibility Model"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0122",
+    "subdomain": "8.4",
+    "stem": "A critical flaw is announced in a widely used open-source logging library. Security must find, within a day, which of the company's 300 applications include it, including those that pull it in only as a dependency of another library. Which capability BEST supports this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Static analysis of each application's own source code"
+      },
+      {
+        "id": "b",
+        "text": "Dynamic scanning of each application's running instance"
+      },
+      {
+        "id": "c",
+        "text": "Software composition analysis of every repository",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Penetration testing of the internet-facing applications"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Software composition analysis inventories the open-source components in each application, including transitive dependencies, and matches them against known vulnerabilities; the SSDF asks organizations to verify that acquired components are free of publicly known vulnerabilities. Dynamic scanning is the strongest distractor because it can detect some exploitable instances, but only on reachable running applications and only where a test exists, and it would not finish 300 applications in a day. SAST reviews the team's own code, and penetration tests cover only a sample.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PW.4.4",
+      "ISC2 CISSP Certification Exam Outline (effective April 15, 2027), Domain 8.4 (Software Composition Analysis)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0123",
+    "subdomain": "8.5",
+    "stem": "An orders API requires a valid OAuth access token on every call. A tester signed in as one customer changed the order ID in a request and received another customer's order. The order IDs are already random UUIDs, but they appear in shared receipt links. Which fix BEST addresses the flaw?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replacing the order IDs with longer random values"
+      },
+      {
+        "id": "b",
+        "text": "Rate limiting requests to the orders endpoint"
+      },
+      {
+        "id": "c",
+        "text": "A check that the caller owns each order",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Requiring a narrower OAuth scope for order reads"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "This is broken object level authorization, OWASP API1:2023. OWASP's prevention advice is to use the authorization mechanism to check, in every function that takes a client-supplied ID, that the signed-in user may act on that record. Unpredictable IDs are also recommended and are the strongest distractor, but these IDs are already random and leak through shared links, so randomness does not stop the access. Rate limits slow enumeration, and a narrower scope still lets any customer read orders.",
+    "sources": [
+      "OWASP API Security Top 10 2023, API1:2023 Broken Object Level Authorization, How To Prevent"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "cissp-0124",
+    "subdomain": "8.5",
+    "stem": "A code review confirms that every data value in a reporting module's SQL is already passed as a bound parameter. The remaining injection point is the column name that users choose to sort by, which is inserted into the ORDER BY clause. Which fix BEST follows secure coding guidance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bind the column name as a query parameter"
+      },
+      {
+        "id": "b",
+        "text": "Map the choice to a fixed list of allowed columns",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Escape the column name with the database's escaping routine"
+      },
+      {
+        "id": "d",
+        "text": "Move the query into a stored procedure"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "OWASP's guidance is to use parameterized queries for data values and fixed, application-owned choices for table names, column names and sort order, which cannot be bound as parameters. Escaping is the strongest distractor because it is commonly suggested, but OWASP lists manual escaping as strongly discouraged. Binding a column name as a parameter is not possible, and a stored procedure that builds the same dynamic SQL is still injectable.",
+    "sources": [
+      "OWASP SQL Injection Prevention Cheat Sheet, Primary Defenses (Allow-List Input Validation; Manually escaping, strongly discouraged) and SQL Injection inside Stored Procedures"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
