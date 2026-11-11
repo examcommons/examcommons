@@ -28,7 +28,7 @@ Written November 11, 2026, from the CompTIA *Network+ N10-009 Exam Objectives* (
 | Pace | About 60 seconds per item at the maximum count; performance-based items take longer, so bank time on the quick ones | Arithmetic |
 | Retirement | CompTIA's page says exams usually retire about three years after launch and estimates 2027 for N10-009 | Exam page |
 
-**Moving back through the exam:** CompTIA's public pages do not say whether candidates can mark items and return to them. This app runs the mock exam linear (no going back), which is the stricter condition. Check the tutorial at the start of your real exam.
+**Moving back through the exam:** CompTIA's public pages on performance-based questions describe Next and Previous buttons and list Network+ among the exams with simulation PBQs, which you can skip and come back to. (Virtual PBQs, which you cannot return to, appear on other CompTIA exams.) The real exam is therefore not linear. This app always runs mock exams with no going back, which is stricter, so practice your pacing without counting on a second pass.
 
 **The next version:** CompTIA has posted draft objectives for Network+ V10 (N10-010) on its "Exam Objectives Under Development" page. The draft gives no item count, length or launch date. Study N10-009 unless you are booking N10-010 after it launches, and check the exam page before you book.
 

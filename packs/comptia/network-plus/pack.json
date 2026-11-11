@@ -12,7 +12,7 @@
   "exam": {
     "itemCount": 90,
     "timeLimitMinutes": 90,
-    "linear": true,
+    "linear": false,
     "code": "N10-009",
     "name": "CompTIA Network+",
     "outlineVersion": "Exam Objectives Document Version 6.0",
@@ -188,11 +188,11 @@
       "lastChecked": "2026-11-11"
     },
     {
-      "title": "What Is on the CompTIA Network+ Exam? (CompTIA blog)",
-      "url": "https://www.comptia.org/en-us/blog/what-is-on-the-comptia-network-exam/",
+      "title": "CompTIA: Performance-Based Questions Explained",
+      "url": "https://www.comptia.org/en-us/resources/test-policies/exam-development/performance-based-questions-explained/",
       "category": "official",
       "cost": "free",
-      "note": "CompTIA's own walkthrough of the exam's domains and question types, useful for seeing how CompTIA frames each area.",
+      "note": "CompTIA's own explanation of performance-based items, with a sample. It lists Network+ among the exams with simulation PBQs, which you can skip and return to.",
       "lastChecked": "2026-11-11"
     },
     {
