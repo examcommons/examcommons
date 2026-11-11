@@ -1,0 +1,407 @@
+[
+  {
+    "id": "secplus-0043",
+    "subdomain": "5.1",
+    "stem": "A document states: \"All company laptops shall use full-disk encryption with AES-256 through the approved encryption product.\" Which type of governance document is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Policy"
+      },
+      {
+        "id": "b",
+        "text": "Standard",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Guideline"
+      },
+      {
+        "id": "d",
+        "text": "Procedure"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A standard makes the use of specific technologies or parameters mandatory and uniform, as this statement does by naming the algorithm and product. A policy states management's intent at a broad level, such as requiring that laptop data be protected, without naming products. Guidelines are recommendations, and procedures give step-by-step instructions.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.1 (standards: encryption; policies; guidelines; procedures).",
+      "NIST SP 800-12 Rev. 1, An Introduction to Information Security, Section 5.1 Standards, Guidelines, and Procedures: https://csrc.nist.gov/pubs/sp/800/12/r1/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0044",
+    "subdomain": "5.1",
+    "stem": "Employees want to read company email on their personal phones. Which policy MOST directly sets the conditions for this, such as a required screen lock and the company's right to wipe company data from the phone?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bring your own device (BYOD) policy",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Acceptable use policy (AUP)"
+      },
+      {
+        "id": "c",
+        "text": "Data classification and retention policy"
+      },
+      {
+        "id": "d",
+        "text": "Access control policy"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A BYOD policy, one of the policies the SY0-801 objectives list under 5.1, sets the terms for using personally owned devices for work, including security requirements and the company's rights over its data on them. The acceptable use policy governs how staff use company systems and would be the answer for misuse of a company-issued device, but it does not set conditions for personal phones. Classification and access control policies say how data is labeled and who may reach it.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.1 (policies: BYOD, AUP)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0045",
+    "subdomain": "5.2",
+    "stem": "A server is valued at $50,000. A flood would destroy 40 percent of its value, and floods are expected once every five years. What is the annualized loss expectancy (ALE)?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$4,000",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "$20,000"
+      },
+      {
+        "id": "c",
+        "text": "$10,000"
+      },
+      {
+        "id": "d",
+        "text": "$100,000"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Using the quantitative risk terms the SY0-801 objectives list under 5.2 (SLE, ARO, ALE), the single loss expectancy is asset value times exposure factor: $50,000 x 0.40 = $20,000. The annualized rate of occurrence for once in five years is 0.2, so ALE = $20,000 x 0.2 = $4,000. $20,000 is the SLE, the loss from one flood, not the yearly figure. $10,000 skips the exposure factor, and $100,000 multiplies by five instead of dividing.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.2 (single loss expectancy, annualized loss expectancy, annualized rate of occurrence)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0046",
+    "subdomain": "5.2",
+    "stem": "A risk assessment finds that the company's small online payment feature carries fraud risk far beyond its risk appetite while earning little revenue. Management decides to stop offering the feature. Which risk treatment is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Transferring"
+      },
+      {
+        "id": "b",
+        "text": "Mitigating"
+      },
+      {
+        "id": "c",
+        "text": "Avoiding",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Accepting"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Ending the activity that creates the risk is avoidance; NIST SP 800-39 lists accepting, avoiding, mitigating, sharing or transferring as risk responses. Mitigation also reduces risk, but by adding controls while the activity continues. Transferring shifts consequences to another party, such as an insurer, and accepting keeps the risk as is.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.2 (risk treatment, risk appetite).",
+      "NIST SP 800-39, Managing Information Security Risk, Section 2.1 Components of Risk Management (risk response): https://csrc.nist.gov/pubs/sp/800/39/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0047",
+    "subdomain": "5.3",
+    "stem": "A company's contract with a hosting provider must commit the provider to 99.9 percent monthly availability, with service credits if it falls short. Which agreement element provides this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Service-level objective (SLO)"
+      },
+      {
+        "id": "b",
+        "text": "Statement of work (SOW)"
+      },
+      {
+        "id": "c",
+        "text": "Memorandum of understanding (MOU)"
+      },
+      {
+        "id": "d",
+        "text": "Service-level agreement (SLA)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "An SLA is a contract with users that includes consequences for meeting or missing its objectives, such as service credits. An SLO is the availability target itself, and it would be the answer for an internal goal, but on its own it carries no contractual consequence. A statement of work defines project deliverables, and an MOU records a non-binding understanding.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.3 (agreement types: SLA, SLO, SOW, MOU).",
+      "Google, Site Reliability Engineering, Chapter 4 Service Level Objectives (indicators, objectives and agreements): https://sre.google/sre-book/service-level-objectives/"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0048",
+    "subdomain": "5.3",
+    "stem": "Early in vendor selection, a company does not yet know which products could meet its needs. It wants vendors to describe their capabilities, with no commitment to buy and before any formal bid. Which document should it issue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Request for proposal (RFP)"
+      },
+      {
+        "id": "b",
+        "text": "Request for quote (RFQ)"
+      },
+      {
+        "id": "c",
+        "text": "Statement of work (SOW)"
+      },
+      {
+        "id": "d",
+        "text": "Request for information (RFI)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "An RFI gathers market information and capabilities for planning, with no intent yet to award a contract, as FAR 15.201(e) describes. An RFP is the next step, once requirements are defined, and asks vendors for formal proposals. An RFQ asks for prices on a defined need, and a statement of work defines deliverables after a vendor is chosen.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.3 (vendor selection: RFI, RFP, RFQ).",
+      "Federal Acquisition Regulation 15.201(e): https://www.acquisition.gov/far/15.201"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0049",
+    "subdomain": "5.4",
+    "stem": "Counsel confirms that a lawsuit has settled and every appeal period has ended. The mailboxes of 40 employees have been on legal hold for three years, while the normal policy deletes email after 90 days. What should IT do with the held mail?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep the holds in place in case a related lawsuit follows"
+      },
+      {
+        "id": "b",
+        "text": "Export the held mail to an archive and keep it indefinitely"
+      },
+      {
+        "id": "c",
+        "text": "Release the holds and let routine deletion resume",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Delete all mail in the 40 mailboxes, including current mail"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A legal hold preserves information while litigation is anticipated or under way; once counsel confirms the matter is over, the hold is released and routine retention resumes. Keeping holds for a possible future suit is what a hold is for when litigation is reasonably anticipated, but counsel has not said so, and indefinite holds keep data the retention policy exists to remove. Deleting current mail ignores the retention policy in the other direction.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.4 (legal compliance: legal hold, data retention requirements).",
+      "U.S. Federal Rules of Civil Procedure, Rule 37(e) Failure to Preserve Electronically Stored Information: https://www.law.cornell.edu/rules/frcp/rule_37"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0050",
+    "subdomain": "5.4",
+    "stem": "An EU customer tells an online retailer that the address and purchase history in its records are wrong. The customer does not want the data deleted, and asks the retailer to stop using it while the retailer checks the claim. Which GDPR right is the customer exercising?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Right to rectification"
+      },
+      {
+        "id": "b",
+        "text": "Right to erasure (to be forgotten)"
+      },
+      {
+        "id": "c",
+        "text": "Right to data portability"
+      },
+      {
+        "id": "d",
+        "text": "Right to restriction of processing",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 18(1)(a) gives a data subject the right to restrict processing while the accuracy of the data is contested, for the period the controller needs to verify it. Rectification under Article 16 is the right to have inaccurate data corrected, which may follow the check, but the request here is to stop using the data meanwhile. The customer does not want erasure, and portability concerns receiving data to move elsewhere.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.4 (privacy: processing restrictions, data correction, right to be forgotten).",
+      "Regulation (EU) 2016/679 (GDPR), Articles 16, 17 and 18: https://eur-lex.europa.eu/eli/reg/2016/679/oj"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0051",
+    "subdomain": "5.5",
+    "stem": "Penetration testers receive network diagrams, application source code and test credentials before they start. Which type of test is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Known environment",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Partially known environment"
+      },
+      {
+        "id": "c",
+        "text": "Unknown environment"
+      },
+      {
+        "id": "d",
+        "text": "Integrated"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Giving testers full information about the target, including diagrams, code and credentials, makes it a known environment test, the term the SY0-801 objectives use under 5.5. A partially known environment test gives only some information, such as an IP range or a user account, so it falls short of what these testers received. An unknown environment test gives none, and integrated describes offensive and defensive teams working together.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.5 (penetration testing: known, unknown and partially known environment; integrated)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0052",
+    "subdomain": "5.5",
+    "stem": "Before a penetration test, the client and the testing firm sign a document that lists the deliverables, the price, the payment schedule and the date the final report is due. Which document is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rules of engagement"
+      },
+      {
+        "id": "b",
+        "text": "Statement of work",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Non-disclosure agreement"
+      },
+      {
+        "id": "d",
+        "text": "Audit charter"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A statement of work defines what a specific engagement will deliver, when and for what price. The rules of engagement are the other document every test needs, but they set operational limits such as scope, permitted techniques, testing hours and contacts, as NIST SP 800-115's template shows, not deliverables and payment. An NDA covers confidentiality, and an audit charter authorizes an internal audit function.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objectives 5.3 (agreement types: SOW; rules of engagement) and 5.5 (penetration testing).",
+      "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment, Appendix B Rules of Engagement Template: https://csrc.nist.gov/pubs/sp/800/115/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0053",
+    "subdomain": "5.6",
+    "stem": "Finance staff receive far more business email compromise attempts than other employees. The security team wants to give them extra training on payment-change fraud, beyond the annual course everyone takes. Which type of training is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Targeted",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Corrective"
+      },
+      {
+        "id": "c",
+        "text": "Ongoing"
+      },
+      {
+        "id": "d",
+        "text": "Initial/onboarding"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Training aimed at a group because of the specific risks it faces is targeted training. Corrective training is also extra training for some people, but it follows a failure, such as clicking a simulated phish, rather than a group's exposure. The annual course everyone takes is the ongoing program, and onboarding happens when people join.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.6 (types of training; common training topics: business email compromise).",
+      "NIST SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program: https://csrc.nist.gov/pubs/sp/800/50/r1/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "secplus-0054",
+    "subdomain": "5.6",
+    "stem": "Policy requires every employee to finish the annual security awareness course by March 31. On April 1, leadership asks whether the program met that requirement. Which metric answers the question?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Course completion rate by the deadline",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Share of staff who report simulated phish"
+      },
+      {
+        "id": "c",
+        "text": "Click rate on the latest phishing simulation"
+      },
+      {
+        "id": "d",
+        "text": "Number of incidents reported this quarter"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Leadership is asking about compliance with a completion requirement, so the completion rate by the deadline answers it directly. The phishing report rate is the better measure of whether behavior is changing, but that is not what was asked. Click rates and incident counts likewise measure behavior and outcomes, not whether the required training was done.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.6 (reporting and monitoring of effectiveness: metrics, managerial reports).",
+      "NIST SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program, Section 2.4.1.1 Quantitative Measurements: https://csrc.nist.gov/pubs/sp/800/50/r1/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
