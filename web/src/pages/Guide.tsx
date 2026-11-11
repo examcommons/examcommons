@@ -1,0 +1,54 @@
+import { Link, NavLink, useParams } from "react-router-dom";
+import { api, useLoad } from "../api";
+import Markdown from "../Markdown";
+import { Loading } from "../util";
+
+export default function Guide() {
+  const { packId = "", kind, id } = useParams();
+  const pack = useLoad(() => api.pack(packId), packId);
+  const p = pack.data;
+  const first = p?.guide.overview[0] ? { kind: "overview", id: p.guide.overview[0].slug } : p?.guide.domains[0] ? { kind: "domain", id: p.guide.domains[0] } : null;
+  const cur = kind && id ? { kind, id } : first;
+  const page = useLoad(() => api.guide(packId, cur!.kind, cur!.id), p && cur ? `${packId}/${cur.kind}/${cur.id}` : null);
+
+  if (!p) return <Loading error={pack.error} />;
+  const base = `/p/${packId}/guide`;
+  const hasDomain = new Set(p.guide.domains);
+  const hasSub = new Set(p.guide.subdomains);
+  return (
+    <div className="guide">
+      <details className="guide-nav" open>
+        <summary>Guide contents</summary>
+        <nav aria-label="Guide">
+          {p.guide.overview.length > 0 && (
+            <>
+              <h2>Overview</h2>
+              <ul className="plain">
+                {p.guide.overview.map((o) => <li key={o.slug}><NavLink to={`${base}/overview/${o.slug}`}>{o.title}</NavLink></li>)}
+              </ul>
+            </>
+          )}
+          <h2>Domains</h2>
+          {p.domains.map((d) => (
+            <div key={d.id}>
+              <h3>{hasDomain.has(d.id) ? <NavLink to={`${base}/domain/${d.id}`}>{d.id}. {d.title}</NavLink> : <>{d.id}. {d.title}</>}</h3>
+              <ul className="plain">
+                {d.subdomains.filter((s) => hasSub.has(s.id)).map((s) => (
+                  <li key={s.id}><NavLink to={`${base}/subdomain/${s.id}`}>{s.id} {s.title}</NavLink></li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </details>
+      <article aria-live="polite">
+        {!cur ? <p className="muted">This pack has no guide pages.</p> : !page.data ? <Loading error={page.error} /> : (
+          <>
+            <Markdown>{page.data.markdown}</Markdown>
+            {cur.kind === "subdomain" && <p><Link className="btn" to={`/p/${packId}/quiz?sub=${cur.id}`}>Practice this subdomain</Link></p>}
+          </>
+        )}
+      </article>
+    </div>
+  );
+}

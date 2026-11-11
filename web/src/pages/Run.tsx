@@ -1,0 +1,194 @@
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { api, useLoad } from "../api";
+import type { AnswerFeedback, CurrentResponse } from "../../../shared/types";
+import { Loading, fmtClock } from "../util";
+
+function Countdown({ deadline, serverNow, onExpire }: { deadline: string; serverNow: string; onExpire: () => void }) {
+  const offset = useRef(new Date(serverNow).getTime() - Date.now());
+  const end = new Date(deadline).getTime();
+  const [left, setLeft] = useState(() => (end - (Date.now() + offset.current)) / 1000);
+  useEffect(() => {
+    const t = setInterval(() => setLeft((end - (Date.now() + offset.current)) / 1000), 1000);
+    return () => clearInterval(t);
+  }, [end]);
+  useEffect(() => {
+    if (left <= 0) onExpire();
+  }, [left <= 0]); // eslint-disable-line react-hooks/exhaustive-deps
+  return (
+    <span role="timer" className={left <= 300 && left > 0 ? "timer low" : "timer"}>
+      {left > 0 ? <>Time left <strong>{fmtClock(left)}</strong></> : <>Time is up</>}
+    </span>
+  );
+}
+
+export default function Run() {
+  const { id = "" } = useParams();
+  const nav = useNavigate();
+  const [cur, setCur] = useState<CurrentResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [guess, setGuess] = useState(false);
+  const [feedback, setFeedback] = useState<AnswerFeedback | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [expired, setExpired] = useState(false);
+  const shownAt = useRef(Date.now());
+  const heading = useRef<HTMLHeadingElement>(null);
+  const pack = useLoad(() => api.pack(cur!.attempt.packId), cur ? cur.attempt.packId : null);
+
+  const finishAndGo = useCallback(async () => {
+    await api.finish(id);
+    nav(`/results/${id}`, { replace: true });
+  }, [id, nav]);
+
+  const load = useCallback(async () => {
+    try {
+      const a = await api.attempt(id);
+      if (a.finishedAt) return nav(`/results/${id}`, { replace: true });
+      if (a.answered === a.total) return await finishAndGo();
+      const c = await api.current(id);
+      setCur(c);
+      setSelected(null);
+      setGuess(false);
+      setFeedback(null);
+      shownAt.current = Date.now();
+      setTimeout(() => heading.current?.focus(), 0);
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }, [id, nav, finishAndGo]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const quiz = cur?.attempt.mode === "quiz";
+  const last = cur ? cur.index === cur.attempt.total - 1 : false;
+
+  const submit = useCallback(async () => {
+    if (!cur || !selected || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const r = await api.answer(id, { answer: selected, guess, secondsSpent: (Date.now() - shownAt.current) / 1000 });
+      if (quiz && r.feedback) setFeedback(r.feedback);
+      else if (r.done) await finishAndGo();
+      else await load();
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }, [cur, selected, busy, id, guess, quiz, load, finishAndGo]);
+
+  const next = useCallback(async () => {
+    if (!cur) return;
+    if (last) await finishAndGo();
+    else await load();
+  }, [cur, last, load, finishAndGo]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!cur || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target as HTMLElement;
+      const onButton = t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "SUMMARY";
+      if (e.key === "Enter") {
+        if (onButton) return;
+        e.preventDefault();
+        if (feedback) void next();
+        else void submit();
+        return;
+      }
+      if (feedback || t.tagName === "SELECT") return;
+      const k = e.key.toLowerCase();
+      const pos = /^[1-9]$/.test(k) ? Number(k) - 1 : /^[a-f]$/.test(k) ? k.charCodeAt(0) - 97 : -1;
+      const opt = cur.question.options[pos];
+      if (opt) setSelected(opt.id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [cur, feedback, submit, next]);
+
+  if (!cur) return <Loading error={error} />;
+  const a = cur.attempt;
+  const q = cur.question;
+  const subTitle = feedback && pack.data?.domains.flatMap((d) => d.subdomains).find((s) => s.id === feedback.subdomain);
+  const hasGuide = feedback && pack.data?.guide.subdomains.includes(feedback.subdomain);
+
+  return (
+    <div className="run">
+      <div className="run-bar">
+        <span>{a.title}: question <strong>{cur.index + 1}</strong> of {a.total}</span>
+        {a.deadline && a.timerExpiredAtIndex === null && !expired && (
+          <Countdown deadline={a.deadline} serverNow={a.serverNow} onExpire={() => setExpired(true)} />
+        )}
+      </div>
+      <progress max={a.total} value={cur.index} aria-label={`Progress: ${cur.index} of ${a.total} answered`} />
+      {(expired || a.timerExpiredAtIndex !== null) && (
+        <p role="status" className="notice">
+          Time is up. You can keep going without a timer. The results will show where time ran out.
+        </p>
+      )}
+      {a.note && cur.index === 0 && <p className="notice">{a.note}</p>}
+
+      <fieldset className="question" disabled={!!feedback}>
+        <legend><h1 tabIndex={-1} ref={heading} className="stem">{q.stem}</h1></legend>
+        <div className="options">
+          {q.options.map((o, i) => {
+            const state = feedback ? (o.id === feedback.correctOptionId ? "right" : o.id === selected ? "wrong" : "") : "";
+            return (
+              <label key={o.id} className={`option ${selected === o.id ? "chosen" : ""} ${state}`}>
+                <input type="radio" name="answer" value={o.id} checked={selected === o.id} onChange={() => setSelected(o.id)} />
+                <span className="letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+                <span>
+                  {o.text}
+                  {state === "right" && <strong className="tag"> (correct answer)</strong>}
+                  {state === "wrong" && <strong className="tag"> (your answer)</strong>}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      {!feedback && (
+        <label className="check">
+          <input type="checkbox" checked={guess} onChange={(e) => setGuess(e.target.checked)} /> I am guessing
+        </label>
+      )}
+
+      {feedback && (
+        <section className={`feedback ${feedback.correct ? "right" : "wrong"}`} aria-live="polite">
+          <h2>{feedback.correct ? "Correct" : "Not quite"}</h2>
+          <p>{feedback.rationale}</p>
+          {feedback.sources.length > 0 && (
+            <p><strong>Sources:</strong> {feedback.sources.join("; ")}</p>
+          )}
+          {hasGuide && <p><Link to={`/p/${a.packId}/guide/subdomain/${feedback.subdomain}`} target="_blank">Guide: {subTitle ? `${subTitle.id} ${subTitle.title}` : feedback.subdomain}</Link> (opens in a new tab)</p>}
+        </section>
+      )}
+
+      {error && <p role="alert" className="error">{error}</p>}
+      <div className="actions">
+        {!feedback ? (
+          <button className="btn primary" onClick={() => void submit()} disabled={!selected || busy}>
+            {quiz ? "Check answer" : last ? "Finish" : "Next"}
+          </button>
+        ) : (
+          <button className="btn primary" onClick={() => void next()}>{last ? "See results" : "Next question"}</button>
+        )}
+        {!confirmEnd ? (
+          <button className="btn" onClick={() => setConfirmEnd(true)}>End early</button>
+        ) : (
+          <span className="confirm" role="alertdialog" aria-label="Confirm ending early">
+            Finish now? Unanswered questions {quiz ? "are left out" : "count as wrong"}.{" "}
+            <button className="btn danger" onClick={() => void finishAndGo().catch((e: Error) => setError(e.message))}>Yes, finish</button>{" "}
+            <button className="btn" onClick={() => setConfirmEnd(false)}>Keep going</button>
+          </span>
+        )}
+      </div>
+      <p className="muted"><small>Keys: 1-{q.options.length} or A-{String.fromCharCode(64 + q.options.length)} choose an answer, Enter {feedback ? "moves on" : "submits"}.</small></p>
+    </div>
+  );
+}
