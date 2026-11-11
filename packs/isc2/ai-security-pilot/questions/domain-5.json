@@ -981,7 +981,7 @@
     "rationale": "This is the classic exfiltration pattern of indirect prompt injection: hidden instructions in a document make the model emit an image link whose URL carries conversation data, and the user's browser sends it when the image loads. Output inspection catches the link before it renders, whatever caused it. A classifier on the typed prompt misses it, because the instructions arrived in the document, not from the user. Rate limiting does not address the content, and the model's training data is not involved.",
     "sources": [
       "Outline 5.3 'runtime threat detection (e.g., inputs, prompts, retrieval chains, outputs, resource consumption)'.",
-      "OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection, Scenario 2 (indirect injection inserting an image link to exfiltrate the conversation); LLM05 Improper Output Handling."
+      "OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection, Scenario 2 (indirect injection inserting an image link to exfiltrate the conversation); LLM05 Improper Output Handling (encode Markdown in model output before it is rendered)."
     ],
     "tags": [
       "output-monitoring",
