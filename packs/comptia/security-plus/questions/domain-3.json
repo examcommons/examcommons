@@ -1,0 +1,275 @@
+[
+  {
+    "id": "secplus-0019",
+    "subdomain": "3.1",
+    "stem": "A company moves an API to a serverless functions service in a public cloud. Under the shared responsibility model, which task stays with the company?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Patching the operating system of the hosts that run the functions"
+      },
+      {
+        "id": "b",
+        "text": "Physically securing the data centers that house the platform"
+      },
+      {
+        "id": "c",
+        "text": "Maintaining the hypervisor that isolates one customer's code from another's"
+      },
+      {
+        "id": "d",
+        "text": "Securing the function code and the permissions granted to each function",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "For abstracted services the provider runs the infrastructure, operating system and platform, and the customer remains responsible for its own code, data and the identity and access permissions it grants. Operating system patching is a customer task for virtual machines, which is why it tempts here, but in a serverless service the provider owns it. Data center security and the hypervisor are always the provider's.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.1 (cloud: serverless; responsibility).",
+      "AWS Shared Responsibility Model: https://aws.amazon.com/compliance/shared-responsibility-model/",
+      "AWS Lambda Developer Guide, Security in AWS Lambda: https://docs.aws.amazon.com/lambda/latest/dg/lambda-security.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0020",
+    "subdomain": "3.1",
+    "stem": "A water utility's control network is air-gapped from the corporate network and the internet. Which threat vector remains the MOST significant for that network?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Phishing emails sent to operators' corporate mailboxes"
+      },
+      {
+        "id": "b",
+        "text": "USB drives and laptops that technicians connect to it",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Denial-of-service attacks against the utility's public website"
+      },
+      {
+        "id": "d",
+        "text": "Exploits against the utility's internet-facing VPN gateway"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "An air gap removes network paths but not physical ones, so removable media and maintenance laptops carried across the gap remain the main way in; NIST SP 800-82r3 warns that air gaps alone are not enough and calls for restricting removable media in OT. Phishing compromises corporate mailboxes, which by design have no network route to the isolated control network. The website and VPN gateway also sit on the connected side of the gap.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.1 (OT, air-gapped network).",
+      "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security (air gaps alone are not enough; Section 6.2.7 Media Protection): https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0021",
+    "subdomain": "3.2",
+    "stem": "In a Zero Trust architecture, a contractor signs in with valid credentials and passes MFA, but the device check shows the laptop's endpoint protection is turned off. What should happen to the contractor's request to reach an internal application?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deny or restrict it until the device meets the access policy",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Allow it, because the user passed multifactor authentication"
+      },
+      {
+        "id": "c",
+        "text": "Allow it if the laptop is connected through the corporate VPN"
+      },
+      {
+        "id": "d",
+        "text": "Allow it and send the device finding to the help desk for follow-up"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "NIST SP 800-207 grants access per request by dynamic policy that includes the observed state of the device, so a device that fails the health check is denied or limited even when the user authenticates. Passing MFA proves the user's identity but says nothing about the device's health. Network location grants no implicit trust in Zero Trust, and allowing access while opening a ticket ignores the policy result.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.2 (Zero Trust architecture: user authentication, device health).",
+      "NIST SP 800-207, Zero Trust Architecture, Section 2.1 Tenets of Zero Trust: https://csrc.nist.gov/pubs/sp/800/207/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0022",
+    "subdomain": "3.2",
+    "stem": "A scheduled service runs on four load-balanced Windows servers under a domain user account. The account's password never expires and three administrators know it. Which change BEST reduces this risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace it with a standalone managed service account on each server"
+      },
+      {
+        "id": "b",
+        "text": "Store the password in a vault and rotate it by hand every 90 days"
+      },
+      {
+        "id": "c",
+        "text": "Replace it with a group managed service account (gMSA)",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Replace it with a separate local account on each of the four servers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A gMSA lets Windows manage the account's password automatically and extends that to multiple servers, so every node behind the load balancer can share one service principal with no human knowing the password. A standalone managed service account also has a managed password but serves a single server, so it cannot give the four nodes a shared identity. Manual rotation still leaves the password with people, and separate local accounts break the shared principal.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.2 (identity management: gMSAs, least privilege access accounts).",
+      "Microsoft Learn, Group Managed Service Accounts overview: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0023",
+    "subdomain": "3.3",
+    "stem": "A retailer wants a breach of its order database to expose no usable card numbers, while still letting the order system reference a customer's card for refunds. Which method BEST meets this goal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mask all but the last four digits wherever card numbers are shown"
+      },
+      {
+        "id": "b",
+        "text": "Replace each card number with a token held in a separate vault",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Encrypt the card number column with a key kept on the same server"
+      },
+      {
+        "id": "d",
+        "text": "Store only a hash of each card number in the order table"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Tokenization replaces each card number with a surrogate value, and only the separately protected data vault can map it back, so the order database holds nothing usable yet can still reference the card. Encryption protects the column, but with the key on the same server a breach of that server can expose both. Masking only changes what is displayed, and a hash cannot be turned back into a card number for a refund.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.3 (methods used to secure data: tokenization, masking, encryption, hashing).",
+      "PCI SSC Information Supplement, PCI DSS Tokenization Guidelines (2011), Section 2.1: https://www.pcisecuritystandards.org/documents/Tokenization_Guidelines_Info_Supplement.pdf"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0024",
+    "subdomain": "3.3",
+    "stem": "A new customer analytics dataset is created. The database team will run its backups and apply its access controls. Who should decide the dataset's classification and approve who may access it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The data custodian, who operates the systems that store it"
+      },
+      {
+        "id": "b",
+        "text": "The data steward, who maintains its quality and metadata"
+      },
+      {
+        "id": "c",
+        "text": "The data processor, who handles it on the company's behalf"
+      },
+      {
+        "id": "d",
+        "text": "The data owner, the business leader accountable for it",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The data owner holds authority over the information and is responsible for deciding its classification and the controls on it, including who may access it. The custodian carries out those decisions day to day, running backups and applying the access rules, but does not make them. Stewards look after data quality and definitions, and processors act on a controller's instructions.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.3 (data protection roles).",
+      "NIST CSRC Glossary, 'information owner' (from FIPS 200 and NIST SP 800-137): https://csrc.nist.gov/glossary/term/information_owner"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0025",
+    "subdomain": "3.4",
+    "stem": "An order database is backed up every night at 01:00. The business says losing more than 15 minutes of orders would be unacceptable. Which recovery metric does the current backup design fail to meet?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Recovery point objective",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Recovery time objective"
+      },
+      {
+        "id": "c",
+        "text": "Mean time to repair"
+      },
+      {
+        "id": "d",
+        "text": "Mean time between failures"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The recovery point objective is the point in time to which data must be recovered, which bounds acceptable data loss; nightly backups can lose up to a day of orders against a 15-minute target. The recovery time objective limits how long recovery may take, which the scenario does not mention. MTTR and MTBF describe repair speed and reliability, not data loss.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.4 (recovery metrics).",
+      "NIST CSRC Glossary, 'Recovery Point Objective' and 'Recovery Time Objective' (from NIST SP 800-34 Rev. 1): https://csrc.nist.gov/glossary/term/recovery_point_objective"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0026",
+    "subdomain": "3.4",
+    "stem": "During a ransomware attack, the attackers used stolen backup administrator credentials to delete the company's online backups before encrypting its servers. Which backup change BEST prevents a repeat?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run backups every hour instead of once each night"
+      },
+      {
+        "id": "b",
+        "text": "Replicate every backup in real time to storage at a second data center"
+      },
+      {
+        "id": "c",
+        "text": "Keep offline or immutable copies that admin credentials cannot delete",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Extend backup retention from 30 days to a full year"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "CISA's ransomware guide calls for offline backups and notes immutable storage as an option, because copies the attacker's stolen credentials cannot reach or alter survive the attack. Real-time replication adds a second location, but if it is online and governed by the same credentials, deletions and encryption replicate too. More frequent backups and longer retention give more copies, all still deletable.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 3.4 (backups: immutability, retention).",
+      "CISA, #StopRansomware Guide, Preparing for Ransomware: https://www.cisa.gov/stopransomware/ransomware-guide"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
