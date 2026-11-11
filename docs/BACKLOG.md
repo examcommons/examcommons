@@ -90,12 +90,21 @@ Found by the two independent reviews of the CISSP baseline (November 11, 2026). 
 - **Device balance in Domains 1 to 4.** The "already in place" device appears in 11 of 62 items there, and none keys the in-place control. Add a few items where the stem shows the in-place control broken and it is the key.
 - **2027 bullets with no baseline item:** risk-adaptive access control, attack simulations, MTTR and MTBF, EDR and XDR, and DDoS scrubbing. Cover them first when the pack grows.
 
+### Debt remaining from the CCSP pack review
+
+Found by the independent review of the CCSP baseline (November 11, 2026). Each is LOW.
+- **Untagged subdomains:** no resource is tagged to 2.4, 2.5, 2.6, 2.8 or 3.2, so their Results rows show no study-resources link.
+- **Sources behind logins:** CSA Security Guidance v5 and the AICPA SOC overview need an account, so ccsp-0013 cites Guidance v4.0 and ccsp-0009 relies on a cloud provider's SOC page. Replace them with public primary sources if any appear.
+- **A mild tell:** ccsp-0073 has an absolute ("Never ...") distractor.
+- **Judgment coverage:** subdomains 4.3, 6.2 and 6.4 have no BEST, FIRST or MOST item yet.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
 
 - **CompTIA Network+:** the pack is written to N10-009. CompTIA has published draft N10-010 objectives (version 1.2, September 2026) with no launch date and different weights. Move the pack when a launch date is public.
 - **CompTIA Security+:** the pack is written to SY0-801 (launches November 17, 2026; SY0-701 English retires June 11, 2027). Only two SY0-801 books had public listings in November 2026, and Professor Messer had no SY0-801 course yet. Refresh the book and course resources in early 2027.
+- **ISC2 CCSP:** the Wiley CCSP Study Guide 4th edition was a pre-order with a December 2026 publisher date in November 2026; confirm it shipped and update its note. ISO/IEC 27017:2026 and 27018:2025 are the editions linked.
 - **ISC2 CISSP:** the pack is written to the outline effective April 15, 2027. Candidates who test before then sit the April 15, 2024 outline; the pack's how-to-use page gives its weights.
 
 ## Checks still to run
