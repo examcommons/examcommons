@@ -34,3 +34,9 @@ The suspected content is removed first and discussed after. Removal does not imp
 - **Branch protection on `develop` and `main`:** a pull request with one approval, stale approvals dismissed, code owner review, the `test`, `audit` and `docker` checks required and up to date, conversation resolution, linear history, no force pushes and no deletion. `.github/CODEOWNERS` routes changes to workflows, server, shared code, the web app, packs and container files to the maintainer.
 
 The reasoning: a workflow change runs with the repository's permissions, so it is the path a malicious contribution would take to reach a secret, and a pack change decides what every user is taught, so both need a named reviewer, not only a passing build.
+
+### Trust boundary: write access exposes CI secrets
+
+Anyone with write access can push a branch to this repository, and a pull request from that branch runs its own copy of the workflows with the repository's secrets, including `CLAUDE_CODE_OAUTH_TOKEN`, before anyone reviews it. CODEOWNERS and branch protection decide what can merge, not what runs. This is how GitHub Actions works, so write access is granted only to maintainers. Everyone else contributes from a fork, and fork pull requests get no secrets.
+
+If write access is ever widened beyond the maintainers, move `CLAUDE_CODE_OAUTH_TOKEN` into a protected environment whose deployment requires approval from a reviewer other than the person who pushed, and bind the jobs that use it to that environment.

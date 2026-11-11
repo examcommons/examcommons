@@ -81,7 +81,7 @@ Every pull request runs the same checks. Each one reports on the pull request, s
 - **The Claude review and its gate.** A Claude review of the diff is posted as a comment, followed by a "Review Gate" comment with a verdict. A finding rated HIGH or CRITICAL turns the gate red: fix it and push, and the review runs again on every push. If the gate says it could not complete, push a new commit to run it again. A maintainer can override the gate when a finding does not apply. The review checks that code changes come with tests, that no answer can reach the client early, that the core stays exam-agnostic, and that pack content is original and links to public sources. Pack-only and docs-only changes do not need new tests, but packs must still validate.
 - **Dependency review.** A pull request that adds or upgrades a dependency is checked for known vulnerabilities, and a high-severity one fails the check. Choose a patched version, or discuss it on the pull request.
 
-Pull requests from outside the project wait for a maintainer to approve the automated runs before they start. That is normal and not a comment on your change. Pack links are also re-checked on a weekly schedule, so a link that breaks later is reported to the maintainers without blocking your pull request.
+Contributors work from a fork of the repository; only maintainers have write access to it (see [SECURITY.md](SECURITY.md) for why). Pull requests from outside the project wait for a maintainer to approve the automated runs before they start. That is normal and not a comment on your change. Pack links are also re-checked on a weekly schedule, so a link that breaks later is reported to the maintainers without blocking your pull request.
 
 ## Code contributions
 
