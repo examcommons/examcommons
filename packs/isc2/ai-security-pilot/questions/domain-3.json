@@ -547,11 +547,11 @@
       },
       {
         "id": "d",
-        "text": "Require data scientists to acknowledge the data-use policy each year"
+        "text": "Tag each dataset with permitted uses and have the pipeline refuse others"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The tag gate works, but tags were lost when data was transformed. Propagating tags through lineage, so a derived dataset inherits the most restrictive terms of its sources, keeps the existing automated gate effective for every derivative. A project lead's check is a real control, but it depends on each lead tracing every source of every derived dataset, which is what failed here. DLP addresses data leaving the environment, not its use inside it, and a policy acknowledgment is administrative only.",
+    "rationale": "The tag gate already works on tagged datasets, but tags were lost when data was transformed. Propagating tags through lineage, so a derived dataset inherits the most restrictive terms of its sources, keeps the existing automated gate effective for every derivative. Tagging datasets with a pipeline gate is the control already in place, and it is what the derived dataset escaped. A project lead's check depends on each lead tracing every source of every derived dataset, and DLP addresses data leaving the environment, not its use inside it.",
     "sources": [
       "ISO/IEC 42001:2023 Annex A.7 (data for AI systems); CISA and partners, 'AI Data Security' (May 2025), data classification and access controls."
     ],
@@ -571,20 +571,20 @@
       },
       {
         "id": "b",
-        "text": "Update the staff privacy notice to describe the new use"
+        "text": "Update the staff privacy notice to describe the new use of records"
       },
       {
         "id": "c",
-        "text": "Repeat the DPIA with outside privacy counsel and a wider team"
+        "text": "Carry out a data protection impact assessment of the processing"
       },
       {
         "id": "d",
-        "text": "Consult the supervisory authority about the remaining high risk",
+        "text": "Consult the supervisory authority before the processing starts",
         "correct": true
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Where a DPIA shows that processing would result in a high risk the controller cannot mitigate, the GDPR requires the controller to consult the supervisory authority before processing (Art. 36(1)). Repeating the DPIA with outside counsel may refine it, but a completed assessment that finds unmitigated high risk already triggers prior consultation. Pseudonymization and an updated notice are measures the DPIA has already weighed, and they did not reduce the risk enough.",
+    "rationale": "Where a DPIA shows that processing would result in a high risk the controller cannot mitigate, the GDPR requires the controller to consult the supervisory authority before processing (Art. 36(1)). Carrying out a DPIA is the right first step for such processing, but it has already been done, and its finding is what triggers prior consultation. Pseudonymization and an updated notice are measures the DPIA has already weighed, and they did not reduce the risk enough.",
     "sources": [
       "GDPR Article 35(1) (assessment prior to the processing), Article 36(1) (prior consultation where a DPIA indicates high risk) and Article 9 (special categories, including health data); Article 29 Working Party, Guidelines on Data Protection Impact Assessment (WP248 rev.01, endorsed by the EDPB)."
     ],
@@ -596,20 +596,20 @@
   {
     "id": "isc2ai-3005",
     "subdomain": "3.1",
-    "stem": "A team merges synthetic transactions from a generative model into a real fraud dataset, and the combined records are stored in one table. Months later, auditors ask which specific records are real. Which practice would have answered this BEST?",
+    "stem": "Each record in a merged fraud training dataset carries a real-or-synthetic flag and the generator's version. Auditors now ask what share of the data is synthetic, why it was added and what its known limits are, in a form that non-engineers can review. Which practice answers this BEST?",
     "options": [
       {
         "id": "a",
-        "text": "Mark each record as real or synthetic, with the generator's version",
+        "text": "Publish a dataset card on the synthetic share, its purpose and limits",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Publish a dataset card giving the synthetic share and how it was made"
+        "text": "Mark each record as real or synthetic, with the generator's version"
       },
       {
         "id": "c",
-        "text": "Store real and synthetic records in separate buckets with their own access rules"
+        "text": "Store real and synthetic records in separate buckets with own access"
       },
       {
         "id": "d",
@@ -617,9 +617,9 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The auditors need to know which individual records are real after the two sources were merged into one table, so origin must travel with each record. Record-level lineage with the generator version answers that and supports removing or reweighting synthetic records later. A dataset card is valuable documentation of composition, but a percentage cannot say which records are synthetic. Separate buckets help only until the records are merged, and registering the generator records the tool, not its output.",
+    "rationale": "The record-level questions are already answered by the flags. What the auditors now want is documentation of the dataset's composition, why synthetic data was added and its known limits, in a form non-engineers can review, which is what a dataset card or datasheet provides. Record-level lineage flags are the right control for identifying individual records, and they are in place, but they do not explain purpose or limits. Separate buckets and a registered generator record storage and tooling, not the dataset's composition and rationale.",
     "sources": [
-      "ISO/IEC 42001:2023 Annex A.7 (data provenance); Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021."
+      "Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021; ISO/IEC 42001:2023 Annex A.7 (data for AI systems, including provenance)."
     ],
     "tags": [
       "provenance-synthetic"
@@ -666,11 +666,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Keep them in immutable archive storage in case they are needed again"
+        "text": "Archive them to restricted, immutable storage with a deletion date"
       },
       {
         "id": "b",
-        "text": "Extend retention five more years under the existing archive policy"
+        "text": "Keep them in the versioned training store for future retraining"
       },
       {
         "id": "c",
@@ -683,7 +683,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The retention obligation has ended and nothing else requires the data, so the lifecycle's final stage applies: secure deletion, recorded so the organization can show it happened. Personal data must not be kept longer than its purpose requires (GDPR Art. 5(1)(e)). Immutable archiving was the right stage during the retention period, but keeping data 'in case' after it ends has no purpose and keeps the breach exposure. Extending retention or changing the storage tier also keeps data with no purpose.",
+    "rationale": "The retention obligation has ended and nothing else requires the data, so the lifecycle's final stage applies: secure deletion, recorded so the organization can show it happened. Personal data must not be kept longer than its purpose requires (GDPR Art. 5(1)(e)). Restricted, immutable archiving is the right stage while a retention period runs, but that period is over. Keeping the data for future retraining or in a cold tier keeps exposure with no purpose.",
     "sources": [
       "GDPR Article 5(1)(e) (storage limitation); NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (2025) (sanitization records); ISO/IEC 42001:2023 Annex A.7 (data for AI systems)."
     ],
@@ -695,7 +695,7 @@
   {
     "id": "isc2ai-3008",
     "subdomain": "3.2",
-    "stem": "Transaction data was collected and processed for fraud detection. The marketing team now wants to use it to train a model that targets offers. What should the privacy team do FIRST?",
+    "stem": "Transaction data was collected and processed for fraud detection. The marketing team wants to use it to train a model that targets offers, and the privacy team has documented that this further use is compatible with the original purpose. What should the company do before training begins?",
     "options": [
       {
         "id": "a",
@@ -703,22 +703,22 @@
       },
       {
         "id": "b",
-        "text": "Train the targeting model with differential privacy from the start"
+        "text": "Assess whether marketing is a compatible purpose for the fraud data"
       },
       {
         "id": "c",
-        "text": "Add the marketing use to the privacy notice before training begins"
+        "text": "Train the targeting model with differential privacy from the start"
       },
       {
         "id": "d",
-        "text": "Assess whether marketing is a compatible purpose for the fraud data",
+        "text": "Inform customers about the marketing purpose before training begins",
         "correct": true
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Purpose limitation means data collected for one purpose is not further processed in an incompatible way. The GDPR sets out factors for judging compatibility, and if the new use is incompatible it needs its own lawful basis (Art. 5(1)(b); Art. 6(4)). Transparency matters, but a notice update does not make incompatible processing lawful. Pseudonymization is one factor in the compatibility test, not a substitute for it, and differential privacy protects individuals without answering whether the use is permitted.",
+    "strongestDistractor": "b",
+    "rationale": "Before personal data is further processed for a new purpose, the controller must give data subjects information about that purpose (GDPR Art. 13(3)). The compatibility assessment, the right first step, is already done, so transparency is the step still missing before training. Pseudonymization and differential privacy are useful safeguards, but neither replaces the duty to inform customers.",
     "sources": [
-      "GDPR Article 5(1)(b) (purpose limitation) and Article 6(4) (compatibility of further processing)."
+      "GDPR Article 5(1)(b) (purpose limitation), Article 6(4) (compatibility of further processing) and Article 13(3) (information before further processing for another purpose)."
     ],
     "tags": [
       "purpose-limitation"
@@ -877,11 +877,11 @@
       },
       {
         "id": "d",
-        "text": "Tell the bot in its system prompt never to repeat card numbers"
+        "text": "Redact every card number in full from transcripts before logging"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "PCI DSS requires stored card numbers to be rendered unreadable, and truncation is one accepted method (Req. 3.5.1). Nobody needs the full number, so truncating before logging keeps it out of the logs, the training data and the model. Strong encryption also satisfies Req. 3.5.1, but it keeps full card numbers throughout the AI pipeline, which stays in PCI scope and depends on key management. Excluding transcripts from training still stores the numbers in the logs, and a prompt instruction removes nothing.",
+    "strongestDistractor": "d",
+    "rationale": "PCI DSS requires stored card numbers to be rendered unreadable, and truncation is one accepted method (Req. 3.5.1). Agents need only the last four digits, so truncating before logging keeps the full number out of the logs, the training data and the model while preserving what agents use. Full redaction also keeps card numbers out, and would be right if no digits were needed, but it removes the last four digits agents rely on. Strong encryption satisfies Req. 3.5.1 but keeps full numbers throughout the AI pipeline, and excluding transcripts from training still stores the numbers in the logs.",
     "sources": [
       "PCI DSS v4.0.1, Requirement 3.5.1 (PAN rendered unreadable wherever stored; truncation and strong cryptography are accepted methods) and Requirement 3.3.1 (sensitive authentication data not stored after authorization)."
     ],
@@ -1306,11 +1306,11 @@
       },
       {
         "id": "d",
-        "text": "Make the repository private so outside users can no longer view it"
+        "text": "Revoke the key and issue a new one kept in the secrets manager"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Revocation contained the leak, so the next step is scoping: the key was exposed for three weeks, and the provider's usage logs show whether anyone used it, for what, and at what cost or data exposure. Rewriting history is worthwhile cleanup, but the revoked key can no longer be used, so it is not urgent, and clones may already hold it. A pre-commit scanner prevents the next leak, and making the repository private does nothing about copies already taken.",
+    "rationale": "Revocation contained the leak within the hour, so the next step is scoping: the key was exposed for three weeks, and the provider's usage logs show whether anyone used it, for what, and at what cost or data exposure. Revoking and replacing the key is the right first step, and it is already done. Rewriting history is worthwhile cleanup, but the revoked key can no longer be used and clones may already hold it, and a pre-commit scanner prevents the next leak.",
     "sources": [
       "GitHub Docs, 'Removing sensitive data from a repository' (revoke or rotate the credential first); OWASP Secrets Management Cheat Sheet."
     ],
@@ -1363,7 +1363,7 @@
       },
       {
         "id": "b",
-        "text": "Degauss each drive with an approved degausser before reuse"
+        "text": "Degauss each drive with an approved degausser"
       },
       {
         "id": "c",
@@ -1375,7 +1375,7 @@
         "correct": true
       }
     ],
-    "strongestDistractor": "a",
+    "strongestDistractor": "c",
     "rationale": "The drives work and will be reused, so a purge that leaves them usable is right. Cryptographic erase sanitizes the key that encrypts all stored data, which reaches every area of the drive quickly and with high assurance (NIST SP 800-88 Rev. 2, Sec. 3.2). An operating-system overwrite cannot address spare and over-provisioned flash cells, so data can remain (Sec. 3.1.1). Destruction is right for drives that fail or will not be reused, and degaussing has no effect on flash (Sec. 3.1.2).",
     "sources": [
       "NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (2025), Sec. 3.1.1 (overwriting and flash media), Sec. 3.1.2 (degaussing not for flash), Sec. 3.1.3 (destroy) and Sec. 3.2 (cryptographic erase)."
@@ -1751,7 +1751,7 @@
   {
     "id": "isc2ai-3040",
     "subdomain": "3.6",
-    "stem": "An attacker with write access to the model registry replaced the model tagged \"production\" with a tampered build. The deployment job pulls whatever that tag points to. Which control BEST prevents this?",
+    "stem": "A deployment job pulls models by immutable digest and verifies each signature before loading. An attacker with write access to the model registry deleted the production model versions, and deployments now fail. Which control BEST prevents this outcome in future?",
     "options": [
       {
         "id": "a",
@@ -1759,7 +1759,7 @@
       },
       {
         "id": "b",
-        "text": "Mirror every model version into a second registry as a backup"
+        "text": "Deploy by immutable digest and verify the model's signature before loading"
       },
       {
         "id": "c",
@@ -1767,14 +1767,14 @@
       },
       {
         "id": "d",
-        "text": "Deploy by immutable digest and verify its signature before loading",
+        "text": "Mirror every model version into a second registry as a backup",
         "correct": true
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "Mutable tags can be repointed by anyone with write access. Deploying a pinned digest and verifying a signature made by the approval process means a substituted model fails verification even when the attacker can write to the registry. MFA is the right control against account takeover, but this attacker already had write access. An alert on tag moves detects the change but does not stop the deployment job from pulling it, and a backup registry supports recovery.",
+    "strongestDistractor": "b",
+    "rationale": "Integrity controls already stop a substituted model, so this is an availability problem: deleted versions cannot be deployed. A second, independently controlled registry holding every version lets deployment continue and restores what was deleted. Digest pinning and signature checks are the right integrity controls and are in place, but they cannot bring back a deleted artifact. A tag-move alert does not address deletion, and MFA protects against account takeover, while this attacker already had write access.",
     "sources": [
-      "OpenSSF Model Signing specification (Sigstore-based); SLSA v1.0, verifying artifacts."
+      "OpenSSF Model Signing specification (Sigstore-based); SLSA v1.0, verifying artifacts; NIST SP 800-53 Rev. 5, CP-9 (System Backup)."
     ],
     "tags": [
       "model-integrity"
@@ -1821,24 +1821,24 @@
     "options": [
       {
         "id": "a",
-        "text": "Queue requests until the primary endpoint accepts traffic"
+        "text": "Queue requests until the primary endpoint accepts traffic again"
       },
       {
         "id": "b",
-        "text": "Retry briefly with backoff and jitter before falling back",
+        "text": "Retry with exponential backoff and jitter, with a short retry limit",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Show a maintenance page until the provider stops throttling"
+        "text": "Fall back to a smaller model or plain search when throttled"
       },
       {
         "id": "d",
-        "text": "Remove the fallback so every request waits for the primary"
+        "text": "Show a maintenance page until the provider stops throttling"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "Most throttling clears within two seconds, so a short, limited retry with exponential backoff and jitter usually reaches the primary model, and the fallback still covers longer events. Queuing every request until the endpoint recovers removes the bound on waiting and builds a backlog during long events. A maintenance page is a full outage, and removing the fallback loses graceful degradation entirely.",
+    "strongestDistractor": "c",
+    "rationale": "Most throttling clears within two seconds, so a short, limited retry with exponential backoff and jitter usually reaches the primary model, and the existing fallback still covers longer events. Falling back to a smaller model is the right degradation path, and it is already in place; the problem is that it triggers on events too brief to need it. Queuing every request removes the bound on waiting and builds a backlog, and a maintenance page is a full outage.",
     "sources": [
       "AWS Well-Architected Framework, Reliability Pillar, REL05-BP03 'Control and limit retry calls' and REL05-BP01 'Implement graceful degradation to transform applicable hard dependencies into soft dependencies'; OWASP Top 10 for LLM Applications, Unbounded Consumption."
     ],
@@ -1949,28 +1949,28 @@
   {
     "id": "isc2ai-3046",
     "subdomain": "3.7",
-    "stem": "Production code loads an open model from a public hub by its \"organization/model\" name. The original organization has deleted its account, and anyone can now register that name. Which control BEST protects the pipeline?",
+    "stem": "A production pipeline pins a verified revision hash of an open model and serves it from an internal mirror. The original publisher releases a new revision that fixes a serious flaw in the model's tokenizer configuration. Which action is BEST?",
     "options": [
       {
         "id": "a",
-        "text": "Load only models whose hub page shows a verified organization badge"
+        "text": "Load the model by its name so the hub serves the latest revision"
       },
       {
         "id": "b",
-        "text": "Pin a verified revision hash and serve it from an internal mirror",
+        "text": "Vet the new revision, then update the pin and the internal mirror",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Scan each downloaded model file for malicious code before loading"
+        "text": "Pin a verified revision hash and serve it from an internal mirror"
       },
       {
         "id": "d",
-        "text": "Load the model by name inside a non-root, network-isolated container"
+        "text": "Load the model by name in a non-root, network-isolated container"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "A name resolves to whoever controls the namespace now, so an attacker who re-registers it can serve a malicious model to every pipeline that pulls by name. Pinning an immutable revision, verifying it and mirroring the vetted copy internally means the pipeline gets only what was approved. Scanning model files can catch unsafe serialization, but a poisoned model in a safe format passes. An isolated container limits damage while still running the attacker's model, and a badge check depends on the hub's verification of the new owner.",
+    "rationale": "The pipeline already pins a verified revision and serves it from a mirror, which is correct. A security fix needs a new revision, and that revision must go through the same vetting (provenance, scanning and evaluation) before the pin and mirror move to it. Keeping the old pin is the right default but leaves the known vulnerability in place. Loading by name, with or without a container, reintroduces the namespace-reuse risk the pin exists to prevent.",
     "sources": [
       "Palo Alto Networks Unit 42, 'Model Namespace Reuse' research (2025); OWASP Top 10 for LLM Applications, Supply Chain."
     ],
@@ -1986,7 +1986,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Ask the provider to keep the pinned version available indefinitely"
+        "text": "Ask the provider to keep the current version available indefinitely"
       },
       {
         "id": "b",
@@ -1994,16 +1994,16 @@
       },
       {
         "id": "c",
-        "text": "Run its evaluations on the new version and migrate before retirement",
+        "text": "Evaluate the successor version with the safety suite, then migrate",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Split traffic across two providers so one change affects half"
+        "text": "Pin a dated model version and gate new versions on safety evaluations"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Pinning controls when behavior changes, but providers retire versions, so the gate exists for exactly this moment: evaluate the successor and migrate on the team's schedule before the deadline. Asking for an extension may buy time, but providers rarely keep versions indefinitely, and the migration still has to happen. Switching to the alias gives up the evaluation gate, and a second provider adds another model that can change.",
+    "rationale": "Pinning controls when behavior changes, but providers retire versions, so the evaluation gate exists for exactly this moment: evaluate the successor and migrate on the team's schedule before the deadline. Pinning with an evaluation gate is the right control and is already in place; it does not by itself handle a retirement. Asking for an extension may buy time, but providers rarely keep versions indefinitely and the migration still has to happen, and switching to the alias gives up the evaluation gate.",
     "sources": [
       "NIST AI 600-1, 'Generative AI Profile' (2024), Value Chain and Component Integration risk; OWASP Top 10 for LLM Applications, Supply Chain."
     ],
