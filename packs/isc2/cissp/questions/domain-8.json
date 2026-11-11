@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0116",
@@ -65,7 +65,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0117",
@@ -99,7 +99,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0118",
@@ -132,7 +132,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0119",
@@ -165,7 +165,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0120",
@@ -199,7 +199,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0121",
@@ -232,7 +232,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0122",
@@ -266,7 +266,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0123",
@@ -299,7 +299,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0124",
@@ -332,6 +332,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

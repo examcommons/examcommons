@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0086",
@@ -63,7 +63,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0087",
@@ -97,7 +97,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0088",
@@ -131,7 +131,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0089",
@@ -149,7 +149,7 @@
       },
       {
         "id": "c",
-        "text": "Automated checks against the baseline that alert and correct"
+        "text": "A configuration agent that checks the baseline and corrects drift"
       },
       {
         "id": "d",
@@ -157,7 +157,7 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Baseline configurations are the basis for future builds (CM-2), so for stateless servers that can be replaced in minutes, regularly redeploying from the approved image returns every server to the baseline and removes drift whatever its source, including fixes made outside the ticket process. Automated drift checks with correction are the best answer for stateful servers that cannot easily be rebuilt, but they need agents or remote configuration tools that the platform team does not allow on these servers. Reviewing the baseline document does not touch running servers, and a second approver does not stop changes made outside the ticket process.",
+    "rationale": "Baseline configurations are the basis for future builds (CM-2), so for stateless servers that can be replaced in minutes, regularly redeploying from the approved image returns every server to the baseline and removes drift whatever its source, including fixes made outside the ticket process. A configuration agent that checks and corrects drift is the best answer for stateful servers that cannot easily be rebuilt, but the platform team does not allow agents or remote configuration tools on these servers. Reviewing the baseline document does not touch running servers, and a second approver does not stop changes made outside the ticket process.",
     "sources": [
       "NIST SP 800-53 Rev. 5, CM-2 (Baseline Configuration), discussion",
       "NIST SP 800-53 Rev. 5, CM-6 (Configuration Settings), item d"
@@ -165,7 +165,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0090",
@@ -198,7 +198,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0091",
@@ -231,7 +231,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0092",
@@ -264,7 +264,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0093",
@@ -297,7 +297,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0094",
@@ -330,7 +330,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0095",
@@ -363,7 +363,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0096",
@@ -396,7 +396,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0097",
@@ -429,7 +429,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0098",
@@ -462,7 +462,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0099",
@@ -495,7 +495,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0100",
@@ -528,7 +528,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0101",
@@ -562,7 +562,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0102",
@@ -595,7 +595,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0103",
@@ -628,7 +628,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0104",
@@ -661,7 +661,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0105",
@@ -694,7 +694,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0106",
@@ -727,7 +727,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0107",
@@ -761,7 +761,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0108",
@@ -796,7 +796,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0109",
@@ -830,7 +830,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0110",
@@ -863,7 +863,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0111",
@@ -896,7 +896,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0112",
@@ -930,7 +930,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0113",
@@ -963,7 +963,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "cissp-0114",
@@ -996,6 +996,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
