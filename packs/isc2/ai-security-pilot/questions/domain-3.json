@@ -497,15 +497,15 @@
   {
     "id": "isc2ai-3002",
     "subdomain": "3.1",
-    "stem": "A regulator requires a bank's customer data to stay in the EU. The bank will use a hosted LLM through the provider's EU-region endpoint, but the provider's documentation says abuse-monitoring logs of prompts may be retained in other regions. Which action BEST ensures the requirement is met?",
+    "stem": "A regulator requires a bank's customer data to stay in the EU. The hosted LLM provider contractually commits that data sent to its EU-region endpoint, logs included, stays in the EU, while its global endpoint may route requests to any region. Many teams will build applications on the service. Which control BEST ensures the requirement is met?",
     "options": [
       {
         "id": "a",
-        "text": "Record the EU endpoint as a mandatory constraint in the approved architecture"
+        "text": "Get a contractual commitment that abuse-monitoring logs also stay in the EU"
       },
       {
         "id": "b",
-        "text": "Get a contractual commitment that abuse-monitoring logs also stay in the EU",
+        "text": "Allow only the EU endpoint through the egress proxy and block the global one",
         "correct": true
       },
       {
@@ -514,13 +514,13 @@
       },
       {
         "id": "d",
-        "text": "Enforce mutually authenticated TLS between the bank and the EU endpoint"
+        "text": "Enforce mutually authenticated TLS between the bank and the provider"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Residency depends on every place the data is stored or processed. The provider has said abuse-monitoring logs may be kept outside the region, so the gap is in those copies, and only a binding commitment (or an opt-out) that keeps them in the EU closes it. Recording the EU endpoint in the architecture is correct and necessary, but it governs only where requests arrive, which the provider's own documentation says is not the whole story. TLS protects data in transit, not where it ends up, and pseudonymized data is still personal data under the GDPR (Recital 26).",
+    "rationale": "The contract already keeps data sent to the EU endpoint in the EU, logs included, so the remaining risk is a team calling the global endpoint, which may process data in any region. Allowing only the EU endpoint at the egress proxy enforces the requirement for every application, whoever builds it. A commitment covering abuse-monitoring logs is the right fix when a provider's logs leave the region, but this contract already covers them. Pseudonymized data is still personal data under the GDPR (Recital 26), and TLS protects data in transit, not where it is processed.",
     "sources": [
-      "GDPR Recital 26 (pseudonymised data remains personal data), Chapter V (Articles 44-49, transfers) and Article 28(3) (processor contract terms); CISA, NSA, FBI and partners, 'AI Data Security: Best Practices for Securing Data Used to Train and Operate AI Systems' (May 2025)."
+      "GDPR Recital 26 (pseudonymised data remains personal data) and Chapter V (Articles 44-49, transfers); CISA, NSA, FBI and partners, 'AI Data Security: Best Practices for Securing Data Used to Train and Operate AI Systems' (May 2025)."
     ],
     "tags": [
       "data-residency"
@@ -530,7 +530,7 @@
   {
     "id": "isc2ai-3003",
     "subdomain": "3.1",
-    "stem": "A company holds thousands of datasets, and dozens of training jobs start every day. Some datasets carry consent or license terms that forbid their use in model training. Which control BEST keeps those datasets out of training jobs?",
+    "stem": "A company's training pipeline refuses any dataset whose permitted-use tags exclude model training. An audit finds that restricted data still reached a model through a derived dataset that a team built by joining two tagged sources; the derived dataset carried no tags. Which control BEST closes this gap?",
     "options": [
       {
         "id": "a",
@@ -542,16 +542,16 @@
       },
       {
         "id": "c",
-        "text": "Tag datasets with permitted uses and have the pipeline refuse others",
+        "text": "Have derived datasets inherit the most restrictive tags of their sources",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Encrypt restricted datasets under keys that only their owners can release"
+        "text": "Require data scientists to acknowledge the data-use policy each year"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "With thousands of datasets and dozens of jobs a day, the restriction has to be applied automatically at the point of use: machine-readable permitted-use tags checked by the training pipeline stop a forbidden dataset on every run. A lead's manual check is a sound control for a few datasets, but it depends on each reviewer knowing every dataset's terms and does not scale to this volume. DLP addresses data leaving the environment, not its use inside it, and owner-held keys control who can read data, not what an approved reader uses it for.",
+    "rationale": "The tag gate works, but tags were lost when data was transformed. Propagating tags through lineage, so a derived dataset inherits the most restrictive terms of its sources, keeps the existing automated gate effective for every derivative. A project lead's check is a real control, but it depends on each lead tracing every source of every derived dataset, which is what failed here. DLP addresses data leaving the environment, not its use inside it, and a policy acknowledgment is administrative only.",
     "sources": [
       "ISO/IEC 42001:2023 Annex A.7 (data for AI systems); CISA and partners, 'AI Data Security' (May 2025), data classification and access controls."
     ],
@@ -563,28 +563,28 @@
   {
     "id": "isc2ai-3004",
     "subdomain": "3.1",
-    "stem": "An HR department wants to train a model on employee performance reviews and sick-leave records to predict which staff will resign. No data has been collected or processed for this purpose yet. What should happen FIRST?",
+    "stem": "An HR department wants to train a model on employee performance reviews and sick-leave records to predict which staff will resign. Its DPIA is complete and concludes that a high risk remains that the company cannot mitigate. What must happen before processing begins?",
     "options": [
       {
         "id": "a",
-        "text": "Pseudonymize employee identifiers before training"
+        "text": "Pseudonymize the employee identifiers in every record before training"
       },
       {
         "id": "b",
-        "text": "Consult the supervisory authority about the processing's residual risk"
+        "text": "Update the staff privacy notice to describe the new use"
       },
       {
         "id": "c",
-        "text": "Update the staff privacy notice to describe the new use of the records"
+        "text": "Repeat the DPIA with outside privacy counsel and a wider team"
       },
       {
         "id": "d",
-        "text": "Carry out a data protection impact assessment of the processing",
+        "text": "Consult the supervisory authority about the remaining high risk",
         "correct": true
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Systematic evaluation of employees using health-related data is likely to be high risk, so the GDPR requires a DPIA before processing starts (Art. 35(1); Art. 9 for health data). The DPIA decides whether the processing is necessary and proportionate and which safeguards apply. Prior consultation with the supervisory authority is required only where a DPIA shows high risk that the controller cannot mitigate (Art. 36(1)), so it follows the DPIA rather than replacing it. Pseudonymization and an updated notice are measures the DPIA may call for.",
+    "strongestDistractor": "c",
+    "rationale": "Where a DPIA shows that processing would result in a high risk the controller cannot mitigate, the GDPR requires the controller to consult the supervisory authority before processing (Art. 36(1)). Repeating the DPIA with outside counsel may refine it, but a completed assessment that finds unmitigated high risk already triggers prior consultation. Pseudonymization and an updated notice are measures the DPIA has already weighed, and they did not reduce the risk enough.",
     "sources": [
       "GDPR Article 35(1) (assessment prior to the processing), Article 36(1) (prior consultation where a DPIA indicates high risk) and Article 9 (special categories, including health data); Article 29 Working Party, Guidelines on Data Protection Impact Assessment (WP248 rev.01, endorsed by the EDPB)."
     ],
@@ -662,30 +662,30 @@
   {
     "id": "isc2ai-3007",
     "subdomain": "3.1",
-    "stem": "A regulation requires a lender to keep the exact datasets used to train its credit models for ten years, though they are rarely needed after deployment. Which approach BEST fits the AI data lifecycle?",
+    "stem": "A lender kept the exact datasets used to train a retired credit model for the ten years a regulation required. That period has now ended, and no legal hold, audit or dispute applies. Which action BEST fits the AI data lifecycle?",
     "options": [
       {
         "id": "a",
-        "text": "Keep them in the versioned training store so retraining can reuse them"
+        "text": "Keep them in immutable archive storage in case they are needed again"
       },
       {
         "id": "b",
-        "text": "Keep only cryptographic hashes as proof of exactly which data was used"
+        "text": "Extend retention five more years under the existing archive policy"
       },
       {
         "id": "c",
-        "text": "Archive them in restricted, immutable storage with a deletion date",
+        "text": "Delete them securely and record when and how they were deleted",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Move them to a cold tier, keeping today's access permissions"
+        "text": "Move them to a cold storage tier with tightly restricted access"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "The datasets must be kept, but they are rarely needed, so the lifecycle stage is archiving: access is narrowed to the few who need it, integrity is protected, and deletion is scheduled for the end of the retention period. A cold tier would suit the low access rate and saves cost, but keeping today's broad permissions leaves the same exposure for ten years. Keeping data in the active training store suits datasets in regular use, and hashes prove which data was used but cannot reproduce it, so they fail the retention requirement.",
+    "strongestDistractor": "a",
+    "rationale": "The retention obligation has ended and nothing else requires the data, so the lifecycle's final stage applies: secure deletion, recorded so the organization can show it happened. Personal data must not be kept longer than its purpose requires (GDPR Art. 5(1)(e)). Immutable archiving was the right stage during the retention period, but keeping data 'in case' after it ends has no purpose and keeps the breach exposure. Extending retention or changing the storage tier also keeps data with no purpose.",
     "sources": [
-      "GDPR Article 5(1)(e) (storage limitation) and 5(1)(f) (integrity and confidentiality); ISO/IEC 42001:2023 Annex A.7 (data for AI systems)."
+      "GDPR Article 5(1)(e) (storage limitation); NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (2025) (sanitization records); ISO/IEC 42001:2023 Annex A.7 (data for AI systems)."
     ],
     "tags": [
       "data-lifecycle-archiving"
@@ -728,30 +728,30 @@
   {
     "id": "isc2ai-3009",
     "subdomain": "3.2",
-    "stem": "A support copilot sends the customer's full CRM record to an external LLM with every agent question, though most questions need only the order status. Which change BEST applies Privacy by Design?",
+    "stem": "A support copilot already sends an external LLM only the fields each question needs. The provider keeps prompts for 30 days by default and offers a zero-retention option for approved customers. Which change BEST applies Privacy by Design next?",
     "options": [
       {
         "id": "a",
-        "text": "Send only the fields each question type needs, fetched per request",
+        "text": "Enroll the copilot's traffic in the provider's zero-retention option",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Mask names and contact details in each record before it is sent"
-      },
-      {
-        "id": "c",
         "text": "Require the provider to encrypt stored prompts with customer-managed keys"
       },
       {
+        "id": "c",
+        "text": "Show agents a banner reminding them not to paste extra personal data"
+      },
+      {
         "id": "d",
-        "text": "Shorten the provider's prompt retention to the minimum period it allows"
+        "text": "Mask names and contact details in the fields before they are sent"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Most questions need only the order status, so the design should send only what each question needs. Data minimization by design means the rest of the record is never sent, so it cannot leak, be retained or be reused (GDPR Art. 5(1)(c); Art. 25). Masking direct identifiers is a sound technique when the whole record is genuinely needed, but here it still sends purchase history, notes and other personal data the question does not use. Customer-managed encryption and shorter retention reduce exposure of data that should not have been sent.",
+    "rationale": "Minimization is already in place, so the next gap is retention: data protection by default covers how long personal data is stored, and prompts that are never retained cannot leak or be reused (GDPR Art. 25(2); Art. 5(1)(e)). Customer-managed encryption protects stored prompts and is worthwhile, but the prompts would still be kept for 30 days. Masking would remove fields the questions need, and a banner relies on agent behavior.",
     "sources": [
-      "GDPR Article 5(1)(c) (data minimization) and Article 25 (data protection by design and by default); Cavoukian, 'Privacy by Design: The 7 Foundational Principles'."
+      "GDPR Article 5(1)(c) and (e) (data minimization, storage limitation) and Article 25 (data protection by design and by default); Cavoukian, 'Privacy by Design: The 7 Foundational Principles'."
     ],
     "tags": [
       "data-minimization"
@@ -761,28 +761,28 @@
   {
     "id": "isc2ai-3010",
     "subdomain": "3.2",
-    "stem": "A released training dataset is 5-anonymous on age band, ZIP code prefix and sex. In one group of five records every patient has the same diagnosis, so anyone who knows a neighbor is in that group learns the diagnosis. Which technique addresses this weakness MOST directly?",
+    "stem": "A released training dataset is meant to be 5-anonymous on age band, ZIP code prefix and sex, and every group holds several distinct diagnoses. A check finds three groups that contain only two records each. Which fix addresses this MOST directly?",
     "options": [
       {
         "id": "a",
-        "text": "Suppress any group with fewer than five records before the release"
+        "text": "Enforce l-diversity so each group holds several distinct diagnoses"
       },
       {
         "id": "b",
-        "text": "Enforce l-diversity so each group holds several diagnoses",
+        "text": "Suppress or further generalize the groups with fewer than five records",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Raise k from 5 to 10 by generalizing the quasi-identifiers further"
+        "text": "Replace patient names and record numbers with random pseudonyms"
       },
       {
         "id": "d",
-        "text": "Replace names and record numbers with random pseudonyms"
+        "text": "Add random noise to the diagnosis field before the release"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "This is a homogeneity attack: k-anonymity hides which record is whose but not the sensitive value when a whole group shares it. l-diversity requires each equivalence class to contain several well-represented sensitive values, which removes exactly this inference. Raising k makes groups larger, but a larger group can still share one diagnosis. Suppressing small groups enforces k, which the release already meets, and pseudonymizing direct identifiers leaves the quasi-identifiers untouched.",
+    "strongestDistractor": "a",
+    "rationale": "The defect is a k-anonymity violation: groups of two let anyone who knows a person's age band, ZIP prefix and sex narrow them to one of two records. Suppressing those records or generalizing their quasi-identifiers until every group has at least five fixes it directly. l-diversity addresses a different weakness, homogeneous sensitive values within a group, and the groups already hold several diagnoses. Pseudonymizing direct identifiers leaves the quasi-identifiers untouched, and noise on the diagnosis does not make the small groups larger.",
     "sources": [
       "Machanavajjhala et al., 'l-Diversity: Privacy Beyond k-Anonymity', ACM Transactions on Knowledge Discovery from Data, 2007; Sweeney, 'k-Anonymity: A Model for Protecting Privacy', 2002; NIST SP 800-188, 'De-Identifying Government Datasets'."
     ],
@@ -794,30 +794,30 @@
   {
     "id": "isc2ai-3011",
     "subdomain": "3.2",
-    "stem": "An analytics API adds fresh random noise to each answer it returns about a sensitive dataset. Users may repeat the same query as often as they like. Which weakness should concern the privacy team MOST?",
+    "stem": "An analytics API answers queries about a sensitive dataset with differential privacy. It tracks each user's privacy budget and returns the same noisy answer when a query repeats. Analysts say answers about small clinics are often useless, while answers about large hospitals are fine. Which explanation is MOST likely?",
     "options": [
       {
         "id": "a",
-        "text": "Noisy answers for small groups may hide unfair outcomes for them"
+        "text": "The privacy budget for queries about small clinics has run out"
       },
       {
         "id": "b",
-        "text": "Different analysts get different answers and their reports disagree"
+        "text": "Users are averaging repeated answers to cancel out the noise"
       },
       {
         "id": "c",
-        "text": "Averaging repeated answers to one query cancels out the noise",
+        "text": "Noise of a set scale is large relative to the small clinics' counts",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Fresh noise on every request raises the service's compute cost"
+        "text": "Each analyst receives noise drawn from a different distribution"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Independent noise averages out over repeated queries, so a patient user recovers the true value. Differential privacy handles this through composition: every answer spends part of a privacy budget, and the total must be tracked and capped, for example by refusing further queries or returning a cached noisy answer. Loss of accuracy for small groups is a real fairness and utility concern, but it is not a privacy failure. Inconsistent reports and compute cost are operational issues.",
+    "rationale": "Differential privacy adds noise scaled to the query, not to the size of the group, so the same noise is small relative to a large hospital's counts and large relative to a small clinic's. NIST notes that this affects smaller groups more than larger ones. An exhausted budget would stop answers rather than make them noisy, and budget is tracked per user, not per clinic. Repeated queries return the same cached answer, so averaging is not possible, and the noise distribution does not depend on the analyst.",
     "sources": [
-      "NIST SP 800-226, 'Guidelines for Evaluating Differential Privacy Guarantees' (privacy budget and composition); Dwork and Roth, 'The Algorithmic Foundations of Differential Privacy' (2014)."
+      "NIST SP 800-226, 'Guidelines for Evaluating Differential Privacy Guarantees' (2025), Sec. 3.3.1 (noise impacts smaller groups more) and privacy budget; Dwork and Roth, 'The Algorithmic Foundations of Differential Privacy' (2014)."
     ],
     "tags": [
       "noise-injection-dp"
@@ -827,15 +827,15 @@
   {
     "id": "isc2ai-3012",
     "subdomain": "3.2",
-    "stem": "A hospital wants to give a vendor de-identified data under HIPAA to train a readmission model. The model needs exact admission and discharge dates. Which de-identification method fits BEST?",
+    "stem": "A hospital will share data with a university team for a readmission research study. The team needs exact admission and discharge dates, town and ZIP code, but no names, street addresses or record numbers. Which HIPAA mechanism fits BEST?",
     "options": [
       {
         "id": "a",
-        "text": "Safe Harbor removal of the listed identifiers, with ages over 89 grouped"
+        "text": "Safe Harbor de-identification of the listed identifiers"
       },
       {
         "id": "b",
-        "text": "A limited data set disclosed under a data use agreement"
+        "text": "Expert Determination that the risk of identification is very small"
       },
       {
         "id": "c",
@@ -843,14 +843,14 @@
       },
       {
         "id": "d",
-        "text": "Expert Determination that the risk of identification is very small",
+        "text": "A limited data set disclosed under a data use agreement",
         "correct": true
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The hospital must give de-identified data and keep exact dates. Safe Harbor requires removing all elements of dates except the year that relate directly to the individual, including admission and discharge dates (45 CFR 164.514(b)(2)(i)(C)). Expert Determination lets a qualified expert decide and document that the remaining risk is very small, which can allow such fields to stay (164.514(b)(1)). A limited data set may keep dates, but it is still protected health information disclosed under a data use agreement (164.514(e)), not de-identified data. Pseudonymization alone meets neither de-identification standard.",
+    "rationale": "A limited data set excludes sixteen direct identifiers, such as names, street addresses and record numbers, but may keep dates and town, state and ZIP code, and it may be disclosed for research under a data use agreement (45 CFR 164.514(e)). That matches the study's needs exactly. Expert Determination de-identifies data when an expert finds the risk very small, but exact dates combined with ZIP codes make that finding hard to support, and the study does not need de-identified data. Safe Harbor removes all date elements except the year, and pseudonymization alone meets no HIPAA standard.",
     "sources": [
-      "45 CFR 164.514(b)(1) (Expert Determination), 164.514(b)(2)(i)(C) (Safe Harbor dates) and 164.514(e) (limited data set); HHS OCR, 'Guidance Regarding Methods for De-identification of Protected Health Information' (2012)."
+      "45 CFR 164.514(e) (limited data set and data use agreement), 164.514(b)(1) (Expert Determination) and 164.514(b)(2)(i)(C) (Safe Harbor dates); HHS OCR, 'Guidance Regarding Methods for De-identification of Protected Health Information' (2012)."
     ],
     "tags": [
       "hipaa-deidentification"
@@ -860,30 +860,30 @@
   {
     "id": "isc2ai-3013",
     "subdomain": "3.2",
-    "stem": "Customers sometimes type full card numbers and security codes into a retailer's support chatbot. The transcripts are logged and later used to fine-tune the bot. Which action is MOST appropriate?",
+    "stem": "A retailer's support chatbot masks its security-code field, so transcripts never hold security codes, but they do hold full card numbers that customers type. Agents need only the last four digits to find an order, and the transcripts are later used to fine-tune the bot. Which action is MOST appropriate?",
     "options": [
       {
         "id": "a",
-        "text": "Detect card data on arrival and redact or tokenize it before logging",
+        "text": "Truncate card numbers to the last four digits before logging",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Encrypt the transcript store and training data with AES-256 and managed keys"
+        "text": "Encrypt the transcript store and training data with AES-256"
       },
       {
         "id": "c",
-        "text": "Truncate card numbers in logs to the last four digits"
+        "text": "Exclude transcripts with card numbers from fine-tuning only"
       },
       {
         "id": "d",
-        "text": "Exclude transcripts with card data from fine-tuning but keep them for disputes"
+        "text": "Tell the bot in its system prompt never to repeat card numbers"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "The transcripts contain security codes as well as card numbers. PCI DSS forbids storing sensitive authentication data such as security codes after authorization, even if encrypted (Req. 3.3.1), so the data has to be removed before it is written. Redacting or tokenizing at capture keeps it out of logs, training sets and the model. Truncation is an accepted way to render stored card numbers unreadable (Req. 3.5.1) and would be the right answer if only card numbers were present, but it does nothing about the security codes. Encryption is also accepted for card numbers but not for security codes, and keeping the transcripts keeps the security codes.",
+    "strongestDistractor": "b",
+    "rationale": "PCI DSS requires stored card numbers to be rendered unreadable, and truncation is one accepted method (Req. 3.5.1). Nobody needs the full number, so truncating before logging keeps it out of the logs, the training data and the model. Strong encryption also satisfies Req. 3.5.1, but it keeps full card numbers throughout the AI pipeline, which stays in PCI scope and depends on key management. Excluding transcripts from training still stores the numbers in the logs, and a prompt instruction removes nothing.",
     "sources": [
-      "PCI DSS v4.0.1, Requirement 3.3.1 (sensitive authentication data not stored after authorization, even if encrypted) and Requirement 3.5.1 (PAN rendered unreadable wherever stored); PCI SSC Information Supplement, 'PCI DSS Tokenization Guidelines'."
+      "PCI DSS v4.0.1, Requirement 3.5.1 (PAN rendered unreadable wherever stored; truncation and strong cryptography are accepted methods) and Requirement 3.3.1 (sensitive authentication data not stored after authorization)."
     ],
     "tags": [
       "pci-dss"
@@ -959,30 +959,30 @@
   {
     "id": "isc2ai-3016",
     "subdomain": "3.3",
-    "stem": "An outsourced labeling team flipped labels on part of a sentiment dataset, and nobody noticed until the model failed in production. Which control would MOST likely have caught this during labeling?",
+    "stem": "A labeling platform already scores outsourced labelers against gold-set items and overlapping work. An investigation finds that flipped labels came from labeler accounts that attackers took over using reused passwords. Which control BEST prevents a recurrence?",
     "options": [
       {
         "id": "a",
-        "text": "Require MFA and per-user audit logging on the labeling platform"
-      },
-      {
-        "id": "b",
-        "text": "Restrict each labeler to assigned batches with least-privilege roles"
-      },
-      {
-        "id": "c",
         "text": "Retrain on freshly labeled data whenever production accuracy drops"
       },
       {
+        "id": "b",
+        "text": "Raise the share of overlapping items and gold-set checks per labeler"
+      },
+      {
+        "id": "c",
+        "text": "Restrict each labeler to assigned batches with least-privilege roles"
+      },
+      {
         "id": "d",
-        "text": "Have labelers overlap on items and score them against a gold set",
+        "text": "Require MFA and per-user audit logging on the labeling platform",
         "correct": true
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "The flips came from authorized labelers, so the control must check the labels themselves. Overlapping labels from independent labelers, plus seeded gold-standard items with known answers, expose labelers whose work disagrees with others or with the truth, during labeling. MFA and audit logging are the right controls against account takeover, but they do not judge whether a legitimate user's labels are correct. Batch restrictions limit scope, not accuracy, and retraining after a production failure is detection after the harm.",
+    "strongestDistractor": "b",
+    "rationale": "The root cause is account takeover through reused passwords, and multi-factor authentication defeats that; per-user audit logs attribute any further misuse. More overlap and gold-set checks catch flipped labels sooner and are the right control against a dishonest labeler, but they still let attackers into the platform. Batch restrictions limit scope, not who controls an account, and retraining after a production failure is detection after the harm.",
     "sources": [
-      "NIST AI 100-2 E2025 (poisoning attacks, including label manipulation); CISA and partners, 'AI Data Security' (May 2025), data quality and integrity."
+      "NIST SP 800-63B, 'Digital Identity Guidelines: Authentication and Lifecycle Management' (multi-factor authentication); NIST AI 100-2 E2025 (poisoning attacks, including label manipulation)."
     ],
     "tags": [
       "label-modification"
@@ -992,28 +992,28 @@
   {
     "id": "isc2ai-3017",
     "subdomain": "3.3",
-    "stem": "A public dataset repository says its data can be loaded only by running a Python loading script bundled with it. What is the BEST way to handle this?",
+    "stem": "A public dataset repository offers a Python loading script for a dataset and, for the same data, an automatically converted Parquet copy. Which is the BEST way to load the data?",
     "options": [
       {
         "id": "a",
-        "text": "Review the script, then run it in a sandbox with no secrets or network",
+        "text": "Load the converted Parquet copy, so no publisher code is run",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Run the script after confirming it comes from the publisher's verified account"
+        "text": "Review the script, then run it in a sandbox with no secrets or network"
       },
       {
         "id": "c",
-        "text": "Run the script once, then scan the files it produces for malware"
+        "text": "Run the script after confirming the publisher's verified account"
       },
       {
         "id": "d",
-        "text": "Run the script on a workstation with current endpoint protection"
+        "text": "Run the script once, then scan the files it produces for malware"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A loading script is code that runs with the user's privileges, so an untrusted one can steal credentials, open a backdoor or alter the data it produces. Reviewing it and running it in an isolated sandbox, then keeping only the data in a non-executable format, contains that risk. A verified publisher account confirms who published the script, not that the script is safe; publisher accounts and repositories can be compromised. Endpoint protection may not recognize a purpose-written script, and scanning the output happens after the code has already run.",
+    "rationale": "A loading script is code that runs with the user's privileges, while Parquet is a data format that executes nothing on load. When the same data is available without running code, using it removes the risk rather than containing it. Reviewing and sandboxing the script is the right approach when the script is the only way to get the data, but here it adds effort and residual risk for no benefit. A verified account confirms who published the script, not that it is safe, and scanning the output happens after the code has run.",
     "sources": [
       "OWASP Machine Learning Security Top 10 (2023), ML06 AI Supply Chain Attacks; NIST AI 100-2 E2025 (supply chain attacks); MITRE ATLAS release 2026.10, AML.T0010 Supply Chain Compromise."
     ],
@@ -1025,30 +1025,30 @@
   {
     "id": "isc2ai-3018",
     "subdomain": "3.3",
-    "stem": "A model fine-tuned on support tickets sometimes reproduces customers' phone numbers word for word. Many tickets appear several times in the training set. Which training-side action BEST addresses the root cause?",
+    "stem": "A model fine-tuned on support tickets sometimes reproduces customers' phone numbers word for word, because many tickets with phone numbers appear several times in its training set. Retraining on cleaned data is scheduled for next quarter. Which action BEST reduces exposure until then?",
     "options": [
       {
         "id": "a",
-        "text": "Add an output filter that blocks phone-number patterns in responses"
+        "text": "Scrub PII from the tickets, deduplicate them, and fine-tune again"
       },
       {
         "id": "b",
-        "text": "Scrub PII from the tickets, deduplicate them, and fine-tune again",
+        "text": "Add an output filter that blocks phone-number patterns in responses",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Fine-tune again for fewer epochs on the same set of tickets"
+        "text": "Lower the sampling temperature so the model's outputs vary less"
       },
       {
         "id": "d",
-        "text": "Restrict the model to authenticated agents and log every response"
+        "text": "Publish a notice that the model may reveal contact details"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Memorization is driven by sensitive values being in the training data and by repetition: duplicated sequences are far more likely to be regenerated. Removing the PII and the duplicates before retraining removes the cause. An output filter is useful defense in depth, but the data stays in the weights and filters can be evaded, for example by asking for spelled-out digits. Fewer epochs may reduce memorization somewhat but leaves the phone numbers and duplicates in the data, and access restrictions and logging limit who can extract the data rather than removing it.",
+    "rationale": "Until the model is retrained, the memorized numbers stay in its weights, so the exposure has to be cut at the output: a filter that blocks phone-number patterns stops most verbatim leaks now. Scrubbing and deduplicating the data, then retraining, is the right fix for the root cause, but it is the retraining scheduled for next quarter. Lower temperature makes the most likely continuation, including a memorized number, more likely rather than less, and a notice does not reduce exposure.",
     "sources": [
-      "Carlini et al., 'Extracting Training Data from Large Language Models' (USENIX Security 2021); Kandpal, Wallace and Raffel, 'Deduplicating Training Data Mitigates Privacy Risks in Language Models' (ICML 2022); OWASP Top 10 for LLM Applications, Sensitive Information Disclosure."
+      "Carlini et al., 'Extracting Training Data from Large Language Models' (USENIX Security 2021); Kandpal, Wallace and Raffel, 'Deduplicating Training Data Mitigates Privacy Risks in Language Models' (ICML 2022); OWASP Top 10 for LLM Applications, Sensitive Information Disclosure (output filtering)."
     ],
     "tags": [
       "extraction-memorization"
@@ -1124,30 +1124,30 @@
   {
     "id": "isc2ai-3021",
     "subdomain": "3.3",
-    "stem": "A team generated a synthetic version of a patient dataset to share with outside researchers. Which check is MOST important before release?",
+    "stem": "A team generated synthetic patient data, and a privacy review confirmed that no synthetic record closely matches or reveals a real patient. The data will now replace real data for training a readmission model. Which check is MOST important before use?",
     "options": [
       {
         "id": "a",
-        "text": "Test whether any synthetic record matches or reveals a real patient",
+        "text": "Confirm statistics and key relationships match the real data",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Confirm that summary statistics match the real data within a set tolerance"
+        "text": "Test again whether any synthetic record matches a real patient"
       },
       {
         "id": "c",
-        "text": "Confirm that the synthetic records keep the real schema and value ranges"
+        "text": "Confirm the synthetic records keep the real schema and value ranges"
       },
       {
         "id": "d",
-        "text": "Have the researchers' results reviewed before publication"
+        "text": "Confirm the generator was trained on the newest patient data"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "A generator can memorize and reproduce real records, so synthetic data is not private by default. Before sharing it outside the organization, the team must test for leakage, for example by measuring how close synthetic records are to real ones or by running membership inference tests. Matching statistics and schemas shows the data is useful, which matters, but not that it is safe to share. Reviewing results before publication protects outputs, not the records already handed over.",
+    "strongestDistractor": "c",
+    "rationale": "Privacy has been checked, so the open question is whether the data is trustworthy for training: a model learns relationships between fields, so the synthetic data must preserve the real data's distributions and relationships within a set tolerance. Matching schema and value ranges is necessary, but data can fit the schema while losing the relationships the model needs. Repeating the privacy test adds nothing, and the generator's training date says nothing about fidelity.",
     "sources": [
-      "NIST SP 800-188, 'De-Identifying Government Datasets: Techniques and Governance' (synthetic data); NIST SP 800-226 (differentially private synthetic data)."
+      "NIST SP 800-188, 'De-Identifying Government Datasets: Techniques and Governance' (2023) (synthetic data and its validation); NIST AI 100-4, 'Reducing Risks Posed by Synthetic Content' (2024)."
     ],
     "tags": [
       "synthetic-data-trust"
@@ -1157,15 +1157,15 @@
   {
     "id": "isc2ai-3022",
     "subdomain": "3.4",
-    "stem": "Data scientists have copied production customer data into notebooks, unmanaged storage buckets and a vector database across several cloud accounts. Leadership wants continuous discovery of where sensitive data sits and who can reach it. Which tool category fits BEST?",
+    "stem": "Training data sits in storage buckets across several cloud accounts. Leadership wants continuous checks that those accounts' buckets, network rules and IAM settings meet security baselines, such as no public buckets and no open management ports. Which tool category fits BEST?",
     "options": [
       {
         "id": "a",
-        "text": "Cloud security posture management (CSPM)"
+        "text": "Data security posture management (DSPM)"
       },
       {
         "id": "b",
-        "text": "Data security posture management (DSPM)",
+        "text": "Cloud security posture management (CSPM)",
         "correct": true
       },
       {
@@ -1178,9 +1178,9 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "DSPM discovers data stores, including shadow copies, classifies the sensitive data in them, and maps which identities can reach it, continuously. CSPM checks whether cloud resources are configured securely, but it does not classify what the data is or follow copies of it. DLP inspects data in motion at egress points rather than inventorying where data sits, and an owner-maintained catalog records only what owners register, which misses the unmanaged copies here.",
+    "rationale": "CSPM continuously assesses cloud resources such as storage, network rules and identity settings against security baselines and flags misconfigurations like public buckets and open ports. DSPM starts from the data: it discovers and classifies sensitive data and maps who can reach it, which would be the answer if the goal were finding where sensitive data sits; it does not check network port rules across accounts. DLP inspects data in motion, and a data catalog records what owners register.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, CM-12 (Information Location); CISA and partners, 'AI Data Security' (May 2025), knowing where data resides."
+      "NIST SP 800-53 Rev. 5, CM-6 (Configuration Settings) and CM-12 (Information Location); CISA and partners, 'AI Data Security' (May 2025)."
     ],
     "tags": [
       "dspm"
@@ -1289,7 +1289,7 @@
   {
     "id": "isc2ai-3026",
     "subdomain": "3.4",
-    "stem": "A developer finds that an LLM provider API key was hard-coded in a notebook pushed to a shared Git repository three weeks ago. What should be done FIRST?",
+    "stem": "A developer finds an LLM provider API key hard-coded in a notebook pushed to a shared Git repository three weeks ago. Within the hour the key was revoked and replaced, with the new key kept in the secrets manager. What should be done NEXT?",
     "options": [
       {
         "id": "a",
@@ -1297,20 +1297,20 @@
       },
       {
         "id": "b",
-        "text": "Revoke the key and issue a new one stored in the secrets manager",
+        "text": "Review the provider's usage logs for calls made with the exposed key",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Review the provider's usage logs for calls made with the exposed key"
+        "text": "Add a pre-commit secret scanner so the same mistake cannot recur"
       },
       {
         "id": "d",
-        "text": "Add a pre-commit secret scanner so the same mistake cannot recur"
+        "text": "Make the repository private so outside users can no longer view it"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "A secret exposed for three weeks must be treated as compromised, and revoking it is the only step that stops misuse. Reviewing usage logs is the next step for scoping the incident, and the logs will still be there after the key is revoked. Rewriting history is worthwhile cleanup, but clones, forks and caches may already hold the key. A pre-commit scanner prevents the next leak, not misuse of this one.",
+    "strongestDistractor": "a",
+    "rationale": "Revocation contained the leak, so the next step is scoping: the key was exposed for three weeks, and the provider's usage logs show whether anyone used it, for what, and at what cost or data exposure. Rewriting history is worthwhile cleanup, but the revoked key can no longer be used, so it is not urgent, and clones may already hold it. A pre-commit scanner prevents the next leak, and making the repository private does nothing about copies already taken.",
     "sources": [
       "GitHub Docs, 'Removing sensitive data from a repository' (revoke or rotate the credential first); OWASP Secrets Management Cheat Sheet."
     ],
@@ -1355,30 +1355,30 @@
   {
     "id": "isc2ai-3028",
     "subdomain": "3.4",
-    "stem": "Several failed NVMe drives from a GPU training cluster held restricted data. They no longer respond to commands, so cryptographic erase cannot be run, and they will not be reused. Which method is MOST appropriate?",
+    "stem": "Several NVMe self-encrypting drives from a GPU training cluster held restricted data. They work normally and will be reused in another internal cluster. Which method is MOST appropriate?",
     "options": [
       {
         "id": "a",
-        "text": "Cryptographically erase them with the drive's sanitize command, then recycle"
+        "text": "Overwrite each drive once with zeros through the operating system"
       },
       {
         "id": "b",
-        "text": "Degauss each drive with an approved degausser before disposal"
+        "text": "Degauss each drive with an approved degausser before reuse"
       },
       {
         "id": "c",
-        "text": "Overwrite the drives through an external controller in a forensic lab"
+        "text": "Destroy them by disintegration or incineration at an approved facility"
       },
       {
         "id": "d",
-        "text": "Destroy them by disintegration or incineration at an approved facility",
+        "text": "Cryptographically erase them with the drive's sanitize command",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "When media fail and cannot be purged, destruction may be the only option, and NIST names disintegration, incineration and melting among its destroy techniques (SP 800-88 Rev. 2, Sec. 3.1.3). Cryptographic erase is the preferred purge for working self-encrypting flash drives, but these drives no longer respond to commands, so it cannot be run. Degaussing has no effect on flash (Sec. 3.1.2), and overwriting cannot be used on media too damaged to operate and cannot reach every flash cell in any case (Sec. 3.1.1).",
+    "rationale": "The drives work and will be reused, so a purge that leaves them usable is right. Cryptographic erase sanitizes the key that encrypts all stored data, which reaches every area of the drive quickly and with high assurance (NIST SP 800-88 Rev. 2, Sec. 3.2). An operating-system overwrite cannot address spare and over-provisioned flash cells, so data can remain (Sec. 3.1.1). Destruction is right for drives that fail or will not be reused, and degaussing has no effect on flash (Sec. 3.1.2).",
     "sources": [
-      "NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (2025), Sec. 3.1.1 (overwriting inoperable and flash media), Sec. 3.1.2 (degaussing not for flash), Sec. 3.1.3 (destroy techniques) and Sec. 3.2 (cryptographic erase)."
+      "NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (2025), Sec. 3.1.1 (overwriting and flash media), Sec. 3.1.2 (degaussing not for flash), Sec. 3.1.3 (destroy) and Sec. 3.2 (cryptographic erase)."
     ],
     "tags": [
       "media-sanitization-destroy"
@@ -1421,7 +1421,7 @@
   {
     "id": "isc2ai-3030",
     "subdomain": "3.5",
-    "stem": "An inference service reads an LLM provider API key from an environment variable baked into its container image. The provider supports federated workload identity. Which change BEST improves credential management in the deployment pipeline?",
+    "stem": "An inference service reads an LLM provider API key from an environment variable baked into its container image. The provider supports only static API keys. Which change BEST improves credential management in the deployment pipeline?",
     "options": [
       {
         "id": "a",
@@ -1429,12 +1429,12 @@
       },
       {
         "id": "b",
-        "text": "Use workload identity to get short-lived tokens from a vault",
+        "text": "Inject the key from a secrets manager at start-up, with scheduled rotation",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Inject the key from the orchestrator's secret store at container start"
+        "text": "Use workload identity to get short-lived tokens from the provider"
       },
       {
         "id": "d",
@@ -1442,9 +1442,9 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The provider supports federated workload identity, so the service can authenticate as itself and receive short-lived, scoped credentials at run time: no long-lived secret exists in the image or the cluster, rotation is automatic and use is audited. Injecting the key from the orchestrator's secret store is the right fix when a provider supports only static keys, but it still leaves a long-lived key to protect and rotate. Encrypting the key in the image moves the problem to the decryption key, and a mounted config file is still a static secret on disk.",
+    "rationale": "With static keys only, the best available design keeps the key out of the image entirely: a secrets manager supplies it at start-up, controls and audits access, and rotates it on a schedule. Workload identity with short-lived tokens is the stronger pattern, but the provider does not support it. Encrypting the key in the image moves the problem to the decryption key, and a mounted config file is still a static secret on disk without access control or rotation.",
     "sources": [
-      "UK NCSC, US CISA and partners, 'Guidelines for Secure AI System Development' (2023), secure deployment; OWASP Secrets Management Cheat Sheet."
+      "OWASP Secrets Management Cheat Sheet; UK NCSC, US CISA and partners, 'Guidelines for Secure AI System Development' (2023), secure deployment."
     ],
     "tags": [
       "deployment-credentials"
@@ -1487,30 +1487,30 @@
   {
     "id": "isc2ai-3032",
     "subdomain": "3.5",
-    "stem": "After a bad model update the team tried to roll back, but the previous model failed because the feature pipeline and prompt templates had also changed. Which practice BEST ensures future rollbacks work?",
+    "stem": "Each model is released with its preprocessing code, config and prompts as one tested version. Rollbacks work, but each takes four hours because the previous version must be redeployed from scratch. Which practice BEST shortens rollback?",
     "options": [
       {
         "id": "a",
-        "text": "Keep the previous model's serving cluster warm for a week after release"
-      },
-      {
-        "id": "b",
         "text": "Keep every earlier model's weights file in object storage for a year"
       },
       {
+        "id": "b",
+        "text": "Release the model, preprocessing, config and prompts as one version"
+      },
+      {
         "id": "c",
-        "text": "Canary each new model to a small share of traffic before full release"
+        "text": "Require two approvers to sign off on every model update"
       },
       {
         "id": "d",
-        "text": "Release the model, preprocessing, config and prompts as one version",
+        "text": "Keep the previous release running warm and switch traffic back to it",
         "correct": true
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "A model works only together with the code, configuration and prompts it was released with, so rollback must restore that whole known-good release. A warm standby cluster makes switching fast, but it serves the old model against the new feature pipeline and prompts, which is exactly what failed here. Canary releases catch bad updates earlier but do not make rollback work, and keeping old weights is necessary but, as this incident shows, not sufficient.",
+    "strongestDistractor": "b",
+    "rationale": "Rollback is correct but slow because the old release must be rebuilt. Keeping the previous complete release deployed and warm (a blue-green pattern) turns rollback into a traffic switch. Releasing all components as one version is what makes rollback correct, and it is already in place; it does not make redeployment faster. Dual approval reduces bad updates without speeding recovery, and stored weights still need a full redeployment.",
     "sources": [
-      "Google Cloud, 'MLOps: Continuous delivery and automation pipelines in machine learning'; NIST SP 800-218A (SSDF Community Profile for generative AI), protecting and versioning all components."
+      "Google Cloud, 'MLOps: Continuous delivery and automation pipelines in machine learning'; AWS Well-Architected Framework, Reliability Pillar (deployment and rollback practices)."
     ],
     "tags": [
       "updates-rollback"
@@ -1784,30 +1784,30 @@
   {
     "id": "isc2ai-3041",
     "subdomain": "3.6",
-    "stem": "An LLM service's latency and GPU cost have spiked, yet request counts are normal. A few clients send very long inputs that also ask for maximum-length outputs. Which control MOST directly addresses this?",
+    "stem": "An LLM service already caps input size and output tokens per request. Latency has spiked because a few clients send thousands of small, distinct requests per minute. Which control MOST directly addresses this?",
     "options": [
       {
         "id": "a",
-        "text": "Cap input and output tokens, with quotas metered per tenant",
+        "text": "Apply per-client request rate limits at the API gateway",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Add GPU nodes with autoscaling to absorb the extra load"
+        "text": "Lower the caps on input size and output tokens per request"
       },
       {
         "id": "c",
-        "text": "Lower the request rate limit for every client of the service"
+        "text": "Add GPU nodes with autoscaling to absorb the extra load"
       },
       {
         "id": "d",
         "text": "Cache responses at the gateway so repeated prompts are served once"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "The cost is in each request, not in the number of requests, so limits must apply to input size, output length and compute consumed. Request rate limits are the standard control when clients send too many requests, but here request counts are normal. Autoscaling absorbs the load by spending more money, which can become denial of wallet, and caching does not help unique prompts.",
+    "strongestDistractor": "b",
+    "rationale": "Each request is small and already capped, so the load comes from request volume, and per-client rate limits bound it directly. Token and size caps are the right control when individual requests are expensive, but these are not. Autoscaling absorbs the load by spending more money, which can become denial of wallet, and caching does not help distinct prompts.",
     "sources": [
-      "OWASP Top 10 for LLM Applications, Unbounded Consumption (input size limits, resource management); Shumailov et al., 'Sponge Examples: Energy-Latency Attacks on Neural Networks' (IEEE EuroS&P 2021)."
+      "OWASP Top 10 for LLM Applications, Unbounded Consumption (rate limiting, input size limits); Shumailov et al., 'Sponge Examples: Energy-Latency Attacks on Neural Networks' (IEEE EuroS&P 2021)."
     ],
     "tags": [
       "availability-resource-limits"
@@ -1817,15 +1817,15 @@
   {
     "id": "isc2ai-3042",
     "subdomain": "3.6",
-    "stem": "During peak demand, a retailer's AI shopping assistant times out for every user whenever its primary model endpoint is throttled. Which design BEST maintains availability?",
+    "stem": "An AI shopping assistant falls back to a smaller model whenever its primary endpoint is throttled. Logs show most throttling lasts under two seconds, yet each event sends users to the weaker model. Which change BEST improves the experience?",
     "options": [
       {
         "id": "a",
-        "text": "Queue requests until the primary endpoint accepts traffic again"
+        "text": "Queue requests until the primary endpoint accepts traffic"
       },
       {
         "id": "b",
-        "text": "Fall back to a smaller model or plain search when throttled",
+        "text": "Retry briefly with backoff and jitter before falling back",
         "correct": true
       },
       {
@@ -1834,13 +1834,13 @@
       },
       {
         "id": "d",
-        "text": "Retry the primary endpoint with exponential backoff and jitter"
+        "text": "Remove the fallback so every request waits for the primary"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Graceful degradation keeps a reduced but useful service running when a dependency is constrained, here by switching to a smaller model or a conventional search. Backoff with jitter is the right client behavior for brief throttling, but during sustained peak throttling it still leaves users waiting on an endpoint that keeps refusing. Queuing turns throttling into a growing backlog, and a maintenance page is a full outage.",
+    "strongestDistractor": "a",
+    "rationale": "Most throttling clears within two seconds, so a short, limited retry with exponential backoff and jitter usually reaches the primary model, and the fallback still covers longer events. Queuing every request until the endpoint recovers removes the bound on waiting and builds a backlog during long events. A maintenance page is a full outage, and removing the fallback loses graceful degradation entirely.",
     "sources": [
-      "OWASP Top 10 for LLM Applications, Unbounded Consumption (graceful degradation); AWS Well-Architected Framework, Reliability Pillar, REL05-BP01 'Implement graceful degradation to transform applicable hard dependencies into soft dependencies'."
+      "AWS Well-Architected Framework, Reliability Pillar, REL05-BP03 'Control and limit retry calls' and REL05-BP01 'Implement graceful degradation to transform applicable hard dependencies into soft dependencies'; OWASP Top 10 for LLM Applications, Unbounded Consumption."
     ],
     "tags": [
       "graceful-degradation"
@@ -1982,19 +1982,19 @@
   {
     "id": "isc2ai-3047",
     "subdomain": "3.7",
-    "stem": "An application calls a hosted foundation model through an alias that always points to the provider's newest version. After an unannounced update, the application's safety checks start missing harmful outputs. Which control would BEST have prevented this?",
+    "stem": "An application pins a dated version of a hosted foundation model and gates every new version on its own safety evaluations. The provider announces that the pinned version will be retired in 30 days. What should the team do?",
     "options": [
       {
         "id": "a",
-        "text": "Run the safety checks on a weekly sample of live production outputs"
+        "text": "Ask the provider to keep the pinned version available indefinitely"
       },
       {
         "id": "b",
-        "text": "Agree with the provider on 30 days' notice of model changes"
+        "text": "Switch to the alias that always points to the provider's newest model"
       },
       {
         "id": "c",
-        "text": "Pin a dated version and rerun evaluations before adopting a new one",
+        "text": "Run its evaluations on the new version and migrate before retirement",
         "correct": true
       },
       {
@@ -2002,8 +2002,8 @@
         "text": "Split traffic across two providers so one change affects half"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Pinning a specific version puts the organization in control of when model behavior changes, and an evaluation gate checks safety before any new version is adopted. A notice period is a useful contract term, but notice alone tests nothing and depends on the provider honoring it; this update was unannounced. Weekly sampling detects the problem after users are exposed, and a second provider adds another model that can change without warning.",
+    "strongestDistractor": "a",
+    "rationale": "Pinning controls when behavior changes, but providers retire versions, so the gate exists for exactly this moment: evaluate the successor and migrate on the team's schedule before the deadline. Asking for an extension may buy time, but providers rarely keep versions indefinitely, and the migration still has to happen. Switching to the alias gives up the evaluation gate, and a second provider adds another model that can change.",
     "sources": [
       "NIST AI 600-1, 'Generative AI Profile' (2024), Value Chain and Component Integration risk; OWASP Top 10 for LLM Applications, Supply Chain."
     ],
