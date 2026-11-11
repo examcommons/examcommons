@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { PackMeta, ReviewItem } from "../../../shared/types";
-import { Loading, RatingBadge, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle, ResourcesLink } from "../util";
+import { Loading, RatingBadge, NotReachedBadge, partialNote, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle, ResourcesLink } from "../util";
 
 export default function Results() {
   const { id = "" } = useParams();
@@ -48,11 +48,20 @@ export default function Results() {
         <ul className="bars">
           {p.domains.filter((d) => s.byDomain[d.id]).map((d) => {
             const r = s.byDomain[d.id]!;
+            if (r.notReached) {
+              return (
+                <li key={d.id}>
+                  <div className="bar-label"><span>{d.id}. {d.title} <span className="muted nowrap">(weight {d.weight}%)</span></span><NotReachedBadge /></div>
+                  <small className="muted">No questions answered ({r.asked} unanswered)</small>
+                </li>
+              );
+            }
+            const note = partialNote(r);
             return (
               <li key={d.id}>
                 <div className="bar-label"><span>{d.id}. {d.title} <span className="muted nowrap">(weight {d.weight}%)</span></span><strong className="nowrap">{pct(r.score)}</strong></div>
                 <div className="bar-track" role="img" aria-label={`${pct(r.score)}, ${r.correct} of ${r.asked} correct`}><div className="bar-fill" style={{ width: pct(r.score) }} /></div>
-                <small className="muted">{r.correct} of {r.asked} correct</small>
+                <small className="muted">{r.correct} of {r.answered ?? r.asked} correct{note ? ` (${note})` : ""}</small>
               </li>
             );
           })}
@@ -67,11 +76,22 @@ export default function Results() {
             <ul className="grid">
               {d.subdomains.filter((x) => s.bySubdomain[x.id]).map((x) => {
                 const r = s.bySubdomain[x.id]!;
+                if (r.rating === null) {
+                  return (
+                    <li key={x.id} className="cell not-reached">
+                      <strong>{x.id} {x.title}</strong>
+                      <NotReachedBadge />
+                      <small>Not tested: {r.asked} {r.asked === 1 ? "question" : "questions"} unanswered</small>
+                      <ResourcesLink pack={p} subdomainId={x.id} />
+                    </li>
+                  );
+                }
+                const note = partialNote(r);
                 return (
                   <li key={x.id} className={`cell rating-${r.rating}`}>
                     <strong>{x.id} {x.title}</strong>
                     <RatingBadge rating={r.rating} />
-                    <small>{r.correct} of {r.asked} correct{r.guessed ? `, ${r.guessed} guessed` : ""} ({pct(r.score)})</small>
+                    <small>{r.correct} of {r.answered ?? r.asked} correct{r.guessed ? `, ${r.guessed} guessed` : ""} ({pct(r.score)}){note ? `, ${note}` : ""}</small>
                     <ResourcesLink pack={p} subdomainId={x.id} />
                   </li>
                 );
@@ -83,7 +103,7 @@ export default function Results() {
 
       <section aria-labelledby="next">
         <h2 id="next">Study next</h2>
-        {s.studyNext.length === 0 ? <p>Nothing to study: every subdomain scored full marks.</p> : (
+        {s.studyNext.length === 0 ? <p>Nothing to study: every subdomain you answered scored full marks.</p> : (
           <ol>
             {s.studyNext.slice(0, 10).map((x) => (
               <li key={x.subdomain}>

@@ -148,12 +148,16 @@ Every page shows the notice's first sentence in the footer with a "Read the full
 For each subdomain:
 
 - A correct answer earns 1 point. A correct answer marked as a guess earns `guessCredit` points. A wrong or blank answer earns 0.
-- The subdomain's **score** is its points divided by the questions asked.
+- The subdomain's **score** is its points divided by the questions **answered**. A blank item is untested for the subdomain, not a wrong answer.
 - Its **rating** is 1, 2 or 3, set by `rating.thresholds`. With `[0.5, 0.85]`, a score below 0.5 rates 1, a score below 0.85 rates 2, and anything higher rates 3. With two questions per subdomain, this gives 0 correct = 1, 1 correct = 2, 2 correct = 3. A correct guess counts half, so it pulls the rating down.
 
-Each domain's score is computed over all its questions. **Readiness** is the weighted average of the domain scores, using the pack's weights. Treat it as a guide only: certifying bodies rarely publish how they score.
+Each domain's score is computed over its answered questions. **Readiness** is the weighted average of the domain scores, using the pack's weights. Treat it as a guide only: certifying bodies rarely publish how they score.
 
 Readiness is averaged over the domains the attempt asked about. A domain that was not asked is unknown, not a full score, so when an attempt covers less than every domain (a focus quiz, usually), the app labels its readiness "for the domains covered only" and shows the share of the exam's weight covered. Home takes readiness and the weakest subdomains from the latest exam (a form or a mock), never from a quiz.
+
+**Overall score** is the exception: it counts every unanswered item as asked and worth 0, as the real exam does, and reports `answered` beside it.
+
+**Not reached.** After "End early" or an expired timer, some subdomains may have no answered item. Each subdomain and domain result carries `asked` (items it had), `answered` and `notReached` (true when `answered` is 0). A not-reached subdomain has `rating: null` and `score: 0`, is absent from `studyNext`, and its domain, if nothing in it was answered, is left out of readiness (which then carries the "for the domains covered only" label). A partly answered subdomain rates over its answered items and the app notes "1 of 2 answered". Records saved before these fields lack `answered` and `notReached`; readers treat them as fully answered. The fields are additive, so `schemaVersion` stays 1.
 
 **Study next** ranks the subdomains by weakness times domain weight, so that a weak area in a heavily weighted domain comes first.
 
@@ -193,7 +197,7 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 - **Home:** the pack and its disclaimer, the latest exam's readiness and weakest subdomains, the latest quiz's score when it is newer, and buttons for the forms, a mock exam, a quiz and the guide. The mock exam button states the count and time limit the mock will actually have, which are smaller than the real exam's when the bank is short.
 - **Exam:** one question at a time, a countdown, progress, a guess flag, and Next. In linear mode there is no Back. While an attempt runs, the header is compact: the mark, the attempt's title and a "Leave exam" (or "Leave quiz") button, with no nav or pack switcher, so a stray tap cannot leave mid-question. Leaving asks first in the page, like "End early"; the attempt stays resumable from Home and a timed one keeps its clock running.
 - **Quiz:** choose domains or subdomains and a question count. After each answer you see whether it was right, the rationale, the sources and a link to the guide section.
-- **Results:** overall and readiness, a bar chart by domain, a grid of subdomains colored by rating, the study-next list, and a review of every missed or guessed question with its rationale and guide link. Questions left unanswered by an early finish sit in their own collapsed section.
+- **Results:** overall and readiness, a bar chart by domain, a grid of subdomains colored by rating (a subdomain with no answered item shows "Not reached" with its own glyph and a double border instead of a rating, and a partly answered one notes "1 of 2 answered"), the study-next list (answered subdomains only), and a review of every missed or guessed question with its rationale and guide link. Questions left unanswered by an early finish sit in their own collapsed section.
 - **History:** every attempt, with a trend for each domain. Each trend chart labels its first and last dates; the attempts table shows the time only where there is room. With no attempts, it offers to start the first form.
 - **Guide:** the overview pages and a page for each subdomain, navigated by domain and subdomain, with Markdown rendering (including tables).
 

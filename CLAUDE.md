@@ -67,6 +67,16 @@ Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAMCOMMON
 - **UI consistency:** use the existing styles in `web/src/styles.css` and the existing page patterns. Do not add one-off styles or new UI libraries without a reason recorded in DESIGN.md.
 - Update `README.md` (user-facing) and `docs/DESIGN.md` (spec) when behavior changes.
 
+## Automated review policy
+
+Pull requests get a Claude review that a `review-gate` check turns into a verdict. A finding it rates HIGH or CRITICAL blocks the merge until it is fixed or a maintainer applies the `review-ack` label.
+
+- **Tests ship with code.** A change to source that warrants tests (new or changed behavior, a bug fix, a new branch or edge case) must add or update tests, or the review rates it HIGH. Docs, README, comments, formatting, pure configuration (CI YAML, lockfile or version bumps), asset-only changes and pack-only content are exempt, but packs must still pass `validate-pack`.
+- **HIGH findings, specific to this repository:** an endpoint that can send `correct`, `rationale`, `sources`, `strongestDistractor` or a pack option id for an unanswered question, or a new endpoint or field without matching leak tests; exam names, domain lists or question text in core code, tests or docs; pack content copied from external material or that appears to come from confidential exam content; an attempt-record field renamed or removed without a `schemaVersion` bump; non-atomic attempt writes.
+- **MEDIUM findings:** a pack question with a likely tell (the key is the lone complete option, a length tell, stem words echoed only in the key) or a fact with no primary source.
+
+CI lives in `.github/workflows/`: `ci.yml` (typecheck, lint, tests, build, validate-pack on every pack, the hygiene grep, audit, Docker build), `claude-code-review.yml` (Semgrep, the review and the gate), `claude.yml` (the `@claude` bot), `dependency-review.yml` and `links.yml` (weekly pack link check). Every action is pinned to a commit SHA with its version in a comment; keep it that way.
+
 ## Working on question banks
 
 - One defensible best answer, plausible distractors, no length or wording tells, a rationale that names why the strongest distractor loses, and sources.

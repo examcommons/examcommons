@@ -1,0 +1,45 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait a week after a release before proposing it, so a withdrawn or
+    # compromised release is usually caught first. Security updates ignore this.
+    cooldown:
+      default-days: 7
+    groups:
+      minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait a week after a release before proposing it, so a withdrawn or
+    # compromised release is usually caught first. Security updates ignore this.
+    cooldown:
+      default-days: 7
+    groups:
+      minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+
+  # The Node major in the Dockerfile must stay on a long-term-support line and
+  # inside the engines range in package.json, so majors are a deliberate change.
+  # Minor and patch updates still flow, and they carry security fixes.
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Wait a week after a release before proposing it, so a withdrawn or
+    # compromised release is usually caught first. Security updates ignore this.
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "node"
+        update-types:
+          - "version-update:semver-major"

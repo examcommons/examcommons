@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/examcommons/examcommons/security/advisories/new
+    about: Private report. Do not open a public issue for a vulnerability, including an answer that reaches the client before the user answers.
+  - name: Report suspected confidential exam content or copyrighted text
+    url: https://github.com/examcommons/examcommons/security/advisories/new
+    about: Use the same private channel. Do not paste the material into an issue. It is removed first and discussed after.

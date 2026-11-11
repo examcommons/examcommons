@@ -7,6 +7,8 @@
 
 # Exam Commons
 
+[![CI](https://github.com/examcommons/examcommons/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/examcommons/examcommons/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/github/license/examcommons/examcommons)](LICENSE)
+
 A local web app for preparing for a certification exam. You take timed practice exams that behave like the real thing, run focus quizzes with immediate feedback, see results by domain and subdomain, follow your trend over time, and read a study guide, all in one place.
 
 It is a commons: a shared study resource that its community builds from public knowledge, for any certification and any provider. The app knows nothing about any particular exam. Everything exam-specific comes from a **content pack**: a folder of JSON questions and Markdown study pages. To prepare for a different exam, write or load a different pack. All data stays on your machine.
@@ -164,7 +166,7 @@ The full schema, the scoring and rating rules, and the attempt record format are
 
 ## Scoring
 
-Each subdomain gets a score and a 1 to 3 rating. The score is correct answers over questions asked, with partial credit for correct guesses; the rating comes from thresholds the pack sets. Domain scores are computed over all their questions. **Readiness** is the weighted average of the domain scores, using the pack's weights. It is a study aid, not a pass prediction: certifying bodies rarely publish how they score.
+Each subdomain gets a score and a 1 to 3 rating. The score is correct answers over questions answered, with partial credit for correct guesses; a subdomain you never reached (after ending early) shows as "Not reached" rather than as weak, while the overall score still counts unanswered questions as wrong; the rating comes from thresholds the pack sets. Domain scores are computed over their answered questions. **Readiness** is the weighted average of the domain scores, using the pack's weights. It is a study aid, not a pass prediction: certifying bodies rarely publish how they score.
 
 ## Your data
 
