@@ -43,6 +43,13 @@ Add them to the pack's `questions/` folder with new, unique ids and `"status": "
   - The correct option should not usually be the longest or the most qualified.
   - Do not repeat the stem's wording only in the key.
   - Spread the correct answers across positions; the app shuffles options, and the validator warns about skew.
+- **The stem must decide the answer.** A reader who sees only the four options must not be able to pick the key. Write options so that:
+  - each distractor is the best answer to a realistic variant of the scenario (a different phase, role, constraint, timing or risk appetite), so only the stem's specifics separate them;
+  - all four options are parallel: the same length band, specificity and register, and equally professional. No option is the only one that says documented, risk-based, comprehensive, verified, approved, policy or "consult the owner";
+  - the keyed type varies: sometimes the technical or immediate action wins because the stem says governance is already in place, and sometimes the governance step wins;
+  - no distractor is merely a weaker, partial or obviously insufficient version of the key.
+  To check, hide the stem and read only the options. If you can still tell which one is the key, rewrite the question.
+- **Do not trade one tell for another.** A fix that works once becomes a tell if it repeats. If every stem says the textbook control is already in place, a reader learns that the option the stem calls done is always wrong. Use that device in no more than about a quarter of a batch, and in some of those make the "already in place" control the key after all (for example, the stem shows it is misconfigured or unverified). Mix in other devices: a constraint (budget, law, timeline), a role (who acts), a phase (before or after an incident) or a scope (one system versus the whole program).
 - **Check every fact against a primary source** (the standard, the regulation, the official documentation) and cite it in `sources`. If a fact cannot be confirmed, leave the question out.
 - **Explain the miss.** `rationale` says why the key is best and why the `strongestDistractor` loses.
 - **Write it yourself.** Do not paraphrase a question from a book, a course or another bank.
@@ -65,12 +72,27 @@ npm run check-links packs/<provider>/<exam>
 
 Then run the app (`./start.sh`), open your pack, and take its baseline. In the pull request description, say which outline version you wrote to, how many questions are `draft` and how many `reviewed`, and confirm that everything comes from public sources.
 
+## Automated checks on your pull request
+
+Every pull request runs the same checks. Each one reports on the pull request, so you can see what to fix.
+
+- **CI.** Typecheck, lint, the unit tests, the build, validation of every pack in `packs/` and a check that no machine-specific paths are committed all run on Node 22. A separate job audits dependencies, and another builds the Docker image. They run on every push to a branch, so you can see results before you open the pull request. Run the same commands locally first (above) and CI should pass.
+- **Semgrep.** A static scan of the JavaScript, TypeScript, React, Docker and workflow files, and of secrets, posts its findings as one comment on your pull request. Findings are advice for you and the reviewer; read them and fix real problems.
+- **The Claude review and its gate.** A Claude review of the diff is posted as a comment, followed by a "Review Gate" comment with a verdict. A finding rated HIGH or CRITICAL turns the gate red: fix it and push, and the review runs again on every push. If the gate says it could not complete, push a new commit to run it again. A maintainer can override the gate when a finding does not apply. The review checks that code changes come with tests, that no answer can reach the client early, that the core stays exam-agnostic, and that pack content is original and links to public sources. Pack-only and docs-only changes do not need new tests, but packs must still validate.
+- **Dependency review.** A pull request that adds or upgrades a dependency is checked for known vulnerabilities, and a high-severity one fails the check. Choose a patched version, or discuss it on the pull request.
+
+Pull requests from outside the project wait for a maintainer to approve the automated runs before they start. That is normal and not a comment on your change. Pack links are also re-checked on a weekly schedule, so a link that breaks later is reported to the maintainers without blocking your pull request.
+
 ## Code contributions
 
 See [CLAUDE.md](CLAUDE.md) for the layout, the hard rules and the definition of done. It is written for AI coding agents, and every rule applies to people too. In short:
 - the client never sees an answer before the user answers;
 - the core stays exam-agnostic;
 - every change is exercised in a browser, at desktop and phone width, not only in tests.
+
+## Security and content reports
+
+Do not open a public issue or pull request for a vulnerability, including an answer that reaches the client before the user answers. Do the same for suspected confidential exam content or copyrighted text in a pack. Report both privately as described in [SECURITY.md](SECURITY.md).
 
 ## Trademarks and disclaimer
 

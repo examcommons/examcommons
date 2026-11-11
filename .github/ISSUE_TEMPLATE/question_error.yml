@@ -1,0 +1,48 @@
+name: Question error
+description: A question has the wrong key, an outdated fact, or is ambiguous.
+labels: ["pack-content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem with the question as it appears in the pack, and point to a public source. Do not paste or describe anything you saw on a real exam or while working on one. If you think pack content came from a confidential source, use the private security report link instead.
+  - type: input
+    id: pack
+    attributes:
+      label: Pack
+      description: The pack folder, for example `packs/<provider>/<exam>`.
+    validations:
+      required: true
+  - type: input
+    id: question-id
+    attributes:
+      label: Question id
+      description: The id shown on the question or in its JSON file.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - The key is wrong
+        - A fact is outdated
+        - The question is ambiguous (two options can be argued)
+        - Another option is also correct
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Explanation
+      description: Why it is wrong, and what you think it should be.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source
+      description: A link to the outline, standard, regulation or documentation that supports your point.
+    validations:
+      required: true

@@ -1,0 +1,49 @@
+name: Bug report
+description: The app does something it should not, or fails to do something it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a security problem, including an answer that appears before you answer, use the private security report link instead of this form.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you saw, and what you expected to see.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the pack ...
+        2. Start a quiz ...
+    validations:
+      required: true
+  - type: dropdown
+    id: how-run
+    attributes:
+      label: How you run the app
+      options:
+        - ./start.sh
+        - npm run dev
+        - Docker
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and Node version
+    validations:
+      required: false
+  - type: textarea
+    id: console
+    attributes:
+      label: Console or server output
+      description: Paste any errors. Remove anything private first.
+      render: text
+    validations:
+      required: false
