@@ -83,6 +83,13 @@ Found by the independent verify of the CI and repository-controls branch (Novemb
 
 Checks that can only run once the repository exists on GitHub: the gate's four states on real pull requests (including a deliberate BLOCK), the require-SHA setting against transitive actions, the guard that fails the review on a pull request that edits the review workflow, that a workflow run's creation time stays fixed across "re-run failed jobs", CODEOWNERS enforcement, and the `@claude` bot's tool limits (that the deny list removes the git write tools the action adds, and that the `git * --output*` patterns match).
 
+### Debt remaining from the CISSP pack reviews
+
+Found by the two independent reviews of the CISSP baseline (November 11, 2026). Each is LOW.
+- **Stem words echoed only in the key** in cissp-0005, 0021, 0023, 0030, 0053, 0054 and 0057. Reword in the next growth round.
+- **Device balance in Domains 1 to 4.** The "already in place" device appears in 11 of 62 items there, and none keys the in-place control. Add a few items where the stem shows the in-place control broken and it is the key.
+- **2027 bullets with no baseline item:** risk-adaptive access control, attack simulations, MTTR and MTBF, EDR and XDR, and DDoS scrubbing. Cover them first when the pack grows.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
