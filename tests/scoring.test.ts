@@ -50,4 +50,39 @@ describe("summarize", () => {
     expect(s.studyNext[0]?.priority).toBeCloseTo(60);
     expect(s.studyNext.find((x) => x.subdomain === "2.2")).toBeUndefined();
   });
+  describe("not-reached areas after an early finish", () => {
+    it("leaves results unchanged for a fully answered attempt", () => {
+      const s = summarize(pack, [item("1.1", false), item("1.1", false), item("1.2", true), item("1.2", false), item("2.1", true), item("2.1", true)]);
+      expect(s.bySubdomain["1.1"]).toMatchObject({ asked: 2, answered: 2, notReached: false, rating: 1 });
+      expect(s.bySubdomain["2.1"]).toMatchObject({ asked: 2, answered: 2, notReached: false, rating: 3 });
+      expect(s.byDomain["1"]).toMatchObject({ asked: 4, answered: 4, notReached: false });
+      expect(s.overall).toMatchObject({ asked: 6, answered: 6 });
+    });
+
+    it("gives unreached subdomains no rating and keeps them out of study-next", () => {
+      const s = summarize(pack, [item("1.1", true), item("1.1", false, false, false), item("1.2", false, false, false), item("1.2", false, false, false)]);
+      expect(s.bySubdomain["1.2"]).toMatchObject({ asked: 2, answered: 0, notReached: true, rating: null, score: 0 });
+      expect(s.studyNext.map((x) => x.subdomain)).not.toContain("1.2");
+    });
+
+    it("rates a partly answered subdomain over its answered items only", () => {
+      const s = summarize(pack, [item("1.1", true), item("1.1", false, false, false)]);
+      expect(s.bySubdomain["1.1"]).toMatchObject({ asked: 2, answered: 1, notReached: false, score: 1, rating: 3 });
+      expect(s.studyNext).toEqual([]);
+    });
+
+    it("still counts unanswered items as zero overall", () => {
+      const s = summarize(pack, [item("1.1", true), item("1.1", false, false, false), item("2.1", false, false, false), item("2.1", false, false, false)]);
+      expect(s.overall).toMatchObject({ asked: 4, answered: 1, correct: 1, points: 1, score: 0.25 });
+    });
+
+    it("leaves a domain with nothing answered out of readiness", () => {
+      const s = summarize(pack, [item("1.1", true), item("1.1", true), item("2.1", false, false, false), item("2.2", false, false, false)]);
+      expect(s.byDomain["2"]).toMatchObject({ answered: 0, notReached: true });
+      expect(s.readiness).toBe(1);
+      const none = summarize(pack, [item("1.1", false, false, false)]);
+      expect(none.readiness).toBe(0);
+      expect(none.studyNext).toEqual([]);
+    });
+  });
 });

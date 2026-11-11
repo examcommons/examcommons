@@ -94,6 +94,25 @@ describe("exam flow", () => {
     expect(res.inTime.answered).toBe(1);
   });
 
+  it("reports unreached subdomains as not reached after ending early", async () => {
+    const { app } = setup();
+    const a = (await request(app).post("/api/attempts").send({ packId: "example", mode: "exam", formId: "baseline" }).expect(201)).body;
+    for (let n = 0; n < 2; n++) {
+      const cur = (await request(app).get(`/api/attempts/${a.id}/current`)).body;
+      await request(app).post(`/api/attempts/${a.id}/answer`).send({ answer: cur.question.options[0].id, guess: false, secondsSpent: 2 }).expect(200);
+    }
+    await request(app).post(`/api/attempts/${a.id}/finish`).expect(200);
+    const res = (await request(app).get(`/api/attempts/${a.id}/results`).expect(200)).body;
+    const subs = Object.values(res.summary.bySubdomain) as { asked: number; answered: number; notReached: boolean; rating: number | null }[];
+    expect(subs.some((x) => x.notReached && x.rating === null && x.answered === 0)).toBe(true);
+    expect(subs.filter((x) => !x.notReached).every((x) => x.rating !== null && x.answered > 0)).toBe(true);
+    expect(subs.reduce((n, x) => n + x.answered, 0)).toBe(2);
+    expect(res.summary.overall).toMatchObject({ asked: 6, answered: 2 });
+    const notReached = Object.entries(res.summary.bySubdomain).filter(([, x]) => (x as { notReached: boolean }).notReached).map(([k]) => k);
+    for (const id of notReached) expect(res.summary.studyNext.map((x: { subdomain: string }) => x.subdomain)).not.toContain(id);
+    expect(res.review.filter((r: { answer: string | null }) => r.answer === null)).toHaveLength(4);
+  });
+
   it("builds a mock exam and says when the bank is too small", async () => {
     const { app } = setup();
     const a = (await request(app).post("/api/attempts").send({ packId: "example", mode: "exam", mock: true }).expect(201)).body;
