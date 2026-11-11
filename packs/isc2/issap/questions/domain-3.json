@@ -36,11 +36,11 @@
   {
     "id": "issap-0010",
     "subdomain": "3.1",
-    "stem": "Midway through development of a claims system, a change request proposes removing the document-signing component. Before the change is approved, the architect must show which security requirements would lose their implementation and which planned security tests would no longer apply. Which artifact BEST answers both questions?",
+    "stem": "Midway through development of a claims system, a change request proposes removing the document-signing component. Before the change is approved, the architect must show which of the threats identified for the system would be left without any mitigation. Which artifact BEST answers this question?",
     "options": [
       {
         "id": "a",
-        "text": "The threat model, which maps each threat it identified to the mitigations chosen for that threat."
+        "text": "The requirements traceability matrix, which links each requirement to components and test cases."
       },
       {
         "id": "b",
@@ -52,14 +52,15 @@
       },
       {
         "id": "d",
-        "text": "The requirements traceability matrix, which links each requirement to components and test cases.",
+        "text": "The threat model, which records each identified threat and the mitigations the team chose for it.",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A traceability matrix records the relationships between products of the development process, such as requirements and the design elements and verifications that satisfy them (NIST SP 800-160v1r1 glossary: traceability, traceability matrix). Starting from the removed component, it shows both the requirements it implemented and the tests that verified them. The threat model shows which threats would lose a mitigation, which matters for the decision but does not link requirements to tests. The architecture document and the test plan each answer only half of the question.",
+    "rationale": "The question is about threats, and the threat model is where each threat's response and mitigations are documented (OWASP Threat Modeling Cheat Sheet, Response and Mitigations). Finding the mitigations the signing component provides shows which threats would be left uncovered. The requirements traceability matrix is the strongest distractor: it records links between requirements, design elements and verifications (NIST SP 800-160v1r1 glossary), so it would show which requirements and tests are affected, but it does not record threats. The architecture document describes controls by component without mapping them to threats, and the test plan lists tests.",
     "sources": [
-      "NIST SP 800-160v1r1, Appendix B Glossary: traceability; traceability matrix"
+      "OWASP Cheat Sheet Series, Threat Modeling Cheat Sheet, Response and Mitigations (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)",
+      "NIST SP 800-160v1r1, Appendix B Glossary: traceability matrix"
     ],
     "tags": [
       "baseline"
@@ -118,7 +119,7 @@
       },
       {
         "id": "d",
-        "text": "Patching the operating system and database engine on the servers.",
+        "text": "Patching the operating system and the database engine on the servers.",
         "correct": true
       }
     ],
@@ -169,30 +170,30 @@
   {
     "id": "issap-0014",
     "subdomain": "3.3",
-    "stem": "A storage platform uses envelope encryption. Each object has its own data encryption key (DEK), wrapped by a key encryption key (KEK) that never leaves the cloud key management service. The KMS audit log shows that an unknown principal called the unwrap operation on 300 DEKs over two weeks before its access was removed. What should the architect direct for those 300 objects?",
+    "stem": "A storage platform uses envelope encryption. Each object has its own data encryption key (DEK), wrapped by a symmetric key-wrapping key (KEK) held in the key management service. The KEK reaches the end of its originator-usage period this month, and there is no sign of compromise. The platform holds two billion objects, retention rules delete every object within two years of writing, and the key policy follows NIST SP 800-57 with a recipient-usage period of up to three years. What should the rotation procedure do?",
     "options": [
       {
         "id": "a",
-        "text": "Rewrap the 300 DEKs under a new KEK and leave the stored objects as they are."
+        "text": "Rewrap every existing DEK under a new KEK, then destroy the old KEK once that is verified."
       },
       {
         "id": "b",
-        "text": "Disable the current KEK so that no one can unwrap those 300 DEKs again."
+        "text": "Re-encrypt every object under new DEKs wrapped by a new KEK, then destroy the old KEK."
       },
       {
         "id": "c",
-        "text": "Keep the keys and confirm from the logs that the principal never read the objects."
+        "text": "Extend the old KEK's originator-usage period by exception, since it never leaves the KMS."
       },
       {
         "id": "d",
-        "text": "Re-encrypt the 300 objects under new DEKs and destroy the unwrapped DEKs.",
+        "text": "Wrap new DEKs under a new KEK, and keep the old KEK only for unwrapping existing DEKs.",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Each unwrap returned a plaintext DEK to the unknown principal, so those DEKs were disclosed. NIST SP 800-57 Part 1 Section 5.5 says a compromised key must stop being used to protect information and must be revoked, and Section 5.5.1 says disclosure of an encryption key means everything it encrypted could be read. The objects therefore need new DEKs, and the old ones must be destroyed. Rewrapping is the right move for a routine KEK rotation, because it changes only how the DEKs are protected, but here the principal already holds the plaintext DEKs and the KEK itself never left the KMS. Disabling the KEK stops future unwraps but not use of the DEKs already taken, and missing read events do not prove the objects are safe.",
+    "rationale": "SP 800-57 Part 1 Section 5.3.6 says a wrapping operation shall not be performed with a key-wrapping key whose originator-usage period has expired, but the key may stay available to unwrap the keys it already protects during its recipient-usage period, recommended to end no more than three years later. Every existing object is deleted within two years, well inside that period, so the old KEK can unwrap until its last object is gone and then be destroyed. Rewrapping every DEK is also compliant and is the right move when the recipient-usage period is ending, but here it means two billion KMS operations for no security gain. Re-encrypting the data is the response to a compromised DEK. Extending the originator-usage period contradicts both the policy and 800-57.",
     "sources": [
-      "NIST SP 800-57 Part 1 Rev. 5, Section 5.5 Compromise of Keys and other Keying Material, and Section 5.5.1 Implications"
+      "NIST SP 800-57 Part 1 Rev. 5, Section 5.3.6 Cryptoperiod Recommendations for Specific Key Types, item 7 Symmetric key-wrapping key"
     ],
     "tags": [
       "baseline"

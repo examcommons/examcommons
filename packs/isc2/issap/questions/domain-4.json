@@ -15,7 +15,7 @@
       },
       {
         "id": "c",
-        "text": "Require a phishing-resistant authenticator at the customer's first sign-in after opening."
+        "text": "Check each applicant's identity against death records to catch identities of the deceased."
       },
       {
         "id": "d",
@@ -23,7 +23,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "This is synthetic identity fraud: evidence for an identity that belongs to no real person (NIST SP 800-63A-4 Section 6, Table 2). Under Section 2.4.2, validation confirms that evidence is genuine and accurate, and the core attributes must be checked with an authoritative or credible source, such as the issuing source of a driver's license. That check fails for numbers that were never issued. The selfie comparison passes because the photo on each license is the fraudster's own, and liveness detection only confirms that a live person is present, which these applicants are. A confirmation code proves control of a phone, and a strong authenticator protects the account after it exists. Neither shows that the identity is real.",
+    "rationale": "This is synthetic identity fraud: evidence for an identity that belongs to no real person (NIST SP 800-63A-4 Section 6, Table 2). Under Section 2.4.2, validation confirms that evidence is genuine and accurate, and core attributes must be checked with an authoritative or credible source, such as the issuing source of a driver's license. That check fails for license numbers that were never issued. The selfie comparison passes because the photo on each license is the fraudster's own, and liveness detection only confirms that a live person is present, which these applicants are. Death-record checks (also in Table 3) catch identities borrowed from people who have died, not numbers that were never issued. A confirmation code proves control of a phone, not that the identity is real.",
     "sources": [
       "NIST SP 800-63A-4, Section 2.4.2 Identity Evidence and Attribute Validation, and Section 6 Tables 2 and 3"
     ],
@@ -35,28 +35,28 @@
   {
     "id": "issap-0016",
     "subdomain": "4.1",
-    "stem": "An audit of a bank's identity program finds that staff who transfer between departments keep their old entitlements for months. Leavers are disabled within an hour through the HR feed, and managers complete their quarterly access reviews on time. Which change should the identity architect recommend?",
+    "stem": "An audit of a bank's identity program finds that staff who transfer between departments keep their old entitlements for months. HR records each transfer in the HR system on the day it happens, and departments need about two weeks of overlap so that transferred staff can hand over their work. Managers complete their quarterly access reviews on time but approve almost everything. Which change should the identity architect recommend?",
     "options": [
       {
         "id": "a",
-        "text": "Move access reviews from quarterly to monthly for every department in the bank."
+        "text": "Remove all of a transferred employee's old entitlements automatically on the transfer date."
       },
       {
         "id": "b",
-        "text": "Remove the old role's entitlements on the HR transfer event, after a short handover period.",
+        "text": "Remove the old role's entitlements automatically two weeks after the HR transfer event.",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Add separation-of-duties rules that block toxic pairs of entitlements at request time."
+        "text": "Run a targeted access review of each transferred employee 30 days after the move."
       },
       {
         "id": "d",
-        "text": "Require the receiving manager to approve every new entitlement a transferred employee requests."
+        "text": "Make every entitlement expire after 90 days unless the employee's manager reapproves it."
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "The gap is in the movers process. NIST SP 800-53 PS-5 calls for reviewing and modifying access when people are transferred, within a defined time after the formal transfer action. The HR feed already drives leavers reliably, so driving movers from the transfer event closes the gap at its source. Quarterly reviews are already done on time and still miss months-old access, so making them monthly adds cost to a detective control that is not catching the problem. Separation-of-duties rules block conflicting pairs but do not remove access that is merely no longer needed, and approving new entitlements says nothing about old ones.",
+    "strongestDistractor": "c",
+    "rationale": "NIST SP 800-53 PS-5 calls for reviewing and modifying access when people are transferred, within a defined time after the formal transfer action. The HR event is reliable and same-day, so it can drive removal automatically, and a two-week delay matches the handover the departments need. Removing access on the transfer date would be right if no handover were needed, but it breaks the overlap here. A targeted review 30 days after the move depends on the same managers who approve almost everything. Expiry with reapproval relies on those managers too, and still leaves old access for up to 90 days.",
     "sources": [
       "NIST SP 800-53 Rev. 5, PS-5 Personnel Transfer"
     ],
@@ -167,30 +167,30 @@
   {
     "id": "issap-0020",
     "subdomain": "4.3",
-    "stem": "An outsourcing provider's engineers patch 30 production servers during a two-hour window each month. The provider's staff turn over often. The servers' own logs must show which engineer ran each command, and no administrative access may remain usable outside the window. Which design BEST meets these needs?",
+    "stem": "An outsourcing provider's engineers patch 30 network appliances during a two-hour window each month. Each appliance supports exactly one local administrator account, accepts only password logons, and is managed through a vendor desktop client that the organization's PAM gateway cannot proxy. The provider's staff turn over often. The organization must show which engineer held admin access at any moment, and no password an engineer has seen may stay valid after the window. Which design BEST meets these needs?",
     "options": [
       {
         "id": "a",
-        "text": "A vaulted shared admin account on each server, checked out by engineers and rotated after each window."
+        "text": "Proxy each session through the PAM gateway, which injects the password after the engineer's own MFA."
       },
       {
         "id": "b",
-        "text": "Named accounts for each engineer, given admin rights just in time for the window and revoked automatically.",
+        "text": "Vault each admin password, release it only after each engineer's own MFA, and rotate it after use.",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Named admin accounts for each engineer, reviewed each quarter and disabled when the provider reports a leaver."
+        "text": "Create named accounts for each engineer, given admin rights just in time and revoked automatically."
       },
       {
         "id": "d",
-        "text": "A jump host run by the provider, with its own admin account on each server and full session recording."
+        "text": "Issue each engineer a short-lived SSH certificate per window, mapped to the appliance's admin account."
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Just-in-time elevation of named accounts meets both needs. Each command is logged under the engineer's own account, and the rights exist only for the window, which matches NIST SP 800-53 AC-2(6) dynamic privilege management and the automatic removal pattern of AC-2(2). A vaulted shared account records who checked out the password and is rotated afterward, and IA-2(5) accepts shared accounts when users authenticate individually first, but the servers' own logs still show only the shared account, so they cannot say which engineer ran a command. Standing named accounts with quarterly review leave access usable between windows and depend on the provider reporting leavers. A provider-run jump host puts both the accounts and the recording in the provider's hands.",
+    "rationale": "NIST SP 800-53 IA-2(5) says that when shared accounts are used, users must be individually authenticated before they get access to them. A vault does this by releasing the password only after each engineer's own MFA sign-in, its checkout records show who held access when, and rotating after use means no password an engineer saw stays valid. A gateway that injects the password would be better still, because engineers would never see it, but the stem says the gateway cannot proxy the vendor client. Just-in-time named accounts would be the best design on systems that support them, but these appliances hold one account. SSH certificates fail because the appliances accept only password logons.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, AC-2(2) Automated Temporary and Emergency Account Management, AC-2(6) Dynamic Privilege Management, IA-2(5) Individual Authentication with Group Authentication"
+      "NIST SP 800-53 Rev. 5, IA-2(5) Individual Authentication with Group Authentication, and AC-2(6) Dynamic Privilege Management"
     ],
     "tags": [
       "baseline"
@@ -200,15 +200,15 @@
   {
     "id": "issap-0021",
     "subdomain": "4.4",
-    "stem": "Fraudsters changed the bank account on 40 supplier records in an accounts payable system. The system logged each change as 'payee updated' with the user name and time, sent the events to the SIEM, and kept them for a year. Investigators still could not tell where the requests came from or what each account had been changed from and to. Which change to the logging design BEST addresses this failure?",
+    "stem": "Fraudsters changed the bank account on 40 supplier records in an accounts payable system. Payee changes made in the web interface are logged in detail, with the source address, old and new values and outcome, and sent to the SIEM. The fraudsters made their changes through the system's supplier API, and investigators found no audit records of those changes at all. Which change to the logging design BEST addresses this failure?",
     "options": [
       {
         "id": "a",
-        "text": "Add more event types, such as record views and searches, to the system's audit policy."
+        "text": "Add the source address and the old and new values to every payee-change record."
       },
       {
         "id": "b",
-        "text": "Extend the retention of these events in the SIEM from one year to seven years."
+        "text": "Add the API client identifier and token scope to every audit record written."
       },
       {
         "id": "c",
@@ -216,14 +216,14 @@
       },
       {
         "id": "d",
-        "text": "Add the source address, the outcome, and the old and new values to each change record.",
+        "text": "Log payee changes as audit events on every interface that is able to make them.",
         "correct": true
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "The right event was captured, sent and kept, but the record lacked the content the investigation needed. NIST SP 800-53 AU-3 requires audit records to establish what happened, when, where, the source, the outcome and the identity of the subjects and objects involved, and its discussion lists source addresses and event-specific results. Adding the source and the old and new values fixes exactly what investigators were missing. A burst alert would help detect the next attack sooner, but its events would still lack that content. More event types and longer retention do not add detail to the payee-change record itself.",
+    "strongestDistractor": "a",
+    "rationale": "Payee-change logging was in place but covered only one of the two paths that can make the change. NIST SP 800-53 AU-2 has the organization identify the event types the system can log and specify which are logged, with a rationale for why the selection is adequate. A payee change is the event that matters, whatever interface makes it. Richer record content is what AU-3 requires, and it would be the fix if records existed but lacked detail, but the web records already have it and the API path wrote none. Client identifiers enrich records that do not exist, and a burst alert depends on events the system never wrote.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, AU-3 Content of Audit Records (control and discussion)"
+      "NIST SP 800-53 Rev. 5, AU-2 Event Logging and AU-3 Content of Audit Records"
     ],
     "tags": [
       "baseline"
@@ -242,21 +242,21 @@
       },
       {
         "id": "b",
-        "text": "Hash-chain the local log files and keep the latest chain value on the same server."
+        "text": "Move the central store under its own administrators with hardware write-once media."
       },
       {
         "id": "c",
-        "text": "Add file integrity monitoring to each server's log directory, alerting the SOC."
+        "text": "Sign each local log batch with a key in a hardware module the server cannot export."
       },
       {
         "id": "d",
-        "text": "Encrypt the local log volume with a key held in the platform's key management service."
+        "text": "Add file integrity monitoring to each server's log directory, alerting the SOC."
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "The central store already protects records once they arrive. The gap is the hours they spend only on the server, where an attacker with root can delete them. NIST SP 800-53 AU-4(1) has the organization set how often records are off-loaded to a different system, and AU-9(2) explains that a separate repository keeps a compromise of the audited system from also compromising its records. Streaming shrinks the window from hours to seconds. File integrity monitoring may alert on the deletion, but the deleted records are still gone, and a root attacker can often stop the monitor. A root attacker can also recompute a hash chain kept on the same host, and encryption does not stop deletion.",
+    "strongestDistractor": "b",
+    "rationale": "The central store already protects records once they arrive, and it is already run by a separate team. The gap is the hours that records spend only on the server, where an attacker with root can delete them. NIST SP 800-53 AU-4(1) has the organization set how often records are off-loaded to a different system, and AU-9(2) explains that a separate repository keeps a compromise of the audited system from also compromising its records. Streaming shrinks the window from hours to seconds. Hardware write-once media and separate administrators protect against tampering at the store, which was not where the loss happened. Signing batches proves the integrity of records that survive but does not stop deletion, and file integrity monitoring may alert on the deletion while the records are still lost.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, AU-4(1) Transfer to Alternate Storage and AU-9(2) Store on Separate Physical Systems or Components"
+      "NIST SP 800-53 Rev. 5, AU-4(1) Transfer to Alternate Storage, AU-9(1) Hardware Write-once Media and AU-9(2) Store on Separate Physical Systems or Components"
     ],
     "tags": [
       "baseline"

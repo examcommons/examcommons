@@ -10,7 +10,7 @@
       },
       {
         "id": "b",
-        "text": "Encrypt the analytics store at rest, with the encryption keys managed in the cloud provider's key service."
+        "text": "Add calibrated noise to every query result under a per-analyst privacy budget, so no answer reveals one person."
       },
       {
         "id": "c",
@@ -19,13 +19,15 @@
       },
       {
         "id": "d",
-        "text": "Host the platform in an EU region and limit access to analysts employed by the company's EU subsidiary."
+        "text": "Drop names and contact details and generalize ages and postcodes until each record matches at least 10 others."
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Keyed tokens are pseudonymisation as GDPR Article 4(5) defines it: the data can no longer be attributed to a person without additional information (the token key), and that information is kept separately under its own controls. Article 25(1) names pseudonymisation as a data protection by design measure. The token stays stable per customer, so analysts can still follow one customer's purchases for years. Cohort aggregation is the stronger privacy measure when individual histories are not needed, but here it destroys the per-customer histories the churn model depends on. Encryption at rest and EU hosting do not stop authorized analysts from seeing identities. Pseudonymised data is still personal data (Recital 26), so the rest of the GDPR still applies.",
+    "rationale": "Keyed tokens are pseudonymisation as GDPR Article 4(5) defines it: the data can no longer be attributed to a person without additional information (the token key), and that information is kept separately under its own controls. Article 25(1) names pseudonymisation as a data protection by design measure. The token stays the same for each customer, so analysts can still follow one customer's purchases for years. The other three are stronger privacy techniques for other jobs, and each one breaks the per-customer link the churn model needs. Cohorts remove individual records. Differential privacy adds random noise to analysis results (NIST SP 800-226), which suits published statistics, not per-customer modelling. A k-anonymous extract (NIST IR 8053, Section 3.4) with no customer key cannot connect one customer's purchases. Pseudonymised data is still personal data (Recital 26), so the rest of the GDPR applies.",
     "sources": [
-      "Regulation (EU) 2016/679 (GDPR), Article 4(5) definition of pseudonymisation, Article 25(1) and Recital 26 (EUR-Lex, CELEX 32016R0679)"
+      "Regulation (EU) 2016/679 (GDPR), Article 4(5) definition of pseudonymisation, Article 25(1) and Recital 26 (EUR-Lex, CELEX 32016R0679)",
+      "NIST SP 800-226, Guidelines for Evaluating Differential Privacy Guarantees (March 2025), Section 2",
+      "NIST IR 8053, De-Identification of Personal Information, Section 3.4 (k-anonymity)"
     ],
     "tags": [
       "baseline"
@@ -51,7 +53,7 @@
       },
       {
         "id": "d",
-        "text": "Write the 24-hour notice obligation into the company's own contracts with both providers.",
+        "text": "Write the 24-hour notice obligation into the company's own contracts with each of the two providers.",
         "correct": true
       }
     ],
@@ -69,30 +71,30 @@
   {
     "id": "issap-0003",
     "subdomain": "1.2",
-    "stem": "A risk assessment rates the anonymous upload feature of a legacy file-transfer server as high risk, above the organization's risk appetite. The vendor will not fix the flaw. A year of usage logs shows that no business process uses anonymous upload, and every partner signs in with a named account. Which risk treatment should the architect recommend to the system owner?",
+    "stem": "A risk assessment puts the risk from the anonymous upload feature of a legacy file-transfer server at medium, within the risk appetite the system owner has documented. The vendor will not fix the flaw. About 200 small suppliers submit invoices through anonymous upload, and all of them move to named accounts in three months. A filtering proxy for the flaw would cost more over those three months than the assessment's expected loss. Which risk treatment should the architect recommend?",
     "options": [
       {
         "id": "a",
-        "text": "Mitigate: place a web application firewall in front of the server with rules for the exploit."
+        "text": "Mitigate: put a filtering proxy in front of the upload path that blocks the exploit request."
       },
       {
         "id": "b",
-        "text": "Transfer: extend the cyber insurance policy to cover a breach through this server."
+        "text": "Avoid: disable anonymous upload now and require named accounts for every transfer."
       },
       {
         "id": "c",
-        "text": "Avoid: disable anonymous upload and keep named-account transfers running as they are.",
+        "text": "Accept: record the risk with the owner's sign-off and a review date for when the suppliers move.",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Accept: record the risk with the owner's sign-off and review it every quarter."
+        "text": "Transfer: extend the cyber insurance policy to cover a breach through this server."
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "NIST SP 800-39 says risk avoidance may be the right response when a risk exceeds tolerance, and it works by eliminating the activity or technology that causes the risk. Here the risky feature serves no business process, so removing it costs nothing and removes the risk. A web application firewall would be the right choice if the feature were needed, but it leaves an unneeded exposure in place, with residual risk from rule bypass. Transfer shifts some financial loss but not the exposure, and acceptance is not appropriate for a risk above appetite. The architect advises; the system owner decides.",
+    "rationale": "NIST SP 800-39 lists acceptance, avoidance, mitigation, sharing and transfer as risk responses, and explains that organizations accept a risk that is within tolerance when addressing it is not cost-effective. Here the risk is within the owner's documented appetite, it disappears in three months when the suppliers move, and the proxy costs more than the loss it would prevent, so recorded acceptance with a review date is the sound recommendation. The proxy would be the answer if the risk were above appetite. Avoidance would stop invoice intake from 200 suppliers now, and insurance for a three-month medium risk adds cost without reducing exposure. The architect advises; the system owner decides.",
     "sources": [
-      "NIST SP 800-39, Section 3.3 Responding to Risk, Task 3-1 (risk avoidance)"
+      "NIST SP 800-39, Section 3.3 Responding to Risk, Task 3-1 (types of risk response) and the supplemental guidance on risk acceptance"
     ],
     "tags": [
       "baseline"
@@ -102,28 +104,28 @@
   {
     "id": "issap-0004",
     "subdomain": "1.2",
-    "stem": "An architect is designing recovery for an order-processing platform. The current business impact analysis, approved by the business owner this year, sets a maximum tolerable downtime of 4 hours for order intake. The IT disaster recovery plan, last updated three years ago, gives the platform a recovery time objective of 24 hours. Which recovery target should the design use?",
+    "stem": "The business impact analysis for an order-processing platform, approved by the business owner this year, sets a maximum tolerable downtime of 4 hours for order intake. After the platform is restored, staff need about 90 minutes to re-enter the orders taken on paper during the outage before normal intake resumes. The IT disaster recovery plan, last updated three years ago, gives the platform a recovery time objective of 24 hours. Which recovery time objective should the new recovery design meet?",
     "options": [
       {
         "id": "a",
-        "text": "A 24-hour recovery time, matching the disaster recovery plan until that plan is formally revised."
+        "text": "1.5 hours"
       },
       {
         "id": "b",
-        "text": "A recovery time below 4 hours that allows for reprocessing, with the plan flagged for update.",
+        "text": "2.5 hours",
         "correct": true
       },
       {
         "id": "c",
-        "text": "A recovery time of exactly 4 hours, because the recovery time objective equals the downtime limit."
+        "text": "4 hours"
       },
       {
         "id": "d",
-        "text": "A 4-hour recovery point objective, because downtime tolerance is set by how much data may be lost."
+        "text": "24 hours"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The business impact analysis is the current, owner-approved statement of what the business can tolerate, so it governs the design. NIST SP 800-34 Rev. 1 Section 3.2.1 says the RTO must ensure the MTD is not exceeded, so the RTO must normally be shorter than the MTD, because reprocessing time is added after recovery. Setting the RTO exactly equal to the MTD leaves no room for that work. The outdated 24-hour plan would breach the MTD six times over, so it should be updated, not followed. The RPO measures tolerable data loss, which 800-34 says is not part of the MTD.",
+    "rationale": "The business impact analysis is the current, owner-approved statement of what the business can tolerate, so it governs the design, and the outdated plan should be updated. NIST SP 800-34 Rev. 1 Section 3.2.1 says the RTO must ensure that the MTD is not exceeded, and that the time needed to reprocess data must be added to the RTO to stay within the MTD. Restoration plus 90 minutes of re-entry must fit inside 4 hours, so the RTO can be at most 2.5 hours. An RTO of 4 hours treats the MTD as the RTO and leaves no time for re-entry, and 1.5 hours mistakes the re-entry time for the recovery target.",
     "sources": [
       "NIST SP 800-34 Rev. 1, Section 3.2.1 Determine Business Processes and Recovery Criticality (MTD, RTO, RPO)"
     ],

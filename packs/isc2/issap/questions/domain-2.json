@@ -2,31 +2,32 @@
   {
     "id": "issap-0005",
     "subdomain": "2.1",
-    "stem": "An enterprise already runs its architecture program on the TOGAF ADM. The board has written what the business needs in its own words, such as 'available to customers around the clock', 'auditable' and 'confidential to the client'. It wants every security control justified by one of those needs, with links that can be traced in both directions. Which approach BEST meets the board's request?",
+    "stem": "A company has no enterprise architecture practice. The CIO wants to adopt one methodology and framework for developing and governing the architecture of the whole enterprise, covering its business, information and technology, and the security architects will align their own work to whatever the CIO chooses. Which should the CIO adopt?",
     "options": [
       {
         "id": "a",
-        "text": "Integrate SABSA with the ADM, building a business attributes profile and tracing controls to it.",
+        "text": "The TOGAF Standard, a methodology and framework for developing an enterprise's architecture.",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Build NIST CSF 2.0 current and target profiles and report the gaps between them to the board."
+        "text": "SABSA, a methodology for developing business-driven, risk-focused security architectures."
       },
       {
         "id": "c",
-        "text": "Model each system's threats with STRIDE and justify every control by the threat it counters."
+        "text": "ISO/IEC/IEEE 42010, a standard for the structure and expression of architecture descriptions."
       },
       {
         "id": "d",
-        "text": "Adopt a cloud provider's reference architecture and map its controls to the board's stated needs."
+        "text": "NIST CSF 2.0, a taxonomy of cybersecurity outcomes used to build current and target profiles."
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "SABSA is business-driven: its requirements engineering framework, attributes profiling, expresses business needs as attributes, and it offers two-way traceability from business objectives to controls. The SABSA Institute also states that it integrates with TOGAF, so the existing ADM program keeps running. CSF 2.0 profiles describe the CSF outcomes an organization achieves now and those it targets, organized by the CSF's own functions rather than the board's attributes, so they report posture well but do not tie each control to a business need. STRIDE justifies controls by threats, not business needs. A reference architecture speeds delivery, but its controls come from the vendor's design.",
+    "rationale": "The Open Group describes the TOGAF Standard as an enterprise architecture methodology and framework, which is what the CIO asked for. SABSA is the strongest distractor: it is a methodology for security architectures at enterprise and solution level, and the SABSA Institute states that it integrates and aligns with frameworks including TOGAF. That makes it the natural choice for the security architects working inside the CIO's method, not the method for the whole enterprise. ISO/IEC/IEEE 42010 specifies requirements for architecture descriptions rather than a method for developing an architecture, and CSF 2.0 organizes cybersecurity outcomes, not enterprise architecture.",
     "sources": [
+      "The Open Group, The TOGAF Standard (https://www.opengroup.org/togaf)",
       "The SABSA Institute, SABSA Executive Summary (https://sabsa.org/sabsa-executive-summary/)",
-      "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0, Section 3.1 CSF Profiles"
+      "ISO/IEC/IEEE 42010:2022 catalog page, abstract (https://www.iso.org/standard/74393.html)"
     ],
     "tags": [
       "baseline"
@@ -70,28 +71,28 @@
   {
     "id": "issap-0007",
     "subdomain": "2.2",
-    "stem": "Design validation for a new clinical portal finds a gap. The design standard requires multifactor authentication for administrative access, but the portal's licensed scheduling component supports only local passwords. The vendor has no MFA on its roadmap, and replacing the component is budgeted for two years from now. The portal goes live in three months. What should the architect recommend?",
+    "stem": "Design validation for a new clinical portal finds a gap. The design standard requires multifactor authentication for administrative access, but the portal's licensed scheduling component supports only local passwords. The vendor has no MFA on its roadmap, and replacing the component is budgeted for two years from now. Administrators reach the component through a proprietary client protocol that the organization's privileged access gateway cannot proxy. The portal goes live in three months. What should the architect recommend?",
     "options": [
       {
         "id": "a",
-        "text": "Ask the risk owner to accept the gap for two years and record it in the risk register until replacement."
+        "text": "Route every admin session through the privileged access gateway so it enforces MFA."
       },
       {
         "id": "b",
-        "text": "Make the component's admin interface reachable only through a privileged access gateway enforcing MFA.",
+        "text": "Allow admin logons only from two dedicated workstations that require MFA at sign-in.",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Bring the replacement forward so that a component with native MFA is in place before go-live."
+        "text": "Ask the risk owner to accept the gap for two years and record it in the risk register."
       },
       {
         "id": "d",
-        "text": "Write the MFA requirement into the vendor's renewal contract so the next release must support it."
+        "text": "Bring the replacement forward so a component with native MFA is live before launch."
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A compensating control is one used in place of a required control that gives equivalent or comparable protection (NIST SP 800-53 Rev. 5 glossary). Forcing every administrative session through a gateway that enforces MFA meets the intent of the standard now, even though the component cannot do MFA itself. Acceptance would be the answer if no comparable control were feasible, but one is, so leaving the gap open for two years is not justified. Bringing the replacement forward is ruled out by budget and the three-month timeline, and a contract clause cannot change a product that has no MFA on its roadmap in time.",
+    "rationale": "A compensating control is used in place of a required control and gives equivalent or comparable protection (NIST SP 800-53 Rev. 5 glossary). If the admin interface accepts connections only from dedicated workstations that require MFA at sign-in, every administrative session starts with MFA even though the component cannot do MFA itself. The privileged access gateway would be the usual choice, but the stem says it cannot proxy this protocol. Acceptance is the fallback when no comparable control is feasible, and one is. Bringing the replacement forward is ruled out by the budget and the three-month timeline.",
     "sources": [
       "NIST SP 800-53 Rev. 5, Appendix A Glossary: compensating controls"
     ],
@@ -103,30 +104,30 @@
   {
     "id": "issap-0008",
     "subdomain": "2.2",
-    "stem": "A team's pipeline runs static analysis on every commit, a dynamic scan before each release, and a software composition analysis tool that reads the libraries declared in the project manifest. A breach came through a known vulnerability in a library that was not in the manifest; one of the declared libraries had pulled it in. Which change BEST closes the gap the breach exposed?",
+    "stem": "A team's pipeline runs static analysis on every commit, a dynamic scan before each release, and software composition analysis that resolves the full dependency tree from the lockfile. A breach came through a known critical vulnerability in a library. Composition analysis had reported it six weeks earlier, but the finding sat in a dashboard that no one was assigned to watch, and the release went ahead. Which change BEST closes the gap the breach exposed?",
     "options": [
       {
         "id": "a",
-        "text": "Make composition analysis resolve the full dependency tree from the lockfile and the built artifact.",
+        "text": "Fail the build on critical composition analysis findings, with a recorded exception path.",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Add custom static analysis rules that flag calls to the vulnerable library's riskiest functions."
+        "text": "Extend composition analysis to scan the built artifact as well as the lockfile for components."
       },
       {
         "id": "c",
-        "text": "Require a manual peer review of every pull request that changes the project manifest file."
+        "text": "Add custom static analysis rules that flag calls to the vulnerable library's riskiest functions."
       },
       {
         "id": "d",
-        "text": "Extend the dynamic scan with authenticated crawling so that it reaches every endpoint before release."
+        "text": "Require a manual peer review of every pull request that changes a dependency's version."
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Known vulnerabilities in third-party code are what software composition analysis finds, and the tool was in place but blind to transitive dependencies because it read only the manifest. The NIST SSDF (SP 800-218) calls for reviewing software composition data for all software components (RV.1.1) and for composition analysis of each component (PW.4.4), which includes libraries pulled in indirectly. Resolving the whole tree, from the lockfile and the built artifact, fixes that. Custom static rules would catch this one library after the fact but not the next vulnerable transitive dependency. Manual review of manifest changes would not see a library the manifest never names, and better crawling does not identify vulnerable components.",
+    "rationale": "The tool found the vulnerability; nothing acted on the finding. The NIST SSDF calls for defining criteria for software security checks, including vulnerability severity, and recording approvals, rejections and exception requests (PO.4.1), and for automating decisions on those criteria (PO.4.2). A build gate on critical findings, with recorded exceptions, turns the finding into a decision before release. Scanning the built artifact would improve detection, but detection was not the failure here. Custom static rules and manual reviews of version changes add more checks whose results could be ignored in the same way.",
     "sources": [
-      "NIST SP 800-218 (SSDF) Version 1.1, practices PW.4.4 and RV.1.1 (Example 3)"
+      "NIST SP 800-218 (SSDF) Version 1.1, practices PO.4.1 and PO.4.2"
     ],
     "tags": [
       "baseline"
