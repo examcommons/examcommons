@@ -44,7 +44,45 @@ jobs:
       id-token: write
       actions: read
     steps:
+      # The author_association gate above checks who commented, not whose code
+      # the bot would read. On a pull request from a fork the action would work
+      # on fork-controlled files with a write token and the OAuth secret, so
+      # cross-repository pull requests are skipped. Issues have no PR and stay
+      # supported. The action restores .claude/, .mcp.json and CLAUDE.md from
+      # the base branch on PRs, but that covers only some paths, so it is a
+      # second layer and not a substitute for this check.
+      - name: Skip cross-repository pull requests
+        id: guard
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          ISSUE_IS_PR: ${{ github.event.issue.pull_request != null }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+          n=""
+          case "$EVENT" in
+            issue_comment) [ "$ISSUE_IS_PR" = "true" ] && n="$ISSUE_NUMBER" ;;
+            pull_request_review_comment|pull_request_review) n="$PR_NUMBER" ;;
+          esac
+          if [ -z "$n" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # A failed lookup fails the job, so an unknown PR is never trusted.
+          cross=$(gh pr view "$n" --repo "$REPO" --json isCrossRepository --jq .isCrossRepository)
+          echo "pull request $n isCrossRepository=$cross"
+          if [ "$cross" = "false" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The @claude bot does not run on pull requests from forks."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Check out the repository
+        if: ${{ steps.guard.outputs.skip != 'true' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
@@ -52,6 +90,7 @@ jobs:
 
       - name: Run Claude Code
         id: claude
+        if: ${{ steps.guard.outputs.skip != 'true' }}
         uses: anthropics/claude-code-action@4fa93a88de49bbef68b10eb15aabedf28ca0e1ed # v1.0.271
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

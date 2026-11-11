@@ -339,6 +339,31 @@ jobs:
           echo "Parsed verdict line: ${line:-<none>}"
           echo "verdict_line=$line" >> "$GITHUB_OUTPUT"
 
+  # A new push voids any `review-ack`. The label is removed on every
+  # synchronize, so an acknowledgement given for older code never carries over
+  # to a new commit. The gate also checks timing on its own (see review-gate),
+  # because this removal can fail, for example on a fork PR's read-only token.
+  clear-stale-ack:
+    if: ${{ github.event.action == 'synchronize' && github.event.pull_request.user.login != 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Remove the review-ack label
+        # Best effort: the job stays green so the gate always runs after it.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if gh pr view "$PR" --repo "$REPO" --json labels --jq '.labels[].name' | grep -qx review-ack; then
+            gh pr edit "$PR" --repo "$REPO" --remove-label review-ack
+            echo "Removed review-ack after a new push."
+          fi
+
   # Merge gate. Fails this check when the review reported a HIGH/CRITICAL
   # finding, so the PR cannot merge until the latest review is clean.
   #
@@ -349,10 +374,13 @@ jobs:
   #                 be parsed. Red but re-runnable. A flaky run never reads as PASS.
   #
   # The `review-ack` override counts only when applied by someone with write,
-  # maintain or admin permission, at or after the current head commit, so a stale
-  # acknowledgement cannot clear a finding on new code.
+  # maintain or admin permission, after GitHub first ran checks on the current
+  # head commit. That time is GitHub's own record: the commit's author and
+  # committer dates are set by the pull request author and are never trusted.
+  # A stale acknowledgement therefore cannot clear a finding on new code, and
+  # clear-stale-ack also removes the label on every push.
   review-gate:
-    needs: [claude-review, verdict-extract]
+    needs: [claude-review, verdict-extract, clear-stale-ack]
     # always(): the gate must still run and report INCONCLUSIVE when an earlier
     # job failed. A skipped required check can be misread as non-blocking.
     if: ${{ always() && github.event.pull_request.user.login != 'dependabot[bot]' }}
@@ -361,6 +389,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
+      checks: read
     steps:
       - name: Evaluate the verdict
         env:
@@ -404,10 +433,13 @@ jobs:
               --jq "map(select(.event==\"labeled\" and .label.name==\"$ACK_LABEL\")) | last" 2>/dev/null || echo '{}')
             ack_actor=$(printf '%s' "$ev" | jq -r '.actor.login // ""')
             applied_at=$(printf '%s' "$ev" | jq -r '.created_at // ""')
-            head_at=$(gh api "repos/$REPO/commits/$SHA" --jq '.commit.committer.date // ""' 2>/dev/null || echo "")
+            # GitHub-recorded time the head commit first got check suites in this
+            # repository. Not the commit's own dates, which the author controls.
+            head_at=$(gh api "repos/$REPO/commits/$SHA/check-suites?per_page=100" --jq '[.check_suites[].created_at] | min // ""' 2>/dev/null || echo "")
             perm=$(gh api "repos/$REPO/collaborators/$ack_actor/permission" --jq '.permission // "none"' 2>/dev/null || echo none)
             # ISO-8601 timestamps sort lexically, so `sort -c` over head then
-            # applied succeeds exactly when applied is at or after head.
+            # applied succeeds exactly when applied is at or after head. An empty
+            # head_at (lookup failed) leaves the override off.
             scoped="no"
             if [ -n "$applied_at" ] && [ -n "$head_at" ] && \
                printf '%s\n%s\n' "$head_at" "$applied_at" | sort -c >/dev/null 2>&1; then
@@ -423,7 +455,7 @@ jobs:
           if [ "$verdict" = "PASS" ]; then
             gate="PASS"; reason="Review reported no HIGH/CRITICAL findings."
           elif [ "$override" = "yes" ]; then
-            gate="PASS"; reason="Overridden via \`${ACK_LABEL}\` (applied by maintainer @${ack_actor} at or after the current head commit). Original verdict: ${verdict}${count:+, ${count} blocking}."
+            gate="PASS"; reason="Overridden via \`${ACK_LABEL}\` (applied by maintainer @${ack_actor} after checks started on the current head commit). Original verdict: ${verdict}${count:+, ${count} blocking}."
           fi
 
           # 5) Post a sticky gate comment.
