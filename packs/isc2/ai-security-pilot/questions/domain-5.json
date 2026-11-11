@@ -494,7 +494,7 @@
       "separation-of-duties",
       "model-registry"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5002",
@@ -530,7 +530,7 @@
       "least-privilege",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5003",
@@ -565,7 +565,7 @@
       "roles",
       "model-owner"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5004",
@@ -601,7 +601,7 @@
       "data-owner",
       "rag"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5005",
@@ -636,7 +636,7 @@
       "tabletop",
       "playbook"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5006",
@@ -672,7 +672,7 @@
       "configuration-management",
       "third-party-model"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5007",
@@ -707,7 +707,7 @@
       "automated-updates",
       "release-criteria"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5008",
@@ -742,7 +742,7 @@
       "telemetry",
       "rag"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5009",
@@ -777,7 +777,7 @@
       "siem",
       "correlation"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5010",
@@ -812,7 +812,7 @@
       "soar",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5011",
@@ -847,7 +847,7 @@
       "threat-intelligence",
       "aibom"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5012",
@@ -882,7 +882,7 @@
       "log-integrity",
       "insider"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5013",
@@ -917,7 +917,7 @@
       "evidence",
       "retention"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5014",
@@ -952,7 +952,7 @@
       "drift",
       "monitoring"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5015",
@@ -988,7 +988,7 @@
       "exfiltration",
       "prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5016",
@@ -1025,7 +1025,7 @@
       "model-extraction",
       "resource-consumption"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5017",
@@ -1061,7 +1061,7 @@
       "rag",
       "indirect-prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5018",
@@ -1096,7 +1096,7 @@
       "secrets",
       "telemetry"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5019",
@@ -1131,7 +1131,7 @@
       "tool-anomalies",
       "code-execution"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5020",
@@ -1166,7 +1166,7 @@
       "integrity",
       "rag"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5021",
@@ -1201,7 +1201,7 @@
       "ai-for-secops",
       "prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5022",
@@ -1236,7 +1236,7 @@
       "vulnerability-register",
       "inventory"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5023",
@@ -1272,7 +1272,7 @@
       "prioritization",
       "kev"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5024",
@@ -1307,7 +1307,7 @@
       "patching",
       "aibom"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5025",
@@ -1342,7 +1342,7 @@
       "patching",
       "pipeline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5026",
@@ -1377,7 +1377,7 @@
       "legacy-models",
       "risk-exception"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5027",
@@ -1412,7 +1412,7 @@
       "legacy-models",
       "model-extraction"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5028",
@@ -1447,7 +1447,7 @@
       "metrics",
       "posture"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5029",
@@ -1483,7 +1483,7 @@
       "triage",
       "jailbreak"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5030",
@@ -1519,7 +1519,7 @@
       "triage",
       "data-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5031",
@@ -1555,7 +1555,7 @@
       "escalation",
       "privacy"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5032",
@@ -1591,7 +1591,7 @@
       "containment",
       "endpoint-isolation"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5033",
@@ -1626,7 +1626,7 @@
       "containment",
       "rate-limiting"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5034",
@@ -1661,7 +1661,7 @@
       "pipeline-suspension",
       "data-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5035",
@@ -1696,7 +1696,7 @@
       "regulatory-reporting",
       "eu-ai-act"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5036",
@@ -1731,7 +1731,7 @@
       "lineage",
       "data-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5037",
@@ -1766,7 +1766,7 @@
       "kill-chain",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5038",
@@ -1801,7 +1801,7 @@
     "tags": [
       "rca"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5039",
@@ -1837,7 +1837,7 @@
       "timeline",
       "forensics"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5040",
@@ -1872,7 +1872,7 @@
       "forensics",
       "reproducibility"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5041",
@@ -1906,7 +1906,7 @@
     "tags": [
       "attribution"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5042",
@@ -1941,7 +1941,7 @@
       "eradication",
       "agent-memory"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5043",
@@ -1976,7 +1976,7 @@
       "recovery",
       "rollback"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5044",
@@ -2011,7 +2011,7 @@
       "recovery",
       "vector-store"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5045",
@@ -2046,7 +2046,7 @@
       "circuit-breaker",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5046",
@@ -2082,7 +2082,7 @@
       "kill-switch",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5047",
@@ -2117,7 +2117,7 @@
       "bcdr",
       "rto"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5048",
@@ -2153,7 +2153,7 @@
       "post-incident-review",
       "ttp-register"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-5049",
@@ -2189,6 +2189,6 @@
       "decommissioning",
       "model-termination"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
