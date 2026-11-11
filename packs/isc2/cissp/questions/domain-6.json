@@ -101,7 +101,7 @@
   {
     "id": "cissp-0078",
     "subdomain": "6.2",
-    "stem": "The customer portal's login and payment flow sometimes fails overnight, and the team learns of it only from complaints the next morning. Real-user monitoring is in place, but almost no customers use the portal between midnight and 6 a.m. Which testing technique BEST closes this gap?",
+    "stem": "The customer portal's login and payment flow sometimes fails between midnight and 6 a.m., when almost no customers use it, and the team learns of each failure only from complaints the next morning. The team wants to know within minutes, at any hour. Which testing technique BEST meets that need?",
     "options": [
       {
         "id": "a",
@@ -122,7 +122,7 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Synthetic transactions are scripted runs that follow the same routes and actions as a customer on a schedule, so they detect a broken flow even when there is no customer traffic. Real-user monitoring depends on real users, who are absent at night. A daily log review is the best answer when the question is why failures happened, but it reports them the next day, which is the gap the stem describes. A load test checks capacity, not overnight availability.",
+    "rationale": "Synthetic transactions are scripted runs that follow the same routes and actions as a customer on a schedule, so they detect a broken flow within minutes even when there is no customer traffic. Real-user monitoring depends on real users, who are almost absent at those hours. A daily log review is the best answer when the question is why failures happened, but it reports them the next day, which is the gap the stem describes. A load test checks capacity, not overnight availability.",
     "sources": [
       "Amazon CloudWatch User Guide, Synthetic monitoring (canaries) (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html)"
     ],
@@ -168,7 +168,7 @@
   {
     "id": "cissp-0080",
     "subdomain": "6.3",
-    "stem": "Quarterly test restores of the finance backups succeed and are documented. This year the auditor's question is narrower: policy requires a copy of each night's backup to leave the building by 8 a.m., and the auditor wants evidence that it does. Which record BEST answers the question?",
+    "stem": "Policy requires a copy of each night's finance backup to leave the building by 8 a.m. This year's audit covers only that requirement; recoverability is tested under a separate control with its own auditor. Which record BEST shows the requirement is met?",
     "options": [
       {
         "id": "a",
@@ -189,7 +189,7 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The question is whether a copy reaches separate storage every day, and the vault's dated receipts show each copy leaving the building and arriving. Job completion reports are the best evidence that the backup ran, but not that a copy left the site. Test-restore results answer the integrity and recoverability question (CP-9(1)), which the stem says is already covered. Key escrow shows the backups could be decrypted.",
+    "rationale": "The question is whether a copy reaches separate storage every day, and the vault's dated receipts show each copy leaving the building and arriving. Job completion reports are the best evidence that the backup ran, but not that a copy left the site. Test-restore results answer the recoverability question (CP-9(1)), which is outside this audit's scope. Key escrow shows the backups could be decrypted.",
     "sources": [
       "NIST SP 800-53 Rev. 5, CP-6 (Alternate Storage Site)",
       "NIST SP 800-53 Rev. 5, CP-9(1) (Testing for Reliability and Integrity)"

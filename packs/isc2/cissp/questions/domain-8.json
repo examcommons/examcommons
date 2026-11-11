@@ -2,11 +2,11 @@
   {
     "id": "cissp-0115",
     "subdomain": "8.1",
-    "stem": "A customer already receives the supplier's attestation that its development process follows NIST's Secure Software Development Framework. The customer now wants to check, each time a new CVE is published, whether the supplier's product contains the affected component and version. What should the customer ask the supplier for?",
+    "stem": "A customer wants to check, each time a new CVE is published, whether a supplier's product contains the affected open-source component and version, without waiting for the supplier to answer. What should the customer ask the supplier for?",
     "options": [
       {
         "id": "a",
-        "text": "An updated SSDF conformance attestation"
+        "text": "An attestation of conformance to the NIST SSDF"
       },
       {
         "id": "b",
@@ -23,7 +23,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "An SBOM is a formal record of the components in a piece of software and their supply chain relationships, which lets a customer match new vulnerabilities to the components and versions it contains. The SSDF attestation is the strongest distractor and the right request when a customer wants assurance about the development process, which this one already has; it does not list components. A penetration test report and an ISMS certificate do not list components either.",
+    "rationale": "An SBOM is a formal record of the components in a piece of software and their supply chain relationships, which lets a customer match each new vulnerability to the components and versions the product contains on its own. The SSDF attestation is the strongest distractor and the right request when a customer wants assurance about the development process, but it does not list components. A penetration test report and an ISMS certificate do not list components either.",
     "sources": [
       "NTIA, The Minimum Elements for a Software Bill of Materials (SBOM) (2021), definitions",
       "CISA, Software Bill of Materials (https://www.cisa.gov/sbom)"
