@@ -261,7 +261,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The alerts are valid and the work is repetitive enrichment, which orchestration automates while the detection stays intact. Tuning is the right fix for false positives, but the exclusion is already in place and the remaining alerts are real. Lowering severity or disabling the rule reduces work by reducing detection.",
+    "rationale": "The alerts are valid and the work is repetitive enrichment, which orchestration (a monitoring tool, as the SY0-801 objectives define it) automates while the detection stays intact. Tuning is the right fix for false positives, but the exclusion is already in place and the remaining alerts are real. Lowering severity or disabling the rule reduces work by reducing detection.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.4 (activities: alerting, alert tuning; tools: SIEM, orchestration)."
     ],

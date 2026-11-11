@@ -57,7 +57,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A BYOD policy sets the terms for using personally owned devices for work, including security requirements and the company's rights over its data on them. The acceptable use policy governs how staff use company systems and would be the answer for misuse of a company-issued device, but it does not set conditions for personal phones. Classification and access control policies say how data is labeled and who may reach it.",
+    "rationale": "A BYOD policy, as the SY0-801 objectives define it, sets the terms for using personally owned devices for work, including security requirements and the company's rights over its data on them. The acceptable use policy governs how staff use company systems and would be the answer for misuse of a company-issued device, but it does not set conditions for personal phones. Classification and access control policies say how data is labeled and who may reach it.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.1 (policies: BYOD, AUP)."
     ],
@@ -90,7 +90,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The single loss expectancy is asset value times exposure factor: $50,000 x 0.40 = $20,000. The annualized rate of occurrence for once in five years is 0.2, so ALE = $20,000 x 0.2 = $4,000. $20,000 is the SLE, the loss from one flood, not the yearly figure. $10,000 skips the exposure factor, and $100,000 multiplies by five instead of dividing.",
+    "rationale": "Using the quantitative risk terms as the SY0-801 objectives define them, the single loss expectancy is asset value times exposure factor: $50,000 x 0.40 = $20,000. The annualized rate of occurrence for once in five years is 0.2, so ALE = $20,000 x 0.2 = $4,000. $20,000 is the SLE, the loss from one flood, not the yearly figure. $10,000 skips the exposure factor, and $100,000 multiplies by five instead of dividing.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.2 (single loss expectancy, annualized loss expectancy, annualized rate of occurrence)."
     ],
@@ -293,7 +293,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Giving testers full information about the target, including diagrams, code and credentials, makes it a known environment test. A partially known environment test gives only some information, such as an IP range or a user account, so it falls short of what these testers received. An unknown environment test gives none, and integrated describes offensive and defensive teams working together.",
+    "rationale": "Giving testers full information about the target, including diagrams, code and credentials, makes it a known environment test, as the SY0-801 objectives define it. A partially known environment test gives only some information, such as an IP range or a user account, so it falls short of what these testers received. An unknown environment test gives none, and integrated describes offensive and defensive teams working together.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 5.5 (penetration testing: known, unknown and partially known environment; integrated)."
     ],

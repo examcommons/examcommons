@@ -93,7 +93,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A political message, a public claim of credit and no financial demand point to a hacktivist acting on an ideological or political motive. An unskilled attacker could deface a site, but typically for notoriety or curiosity rather than to campaign on a specific cause. Organized crime wants money, and state-sponsored groups usually avoid attention.",
+    "rationale": "A political message, a public claim of credit and no financial demand point to a hacktivist acting on an ideological or political motive, as the SY0-801 objectives define this actor and these motivations. An unskilled attacker could deface a site, but typically for notoriety or curiosity rather than to campaign on a specific cause. Organized crime wants money, and state-sponsored groups usually avoid attention.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.2 (threat actors; motivations: ideological, political)."
     ],
