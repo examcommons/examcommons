@@ -728,7 +728,7 @@
   {
     "id": "isc2ai-3009",
     "subdomain": "3.2",
-    "stem": "A support copilot already sends an external LLM only the fields each question needs. The provider keeps prompts for 30 days by default and offers a zero-retention option for approved customers. Which change BEST applies Privacy by Design next?",
+    "stem": "A support copilot already sends an external LLM only the fields each question needs, including the customer's name and delivery address, which its drafted replies must quote exactly. The provider keeps prompts for 30 days by default and offers a zero-retention option for approved customers. Which change BEST applies Privacy by Design next?",
     "options": [
       {
         "id": "a",
@@ -749,7 +749,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Minimization is already in place, so the next gap is retention: data protection by default covers how long personal data is stored, and prompts that are never retained cannot leak or be reused (GDPR Art. 25(2); Art. 5(1)(e)). Customer-managed encryption protects stored prompts and is worthwhile, but the prompts would still be kept for 30 days. Masking would remove fields the questions need, and a banner relies on agent behavior.",
+    "rationale": "Minimization is already in place, so the next gap is retention: data protection by default covers how long personal data is stored, and prompts that are never retained cannot leak or be reused (GDPR Art. 25(2); Art. 5(1)(e)). Customer-managed encryption protects stored prompts and is worthwhile, but the prompts would still be kept for 30 days. Masking would remove the name and address the replies must quote, and a banner relies on agent behavior.",
     "sources": [
       "GDPR Article 5(1)(c) and (e) (data minimization, storage limitation) and Article 25 (data protection by design and by default); Cavoukian, 'Privacy by Design: The 7 Foundational Principles'."
     ],
