@@ -13,10 +13,13 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
   - `attempts.ts`: atomic JSON attempt store.
   - `config.ts`: environment settings.
   - `validate-cli.ts`: `npm run validate-pack`.
+  - `check-links.ts` and `check-links-cli.ts`: `npm run check-links <pack-dir> [--update]`, which checks resource URLs and rewrites only `lastChecked` values in place.
 - `shared/types.ts`: types shared by the server and the web app.
-- `web/`: React and Vite client. `src/pages/` holds Home, Run (exam and quiz), QuizSetup, Results, History and Guide; `src/api.ts` is the only place that calls the server.
+- `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
+- `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
 - `docs/BACKLOG.md`: known issues and checks still to run. Remove an entry in the change that fixes it.
 - `packs/example/`: a small fictional pack. It is the default pack, the test fixture and the demo.
+- `Dockerfile`, `docker-compose.yml`: the optional container (multi-stage, non-root). Compose mounts `./packs-local` and `./data`.
 - `tests/`: Vitest, with supertest for the API. `tests/fixtures/packs/` holds fictional packs that exist only to test the app.
 
 ## Commands
@@ -27,6 +30,8 @@ npm run dev                         # API on 5317, Vite on 5318 (proxies /api)
 ./start.sh                          # production build, served on 5317
 npm test && npm run typecheck && npm run lint
 npm run validate-pack <pack-dir>
+npm run check-links <pack-dir> [--update]   # network; never run it in tests
+docker compose up -d                # optional: the app in a container on 5317
 ```
 
 Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAM_PREP_DATA_DIR` at a scratch folder under `data/` while developing. Never write test attempts into a user's real data folder or a real pack folder.

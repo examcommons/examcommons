@@ -1,0 +1,11 @@
+node_modules
+dist
+data
+packs-local
+.git
+.env
+.env.*
+*.log
+tests
+docs
+.DS_Store

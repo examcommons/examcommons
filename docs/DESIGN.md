@@ -30,6 +30,7 @@ These are read from the environment, or from `.env` in the repo root (gitignored
 | `EXAM_PREP_PACKS_DIR` | One or more directories (separated by `:`) whose subdirectories hold packs | `./packs` |
 | `EXAM_PREP_DATA_DIR` | Where attempt records are written | `./data` |
 | `EXAM_PREP_PORT` | Server port | `5317` |
+| `EXAM_PREP_HOST` | Listen address; the container sets `0.0.0.0` | `127.0.0.1` |
 
 The repo ships one small fictional pack, `packs/example`, used by the tests and the demo. Real packs and attempt data stay outside the repo.
 
@@ -126,7 +127,7 @@ The repo ships one small fictional pack, `packs/example`, used by the tests and 
 
 ## App-wide notice
 
-Every page shows the same notice in the footer, and an About page carries it in full. Its text is fixed in the app; a pack can add its own `disclaimer` beside it but cannot change or hide it.
+Every page shows the notice's first sentence in the footer with a "Read the full notice" link, and the About page carries it in full. Its text is the constant in `shared/notice.ts`, served at `GET /api/about`; a pack can add its own `disclaimer` beside it but cannot change or hide it.
 
 > Built only from publicly available information: published exam outlines, public reference lists and FAQs, public standards and documentation, and the general, publicly known format of certification exam questions. All questions are original. Nothing here comes from confidential exam content or represents knowledge contributors should not have. Not affiliated with or endorsed by any certification body. Best effort: coverage follows the public outlines closely but is not guaranteed to match any exam's actual focus or weighting.
 
@@ -135,12 +136,12 @@ Every page shows the same notice in the footer, and an About page carries it in 
 `npm run check-links <pack-dir> [--update]` requests every resource URL and reports the status, any redirect, and failures.
 
 - It uses a HEAD request and falls back to GET when the server does not support HEAD.
-- It sends a plain user agent, rate-limits requests, and treats a timeout as a failure.
+- It sends the user agent `exam-prep-link-check`, runs at most four requests at a time, and treats a timeout as a failure.
 - With `--update` it writes today's date to `lastChecked` for the links that succeeded. It never removes a resource on its own.
 
 ## Running in Docker
 
-`docker compose up` builds and runs the app on port 5317. Packs and data are mounted from the host (`./packs-local` and `./data` by default, set in `docker-compose.yml`), so the image holds no content beyond the example pack and attempts survive a rebuild. The image is multi-stage on `node:22-slim`, runs as a non-root user, and holds no secrets.
+`docker compose up -d` builds and runs the app on port 5317. Packs and data are mounted from the host (`./packs-local` at `/packs` and `./data` at `/data`, set in `docker-compose.yml`). The image holds no content beyond the example pack, and attempts survive a rebuild. The port is published on loopback only. The image is multi-stage on `node:22-slim`, runs as a non-root user, and holds no secrets.
 
 ## Scoring and ratings
 

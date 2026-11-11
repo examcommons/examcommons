@@ -24,6 +24,7 @@ This is best-effort study material. Coverage follows each public outline closely
 - **History:** every attempt is saved, with a trend for each domain.
 - **Study guide:** overview pages, domain introductions and one page per subdomain, rendered from Markdown, tables included.
 - **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet. The browser sees each option only as a random per-attempt token, never the pack's option id, so a pack whose answer is always option "a" gives nothing away.
+- **Catalog and study resources:** every loaded pack is listed by provider with its exam code and name. Each pack has a Resources page of curated public study sources (official, free, books, courses, community, tools) with cost, a one-line note and a last-checked date, filterable by subdomain. Guide pages and results link to the resources tagged with a subdomain.
 - **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter moves on, and the layout works at phone width.
 
 ## Quick start
@@ -38,6 +39,17 @@ cd exam-prep
 
 Or step by step: `npm install && npm run build && npm start`.
 
+### With Docker (optional)
+
+If you have Docker, this is the easiest path and needs no Node install:
+
+```sh
+docker compose up -d        # builds the image and serves http://localhost:5317
+docker compose down         # stops it
+```
+
+Packs and data stay on your machine. `docker-compose.yml` mounts `./packs-local` (put your own packs there, one folder per pack) at `/packs`, and `./data` (your attempt records) at `/data`. The image holds only the example pack, runs as a non-root user and is published on `127.0.0.1` only. On Linux, make `./data` writable by uid 1000 (`chown 1000 data`).
+
 The repo ships a small fictional pack, `packs/example`, so the app works straight away. Point the app at your own packs with `EXAM_PREP_PACKS_DIR` (see below).
 
 For development, `npm run dev` runs the API on port 5317 and Vite on port 5318. Open http://localhost:5318, which proxies `/api` to the server.
@@ -51,6 +63,7 @@ Set these in the environment or in a `.env` file in the repo root. `.env` is git
 | `EXAM_PREP_PACKS_DIR` | Directories separated by `:`. Every subdirectory that holds a `pack.json` is loaded as a pack. | `./packs` |
 | `EXAM_PREP_DATA_DIR` | Where attempt records are written, as plain JSON | `./data` |
 | `EXAM_PREP_PORT` | Server port | `5317` |
+| `EXAM_PREP_HOST` | Address to listen on. Leave it alone unless you run in a container. | `127.0.0.1` |
 
 ```sh
 EXAM_PREP_PACKS_DIR=./packs:/path/to/my/packs
@@ -100,6 +113,36 @@ npm run validate-pack path/to/my-pack
 ```
 
 It also warns about template placeholders left in the text (such as `{S}`) and about keys that follow a pattern (one option id keyed in more than half the questions).
+
+### Provider, exam identity and resources
+
+A pack may also name its certifying body and exam, and list study resources. All of these are optional, so older packs stay valid:
+
+```json
+{
+  "provider": { "id": "example-body", "name": "Example Certification Body", "url": "https://example.org" },
+  "exam": { "itemCount": 100, "timeLimitMinutes": 120, "code": "EX-101", "name": "Example Certified Practitioner",
+            "outlineVersion": "2026-01-01", "officialUrl": "https://example.org/exams/ex-101" },
+  "resources": [
+    { "title": "Official exam outline", "url": "https://example.org/ex-101-outline.pdf",
+      "category": "official", "cost": "free", "subdomains": ["1.1"],
+      "note": "The source of truth for domains and weights.", "lastChecked": "2026-11-11" }
+  ]
+}
+```
+
+- `provider` groups packs in the catalog. Packs without one appear under "Other".
+- `category` is `official`, `free`, `book`, `course`, `community` or `tool`; `cost` is `free`, `paid` or `mixed`. URLs must be https and dates are `YYYY-MM-DD`. Every id in `subdomains` must exist in the pack.
+- Every resource must be publicly reachable, and each one earns its place with a note.
+
+### Checking resource links
+
+```sh
+npm run check-links path/to/my-pack            # report status, redirects and failures
+npm run check-links path/to/my-pack --update   # also stamp today's date on the links that worked
+```
+
+It sends a HEAD request (a GET if the server refuses HEAD), four at a time, with a timeout and the user agent `exam-prep-link-check`. `--update` changes only the `lastChecked` values and keeps the rest of the file as written. It never removes a resource; a failed link is reported and left for you to fix. The exit code is 1 when any link failed.
 
 The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md).
 

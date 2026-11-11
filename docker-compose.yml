@@ -1,0 +1,13 @@
+services:
+  exam-prep:
+    build: .
+    ports:
+      # Bound to loopback: the app has no accounts, so it should not be reachable from the network.
+      - "127.0.0.1:5317:5317"
+    environment:
+      EXAM_PREP_PACKS_DIR: /app/packs:/packs
+      EXAM_PREP_DATA_DIR: /data
+    volumes:
+      - ./packs-local:/packs:ro
+      - ./data:/data
+    restart: unless-stopped
