@@ -1,0 +1,407 @@
+[
+  {
+    "id": "cissp-0063",
+    "subdomain": "5.1",
+    "stem": "Contractors are engaged through a staffing firm and never appear in the HR system, so nothing internal marks an early exit. Their badges and directory accounts expire on each contract's planned end date. A contractor the firm withdrew two months early kept a working badge for weeks. Which change BEST prevents a repeat?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Contract terms requiring the firm to report each exit within a day",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Revoke badges from the same HR end-date event"
+      },
+      {
+        "id": "c",
+        "text": "Issue contractor badges valid for 90 days at a time"
+      },
+      {
+        "id": "d",
+        "text": "Run the facility badge review monthly, not quarterly"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The organization learns of a contractor's early exit only if the staffing firm tells it. PS-7 requires external providers to notify the organization of terminations and transfers of their personnel who hold organizational credentials or badges, which gives revocation a trigger on the day it is needed. Revoking from the HR event is the best answer for employees and for contractors recorded in HR, which the stem rules out. Shorter badge validity and more frequent reviews narrow the gap but still leave badges live for weeks.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PS-7 (External Personnel Security), item d",
+      "NIST SP 800-53 Rev. 5, PE-2 (Physical Access Authorizations), item d"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0064",
+    "subdomain": "5.1",
+    "stem": "The data owner of the customer data warehouse approved its role definitions last month, confirming that each role grants only what that job needs. The semiannual access review must now confirm that each person assigned a role still holds the job that justifies it. Who is BEST placed to certify that?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The data owner for the warehouse"
+      },
+      {
+        "id": "b",
+        "text": "The warehouse database administrator"
+      },
+      {
+        "id": "c",
+        "text": "Each user's line manager",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The internal audit function"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The open question is whether each individual still does the job behind the role, and the person who directs that work is the user's line manager. AC-2 ties account management to changes in an individual's need-to-know and to transfers, which line management knows first. The data owner is the best certifier of what each role should contain, and the stem says that was settled last month. The administrator knows who holds which role but not who still needs it, and internal audit checks that the review happened rather than performing it.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-2 (Account Management), items h, j and l"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0065",
+    "subdomain": "5.2",
+    "stem": "A retailer must offer its online customers phishing-resistant authentication at AAL2 under NIST SP 800-63B-4. Most customers already have phones that sync passkeys through their platform accounts, and mailing hardware to millions of customers is not feasible. Which authenticator BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An authenticator app with number-matching push"
+      },
+      {
+        "id": "b",
+        "text": "Synced passkeys from the customers' platform accounts",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Device-bound passkeys on hardware security keys"
+      },
+      {
+        "id": "d",
+        "text": "One-time passcodes sent by text message"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-63B-4 says syncable authenticators may be offered for applications that implement up to AAL2 and gives AAL2 as their common use; a properly configured WebAuthn passkey is bound to the site that created it, which makes it phishing resistant. Hardware security keys are the best answer at AAL3, where keys must be non-exportable, but the stem requires AAL2 and rules out shipping hardware. Push approval and text message codes are not phishing resistant.",
+    "sources": [
+      "NIST SP 800-63B-4, Appendix B (Syncable Authenticators), including B.5 (Example)",
+      "NIST SP 800-63B-4, Section 2.3.2 (AAL3: syncable authenticators shall not be used)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0066",
+    "subdomain": "5.2",
+    "stem": "Domain administrators already receive just-in-time elevation that expires after each task, so their personal accounts hold no standing rights. The remaining standing privilege is the built-in Administrator account, kept for break-glass use, whose password six administrators know. Which change BEST addresses that account?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Just-in-time elevation for each administrator's personal account"
+      },
+      {
+        "id": "b",
+        "text": "Quarterly recertification of Domain Admins membership"
+      },
+      {
+        "id": "c",
+        "text": "Separate admin accounts for each administrator's admin work"
+      },
+      {
+        "id": "d",
+        "text": "Vaulting its password with checkout and a change after each use",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A break-glass account has to stay available, and the risk is a shared password that six people know permanently. A vault that releases the password on checkout and changes it after each use limits knowledge to the moment of need and records who took it, in line with AC-2(k) on changing shared authenticators when people leave the group. Just-in-time elevation is the best answer for personal admin accounts, which the stem says already have it. Recertifying group membership and separate admin accounts do not change who knows the shared password.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-2 (Account Management), item k",
+      "CISA Zero Trust Maturity Model v2.0, Identity pillar, Access Management function"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0067",
+    "subdomain": "5.3",
+    "stem": "Staff sign in to a SaaS application through the company's on-premises identity provider using SAML, and the SaaS creates each account just in time at first sign-in. When staff leave, the IdP disables them so they can no longer sign in, but their SaaS accounts, licenses and stored profile data remain indefinitely. Which change BEST addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deprovisioning through a provisioning API (SCIM) driven by the IdP",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Moving the SaaS sign-in from SAML to OpenID Connect"
+      },
+      {
+        "id": "c",
+        "text": "Phishing-resistant MFA at the IdP for every SaaS sign-in"
+      },
+      {
+        "id": "d",
+        "text": "Shorter SaaS session lifetimes with forced reauthentication"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Just-in-time provisioning creates accounts at the relying party but nothing removes them. SP 800-63C-4 says that where a provisioning API is used, the IdP shall use it to deprovision RP accounts for terminated subscribers, and names SCIM (RFC 7644) as the common enterprise example. Shorter sessions are the best answer when former staff keep using live sessions; here sign-in already fails, and the problem is the account and data left behind. Changing protocol or adding MFA does not touch the account life cycle.",
+    "sources": [
+      "NIST SP 800-63C-4, Section 3.10 (Privacy Requirements) and Section 4.6.3 to 4.6.5 (provisioning models and APIs)",
+      "RFC 7644, SCIM Protocol, Section 3.6 (Deleting Resources)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0068",
+    "subdomain": "5.3",
+    "stem": "Employees of a partner firm reach your on-premises supplier portal by signing in at their own company's identity provider, which sends assertions to your portal under a bilateral trust agreement. They hold no accounts in your directory. A partner employee who resigned last week can still reach the portal. Which control should have prevented this access?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Your directory team's cleanup of guest accounts"
+      },
+      {
+        "id": "b",
+        "text": "Your portal's quarterly review of active users"
+      },
+      {
+        "id": "c",
+        "text": "The partner's account disabling at its own IdP",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The partner's quarterly attestation of its users"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "In federation the identity provider authenticates the subscriber and the relying party accepts its assertion, so the account that should have been disabled is the one at the partner's IdP; the trust agreement is where that duty is assigned. Your portal's review is a useful detective backstop and the best answer when the RP manages its own accounts, but it runs quarterly and would not have stopped access last week. The partner's attestation is also periodic, and there are no guest accounts in your directory to clean up.",
+    "sources": [
+      "NIST SP 800-63C-4, Section 3.5 (Trust Agreements) and Section 4.1 (IdP Account Provisioning)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0069",
+    "subdomain": "5.4",
+    "stem": "A records system serves twelve stable job functions, and access depends only on which function a person performs. Auditors want reviews they can complete by reading each function's permissions once and then the list of people in it. Which model BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mandatory access control with labels"
+      },
+      {
+        "id": "b",
+        "text": "Discretionary access control by record owners"
+      },
+      {
+        "id": "c",
+        "text": "Attribute-based access control with policy rules"
+      },
+      {
+        "id": "d",
+        "text": "Role-based access control",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "RBAC grants access through a person's association with a role, and SP 800-162 notes that role assignments tend to follow relatively static organizational positions. With twelve stable functions and access set only by function, roles map directly, and reviewers can check each role's permissions once and then its membership. ABAC is the best answer when decisions depend on many attributes such as location, time or training, which would otherwise cause role explosion; here that flexibility adds policy complexity with no need for it. MAC enforces classification labels, and DAC leaves access to each owner.",
+    "sources": [
+      "NIST SP 800-162, Section 2.1 (The Benefit of ABAC: RBAC and role explosion)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0070",
+    "subdomain": "5.4",
+    "stem": "In a zero trust design, a gateway sits in front of the HR application. It forwards each access request to another component, which weighs enterprise policy, device health data and threat intelligence and decides to allow the session. The gateway then opens the connection, monitors it, and later terminates it when told to. Which role does the gateway play?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Policy engine"
+      },
+      {
+        "id": "b",
+        "text": "Policy enforcement point",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Policy information point"
+      },
+      {
+        "id": "d",
+        "text": "Policy administrator"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SP 800-207 defines the policy enforcement point as the system that enables, monitors and eventually terminates connections between a subject and a resource, often a gateway in front of the resource. The policy engine makes the decision described in the stem. The policy administrator, the strongest distractor, establishes or shuts down the path by commanding the PEP, so it is the component that tells the gateway what to do rather than the gateway itself. Policy information points supply attributes such as device health.",
+    "sources": [
+      "NIST SP 800-207, Section 3 (Zero Trust Architecture Logical Components)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0071",
+    "subdomain": "5.5",
+    "stem": "Internal audit found three employees this year who kept their old access after moving to new jobs: an accounts payable clerk who joined treasury, an HR analyst who joined finance, and a developer who joined operations. The leftover rights were different in each case. Which change BEST addresses the root cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Monthly rather than semiannual access reviews"
+      },
+      {
+        "id": "b",
+        "text": "Removing the prior role's access as part of each transfer",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A conflict rule blocking payables and treasury rights together"
+      },
+      {
+        "id": "d",
+        "text": "Job rotation for staff in the finance teams"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "All three findings share one cause: the transfer process adds new access without reviewing and removing the old. PS-5 requires confirming ongoing need for existing access and modifying it when someone is reassigned. More frequent reviews would find the leftovers sooner, which is the best answer when the transfer process cannot be changed, but they detect rather than prevent. A conflict rule fixes only the payables and treasury case, and job rotation would create more transfers.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PS-5 (Personnel Transfer), items a and c",
+      "NIST SP 800-53 Rev. 5, AC-2 (Account Management), item l"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0072",
+    "subdomain": "5.5",
+    "stem": "A deployment pipeline now performs every production restart and release through its own service identity, and developers have not needed to sign in to production Linux hosts for six months. They still hold accounts there with unrestricted sudo, and all sudo use is logged and reviewed. Any emergency access goes through the operations team's separate break-glass process. Which change BEST applies least privilege?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Forwarding sudo logs to the SIEM in real time"
+      },
+      {
+        "id": "b",
+        "text": "A sudo rule allowing only the service restart command"
+      },
+      {
+        "id": "c",
+        "text": "Removing developers' accounts from the production hosts",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A shared root password checked out from the vault"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Least privilege allows only the access needed for assigned tasks, and AC-2 calls for removing accounts that are no longer required. The pipeline now does the work and emergencies go through break-glass, so developers need no standing production access at all. A sudo rule limited to the restart command is the best answer when developers still perform restarts, which the stem rules out. Logging is already in place, and a shared root password widens privilege and loses individual accountability.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-6 (Least Privilege)",
+      "NIST SP 800-53 Rev. 5, AC-2 (Account Management), items f and h"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0073",
+    "subdomain": "5.6",
+    "stem": "A mobile budgeting app needs to read a user's transactions from a bank's API. The bank does not want the app ever to handle the user's bank password, wants the user to be able to revoke the app's access on its own, and the app has no need to learn who the user is. Which protocol is designed for this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SAML 2.0 web browser SSO"
+      },
+      {
+        "id": "b",
+        "text": "Kerberos"
+      },
+      {
+        "id": "c",
+        "text": "OpenID Connect"
+      },
+      {
+        "id": "d",
+        "text": "OAuth 2.0",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "OAuth 2.0 lets a client obtain limited, revocable access to a resource owner's protected resources through an access token instead of the owner's password. OpenID Connect is an identity layer on top of OAuth 2.0 that lets the client verify who the user is; it is the best answer when the app needs the user's identity, which the stem rules out. SAML web SSO signs users in to web applications, and Kerberos is a ticket protocol for an enterprise realm.",
+    "sources": [
+      "RFC 6749, The OAuth 2.0 Authorization Framework, Section 1 (Introduction)",
+      "OpenID Connect Core 1.0, Abstract and Section 1"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "cissp-0074",
+    "subdomain": "5.6",
+    "stem": "Employees' laptops join the corporate wireless network through 802.1X. The access points must check each user against a central server and receive the VLAN to assign. Switch and router administration is handled by a different system. Which protocol is built for this network access use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "RADIUS",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "LDAP"
+      },
+      {
+        "id": "c",
+        "text": "Kerberos"
+      },
+      {
+        "id": "d",
+        "text": "TACACS+"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "RADIUS carries authentication, authorization and configuration information between a network access server, such as a wireless access point, and a shared authentication server, and RFC 3580 describes its use with IEEE 802.1X, including VLAN assignment through tunnel attributes. TACACS+ is the best answer for device administration, where separate authorization and accounting of individual commands matter, but the stem places that elsewhere. LDAP is a directory protocol that a RADIUS server may consult, and Kerberos issues tickets within an enterprise realm.",
+    "sources": [
+      "RFC 2865, RADIUS, Section 1 (Introduction)",
+      "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines, Section 3.31 (Tunnel Attributes)",
+      "RFC 8907, The TACACS+ Protocol, Section 1 (Introduction)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

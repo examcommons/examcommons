@@ -40,3 +40,11 @@ The reasoning: a workflow change runs with the repository's permissions, so it i
 Anyone with write access can push a branch to this repository, and a pull request from that branch runs its own copy of the workflows with the repository's secrets, including `CLAUDE_CODE_OAUTH_TOKEN`, before anyone reviews it. CODEOWNERS and branch protection decide what can merge, not what runs. This is how GitHub Actions works, so write access is granted only to maintainers. Everyone else contributes from a fork, and fork pull requests get no secrets.
 
 If write access is ever widened beyond the maintainers, move `CLAUDE_CODE_OAUTH_TOKEN` into a protected environment whose deployment requires approval from a reviewer other than the person who pushed, and bind the jobs that use it to that environment.
+
+### The `@claude` bot
+
+`claude.yml` answers `@claude` mentions on issues and pull requests. It is limited three ways:
+
+- **Who can invoke it:** the commenter and the author of the thread must both be the owner, an organization member or a collaborator. A maintainer mentioning `@claude` on an outsider's issue or pull request does nothing. Pull requests from forks are skipped. The bot does read the whole thread, so a comment an outsider added to a trusted thread still reaches it; do not invoke it on a thread with outside comments you have not read.
+- **What its job token holds:** `contents: read`, plus the replies and OIDC scopes listed with a reason beside each in the workflow. The checkout does not persist credentials. The action's own writes use a GitHub App token, so the App's installation permissions (Settings, GitHub Apps) are the real ceiling and should be reviewed with this file.
+- **What it can run:** it reads and searches files. It cannot run git or any other shell command, edit files, a test runner or a package manager, or fetch from the web, because repository code would otherwise run inside a job that holds secrets. Test and lint results come from CI.

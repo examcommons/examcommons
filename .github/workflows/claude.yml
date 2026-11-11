@@ -15,21 +15,28 @@ permissions:
 
 jobs:
   claude:
-    # Write access is the bar: only the owner, organization members and
-    # collaborators can invoke the bot. A past contributor (CONTRIBUTOR) cannot.
+    # Write access is the bar for both parties: the commenter and the author
+    # of the thread (issue or pull request) must be the owner, an organization
+    # member or a collaborator. Otherwise a trusted person typing @claude on an
+    # outsider's thread would feed attacker-written text to the bot. A past
+    # contributor (CONTRIBUTOR) qualifies as neither. On an issue_comment event
+    # github.event.issue is the pull request too, so one field covers both.
     if: |
       (
         github.event_name == 'issue_comment' &&
         contains(github.event.comment.body, '@claude') &&
-        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)
       ) || (
         github.event_name == 'pull_request_review_comment' &&
         contains(github.event.comment.body, '@claude') &&
-        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
       ) || (
         github.event_name == 'pull_request_review' &&
         contains(github.event.review.body, '@claude') &&
-        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association)
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association) &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
       ) || (
         github.event_name == 'issues' &&
         (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')) &&
@@ -37,11 +44,21 @@ jobs:
       )
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # The bot reads the repository and replies; it does not push branches.
+    # The action does its own writes (comments, branches) with a GitHub App
+    # token it obtains through OIDC, so these scopes cover only this job's
+    # GITHUB_TOKEN.
     permissions:
-      contents: write
+      # Check out the code and read it. Nothing in this job pushes with this token.
+      contents: read
+      # The fork guard below runs `gh pr view`, and the action documents write
+      # here for the bot's replies on pull requests.
       pull-requests: write
+      # The action documents write here for the bot's replies on issues.
       issues: write
+      # The action exchanges the job's OIDC token for its GitHub App token.
       id-token: write
+      # Lets the bot read CI run status and logs (additional_permissions below).
       actions: read
     steps:
       # The author_association gate above checks who commented, not whose code
@@ -98,3 +115,13 @@ jobs:
           track_progress: true
           additional_permissions: |
             actions: read
+          # The bot never runs a shell or repository code: it reads and searches
+          # files and replies. The action adds Read, Grep, Glob, LS and its
+          # comment and CI-status tools itself, and adds git add/commit/rm and a
+          # push wrapper unless commit signing is on. The two lists are unioned
+          # and a denied tool wins, so Bash is denied outright. Allowing even
+          # read-only git is not safe: git accepts abbreviated long options
+          # (--outp for --output), so no pattern list can pin its arguments.
+          claude_args: |
+            --allowedTools "Read,Grep,Glob"
+            --disallowedTools "Bash,Edit,MultiEdit,Write,NotebookEdit,WebFetch,WebSearch,mcp__github_file_ops__commit_files,mcp__github_file_ops__delete_files"

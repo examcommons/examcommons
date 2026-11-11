@@ -98,8 +98,15 @@ export interface AnswerFeedback {
 export interface AnswerResponse { ok: true; answered: number; total: number; done: boolean; feedback?: AnswerFeedback }
 
 export interface Score { asked: number; correct: number; guessed: number; points: number; score: number }
-export interface SubdomainResult extends Score { rating: Rating }
-export interface DomainResult extends Score { weight: number }
+/**
+ * Subdomain and domain results are computed over answered items. `asked` is the number of
+ * items the area had, `answered` how many were answered. With none answered, `notReached`
+ * is true, `score` is 0 and a subdomain has `rating: null`. Records written before these
+ * fields existed lack `answered` and `notReached`; treat them as fully answered.
+ */
+export interface AreaCounts { answered?: number; notReached?: boolean }
+export interface SubdomainResult extends Score, AreaCounts { rating: Rating | null }
+export interface DomainResult extends Score, AreaCounts { weight: number }
 export interface StudyItem { subdomain: string; rating: Rating; score: number; weight: number; priority: number }
 export interface Summary {
   overall: Score & { answered: number };

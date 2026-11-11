@@ -1,0 +1,1144 @@
+{
+  "schemaVersion": 1,
+  "id": "isc2-cissp",
+  "title": "ISC2 CISSP (unofficial practice)",
+  "description": "Practice material written to the ISC2 CISSP Certification Exam Outline effective April 15, 2027. The real exam is computerized adaptive (CAT): 100 to 150 items in up to 3 hours, with no going back, and it can end at any point from item 100 once the result is statistically clear. Mock exams here are linear, 150 items in 3 hours, with no going back. The real exam also uses advanced item types; this pack uses single-answer multiple choice that tests the same skills. Candidates who test before April 15, 2027 sit the April 15, 2024 outline instead. It has the same 62 subdomain numbers, but Domain 1 is named Security and Risk Management and the weights are 16, 10, 13, 13, 13, 12, 13 and 10 percent for Domains 1 to 8, with some subdomain titles worded differently.",
+  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: ISC2's published CISSP exam outline, its public exam pages, suggested-reference list and FAQ, public standards and frameworks, and the general format of ISC2-style questions. The questions are original and are not ISC2 exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by ISC2. Coverage follows the public outline closely but may not match the exam's actual focus.",
+  "provider": {
+    "id": "isc2",
+    "name": "ISC2",
+    "url": "https://www.isc2.org"
+  },
+  "exam": {
+    "itemCount": 150,
+    "timeLimitMinutes": 180,
+    "linear": true,
+    "code": "CISSP",
+    "name": "Certified Information Systems Security Professional",
+    "outlineVersion": "2027-04-15",
+    "officialUrl": "https://www.isc2.org/certifications/cissp"
+  },
+  "resources": [
+    {
+      "title": "CISSP Certification Exam Outline, effective April 15, 2027 (PDF)",
+      "url": "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf",
+      "category": "official",
+      "cost": "free",
+      "note": "The source of truth this pack follows: the eight domains, their average weights and every subdomain bullet.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISSP Certification Exam Outline, effective April 15, 2024 (PDF)",
+      "url": "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CISSP-Exam-Outline-April-2024-English.pdf",
+      "category": "official",
+      "cost": "free",
+      "note": "The outline in force for anyone who tests before April 15, 2027. Same 62 subdomain numbers, different weights and some wording.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISSP Certification Exam Outline summary page",
+      "url": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's web version of the outline, with the exam format, the language list, the outline PDFs and its note on how AI security runs through every domain.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 CISSP certification page",
+      "url": "https://www.isc2.org/certifications/cissp",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's own overview of the credential, the path to certification and the notice that a new outline takes effect April 15, 2027.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 Computerized Adaptive Testing (CAT) FAQ",
+      "url": "https://www.isc2.org/certifications/computerized-adaptive-testing",
+      "category": "official",
+      "cost": "free",
+      "note": "Explains how the CISSP CAT exam picks items, why there is no item review, the 100 to 150 item range, the 3-hour limit and when the exam ends.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISSP experience requirements",
+      "url": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+      "category": "official",
+      "cost": "free",
+      "note": "The five-year experience rule, the one-year waiver options and the Associate of ISC2 path for those who pass without the experience.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 suggested references: CISSP",
+      "url": "https://www.isc2.org/certifications/references#CISSP",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's public reading list for CISSP; the ISC2-listed books below come from it.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 Code of Ethics",
+      "url": "https://www.isc2.org/ethics",
+      "category": "official",
+      "cost": "free",
+      "subdomains": [
+        "1.1"
+      ],
+      "note": "Named in subdomain 1.1 and on ISC2's CISSP reference list; know the preamble and the four canons in order and apply them to scenarios.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 Code of Professional Conduct",
+      "url": "https://www.isc2.org/about/Code-of-Professional-Conduct",
+      "category": "official",
+      "cost": "free",
+      "subdomains": [
+        "1.1"
+      ],
+      "note": "On ISC2's CISSP reference list; it extends the Code of Ethics with conduct expectations for members.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 CISSP self-study resources",
+      "url": "https://www.isc2.org/certifications/cissp/cissp-self-study-resources",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's page of official CISSP self-study tools: the outline, its self-paced training, free flash cards and the ISC2 Study Hub.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Official ISC2 CISSP flash cards",
+      "url": "https://cloud.connect.isc2.org/cissp-flashcards",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's free interactive flash cards, linked from its self-study page, for terminology drills.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 exams: process, scheduling and policies",
+      "url": "https://www.isc2.org/exams",
+      "category": "official",
+      "cost": "free",
+      "note": "Registration, exam day, scoring and retake policies for every ISC2 exam, CISSP included.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 CISSP Online Self-Paced Training",
+      "url": "https://www.isc2.org/training/online-self-paced/cissp-online-self-paced",
+      "category": "course",
+      "cost": "paid",
+      "note": "ISC2's own self-paced course; check which outline it is aligned to before buying if you test on or after April 15, 2027.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST Cybersecurity Framework (CSF) 2.0",
+      "url": "https://www.nist.gov/cyberframework",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.3",
+        "1.9"
+      ],
+      "note": "The NIST framework behind the outline's governance and risk framework bullets; its six functions, including the new GOVERN function, organize a security program.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-37 Rev. 2: Risk Management Framework",
+      "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.9",
+        "3.3",
+        "6.1"
+      ],
+      "note": "The seven-step RMF (prepare, categorize, select, implement, assess, authorize, monitor) that ties risk, control selection and authorization together.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.9",
+        "2.6",
+        "3.3"
+      ],
+      "note": "On ISC2's CISSP reference list; the control catalog behind control selection, scoping and tailoring, and control assessments.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments",
+      "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.9"
+      ],
+      "note": "The standard description of threat sources, likelihood, impact and risk determination for the risk analysis bullets.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide",
+      "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.7",
+        "7.10",
+        "7.11",
+        "7.12",
+        "7.13"
+      ],
+      "note": "Business impact analysis, recovery strategies and plan testing in one place, which covers the BC and DR subdomains in both Domain 1 and Domain 7.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "7.6"
+      ],
+      "note": "NIST's current incident response guidance, mapped to CSF 2.0, for the detection, response, recovery and lessons learned steps.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-86: Integrating Forensic Techniques into Incident Response",
+      "url": "https://csrc.nist.gov/pubs/sp/800/86/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "7.1"
+      ],
+      "note": "The collection, examination, analysis and reporting phases of digital forensics, and evidence handling for investigations.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.2",
+        "2.4",
+        "7.5"
+      ],
+      "note": "NIST's guidance for running a media sanitization program and choosing techniques by information sensitivity; the source for media destruction, remanence and disposal questions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-63-4: Digital Identity Guidelines",
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.2",
+        "5.3",
+        "5.6"
+      ],
+      "note": "Requirements for identity proofing, enrollment, authenticators and federation, the basis for assurance levels and current authentication guidance.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1",
+        "4.1",
+        "5.4"
+      ],
+      "note": "Defines zero trust tenets and the policy decision point and policy enforcement point model the outline names.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-160 Vol. 1 Rev. 1: Engineering Trustworthy Secure Systems",
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1",
+        "3.10"
+      ],
+      "note": "Systems security engineering principles and life cycle processes behind secure design and the information system lifecycle.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.6"
+      ],
+      "note": "Key types, cryptoperiods and key life cycle states, for the cryptographic life cycle and key management practices.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST Post-Quantum Cryptography project",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.5",
+        "3.6"
+      ],
+      "note": "Home of the FIPS 203, 204 and 205 post-quantum standards, now named in the outline's cryptographic methods bullet.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "6.1",
+        "6.2",
+        "6.4"
+      ],
+      "note": "Review, target identification and vulnerability validation techniques, and how to plan and report an assessment.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning",
+      "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "7.8"
+      ],
+      "note": "Treats patching as preventive maintenance and covers the risk responses when a patch cannot be applied.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.11",
+        "8.4"
+      ],
+      "note": "C-SCRM practices for acquiring products and services, including supplier assessment and monitoring.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-218: Secure Software Development Framework (SSDF) Version 1.1",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "8.1",
+        "8.2"
+      ],
+      "note": "The SSDF practice groups the outline names in 8.1; the basis for secure SDLC and attestation questions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program",
+      "url": "https://csrc.nist.gov/pubs/sp/800/50/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.12"
+      ],
+      "note": "How to design, run and measure an awareness and training program, which matches the outline's new emphasis on measuring the program.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FIPS 199: Standards for Security Categorization",
+      "url": "https://csrc.nist.gov/pubs/fips/199/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.6"
+      ],
+      "note": "Low, moderate and high impact categorization by confidentiality, integrity and availability, the basis of classification-driven control selection.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST AI Risk Management Framework 1.0 (NIST AI 100-1)",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "1.9"
+      ],
+      "note": "Trustworthy AI characteristics and the GOVERN, MAP, MEASURE and MANAGE functions, for the outline's ethics in AI bullet and AI risk.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST AI 100-2 E2025: Adversarial Machine Learning taxonomy",
+      "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.7"
+      ],
+      "note": "Names and defines evasion, poisoning, privacy and misuse attacks, for the outline's AI threats bullet in 3.7.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISO/IEC 27001:2022 information security management systems (iso.org listing)",
+      "url": "https://www.iso.org/standard/27001",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "1.3",
+        "1.6",
+        "1.9"
+      ],
+      "note": "The ISMS standard behind the outline's ISO references in governance and risk frameworks; the listing describes scope and structure, the text is paid.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "General Data Protection Regulation: Regulation (EU) 2016/679 (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.4",
+        "2.4"
+      ],
+      "note": "Named in subdomain 1.4; the source for controller and processor roles, lawful bases, transfers and breach notification.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "HHS: HIPAA Security Rule",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.4"
+      ],
+      "note": "Named in subdomain 1.4; the US regulator's own summary of the administrative, physical and technical safeguards.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "PCI Security Standards Council document library",
+      "url": "https://www.pcisecuritystandards.org/document_library/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.3",
+        "1.9"
+      ],
+      "note": "PCI DSS is named in subdomains 1.3 and 1.9; the council's library holds the current standard and its supporting guidance.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FedRAMP (Federal Risk and Authorization Management Program)",
+      "url": "https://www.fedramp.gov/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.3"
+      ],
+      "note": "Named in subdomain 1.3; the US government-wide program that standardizes security assessment of cloud services used by federal agencies.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/Top10/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "8.5"
+      ],
+      "note": "The standard list of web application risk categories, for source-code weaknesses and secure coding questions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/API-Security/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "8.5"
+      ],
+      "note": "API-specific risks such as broken object level authorization, for the outline's API security bullet.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP Application Security Verification Standard (ASVS)",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "8.3",
+        "8.5"
+      ],
+      "note": "Testable security requirements in three levels, useful for assessing software security and writing coding standards.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP SAMM: Software Assurance Maturity Model",
+      "url": "https://owaspsamm.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "8.1",
+        "8.3"
+      ],
+      "note": "SAMM is named in the outline's maturity models bullet; its business functions and practices measure a software security program.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "MITRE CWE Top 25 Most Dangerous Software Weaknesses",
+      "url": "https://cwe.mitre.org/top25/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "8.5"
+      ],
+      "note": "Source-code weakness categories ranked by real-world impact, for the 8.5 source-code bullet.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.10",
+        "7.2"
+      ],
+      "note": "The adversary tactics and techniques knowledge base used in threat modeling, threat hunting and detection engineering.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Threat Modeling Manifesto",
+      "url": "https://www.threatmodelingmanifesto.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.10",
+        "3.1"
+      ],
+      "note": "A short statement of threat modeling values and the four key questions, a quick anchor for subdomain 1.10.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA: Software Bill of Materials (SBOM)",
+      "url": "https://www.cisa.gov/sbom",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.11",
+        "8.1",
+        "8.4"
+      ],
+      "note": "SBOM is named in 1.11 and 8.1; CISA's hub explains minimum elements and how SBOMs support supply chain risk decisions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.6",
+        "4.1"
+      ],
+      "note": "The primary source for the TLS 1.3 handshake, forward secrecy and removed legacy features.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 4120: The Kerberos Network Authentication Service (V5)",
+      "url": "https://www.rfc-editor.org/rfc/rfc4120",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.7",
+        "5.6"
+      ],
+      "note": "Tickets, the KDC and the authentication exchanges behind Kerberos questions in IAM and cryptanalytic attacks.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.3",
+        "5.6"
+      ],
+      "note": "Roles, grants and tokens in OAuth 2.0, for federation with third-party services and authorization systems.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OpenID Connect Core 1.0",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.3"
+      ],
+      "note": "The identity layer on OAuth 2.0 and its ID token, the usual answer when a question asks for authentication through a federated provider.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FIDO Alliance: Passkeys",
+      "url": "https://fidoalliance.org/passkeys/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.2"
+      ],
+      "note": "FIDO, WebAuthn and passkeys are named in 5.2; this explains how passkeys provide phishing-resistant passwordless sign-in.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 CISSP Official Study Guide, 10th Edition (Chapple, Stewart and Gibson, Sybex, 2024)",
+      "url": "https://www.wiley.com/en-us/isc2-cissp-certified-information-systems-security-professional-official-study-guide-10th-edition-p-9781394254699",
+      "category": "book",
+      "cost": "paid",
+      "note": "ISC2's official study guide; Wiley says it is aligned to the 2024 outline, so pair it with the 2027 outline's changes.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 CISSP Official Practice Tests, 4th Edition (Chapple and Seidl, Sybex, 2024)",
+      "url": "https://www.wiley.com/en-us/isc2-cissp-certified-information-systems-security-professional-official-practice-tests-4th-edition-p-9781394255078",
+      "category": "book",
+      "cost": "paid",
+      "note": "Official practice questions by domain plus full practice exams, aligned to the 2024 outline.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISSP All-in-One Exam Guide, Ninth Edition (Maymí and Harris, McGraw Hill)",
+      "url": "https://www.mheducation.com/highered/mhp/product/cissp-all-one-exam-guide-ninth-edition.html",
+      "category": "book",
+      "cost": "paid",
+      "note": "A long-standing, detailed alternative to the official guide; written to the 2021 outline, so check newer topics elsewhere.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Threat Modeling: Designing for Security (Shostack, Wiley, 2014)",
+      "url": "https://www.wiley.com/en-us/Threat+Modeling:+Designing+for+Security-p-9781118809990",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "1.10",
+        "3.1"
+      ],
+      "note": "On ISC2's CISSP reference list; the standard text on STRIDE and the four-question approach.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Security in Computing, 6th Edition (Pfleeger, Pfleeger and Coles-Kemp, Addison-Wesley, 2023)",
+      "url": "https://www.pearson.com/en-us/subject-catalog/p/security-in-computing/P200000009559/9780137891214",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "3.6",
+        "4.1",
+        "5.4"
+      ],
+      "note": "On ISC2's CISSP reference list; a broad textbook on authentication, access control, cryptography, operating systems, networks and cloud.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Solving Identity Management in Modern Applications, 2nd Edition (Wilson and Hingnikar, Apress, 2022)",
+      "url": "https://link.springer.com/book/10.1007/978-1-4842-8261-8",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "5.2",
+        "5.3",
+        "5.5",
+        "5.6"
+      ],
+      "note": "On ISC2's CISSP reference list; explains OAuth 2, OpenID Connect and SAML 2 through the identity life cycle.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Wireshark",
+      "url": "https://www.wireshark.org/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.1",
+        "7.1"
+      ],
+      "note": "Watching real packets makes the OSI and TCP/IP models, protocol behavior and secure channels concrete.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Nmap",
+      "url": "https://nmap.org/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "6.2"
+      ],
+      "note": "The standard network scanner; running it shows what discovery and vulnerability assessment actually produce.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ZAP (Zed Attack Proxy)",
+      "url": "https://www.zaproxy.org/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "6.2",
+        "8.2"
+      ],
+      "note": "A free dynamic application security testing proxy, for seeing DAST and interface testing in practice.",
+      "lastChecked": "2026-11-11"
+    }
+  ],
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Security Governance and Risk Management",
+      "weight": 13.6,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Understand, adhere to, and promote professional ethics"
+        },
+        {
+          "id": "1.2",
+          "title": "Understand and apply security concepts"
+        },
+        {
+          "id": "1.3",
+          "title": "Evaluate, apply, and sustain security governance principles"
+        },
+        {
+          "id": "1.4",
+          "title": "Understand legal, regulatory, and compliance issues that pertain to information security in a holistic context"
+        },
+        {
+          "id": "1.5",
+          "title": "Understand requirements for investigation types (i.e., administrative, criminal, civil, regulatory)"
+        },
+        {
+          "id": "1.6",
+          "title": "Develop, document, and implement security policy, standards, procedures, and guidelines"
+        },
+        {
+          "id": "1.7",
+          "title": "Identify, analyze, assess, prioritize, and implement Business Continuity (BC) requirements"
+        },
+        {
+          "id": "1.8",
+          "title": "Contribute to and enforce personnel security policies and procedures"
+        },
+        {
+          "id": "1.9",
+          "title": "Understand and apply risk management concepts"
+        },
+        {
+          "id": "1.10",
+          "title": "Understand and apply threat modeling concepts and methodologies"
+        },
+        {
+          "id": "1.11",
+          "title": "Apply Supply Chain Risk Management (SCRM) concepts"
+        },
+        {
+          "id": "1.12",
+          "title": "Establish, maintain, and measure a security awareness, education, and training program"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Asset Security",
+      "weight": 12,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Identify and classify information and assets"
+        },
+        {
+          "id": "2.2",
+          "title": "Establish information and asset handling requirements"
+        },
+        {
+          "id": "2.3",
+          "title": "Provision information and assets securely"
+        },
+        {
+          "id": "2.4",
+          "title": "Manage data lifecycle"
+        },
+        {
+          "id": "2.5",
+          "title": "Ensure appropriate asset management (e.g., End of Life (EOL), End of Support (EOS))"
+        },
+        {
+          "id": "2.6",
+          "title": "Determine data security controls and compliance requirements"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Security Architecture and Engineering",
+      "weight": 12.8,
+      "subdomains": [
+        {
+          "id": "3.1",
+          "title": "Research, implement, and manage engineering processes using secure design principles"
+        },
+        {
+          "id": "3.2",
+          "title": "Understand the fundamental concepts of security models (e.g., Biba, Star, Bell-LaPadula)"
+        },
+        {
+          "id": "3.3",
+          "title": "Select controls based upon systems security requirements"
+        },
+        {
+          "id": "3.4",
+          "title": "Understand security capabilities of information systems (e.g., memory protection, Trusted Platform Module (TPM), Hardware Security Module (HSM), encryption/decryption)"
+        },
+        {
+          "id": "3.5",
+          "title": "Assess and mitigate the vulnerabilities of security architectures, designs, and solution elements"
+        },
+        {
+          "id": "3.6",
+          "title": "Select and determine cryptographic solutions"
+        },
+        {
+          "id": "3.7",
+          "title": "Understand methods of cryptanalytic attacks"
+        },
+        {
+          "id": "3.8",
+          "title": "Apply security principles to site and facility design"
+        },
+        {
+          "id": "3.9",
+          "title": "Design site and facility security controls"
+        },
+        {
+          "id": "3.10",
+          "title": "Manage the information system lifecycle"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Communication and Network Security",
+      "weight": 12.8,
+      "subdomains": [
+        {
+          "id": "4.1",
+          "title": "Apply secure design principles in network architectures"
+        },
+        {
+          "id": "4.2",
+          "title": "Secure network components"
+        },
+        {
+          "id": "4.3",
+          "title": "Implement secure communication channels according to design"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Identity and Access Management (IAM)",
+      "weight": 13.6,
+      "subdomains": [
+        {
+          "id": "5.1",
+          "title": "Manage physical and logical access to assets (e.g., provision, control, review, revoke)"
+        },
+        {
+          "id": "5.2",
+          "title": "Design identification and authentication strategy (e.g., people, devices, and services)"
+        },
+        {
+          "id": "5.3",
+          "title": "Federated identity with a third-party service"
+        },
+        {
+          "id": "5.4",
+          "title": "Implement and manage authorization mechanisms"
+        },
+        {
+          "id": "5.5",
+          "title": "Manage the identity and access provisioning lifecycle"
+        },
+        {
+          "id": "5.6",
+          "title": "Implement authentication and authorization systems"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Security Assessment and Testing",
+      "weight": 11.2,
+      "subdomains": [
+        {
+          "id": "6.1",
+          "title": "Design and validate assessment, test, and audit strategies"
+        },
+        {
+          "id": "6.2",
+          "title": "Conduct security controls testing"
+        },
+        {
+          "id": "6.3",
+          "title": "Collect security process data (e.g., technical, administrative)"
+        },
+        {
+          "id": "6.4",
+          "title": "Analyze test/audit output and generate report"
+        },
+        {
+          "id": "6.5",
+          "title": "Conduct or facilitate security audits"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "title": "Security Operations",
+      "weight": 12.8,
+      "subdomains": [
+        {
+          "id": "7.1",
+          "title": "Understand and comply with investigations"
+        },
+        {
+          "id": "7.2",
+          "title": "Conduct logging and monitoring activities"
+        },
+        {
+          "id": "7.3",
+          "title": "Perform Configuration Management (CM) (e.g., provisioning, baselining, automation)"
+        },
+        {
+          "id": "7.4",
+          "title": "Apply foundational security operations concepts (e.g., Defense in Depth (DiD))"
+        },
+        {
+          "id": "7.5",
+          "title": "Apply resource protection"
+        },
+        {
+          "id": "7.6",
+          "title": "Conduct incident management"
+        },
+        {
+          "id": "7.7",
+          "title": "Operate and maintain detection and preventative measures"
+        },
+        {
+          "id": "7.8",
+          "title": "Implement and support patch and vulnerability based management"
+        },
+        {
+          "id": "7.9",
+          "title": "Understand and participate in change management processes"
+        },
+        {
+          "id": "7.10",
+          "title": "Implement recovery strategies"
+        },
+        {
+          "id": "7.11",
+          "title": "Implement Disaster Recovery (DR) processes"
+        },
+        {
+          "id": "7.12",
+          "title": "Test disaster recovery plans (DRP)"
+        },
+        {
+          "id": "7.13",
+          "title": "Participate in Business Continuity (BC) planning exercises"
+        },
+        {
+          "id": "7.14",
+          "title": "Implement and manage physical security"
+        },
+        {
+          "id": "7.15",
+          "title": "Address personnel safety and security concerns"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "title": "Software Development Security",
+      "weight": 11.2,
+      "subdomains": [
+        {
+          "id": "8.1",
+          "title": "Understand and integrate security in the Software Development Life Cycle (SDLC)"
+        },
+        {
+          "id": "8.2",
+          "title": "Identify and apply security controls in software development ecosystems"
+        },
+        {
+          "id": "8.3",
+          "title": "Assess the effectiveness of software security"
+        },
+        {
+          "id": "8.4",
+          "title": "Assess security impact of acquired software"
+        },
+        {
+          "id": "8.5",
+          "title": "Define and apply secure coding guidelines and standards"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "124 items, two per subdomain across all eight domains, interleaved by domain, at the real exam's pace of 180 minutes for 150 items. Take it before studying to see which domains and subdomains need the most work.",
+      "questionIds": [
+        "cissp-0001",
+        "cissp-0025",
+        "cissp-0037",
+        "cissp-0057",
+        "cissp-0063",
+        "cissp-0075",
+        "cissp-0085",
+        "cissp-0115",
+        "cissp-0002",
+        "cissp-0026",
+        "cissp-0038",
+        "cissp-0058",
+        "cissp-0064",
+        "cissp-0076",
+        "cissp-0086",
+        "cissp-0116",
+        "cissp-0003",
+        "cissp-0027",
+        "cissp-0039",
+        "cissp-0059",
+        "cissp-0065",
+        "cissp-0077",
+        "cissp-0087",
+        "cissp-0117",
+        "cissp-0004",
+        "cissp-0028",
+        "cissp-0040",
+        "cissp-0060",
+        "cissp-0066",
+        "cissp-0078",
+        "cissp-0088",
+        "cissp-0118",
+        "cissp-0005",
+        "cissp-0029",
+        "cissp-0041",
+        "cissp-0061",
+        "cissp-0067",
+        "cissp-0079",
+        "cissp-0089",
+        "cissp-0119",
+        "cissp-0006",
+        "cissp-0030",
+        "cissp-0042",
+        "cissp-0062",
+        "cissp-0068",
+        "cissp-0080",
+        "cissp-0090",
+        "cissp-0120",
+        "cissp-0007",
+        "cissp-0031",
+        "cissp-0043",
+        "cissp-0069",
+        "cissp-0081",
+        "cissp-0091",
+        "cissp-0121",
+        "cissp-0008",
+        "cissp-0032",
+        "cissp-0044",
+        "cissp-0070",
+        "cissp-0082",
+        "cissp-0092",
+        "cissp-0122",
+        "cissp-0009",
+        "cissp-0033",
+        "cissp-0045",
+        "cissp-0071",
+        "cissp-0083",
+        "cissp-0093",
+        "cissp-0123",
+        "cissp-0010",
+        "cissp-0034",
+        "cissp-0046",
+        "cissp-0072",
+        "cissp-0084",
+        "cissp-0094",
+        "cissp-0124",
+        "cissp-0011",
+        "cissp-0035",
+        "cissp-0047",
+        "cissp-0073",
+        "cissp-0095",
+        "cissp-0012",
+        "cissp-0036",
+        "cissp-0048",
+        "cissp-0074",
+        "cissp-0096",
+        "cissp-0013",
+        "cissp-0049",
+        "cissp-0097",
+        "cissp-0014",
+        "cissp-0050",
+        "cissp-0098",
+        "cissp-0015",
+        "cissp-0051",
+        "cissp-0099",
+        "cissp-0016",
+        "cissp-0052",
+        "cissp-0100",
+        "cissp-0017",
+        "cissp-0053",
+        "cissp-0101",
+        "cissp-0018",
+        "cissp-0054",
+        "cissp-0102",
+        "cissp-0019",
+        "cissp-0055",
+        "cissp-0103",
+        "cissp-0020",
+        "cissp-0056",
+        "cissp-0104",
+        "cissp-0021",
+        "cissp-0105",
+        "cissp-0022",
+        "cissp-0106",
+        "cissp-0023",
+        "cissp-0107",
+        "cissp-0024",
+        "cissp-0108",
+        "cissp-0109",
+        "cissp-0110",
+        "cissp-0111",
+        "cissp-0112",
+        "cissp-0113",
+        "cissp-0114"
+      ],
+      "timeLimitMinutes": 150,
+      "linear": true
+    }
+  ]
+}

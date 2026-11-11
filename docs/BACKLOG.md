@@ -76,11 +76,19 @@ Found by the independent verify of the CI and repository-controls branch (Novemb
 - **LOW: applying `review-ack` does not re-run the gate.** Say in CONTRIBUTING.md (maintainer note) that after applying the label, re-run the failed `review-gate` job.
 - **LOW: a transient API error turns a passing gate red.** Retry the comment listing once before reporting INCONCLUSIVE.
 - **LOW: the publish runbook does not prove the maintainer is a direct collaborator,** which CODEOWNERS enforcement needs. Add a read-back of the collaborator permission.
-- **LOW: `claude.yml` does not say in the file why each write permission is needed.** Add one comment per permission.
 - **LOW: dependency review is not a required check.** Decide whether to require it at publish time.
 - **LOW: the hygiene check misses Windows paths** (`C:\Users\`). Extend the pattern in both CLAUDE.md rule 4 and `ci.yml`.
 
-Checks that can only run once the repository exists on GitHub: the gate's four states on real pull requests (including a deliberate BLOCK), the require-SHA setting against transitive actions, the guard that fails the review on a pull request that edits the review workflow, that a workflow run's creation time stays fixed across "re-run failed jobs", and CODEOWNERS enforcement.
+- **MEDIUM, needs a maintainer to invoke the bot on a mixed thread: outsider comments reach the bot.** The `@claude` gate checks the commenter and the thread author, but the bot reads every comment in the thread, so an outsider's comment on a trusted thread can carry injected instructions. Impact is bounded: the bot's tools are read and search only, its job token is read-only for contents, and it cannot push. Fix by a pre-step that lists the thread's comments and reviews (`gh api`, paginated) and skips the run if any author is not OWNER, MEMBER or COLLABORATOR, or by the action's comment-filtering option if a pinned version offers one. SECURITY.md tells maintainers not to invoke the bot on threads with unread outside comments meanwhile.
+
+Checks that can only run once the repository exists on GitHub: the gate's four states on real pull requests (including a deliberate BLOCK), the require-SHA setting against transitive actions, the guard that fails the review on a pull request that edits the review workflow, that a workflow run's creation time stays fixed across "re-run failed jobs", CODEOWNERS enforcement, and the `@claude` bot's tool limits (that the deny list removes the git write tools the action adds, and that the `git * --output*` patterns match).
+
+### Debt remaining from the CISSP pack reviews
+
+Found by the two independent reviews of the CISSP baseline (November 11, 2026). Each is LOW.
+- **Stem words echoed only in the key** in cissp-0005, 0021, 0023, 0030, 0053, 0054 and 0057. Reword in the next growth round.
+- **Device balance in Domains 1 to 4.** The "already in place" device appears in 11 of 62 items there, and none keys the in-place control. Add a few items where the stem shows the in-place control broken and it is the key.
+- **2027 bullets with no baseline item:** risk-adaptive access control, attack simulations, MTTR and MTBF, EDR and XDR, and DDoS scrubbing. Cover them first when the pack grows.
 
 ## Pack upkeep
 
