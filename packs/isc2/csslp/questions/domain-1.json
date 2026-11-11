@@ -1,0 +1,140 @@
+[
+  {
+    "id": "csslp-0001",
+    "subdomain": "1.1",
+    "stem": "A device maker publishes firmware updates on a third-party content delivery network (CDN), and devices download them over TLS. A threat review concludes that the main risk is an attacker who gains write access to the CDN's storage and swaps a package for a malicious one, which devices would then install. Which control BEST addresses this risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sign each package and have devices verify the signature before install",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Encrypt each package so its contents cannot be read in transit or at rest"
+      },
+      {
+        "id": "c",
+        "text": "Replicate packages to a second CDN so downloads continue if one fails"
+      },
+      {
+        "id": "d",
+        "text": "Log every download with the device identity so each install can be traced"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The risk is to integrity and authenticity: a package replaced at the source must be rejected by the device, and TLS does not help because the attacker changed the file before it was served. A signature made with a key the CDN never holds, checked by the device before install, gives exactly that, which is why SSDF PS.2 lists code signing as a way to let acquirers verify release integrity. Encryption is the strongest distractor and the right control when the concern is confidentiality (for example, competitors reading the firmware), but it does not prove who produced the package. Replication serves availability, and download logs serve accountability; neither stops a swapped package from being installed.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PS.2.1 (verification information; code signing example)",
+      "CSSLP Exam Outline (effective September 15, 2023), 1.1 (integrity: code signing, authenticity)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0002",
+    "subdomain": "1.1",
+    "stem": "A brokerage must be able to show an outside arbitrator that a specific customer approved each large transfer. Its customer agreement says the brokerage's own records are not enough on their own, because a customer could argue that the brokerage created them. Which mechanism BEST meets this requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A tamper-evident audit log on the brokerage's servers recording each approval"
+      },
+      {
+        "id": "b",
+        "text": "Step-up multi-factor authentication before the customer can approve a transfer"
+      },
+      {
+        "id": "c",
+        "text": "A digital signature on each approval, using a key only the customer holds",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "An HMAC over each approval, using a key the customer and brokerage share"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Nonrepudiation to a third party needs evidence that only the customer could have produced. A digital signature made with a private key that only the customer holds gives that, because the brokerage cannot create a valid signature itself. The HMAC is the strongest distractor and is a good integrity check between two parties who trust each other, but the brokerage holds the same key and could compute the value, so it does not stop the customer's claim. An audit log on the brokerage's servers supports accountability but is the brokerage's own record, and step-up MFA authenticates the session without leaving evidence an arbitrator can check independently.",
+    "sources": [
+      "NIST FIPS 186-5, Digital Signature Standard, Section 1 (signatures support non-repudiation)",
+      "NIST FIPS 198-1, The Keyed-Hash Message Authentication Code (HMAC), Section 1 (shared secret key)",
+      "CSSLP Exam Outline (effective September 15, 2023), 1.1 (nonrepudiation: digital signatures)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0003",
+    "subdomain": "1.2",
+    "stem": "An internal portal checks a user's roles once at sign-in and keeps the authorization result in the session for the session's eight-hour life. When an administrator removes a user's role, that user keeps using the related functions until the session ends. Which design principle does this design MOST directly violate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Psychological acceptability"
+      },
+      {
+        "id": "b",
+        "text": "Complete mediation",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Least privilege"
+      },
+      {
+        "id": "d",
+        "text": "Economy of mechanism"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Complete mediation requires every access to every object to be checked for authority, and Saltzer and Schroeder warn that remembering the result of an authority check must be examined skeptically: when authority changes, remembered results must be updated. Caching the sign-in decision for eight hours is that failure. Least privilege is the strongest distractor, and it is the principle at stake when a role grants more than the job needs; here the role was right, but its removal was not enforced. Economy of mechanism concerns keeping the design small and simple, and psychological acceptability concerns ease of use.",
+    "sources": [
+      "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), Section I.A.3, design principle (c), complete mediation",
+      "NIST SP 800-53 Rev. 5, AC-2(6) discussion (immediate revocation of privileges instead of waiting for a new session)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0004",
+    "subdomain": "1.2",
+    "stem": "A release signing key is already stored in a hardware security module (HSM), so it cannot be copied off the device. Today any one of three release engineers can ask the HSM to sign and publish a build. The CISO wants to make sure no single engineer, acting alone or under coercion, can release signed code. Which change BEST meets this goal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Log every signing request in the HSM and review the log each week"
+      },
+      {
+        "id": "b",
+        "text": "Move signing to a dedicated build server that no other workload shares"
+      },
+      {
+        "id": "c",
+        "text": "Rotate the signing key every quarter and revoke the old certificate"
+      },
+      {
+        "id": "d",
+        "text": "Require two of the three engineers to approve before the HSM signs",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The goal is segregation of duties through multi-party control: no one person can complete the sensitive action. A two-of-three approval before signing means one engineer, alone or coerced, cannot release signed code; Saltzer and Schroeder's separation of privilege makes the same point with two keys held by different people. Weekly log review is the strongest distractor and is worth having, but it detects a bad release after it ships rather than preventing it. A dedicated build server isolates the mechanism (least common mechanism) and key rotation limits the life of a key; neither stops a single engineer from signing.",
+    "sources": [
+      "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), Section I.A.3, design principle (e), separation of privilege",
+      "NIST SP 800-53 Rev. 5, AC-5 (Separation of Duties)",
+      "CSSLP Exam Outline (effective September 15, 2023), 1.2 (segregation of duties: multi-party control)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
