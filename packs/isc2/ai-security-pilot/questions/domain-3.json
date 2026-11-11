@@ -922,5 +922,467 @@
       "bias-privacy-tradeoff"
     ],
     "status": "draft"
+  },
+  {
+    "id": "isc2ai-3015",
+    "subdomain": "3.3",
+    "stem": "A training corpus is distributed as a list of image URLs with captions. Some of the listed domains have expired since the list was made. Which control BEST stops an attacker who buys those domains from poisoning your copy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Download every image over HTTPS so the content cannot be altered in transit"
+      },
+      {
+        "id": "b",
+        "text": "Scan all downloaded image files with the organization's anti-malware engine before use"
+      },
+      {
+        "id": "c",
+        "text": "Drop any image whose caption fails an automated relevance check"
+      },
+      {
+        "id": "d",
+        "text": "Check each download against a content hash recorded when the list was built",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "This is split-view poisoning: the content a domain serves today differs from what the curators saw. A hash recorded at collection time lets the downloader reject anything that has changed. HTTPS only authenticates the current domain owner, who is now the attacker, so it delivers poisoned content securely. Anti-malware tools do not recognize poisoned images, and a caption check misses images crafted to match their captions.",
+    "sources": [
+      "Carlini et al., 'Poisoning Web-Scale Training Datasets is Practical' (2023, arXiv 2302.10149), split-view poisoning and integrity hashes; NIST AI 100-2 E2025 (poisoning attacks and mitigations)."
+    ],
+    "tags": [
+      "web-scale-poisoning"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3016",
+    "subdomain": "3.3",
+    "stem": "An outsourced labeling team flipped labels on part of a sentiment dataset, and nobody noticed until the model failed in production. Which control would MOST likely have caught this during labeling?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Overlapping labels from independent labelers, with agreement and gold-set checks",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Multi-factor authentication on every labeling platform user account"
+      },
+      {
+        "id": "c",
+        "text": "Encrypting each labeled batch at rest as soon as it is submitted"
+      },
+      {
+        "id": "d",
+        "text": "A confidentiality agreement signed by every member of the labeling team"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The flips came from authorized labelers, so the control must check the labels themselves. Having several independent labelers label overlapping items, and seeding known gold-standard items, exposes labelers whose answers disagree with others or with the known answers. Multi-factor authentication stops account takeover but not a legitimate user acting maliciously. Encryption and confidentiality agreements protect the data's confidentiality and detect nothing about its accuracy.",
+    "sources": [
+      "NIST AI 100-2 E2025 (poisoning attacks, including label manipulation); CISA and partners, 'AI Data Security' (May 2025), data quality and integrity."
+    ],
+    "tags": [
+      "label-modification"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3017",
+    "subdomain": "3.3",
+    "stem": "A public dataset repository says its data can be loaded only by running a Python loading script bundled with it. What is the BEST way to handle this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the script, because it comes from the dataset's own publisher"
+      },
+      {
+        "id": "b",
+        "text": "Run the script on a workstation with up-to-date endpoint protection"
+      },
+      {
+        "id": "c",
+        "text": "Review the script, and run it only in a sandbox with no secrets or network",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Run the script once, then scan the files it produces for malware"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A loading script is code that runs with the user's privileges, so an untrusted one can steal credentials, open a backdoor or alter the data it produces. Reviewing it and running it in an isolated sandbox, then keeping only the data in a non-executable format, contains that risk. Endpoint protection may not recognize a purpose-written script, scanning the output happens after the code has already run, and the publisher's name is not verification.",
+    "sources": [
+      "OWASP Machine Learning Security Top 10 (2023), ML06 AI Supply Chain Attacks; NIST AI 100-2 E2025 (supply chain attacks); MITRE ATLAS, AI Supply Chain Compromise technique."
+    ],
+    "tags": [
+      "malicious-datasets"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3018",
+    "subdomain": "3.3",
+    "stem": "A model fine-tuned on support tickets sometimes reproduces customers' phone numbers word for word. Many tickets appear several times in the training set. Which training-side action BEST addresses the root cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add an output filter that blocks phone-number patterns in responses"
+      },
+      {
+        "id": "b",
+        "text": "Scrub PII from the tickets, deduplicate them, and fine-tune again",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Lower the sampling temperature so the model's outputs vary less"
+      },
+      {
+        "id": "d",
+        "text": "Apply per-user rate limits to slow down any extraction attempts"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Memorization is driven by sensitive values being in the training data and by repetition: duplicated sequences are far more likely to be regenerated. Removing the PII and the duplicates before retraining removes the cause. An output filter is useful defense in depth, but the data stays in the weights and filters can be evaded, for example by asking for spelled-out digits. Lower temperature does not remove memorized data, and rate limits only slow extraction.",
+    "sources": [
+      "Carlini et al., 'Extracting Training Data from Large Language Models' (USENIX Security 2021); Kandpal, Wallace and Raffel, 'Deduplicating Training Data Mitigates Privacy Risks in Language Models' (ICML 2022); OWASP Top 10 for LLM Applications, Sensitive Information Disclosure."
+    ],
+    "tags": [
+      "extraction-memorization"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3019",
+    "subdomain": "3.3",
+    "stem": "Data engineers must keep correcting an approved training dataset, but security needs proof that the data used in each training run is exactly what was approved. Which approach BEST meets both needs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make the dataset read-only once it is approved and refuse all later changes"
+      },
+      {
+        "id": "b",
+        "text": "Record each correction in a change spreadsheet that the engineers maintain"
+      },
+      {
+        "id": "c",
+        "text": "Limit write access on the dataset to two senior data engineers who must review every change"
+      },
+      {
+        "id": "d",
+        "text": "Save each correction as a new immutable version; train only on approved, hash-checked ones",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Immutable versioning lets the data keep changing while every version stays fixed and identifiable: approval attaches to a specific version, and the pipeline checks its hash before training. Limiting writers reduces the risk of bad changes, but edits still happen in place and cannot be tied to a training run. A read-only freeze blocks needed corrections, and a hand-kept spreadsheet is neither complete nor tamper-evident.",
+    "sources": [
+      "NIST AI 100-2 E2025 (poisoning mitigations: data provenance and integrity); CISA and partners, 'AI Data Security' (May 2025), data provenance tracking."
+    ],
+    "tags": [
+      "dataset-versioning"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3020",
+    "subdomain": "3.3",
+    "stem": "A support model's draft replies are saved into the ticket system, and every quarter the model is fine-tuned on the latest tickets. Which control BEST protects the quality of future training data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tag model-written text with its origin when saved, and exclude or cap it in training",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Raise the fine-tuning learning rate so the newest tickets carry more weight"
+      },
+      {
+        "id": "c",
+        "text": "Encrypt the ticket database at rest and limit access to the support team"
+      },
+      {
+        "id": "d",
+        "text": "Have reviewers spot-check a sample of each quarter's training tickets for tone and accuracy"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Training repeatedly on a model's own output narrows its view of real data and amplifies its errors, a process that can lead to model collapse. Tagging generated text when it is created lets the pipeline separate it from human-written text, limit its share and keep human-origin data as an anchor. Tone spot checks look at style and cannot tell which text the model wrote. A higher learning rate makes the feedback loop stronger, and encryption protects confidentiality, not training quality.",
+    "sources": [
+      "Shumailov et al., 'AI models collapse when trained on recursively generated data', Nature 631 (2024); NIST AI 100-4, 'Reducing Risks Posed by Synthetic Content' (2024), provenance of synthetic content."
+    ],
+    "tags": [
+      "recursive-training"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3021",
+    "subdomain": "3.3",
+    "stem": "A team generated a synthetic version of a patient dataset to share with outside researchers. Which check is MOST important before release?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Confirm that the synthetic records use the same schema and value ranges"
+      },
+      {
+        "id": "b",
+        "text": "Confirm that the summary statistics match the real data within a set tolerance for each field"
+      },
+      {
+        "id": "c",
+        "text": "Test whether any synthetic record closely matches or reveals a real patient",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Confirm that the generator was trained on the newest patient data available"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A generator can memorize and reproduce real records, so synthetic data is not private by default. Before sharing it, the team must test for leakage, for example by measuring how close synthetic records are to real ones or by running membership inference tests. Matching statistics and schemas shows the data is useful, not that it is safe to share. Using the newest data has no bearing on privacy.",
+    "sources": [
+      "NIST SP 800-188, 'De-Identifying Government Datasets: Techniques and Governance' (synthetic data); NIST SP 800-226 (differentially private synthetic data)."
+    ],
+    "tags": [
+      "synthetic-data-trust"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3022",
+    "subdomain": "3.4",
+    "stem": "Data scientists have copied production customer data into notebooks, unmanaged storage buckets and a vector database across several cloud accounts. Leadership wants continuous discovery of where sensitive data sits and who can reach it. Which tool category fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cloud Security Posture Management (CSPM)"
+      },
+      {
+        "id": "b",
+        "text": "Data Security Posture Management (DSPM)",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Cloud Access Security Broker (CASB)"
+      },
+      {
+        "id": "d",
+        "text": "Security information and event management (SIEM)"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "DSPM discovers data stores, including shadow copies, classifies the sensitive data in them, and maps who and what can access it, which is exactly the question asked. CSPM checks whether cloud resources are configured securely, but it does not classify what the data is or follow copies of it. A CASB governs the use of cloud and SaaS services, and a SIEM correlates security events rather than inventorying data.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-12 (Information Location); CISA and partners, 'AI Data Security' (May 2025), knowing where data resides."
+    ],
+    "tags": [
+      "dspm"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3023",
+    "subdomain": "3.4",
+    "stem": "Regex and keyword DLP rules on prompts to an approved AI assistant catch pasted account numbers, but staff can still paste paraphrased summaries of confidential merger documents. Which enhancement BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add project code names and deal terms to the DLP keyword lists"
+      },
+      {
+        "id": "b",
+        "text": "Block the assistant for every employee in finance and legal"
+      },
+      {
+        "id": "c",
+        "text": "Add a semantic classifier that judges what each prompt means",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Fingerprint the merger documents with exact data matching"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Paraphrased or summarized content no longer matches patterns, keywords or fingerprints, so the control has to understand meaning. A semantic (ML or LLM-based) classifier can recognize confidential subject matter however it is worded. Document fingerprinting catches verbatim or partial copies, which is what the existing rules already handle in another form. Extra keywords are easily avoided, and blocking whole departments trades the approved tool for shadow AI use.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications, Sensitive Information Disclosure (prevention: data sanitization and input validation)."
+    ],
+    "tags": [
+      "semantic-dlp"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3024",
+    "subdomain": "3.4",
+    "stem": "A team plans to store embeddings of confidential contracts in a vector database without encryption, arguing that embeddings are just numbers. Which statement is MOST accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Embeddings can be inverted to recover much of the text, so protect them like the source",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Embeddings are one-way, so encrypting them at rest adds cost without benefit"
+      },
+      {
+        "id": "c",
+        "text": "Embeddings need protection only if the embedding model's weights are stolen"
+      },
+      {
+        "id": "d",
+        "text": "Embeddings are safe to keep unencrypted as long as the vector database sits on a private network"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Research has shown that text embeddings can be inverted to recover much of the original text, so a vector store of confidential documents is itself confidential and needs encryption at rest and access control like the source. Inversion needs only query access to the embedding model, which is often public or available through an API, so it does not depend on stolen weights. A private network reduces exposure but does not protect against insiders or a compromised host.",
+    "sources": [
+      "Morris et al., 'Text Embeddings Reveal (Almost) As Much As Text' (EMNLP 2023); OWASP Top 10 for LLM Applications, Vector and Embedding Weaknesses (embedding inversion)."
+    ],
+    "tags": [
+      "encryption-at-rest-embeddings"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3025",
+    "subdomain": "3.4",
+    "stem": "A defense contractor will store training data with a cloud provider. Its policy says key material must never reside in the provider's infrastructure, and the contractor must be able to cut off access immediately. Which approach meets this BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Provider-managed keys in the provider's KMS, rotated automatically each year"
+      },
+      {
+        "id": "b",
+        "text": "Bring your own key (BYOK), importing the contractor's key into the provider's KMS"
+      },
+      {
+        "id": "c",
+        "text": "Customer-managed keys generated inside the provider's HSM-backed KMS"
+      },
+      {
+        "id": "d",
+        "text": "An external key store that keeps the keys in HSMs the contractor operates",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "With an external key store (often called hold your own key), the key material stays in the contractor's own key manager and the provider must call out to it for each cryptographic operation, so disconnecting it cuts off further use of the key (services that cache data keys keep working only until the cache expires). BYOK gives the customer control of the key's lifecycle, including the ability to disable or delete it, but the key material is imported into the provider's HSMs, which the policy forbids. Provider-managed and customer-managed keys generated in the provider's KMS also live in the provider's infrastructure.",
+    "sources": [
+      "AWS Key Management Service Developer Guide, 'External key stores'; NIST SP 800-57 Part 1 Rev. 5, 'Recommendation for Key Management'."
+    ],
+    "tags": [
+      "byok-hyok"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3026",
+    "subdomain": "3.4",
+    "stem": "A developer finds that an LLM provider API key was hard-coded in a notebook pushed to a shared Git repository three weeks ago. What should be done FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rewrite the repository history to remove every commit containing the key"
+      },
+      {
+        "id": "b",
+        "text": "Revoke the key and issue a new one that is kept in the secrets manager",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Make the repository private so outside users can no longer view it"
+      },
+      {
+        "id": "d",
+        "text": "Review the provider's usage logs for calls made with the exposed key"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A secret exposed for three weeks must be treated as compromised, and revoking it is the only step that stops misuse. Rewriting history is worthwhile cleanup, but clones, forks and caches may already hold the key, so it does not make the key safe. Reviewing usage logs is the next step for scoping the incident, and the logs will still be there after the key is revoked. Making the repository private does nothing about copies already taken.",
+    "sources": [
+      "GitHub Docs, 'Removing sensitive data from a repository' (revoke or rotate the credential first); OWASP Secrets Management Cheat Sheet."
+    ],
+    "tags": [
+      "secret-management"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3027",
+    "subdomain": "3.4",
+    "stem": "An organization will deploy separate AI agents for finance, HR and support. Each must discover and use only the datasets approved for its purpose. Which design BEST achieves this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A shared read-only account for all agents, with allowed datasets named in each system prompt"
+      },
+      {
+        "id": "b",
+        "text": "A separate copy of the data lake for each agent, refreshed from production every night"
+      },
+      {
+        "id": "c",
+        "text": "A catalog recording what each dataset may be used for, enforced on each agent's identity",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Network segmentation that puts each agent in its own subnet with its own firewall rules"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Purpose-based access needs a record of what each dataset may be used for and enforcement tied to who is asking. An agentic data catalog registers datasets with their permitted purposes and sensitivity, and attribute-based policy evaluated on each agent's own identity limits what it can discover and read. A shared account with instructions in the system prompt depends on the model obeying, fails under prompt injection, and leaves no per-agent accountability. Copies multiply sensitive data, and subnets control network paths, not purposes.",
+    "sources": [
+      "NIST SP 800-162, 'Guide to Attribute Based Access Control (ABAC) Definition and Considerations'; OWASP Top 10 for Agentic Applications 2026, ASI03 Identity and Privilege Abuse."
+    ],
+    "tags": [
+      "purpose-based-access"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3028",
+    "subdomain": "3.4",
+    "stem": "Several failed NVMe drives from a GPU training cluster held restricted data. They no longer respond to commands, so cryptographic erase cannot be run, and they will not be reused. Which method is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Destroy them by disintegration or shredding to a particle size suited to flash",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Degauss each drive with an approved degausser before it is sent for disposal and recycling"
+      },
+      {
+        "id": "c",
+        "text": "Overwrite the drives through an external controller in a forensic lab"
+      },
+      {
+        "id": "d",
+        "text": "Drill a hole through each drive's circuit board before it is recycled"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "When media cannot be purged and will not be reused, Destroy is the right outcome. Flash chips are small and hold data densely, so destruction must reduce them to small particles, which is why micro-shredding or disintegration is used. Drilling a hole can miss memory chips entirely and leave them readable. Degaussing has no effect on flash memory, and drives that do not respond cannot be reliably overwritten, which is unreliable on flash in any case.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2, 'Guidelines for Media Sanitization' (Clear, Purge, Destroy; flash media)."
+    ],
+    "tags": [
+      "media-sanitization-destroy"
+    ],
+    "status": "draft"
   }
 ]
