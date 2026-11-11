@@ -1,0 +1,539 @@
+[
+  {
+    "id": "netplus-0001",
+    "subdomain": "1.1",
+    "stem": "A workstation cannot load an internal web application over HTTPS. Working bottom to top, the technician confirms the link light, finds the workstation's MAC address in the switch's MAC table and gets ping replies from the server's IP address. A test connection to TCP port 443 on the server times out. At which OSI layer should the technician focus NEXT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Layer 3, network"
+      },
+      {
+        "id": "b",
+        "text": "Layer 4, transport",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Layer 2, data link"
+      },
+      {
+        "id": "d",
+        "text": "Layer 7, application"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Ping replies prove that Layers 1 to 3 work end to end. The failure is the TCP handshake to port 443, a transport-layer function, which points to a filtered port or a service that is not listening. Layer 7 is the strongest distractor, but the HTTPS exchange cannot begin until the transport connection exists, so working bottom to top the next layer to examine is Layer 4. Layers 2 and 3 are already verified.",
+    "sources": [
+      "ITU-T Recommendation X.200 (07/1994), OSI Basic Reference Model, clause 7 (the seven layers): https://www.itu.int/rec/T-REC-X.200-199407-I/en",
+      "RFC 9293, Transmission Control Protocol, Section 3.1 (header format) and Section 3.5 (connection establishment): https://www.rfc-editor.org/rfc/rfc9293",
+      "CompTIA Network+ N10-009 Exam Objectives, Objective 5.1 (top-to-bottom and bottom-to-top OSI approach)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0002",
+    "subdomain": "1.1",
+    "stem": "In a packet capture, a technician selects a protocol data unit whose header carries source and destination port numbers, a sequence number and an acknowledgment number. What is this unit called, and at which OSI layer does it operate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A bit stream, at Layer 1"
+      },
+      {
+        "id": "b",
+        "text": "A packet, at Layer 3"
+      },
+      {
+        "id": "c",
+        "text": "A frame, at Layer 2"
+      },
+      {
+        "id": "d",
+        "text": "A segment, at Layer 4",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Port numbers, sequence numbers and acknowledgment numbers are TCP header fields, and TCP is a transport-layer protocol whose unit is the segment. The strongest distractor, a Layer 3 packet, carries IP addresses but no ports or sequence numbers; the TCP segment travels inside it. A frame adds MAC addresses at Layer 2, and Layer 1 carries raw bits.",
+    "sources": [
+      "RFC 9293, Section 3.1 (TCP header format): https://www.rfc-editor.org/rfc/rfc9293",
+      "ITU-T Recommendation X.200 (07/1994), OSI Basic Reference Model, clause 7 (the seven layers): https://www.itu.int/rec/T-REC-X.200-199407-I/en"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0003",
+    "subdomain": "1.2",
+    "stem": "A hospital wants alerts when exploit traffic targets a clinical imaging server. The clinical engineering team will not allow any security device that could drop, delay or reset that server's traffic. Which solution BEST meets both requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An IDS sensor fed by a switch mirror port",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "An IPS sensor placed inline before the server"
+      },
+      {
+        "id": "c",
+        "text": "A web application firewall placed before the server"
+      },
+      {
+        "id": "d",
+        "text": "A flow collector fed by the core switches"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A passive IDS sensor watches a copy of the traffic from a mirror port, so it can raise alerts on exploit signatures but cannot drop or delay anything. The strongest distractor, an inline IPS, is the right choice when blocking is wanted, but traffic must pass through it and it is built to stop traffic, which the clinical team forbids. A web application firewall also sits in the path, and a flow collector sees conversation metadata but not the payloads that exploit signatures match.",
+    "sources": [
+      "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems, Section 2 (IDS and IPS) and Section 4 (inline and passive network-based sensors): https://csrc.nist.gov/pubs/sp/800/94/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0004",
+    "subdomain": "1.2",
+    "stem": "An online store builds its checkout and account pages per user on a single web server. Most customers live in the same region, latency to the site is low, and during sales the server's CPU sits at 100% while pages time out. Which change BEST addresses the problem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Prioritize web traffic with QoS at the internet edge"
+      },
+      {
+        "id": "b",
+        "text": "Move the site's files to faster network storage"
+      },
+      {
+        "id": "c",
+        "text": "Add web servers behind a load balancer",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Serve the pages through a content delivery network"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The constraint is the single server's compute capacity. A load balancer distributes incoming traffic across multiple servers and routes around unhealthy ones, so adding servers behind it adds capacity. The strongest distractor, a CDN, is the fix when distant users wait on cacheable content; here the pages are built per user and users are already close, so every request still reaches the busy origin. QoS helps a congested link, not a busy CPU, and faster storage does not relieve a CPU bottleneck.",
+    "sources": [
+      "AWS, What is Elastic Load Balancing?: https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html",
+      "AWS, What is Amazon CloudFront? (edge locations and caching): https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0005",
+    "subdomain": "1.3",
+    "stem": "Application servers in a private subnet of a cloud VPC must download operating system updates from the internet. Security policy says no host on the internet may initiate a connection to those servers. Which configuration BEST meets both requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Point the default route to a VPC peering link"
+      },
+      {
+        "id": "b",
+        "text": "Point the default route to an internet gateway"
+      },
+      {
+        "id": "c",
+        "text": "Point the default route to a VPN gateway"
+      },
+      {
+        "id": "d",
+        "text": "Point the default route to a NAT gateway",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A NAT gateway lets instances in a private subnet connect to services outside the VPC while external services cannot initiate connections to them, which matches both requirements. The strongest distractor is right for public-facing servers: with an internet gateway and public addresses, resources on the internet can initiate connections to the servers, which the policy forbids. A VPN gateway fits when updates come from an on-premises server, and a peering link reaches another VPC, not the internet.",
+    "sources": [
+      "AWS VPC User Guide, NAT gateways: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html",
+      "AWS VPC User Guide, Internet gateways: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0006",
+    "subdomain": "1.3",
+    "stem": "A team must run a vendor's monitoring application in the cloud. The vendor supports it only on one specific operating system version with a kernel driver that the team installs and patches itself. The team does not want to buy or rack any hardware. Which cloud service model fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Platform as a service (PaaS)"
+      },
+      {
+        "id": "b",
+        "text": "Infrastructure as a service (IaaS)",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Software as a service (SaaS)"
+      },
+      {
+        "id": "d",
+        "text": "Private cloud deployment"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "In IaaS, the consumer can deploy and run arbitrary software, including operating systems, and controls the operating system while the provider runs the hardware. That fits a vendor requirement for a specific OS and a self-installed kernel driver. The strongest distractor, PaaS, is right when a team only deploys its own code, because the consumer does not manage or control the operating system. SaaS delivers the provider's application, and a private cloud is a deployment model, usually on hardware the organization provides.",
+    "sources": [
+      "NIST SP 800-145, The NIST Definition of Cloud Computing, Section 2 (service models): https://csrc.nist.gov/pubs/sp/800/145/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0007",
+    "subdomain": "1.4",
+    "stem": "An organization switches its applications from plain LDAP to LDAP over TLS for directory lookups. Afterward, logins from the application servers fail. The firewall between the servers and the directory servers permits only TCP 389. Which port must the technician add to the rule?",
+    "options": [
+      {
+        "id": "a",
+        "text": "TCP 445"
+      },
+      {
+        "id": "b",
+        "text": "TCP 3389"
+      },
+      {
+        "id": "c",
+        "text": "TCP 636",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "TCP 443"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "IANA registers port 636 for LDAP over TLS/SSL (ldaps), and the N10-009 objectives list LDAPS on 636. The strongest distractor, 443, is the HTTPS port; it also uses TLS but serves web traffic. Port 445 is SMB and 3389 is RDP.",
+    "sources": [
+      "IANA Service Name and Transport Protocol Port Number Registry (ldaps, 636/tcp): https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+      "CompTIA Network+ N10-009 Exam Objectives, Objective 1.4 (ports table)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0008",
+    "subdomain": "1.4",
+    "stem": "A technician is reviewing an IPsec design. Which protocol protects each packet's integrity and proves which peer sent it, but has no option to encrypt it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Authentication Header (AH)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Generic Routing Encapsulation (GRE)"
+      },
+      {
+        "id": "c",
+        "text": "Encapsulating Security Payload (ESP)"
+      },
+      {
+        "id": "d",
+        "text": "Internet Key Exchange (IKE)"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "RFC 4301 describes AH as offering integrity and data origin authentication, and ESP as offering the same services plus confidentiality. ESP is the strongest distractor because it can run with integrity only, but it also supports encryption, so it does not match a protocol with no encryption option. IKE negotiates security associations and keys rather than protecting each packet, and GRE is an encapsulation protocol with no security services of its own.",
+    "sources": [
+      "RFC 4301, Security Architecture for the Internet Protocol, Section 3.2: https://www.rfc-editor.org/rfc/rfc4301",
+      "RFC 2784, Generic Routing Encapsulation, Section 6 (security considerations): https://www.rfc-editor.org/rfc/rfc2784"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0009",
+    "subdomain": "1.5",
+    "stem": "Two buildings on a campus are 8 km apart, and the network team needs a 10 Gbps link between them over fiber it will install. Which combination supports the link?",
+    "options": [
+      {
+        "id": "a",
+        "text": "10GBASE-LR optics over single-mode fiber",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "10GBASE-SR optics over OM4 multimode fiber"
+      },
+      {
+        "id": "c",
+        "text": "10GBASE-LRM optics over OM3 multimode fiber"
+      },
+      {
+        "id": "d",
+        "text": "Passive twinax direct attach copper cables"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Cisco's data sheet gives 10GBASE-LR a link length of 10 km on standard single-mode fiber, which covers 8 km. The strongest distractor uses the best multimode grade, but 10GBASE-SR on OM4 reaches only about 400 m. 10GBASE-LRM is specified for a few hundred meters on multimode, and passive twinax cables come in lengths of a few meters for in-rack connections.",
+    "sources": [
+      "Cisco 10GBASE SFP+ Modules Data Sheet (10GBASE-SR, 10GBASE-LR, LRM and twinax sections): https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0010",
+    "subdomain": "1.5",
+    "stem": "A technician must connect a server's 10 Gbps SFP+ network card to a top-of-rack switch 2 m away in the same rack. Which option is the MOST cost-effective way to make the connection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two 10GBASE-LRM optics and OM3 multimode fiber"
+      },
+      {
+        "id": "b",
+        "text": "Two 10GBASE-LR optics and single-mode fiber"
+      },
+      {
+        "id": "c",
+        "text": "A passive twinax direct attach copper cable",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Two 10GBASE-SR optics and OM4 multimode fiber"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Twinax direct-attach cables are meant for very short distances and are a cost-effective way to connect within a rack or to an adjacent rack; passive versions come in lengths up to 5 m. The strongest distractor is right for a run across a room or between rows, up to about 400 m on OM4, but at 2 m it adds two optics and a patch cord for no benefit. LRM optics suit older multimode runs of a few hundred meters, and LR optics are built for kilometers of single-mode fiber.",
+    "sources": [
+      "Cisco 10GBASE SFP+ Modules Data Sheet (10GBASE-SR, 10GBASE-LR, LRM and twinax sections): https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0011",
+    "subdomain": "1.6",
+    "stem": "A university campus has 40 buildings, each with access switches uplinked to its own pair of distribution switches. Most traffic flows north-south, from users in the buildings to the campus data center and the internet. New buildings must join without re-cabling the existing distribution blocks to one another. Which design BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Full mesh"
+      },
+      {
+        "id": "b",
+        "text": "Three-tier hierarchical",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Collapsed core"
+      },
+      {
+        "id": "d",
+        "text": "Partial mesh"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Cisco's campus guidance uses the three-tier model, with separate access, distribution and core layers, for large multi-building campuses; the core is the backbone that aggregates all the campus blocks, so a new building connects only to the core. The strongest distractor, a collapsed core, is right for a small site or a single building, but merging core and distribution for 40 buildings concentrates everything on one layer and needs fiber from every building to it. A full or partial mesh links distribution blocks directly to one another, so every new building would need new links to existing blocks, which is the re-cabling the campus wants to avoid.",
+    "sources": [
+      "Cisco, Borderless Campus 1.0 Design Guide, Design and Deployment Models (three-tier and two-tier models, large campus design, core layer): https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/Borderless_Campus_Network_1-0/Borderless_Campus_1-0_Design_Guide/BN_Campus_Models.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0012",
+    "subdomain": "1.6",
+    "stem": "A company occupies one three-floor building with one access switch stack per floor. It wants the benefits of a hierarchical design but cannot justify buying dedicated core switches. Which design BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Three-tier hierarchical"
+      },
+      {
+        "id": "b",
+        "text": "Spine and leaf"
+      },
+      {
+        "id": "c",
+        "text": "Full mesh"
+      },
+      {
+        "id": "d",
+        "text": "Collapsed core",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Cisco's campus guidance says that for smaller sites or a single building, separate core and distribution layers may not be needed and recommends the two-tier collapsed core design. The strongest distractor, a three-tier design, is right for a large multi-building campus but adds the dedicated core switches this company cannot justify. Spine and leaf is a data center fabric, and a full mesh of access stacks adds links without the hierarchy's aggregation point.",
+    "sources": [
+      "Cisco, Borderless Campus 1.0 Design Guide, Design and Deployment Models (two-tier collapsed core): https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Campus/Borderless_Campus_Network_1-0/Borderless_Campus_1-0_Design_Guide/BN_Campus_Models.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0013",
+    "subdomain": "1.7",
+    "stem": "A technician needs a subnet for a VLAN that will hold 12 network printers and one router interface. It will be carved from 10.20.30.0/24, wasting as few addresses as possible. Which prefix length should the technician use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "/27"
+      },
+      {
+        "id": "b",
+        "text": "/26"
+      },
+      {
+        "id": "c",
+        "text": "/28",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "/29"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The VLAN needs 13 host addresses. A /28 holds 16 addresses, 14 usable after the network and broadcast addresses, which fits with the least waste. The strongest distractor, /29, gives only 6 usable addresses. A /27 gives 30 and a /26 gives 62, which waste space.",
+    "sources": [
+      "RFC 4632, Classless Inter-domain Routing, Section 3.1 (prefix notation): https://www.rfc-editor.org/rfc/rfc4632",
+      "RFC 950, Internet Standard Subnetting Procedure (all-zeros and all-ones host addresses): https://www.rfc-editor.org/rfc/rfc950"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0014",
+    "subdomain": "1.7",
+    "stem": "A Windows laptop on a wired port reports no internet access. ipconfig shows one of the following IPv4 addresses on its Ethernet adapter. Which address shows that the laptop failed to get a DHCP lease and assigned itself an address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "169.254.14.9",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "10.14.14.9"
+      },
+      {
+        "id": "c",
+        "text": "172.20.14.9"
+      },
+      {
+        "id": "d",
+        "text": "192.168.14.9"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "When no DHCP server answers, a host can configure itself with a link-local address from 169.254.0.0/16 (APIPA on Windows). The other three addresses all fall in RFC 1918 private ranges (172.16.0.0/12, 192.168.0.0/16 and 10.0.0.0/8), which are what DHCP or a static configuration normally hands out on a private LAN. The strongest distractor, 172.20.14.9, is private but well inside a normal private block, so it says nothing about a failed lease.",
+    "sources": [
+      "RFC 3927, Dynamic Configuration of IPv4 Link-Local Addresses (169.254/16): https://www.rfc-editor.org/rfc/rfc3927",
+      "RFC 1918, Address Allocation for Private Internets, Section 3: https://www.rfc-editor.org/rfc/rfc1918"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0015",
+    "subdomain": "1.8",
+    "stem": "Two data centers are joined by a routed IP network. A team needs servers at both sites to share one Layer 2 segment so that virtual machines can move between sites without changing addresses. Which technology BEST meets the need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "SD-WAN"
+      },
+      {
+        "id": "b",
+        "text": "NAT64"
+      },
+      {
+        "id": "c",
+        "text": "Dual stack"
+      },
+      {
+        "id": "d",
+        "text": "VXLAN",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "VXLAN overlays Layer 2 segments on a Layer 3 network by encapsulating Ethernet frames in UDP (destination port 4789), and its 24-bit segment ID allows about 16 million segments, which suits data center interconnect. The strongest distractor, SD-WAN, is right for steering branch traffic across several WAN links by application, but it does not stretch a Layer 2 segment between sites. NAT64 lets IPv6-only clients reach IPv4 servers, and dual stack runs IPv4 and IPv6 side by side.",
+    "sources": [
+      "RFC 7348, Virtual eXtensible Local Area Network (VXLAN), Sections 3, 4 and 5: https://www.rfc-editor.org/rfc/rfc7348"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "netplus-0016",
+    "subdomain": "1.8",
+    "stem": "A mobile carrier gives its handsets IPv6 addresses only, to avoid running out of IPv4 space. Subscribers still need to reach web servers that have only IPv4 addresses. Which mechanism lets these IPv6-only clients reach the servers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "VXLAN"
+      },
+      {
+        "id": "b",
+        "text": "NAT64",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "SD-WAN"
+      },
+      {
+        "id": "d",
+        "text": "Dual stack"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Stateful NAT64 lets IPv6-only clients contact IPv4 servers using unicast UDP, TCP or ICMP, and DNS64 supplies the synthesized IPv6 addresses the clients connect to. The strongest distractor, dual stack, is right when every device can still get an IPv4 address, which this carrier avoids. VXLAN stretches Layer 2 segments over IP networks, and SD-WAN steers traffic across WAN links.",
+    "sources": [
+      "RFC 6146, Stateful NAT64, Abstract and Section 1: https://www.rfc-editor.org/rfc/rfc6146"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
