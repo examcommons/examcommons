@@ -18,7 +18,7 @@ describe("pack endpoints", () => {
   it("lists packs and serves meta and guide pages", async () => {
     const { app } = setup();
     const list = await request(app).get("/api/packs").expect(200);
-    expect(list.body.packs[0]).toMatchObject({ id: "example", questionCount: 12 });
+    expect(list.body.packs.find((p: { id: string }) => p.id === "example")).toMatchObject({ questionCount: 12 });
     const meta = await request(app).get("/api/packs/example").expect(200);
     expect(meta.body.domains).toHaveLength(2);
     expect(meta.body.forms[0]).toMatchObject({ id: "baseline", itemCount: 6 });
@@ -133,7 +133,7 @@ describe("catalog, resources and notice", () => {
   it("lists provider and exam identity, and serves resources with the pack meta", async () => {
     const { app } = setup();
     const list = await request(app).get("/api/packs").expect(200);
-    expect(list.body.packs[0]).toMatchObject({
+    expect(list.body.packs.find((p: { id: string }) => p.id === "example")).toMatchObject({
       provider: { id: "example-body", name: "Example Certification Body" },
       examCode: "EX-101",
       examName: "Example Networking Practitioner",
