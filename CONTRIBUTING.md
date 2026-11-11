@@ -26,10 +26,24 @@ If you have sat an exam or helped develop one, you are still welcome to work on 
    - the domains and subdomains with their weights, exactly as the outline gives them;
    - the real exam's item count, time and format, from the provider's public pages;
    - a `disclaimer` that says the pack is unofficial and not affiliated with the provider.
-4. **Add `resources`.** List the official pages first, then free primary sources, books, courses, community resources and tools. Give each one a one-line note saying why it helps and the subdomains it serves.
+4. **Add `resources`.** List the official pages first, then free primary sources, books, courses, labs (hands-on practice environments), community resources and tools. Give each one a one-line note saying why it helps and the subdomains it serves.
 5. **Write the guide:** one page per subdomain in `guide/subdomains/<id>.md`, plus optional overview pages such as a cheat sheet and a glossary.
 6. **Write questions.** Start with a baseline form of two questions per subdomain, then grow toward eight to ten per subdomain. Everything starts as `draft`.
 7. **Run the checks** (below), then load the pack in the app and take its baseline form yourself.
+
+## Write a certification profile
+
+A pack may carry a `profile` that tells a visitor whether the exam is right for them: who it is for, eligibility, vital stats, upkeep, career paths and related certifications. The schema is in [docs/DESIGN.md](docs/DESIGN.md), and `packs/example` shows every field.
+
+- **Every fact needs a source and a date.** Each fact is `{ value, source, lastChecked }`. `source` is the https page the fact came from, and `lastChecked` is the day you confirmed it there. Cite the certifying body's own pages, public standards and government sources. A training vendor's marketing page is not a source.
+- **Check on the day you write.** Fees, eligibility and maintenance rules change often. Open the page, read the fact, and record that day.
+- **Paraphrase.** Say what the credential validates in your own words, cited, and never quote at length.
+- **Leave out, by rule:**
+  - salary figures (at most a link to a government occupation page, labeled as occupation-level rather than certification-level);
+  - holder counts, unless the certifying body publishes them (then cite it);
+  - pass rates and difficulty rankings.
+- **Related certifications** use pack ids so the app can link them. For an exam with no pack, give a name and its official URL. A pack id that is not loaded is a warning in `validate-pack`, not an error.
+- **Run `npm run validate-pack` and `npm run check-links`.** The link check covers profile sources too, and `--update` refreshes their `lastChecked`.
 
 ## Add questions to an existing exam
 

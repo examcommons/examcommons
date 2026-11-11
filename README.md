@@ -33,7 +33,8 @@ This is best-effort study material. Coverage follows each public outline closely
 - **History:** every attempt is saved, with a trend for each domain.
 - **Study guide:** overview pages, domain introductions and one page per subdomain, rendered from Markdown, tables included.
 - **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet. The browser sees each option only as a random per-attempt token, never the pack's option id, so a pack whose answer is always option "a" gives nothing away.
-- **Catalog and study resources:** every loaded pack is listed by provider with its exam code and name. Each pack has a Resources page of curated public study sources (official, free, books, courses, community, tools) with cost, a one-line note and a last-checked date, filterable by subdomain. Guide pages and results link to the resources tagged with a subdomain.
+- **Certification profiles:** a pack can carry a sourced profile that helps a visitor decide whether the exam is right for them: who it is for, eligibility, vital stats, upkeep, career paths and related certifications. It sits at the top of the pack's Home page, and each fact links to its source and shows when it was last checked. Catalog cards add the level, format and fee.
+- **Catalog and study resources:** every loaded pack is listed by provider with its exam code and name. Each pack has a Resources page of curated public study sources (official, free, books, courses, labs, community, tools) with cost, a one-line note and a last-checked date, filterable by subdomain. Guide pages and results link to the resources tagged with a subdomain.
 - **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter moves on, and the layout works at phone width.
 - **Light and dark:** the app follows your system's color scheme. During an exam the header shrinks to the exam's title and a "Leave exam" button that asks first, so the question has the screen.
 
@@ -142,8 +143,26 @@ A pack may also name its certifying body and exam, and list study resources. All
 ```
 
 - `provider` groups packs in the catalog. Packs without one appear under "Other".
-- `category` is `official`, `free`, `book`, `course`, `community` or `tool`; `cost` is `free`, `paid` or `mixed`. URLs must be https and dates are `YYYY-MM-DD`. Every id in `subdomains` must exist in the pack.
+- `category` is `official`, `free`, `book`, `course`, `community`, `tool` or `lab` (a hands-on practice environment: a free range, a paid lab platform or a build-your-own lab); `cost` is `free`, `paid` or `mixed`. URLs must be https and dates are `YYYY-MM-DD`. Every id in `subdomains` must exist in the pack.
 - Every resource must be publicly reachable, and each one earns its place with a note.
+
+### Certification profile
+
+A pack may carry an optional `profile`. Every fact in it is `{ "value": ..., "source": "<https URL>", "lastChecked": "YYYY-MM-DD" }`, or a list of them, so a reader can see where it came from and how fresh it is. A short example (see `packs/example` for the full shape):
+
+```json
+{
+  "profile": {
+    "level": { "value": "entry", "source": "https://example.org/exams/ex-101/about", "lastChecked": "2026-11-11" },
+    "stats": { "fee": { "value": { "amount": 250, "currency": "USD" }, "source": "https://example.org/exams/ex-101/fees", "lastChecked": "2026-11-11" } },
+    "related": [
+      { "value": { "relation": "next-step", "packId": "example-advanced" }, "source": "https://example.org/exams/ex-101/path", "lastChecked": "2026-11-11" }
+    ]
+  }
+}
+```
+
+`validate-pack` reports every profile problem at once, with the field. A related `packId` that is not in the scanned catalog is a warning, not an error. The sourcing rules (public sources only, no salary figures, no pass rates) are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ### Checking resource links
 
@@ -152,7 +171,7 @@ npm run check-links path/to/my-pack            # report status, redirects and fa
 npm run check-links path/to/my-pack --update   # also stamp today's date on the links that worked
 ```
 
-It sends a HEAD request (a GET if the server refuses HEAD), four at a time, with a timeout and the user agent `examcommons-link-check`. `--update` changes only the `lastChecked` values and keeps the rest of the file as written. It never removes a resource; a failed link is reported and left for you to fix. The exit code is 1 when any link failed.
+It checks every resource URL and every profile `source` URL (each distinct URL once). It sends a HEAD request (a GET if the server refuses HEAD), four at a time, with a timeout and the user agent `examcommons-link-check`. `--update` changes only the `lastChecked` values, on resources and profile facts, and keeps the rest of the file as written. It never removes a resource; a failed link is reported and left for you to fix. The exit code is 1 when any link failed.
 
 The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md).
 

@@ -7,13 +7,13 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `server/`: Express API, Node 22, TypeScript run through `tsx`.
   - `app.ts`: the routes, all under `/api`. They cover packs, pack meta, guide pages, starting an attempt, the current question, answering, finishing, results and the attempt list.
   - `packs.ts`: finds and loads packs from `EXAMCOMMONS_PACKS_DIR`.
-  - `schema.ts`: zod schemas for packs, questions and attempts.
+  - `schema.ts`: zod schemas for packs (including the optional certification `profile`), questions and attempts.
   - `scoring.ts`: scores, 1 to 3 ratings, readiness and the study-next list.
   - `sampling.ts`: weighted mock-exam draws.
   - `attempts.ts`: atomic JSON attempt store.
   - `config.ts`: environment settings.
   - `validate-cli.ts`: `npm run validate-pack`.
-  - `check-links.ts` and `check-links-cli.ts`: `npm run check-links <pack-dir> [--update]`, which checks resource URLs and rewrites only `lastChecked` values in place.
+  - `check-links.ts` and `check-links-cli.ts`: `npm run check-links <pack-dir> [--update]`, which checks resource and profile source URLs and rewrites only `lastChecked` values in place.
 - `shared/types.ts`: types shared by the server and the web app.
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
 - `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
