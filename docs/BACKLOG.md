@@ -63,6 +63,11 @@ Found by the independent verify of the batch (November 11, 2026). Each is LOW.
 - **Near-duplicate pairs.** isc2ai-3046 and 3047, and 3037 and 5033, test close scenarios. Differentiate them in the next growth round.
 - **Keyed positions rotate a, b, c, d in file order** in the Domain 3 and 5 files. The app shuffles options, so users never see it, but a reader of the JSON could. Shuffle the stored order in a later pass.
 
+### Debt remaining from the Security+ pack review
+
+Found by the independent review of the Security+ baseline (November 11, 2026). Each is LOW. The mock-exam count with all drafts, the pack switcher truncation and the repeated guide title are already listed above.
+- **Source punctuation in the review list.** A source that ends with a period renders as ".;" in the Results review list, because the list joins sources with "; ". Trim a trailing period before joining.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
