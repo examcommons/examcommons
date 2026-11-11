@@ -10,7 +10,7 @@
       },
       {
         "id": "b",
-        "text": "Add calibrated noise to every query result under a per-analyst privacy budget, so no answer reveals one person."
+        "text": "Add calibrated noise to each query result under a per-analyst privacy budget, so no answer reveals one person."
       },
       {
         "id": "c",
@@ -32,7 +32,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0002",
@@ -45,7 +45,7 @@
       },
       {
         "id": "b",
-        "text": "Add both providers to the third-party risk register, with a full reassessment every year."
+        "text": "Add both providers to the third-party risk register, with a full reassessment each year."
       },
       {
         "id": "c",
@@ -53,7 +53,7 @@
       },
       {
         "id": "d",
-        "text": "Write the 24-hour notice obligation into the company's own contracts with each of the two providers.",
+        "text": "Write the agency's incident reporting deadline into the company's own contracts with each provider.",
         "correct": true
       }
     ],
@@ -66,7 +66,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0003",
@@ -79,7 +79,7 @@
       },
       {
         "id": "b",
-        "text": "Avoid: disable anonymous upload now and require named accounts for every transfer."
+        "text": "Avoid: disable anonymous upload now and require a named account for each transfer."
       },
       {
         "id": "c",
@@ -99,7 +99,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0004",
@@ -132,6 +132,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

@@ -2,7 +2,7 @@
   {
     "id": "issap-0005",
     "subdomain": "2.1",
-    "stem": "A company has no enterprise architecture practice. The CIO wants to adopt one methodology and framework for developing and governing the architecture of the whole enterprise, covering its business, information and technology, and the security architects will align their own work to whatever the CIO chooses. Which should the CIO adopt?",
+    "stem": "A company has never had an architecture practice. The CIO wants one approach that the business, data, application and technology teams will all use to plan and govern change across the company, and the security architects will fit their own work into whatever the CIO chooses. Which should the CIO adopt?",
     "options": [
       {
         "id": "a",
@@ -32,7 +32,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0006",
@@ -66,7 +66,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0007",
@@ -75,7 +75,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Route every admin session through the privileged access gateway so it enforces MFA."
+        "text": "Route the admin sessions through the privileged access gateway so it enforces MFA."
       },
       {
         "id": "b",
@@ -99,7 +99,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0008",
@@ -121,7 +121,7 @@
       },
       {
         "id": "d",
-        "text": "Require a manual peer review of every pull request that changes a dependency's version."
+        "text": "Require a manual peer review of each pull request that changes a dependency's version."
       }
     ],
     "strongestDistractor": "b",
@@ -132,6 +132,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

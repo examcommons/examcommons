@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0016",
@@ -39,7 +39,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Remove all of a transferred employee's old entitlements automatically on the transfer date."
+        "text": "Remove a transferred employee's old entitlements automatically on the transfer date."
       },
       {
         "id": "b",
@@ -52,7 +52,7 @@
       },
       {
         "id": "d",
-        "text": "Make every entitlement expire after 90 days unless the employee's manager reapproves it."
+        "text": "Make entitlements expire after 90 days unless the employee's manager reapproves them."
       }
     ],
     "strongestDistractor": "c",
@@ -63,7 +63,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0017",
@@ -96,7 +96,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0018",
@@ -129,7 +129,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0019",
@@ -162,7 +162,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0020",
@@ -195,7 +195,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0021",
@@ -228,7 +228,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0022",
@@ -261,6 +261,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

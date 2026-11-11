@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0010",
@@ -48,7 +48,7 @@
       },
       {
         "id": "c",
-        "text": "The security test plan, which lists every planned security test with its scope and pass criteria."
+        "text": "The security test plan, which lists the planned security tests with their scope and pass criteria."
       },
       {
         "id": "d",
@@ -65,7 +65,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0011",
@@ -98,7 +98,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0012",
@@ -131,7 +131,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0013",
@@ -160,12 +160,13 @@
     "rationale": "Recorded traffic can be decrypted later if the key establishment is ever broken. NIST SP 800-57 Part 1 Section 5.6.5 notes that an adversary may save encrypted material for later decryption, and FIPS 203 Section 1.1 says elliptic-curve key establishment is vulnerable to a sufficiently capable quantum computer, while ML-KEM is the approved alternative believed to resist one. Protecting the key exchange is therefore what keeps today's recordings safe for 25 years. Signatures only have to resist forgery during the handshake, and a signature forged in the future cannot reopen a session that already happened, so replacing the certificates can come second. Larger curves and more frequent rotation do not help against a quantum attack on ECDHE.",
     "sources": [
       "NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (August 13, 2024), Sections 1.1 and 1.2",
-      "NIST SP 800-57 Part 1 Rev. 5, Section 5.6.5 Decrease of Security Strength Over Time"
+      "NIST SP 800-57 Part 1 Rev. 5, Section 5.6.5 Decrease of Security Strength Over Time",
+      "NIST FIPS 204, Module-Lattice-Based Digital Signature Standard (ML-DSA), August 13, 2024"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issap-0014",
@@ -174,15 +175,15 @@
     "options": [
       {
         "id": "a",
-        "text": "Rewrap every existing DEK under a new KEK, then destroy the old KEK once that is verified."
+        "text": "Rewrap the existing DEKs under a new KEK, then destroy the old KEK once that is verified."
       },
       {
         "id": "b",
-        "text": "Re-encrypt every object under new DEKs wrapped by a new KEK, then destroy the old KEK."
+        "text": "Re-encrypt the objects under new DEKs wrapped by a new KEK, then destroy the old KEK."
       },
       {
         "id": "c",
-        "text": "Extend the old KEK's originator-usage period by exception, since it never leaves the KMS."
+        "text": "Extend the old KEK's originator-usage period by exception, since it stays inside the KMS."
       },
       {
         "id": "d",
@@ -198,6 +199,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
