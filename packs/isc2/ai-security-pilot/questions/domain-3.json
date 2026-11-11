@@ -492,7 +492,7 @@
     "tags": [
       "controller-processor"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3002",
@@ -525,7 +525,7 @@
     "tags": [
       "data-residency"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3003",
@@ -558,7 +558,7 @@
     "tags": [
       "classification-tagging"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3004",
@@ -591,7 +591,7 @@
     "tags": [
       "sensitive-data-impact-assessment"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3005",
@@ -624,7 +624,7 @@
     "tags": [
       "provenance-synthetic"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3006",
@@ -657,7 +657,7 @@
     "tags": [
       "chain-of-custody"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3007",
@@ -690,7 +690,7 @@
     "tags": [
       "data-lifecycle-archiving"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3008",
@@ -723,7 +723,7 @@
     "tags": [
       "purpose-limitation"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3009",
@@ -756,7 +756,7 @@
     "tags": [
       "data-minimization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3010",
@@ -789,7 +789,7 @@
     "tags": [
       "anonymization-l-diversity"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3011",
@@ -822,7 +822,7 @@
     "tags": [
       "noise-injection-dp"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3012",
@@ -855,7 +855,7 @@
     "tags": [
       "hipaa-deidentification"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3013",
@@ -888,7 +888,7 @@
     "tags": [
       "pci-dss"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3014",
@@ -921,7 +921,7 @@
     "tags": [
       "bias-privacy-tradeoff"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3015",
@@ -954,7 +954,7 @@
     "tags": [
       "web-scale-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3016",
@@ -987,7 +987,7 @@
     "tags": [
       "label-modification"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3017",
@@ -1020,7 +1020,7 @@
     "tags": [
       "malicious-datasets"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3018",
@@ -1053,7 +1053,7 @@
     "tags": [
       "extraction-memorization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3019",
@@ -1086,7 +1086,7 @@
     "tags": [
       "dataset-versioning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3020",
@@ -1119,7 +1119,7 @@
     "tags": [
       "recursive-training"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3021",
@@ -1152,7 +1152,7 @@
     "tags": [
       "synthetic-data-trust"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3022",
@@ -1185,7 +1185,7 @@
     "tags": [
       "dspm"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3023",
@@ -1218,7 +1218,7 @@
     "tags": [
       "semantic-dlp"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3024",
@@ -1251,7 +1251,7 @@
     "tags": [
       "encryption-at-rest-embeddings"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3025",
@@ -1284,7 +1284,7 @@
     "tags": [
       "byok-hyok"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3026",
@@ -1317,7 +1317,7 @@
     "tags": [
       "secret-management"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3027",
@@ -1350,7 +1350,7 @@
     "tags": [
       "purpose-based-access"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3028",
@@ -1383,7 +1383,7 @@
     "tags": [
       "media-sanitization-destroy"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3029",
@@ -1416,7 +1416,7 @@
     "tags": [
       "model-governance-risk-tiering"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3030",
@@ -1449,7 +1449,7 @@
     "tags": [
       "deployment-credentials"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3031",
@@ -1482,7 +1482,7 @@
     "tags": [
       "output-sanitization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3032",
@@ -1515,7 +1515,7 @@
     "tags": [
       "updates-rollback"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3033",
@@ -1548,7 +1548,7 @@
     "tags": [
       "drift-monitoring"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3034",
@@ -1581,7 +1581,7 @@
     "tags": [
       "bias-tracking"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3035",
@@ -1614,7 +1614,7 @@
     "tags": [
       "privacy-preserving-audit"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3036",
@@ -1647,7 +1647,7 @@
     "tags": [
       "model-confidentiality"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3037",
@@ -1680,7 +1680,7 @@
     "tags": [
       "model-extraction"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3038",
@@ -1713,7 +1713,7 @@
     "tags": [
       "fingerprinting"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3039",
@@ -1746,7 +1746,7 @@
     "tags": [
       "watermarking"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3040",
@@ -1779,7 +1779,7 @@
     "tags": [
       "model-integrity"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3041",
@@ -1812,7 +1812,7 @@
     "tags": [
       "availability-resource-limits"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3042",
@@ -1845,7 +1845,7 @@
     "tags": [
       "graceful-degradation"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3043",
@@ -1878,7 +1878,7 @@
     "tags": [
       "dataset-risk-assessment"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3044",
@@ -1911,7 +1911,7 @@
     "tags": [
       "dataset-vendor-evidence"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3045",
@@ -1944,7 +1944,7 @@
     "tags": [
       "vendor-provenance"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3046",
@@ -1977,7 +1977,7 @@
     "tags": [
       "model-hub-namespace"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3047",
@@ -2010,7 +2010,7 @@
     "tags": [
       "foundation-model-updates"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3048",
@@ -2043,7 +2043,7 @@
     "tags": [
       "pretrained-model-backdoors"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-3049",
@@ -2076,6 +2076,6 @@
     "tags": [
       "gpai-downstream-information"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
