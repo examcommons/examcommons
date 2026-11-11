@@ -460,5 +460,467 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3001",
+    "subdomain": "3.1",
+    "stem": "Your company uses a SaaS AI assistant under a data processing agreement. The vendor announces that it will start using customer prompts to train its own general-purpose models. Under the GDPR, how is the vendor's role for that training BEST described?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It stays a processor, because the agreement names it as a processor"
+      },
+      {
+        "id": "b",
+        "text": "It is a controller for that processing, because it decides its purpose",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "It becomes a joint controller with your company for all processing under the agreement"
+      },
+      {
+        "id": "d",
+        "text": "It becomes a sub-processor, because the training benefits its other customers"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A processor may act only on the controller's documented instructions. When the vendor decides on its own to use the data to train its models, it determines the purposes and means of that processing, so it is treated as a controller for it and needs its own lawful basis and transparency. Joint controllership requires the parties to decide purposes together, and your company did not decide on the vendor's training; the vendor also remains a processor for the contracted service itself. The label in the agreement does not override what the vendor actually does, and a sub-processor is a party a processor engages to serve the same controller.",
+    "sources": [
+      "GDPR Article 4(7) and (8) (controller and processor) and Article 28(10) (processor that determines purposes and means is a controller for that processing); EDPB Guidelines 07/2020 on the concepts of controller and processor."
+    ],
+    "tags": [
+      "controller-processor"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3002",
+    "subdomain": "3.1",
+    "stem": "A regulator requires a bank's customer data to stay in the EU. The bank plans to use a hosted LLM service through the provider's EU-region endpoint. Which action BEST confirms that the requirement will be met?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Select the EU-region endpoint and record that region in the approved solution architecture"
+      },
+      {
+        "id": "b",
+        "text": "Require TLS 1.3 on every connection between the bank's systems and the EU endpoint, with mutual authentication"
+      },
+      {
+        "id": "c",
+        "text": "Pseudonymize customer names and account numbers in prompts before they are sent"
+      },
+      {
+        "id": "d",
+        "text": "Confirm where the provider stores or processes prompts, logs included, and bind it by contract",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Residency depends on every location where the data is stored or processed, not only where requests arrive. Providers can keep copies for abuse monitoring, route capacity or support access through other regions, or run fine-tuning elsewhere, so the bank must confirm all of these and secure contractual commitments. Choosing the EU endpoint is necessary but describes only the entry point. TLS protects data in transit and says nothing about where it ends up, and pseudonymized data is still personal data.",
+    "sources": [
+      "GDPR Chapter V (Articles 44-49, transfers) and Article 28(3) (processor contract terms); CISA, NSA, FBI and partners, 'AI Data Security: Best Practices for Securing Data Used to Train and Operate AI Systems' (May 2025)."
+    ],
+    "tags": [
+      "data-residency"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3003",
+    "subdomain": "3.1",
+    "stem": "A company holds thousands of datasets. Some carry consent or license terms that forbid their use in model training. Which control BEST keeps those datasets out of training jobs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Machine-readable permitted-use tags on each dataset, checked by the training pipeline",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A written data-use policy that each data scientist acknowledges once a year"
+      },
+      {
+        "id": "c",
+        "text": "Manual review by each project's lead data scientist before every training run is started"
+      },
+      {
+        "id": "d",
+        "text": "DLP rules that alert when restricted datasets are copied out of the data lake"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Tags that record permitted uses, enforced as a pipeline gate, apply the restriction automatically and consistently to every training job. Manual review is a real control, but it depends on each reviewer knowing every dataset's terms and does not scale to thousands of datasets. A policy acknowledgment is administrative only, and DLP watches data leaving the environment rather than its use inside it.",
+    "sources": [
+      "ISO/IEC 42001:2023 Annex A.7 (data for AI systems); CISA and partners, 'AI Data Security' (May 2025), data classification and access controls."
+    ],
+    "tags": [
+      "classification-tagging"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3004",
+    "subdomain": "3.1",
+    "stem": "An HR department wants to train a model on employee performance reviews and sick-leave records to predict which staff will resign. No assessment has been done yet. What should happen FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pseudonymize the employee identifiers in every record before training starts"
+      },
+      {
+        "id": "b",
+        "text": "Plan to train with differential privacy so that individual records are protected"
+      },
+      {
+        "id": "c",
+        "text": "Carry out a data protection impact assessment before any processing begins",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Update the staff privacy notice to say that records will be used for training"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Systematic evaluation of employees using health-related data is likely to be high risk, and the GDPR requires a DPIA before such processing starts. The assessment decides whether the processing is necessary and proportionate and which safeguards it needs. Pseudonymization, differential privacy and an updated notice are all measures the DPIA may call for, but choosing them before the assessment skips the question of whether the processing should happen at all.",
+    "sources": [
+      "GDPR Article 35(1) (assessment prior to the processing) and Article 9 (special categories, including health data); Article 29 Working Party, Guidelines on Data Protection Impact Assessment (WP248 rev.01, endorsed by the EDPB)."
+    ],
+    "tags": [
+      "sensitive-data-impact-assessment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3005",
+    "subdomain": "3.1",
+    "stem": "A team adds synthetic transactions from a generative model to a real fraud dataset. Months later, auditors ask which records are real. Which practice would have answered this BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keeping the generator model in the model registry next to the fraud model"
+      },
+      {
+        "id": "b",
+        "text": "Lineage that marks each record as real or synthetic, with the generator version",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A dataset card that states what percentage of the combined training records are synthetic"
+      },
+      {
+        "id": "d",
+        "text": "Keeping the real and synthetic records in separate encrypted storage buckets"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Record-level origin in the lineage lets auditors and engineers identify, weight, audit or remove synthetic records and trace them to the generator version that made them. A dataset card is valuable documentation, but a percentage cannot tell anyone which records are synthetic. Separate buckets lose their meaning once the records are merged into one training set, and keeping the generator does not identify its output.",
+    "sources": [
+      "ISO/IEC 42001:2023 Annex A.7 (data provenance); Gebru et al., 'Datasheets for Datasets', Communications of the ACM 64(12), 2021."
+    ],
+    "tags": [
+      "provenance-synthetic"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3006",
+    "subdomain": "3.1",
+    "stem": "An external firm receives a dataset, labels it and sends it back. A model trained on it may later support decisions that are challenged in court. Which control BEST establishes chain of custody for the dataset?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Protecting each transfer to and from the firm with TLS 1.3"
+      },
+      {
+        "id": "b",
+        "text": "A contract clause that requires the firm to protect the data"
+      },
+      {
+        "id": "c",
+        "text": "Limiting access to the dataset to named staff at the labeling firm, with MFA required for each of them"
+      },
+      {
+        "id": "d",
+        "text": "Hashing the dataset at each handoff and logging who held it, when, and what changed",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Chain of custody is a documented, tamper-evident record of every transfer and change. Hashes taken at each handoff prove that what was received is what was sent, and the log shows who was responsible at each point. TLS protects confidentiality in transit but leaves no custody record. Limiting access reduces who can touch the data without documenting what they did, and a contract clause assigns a duty rather than producing evidence.",
+    "sources": [
+      "NIST SP 800-86, 'Guide to Integrating Forensic Techniques into Incident Response' (chain of custody); CISA and partners, 'AI Data Security' (May 2025), data provenance and integrity."
+    ],
+    "tags": [
+      "chain-of-custody"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3007",
+    "subdomain": "3.1",
+    "stem": "A regulation requires a lender to keep the exact datasets used to train its credit models for ten years, though they are rarely needed after deployment. Which approach BEST fits the AI data lifecycle?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Leave them in the active training bucket in case retraining is needed"
+      },
+      {
+        "id": "b",
+        "text": "Keep only cryptographic hashes of each dataset as durable proof of exactly what data was used"
+      },
+      {
+        "id": "c",
+        "text": "Archive them to encrypted, access-restricted, immutable storage with a set deletion date",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Move them to a cheaper storage tier while keeping today's access permissions"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Archiving keeps the data to meet the obligation while taking it out of active use: access is narrowed, integrity is protected, and deletion is scheduled for the end of the retention period. Hashes prove which data was used but cannot reproduce it, so they fail the requirement to keep the datasets. Leaving them in the active bucket keeps broad access to data nobody needs day to day, and a cheaper tier with the same permissions saves cost without reducing exposure.",
+    "sources": [
+      "GDPR Article 5(1)(e) (storage limitation) and 5(1)(f) (integrity and confidentiality); ISO/IEC 42001:2023 Annex A.7 (data for AI systems)."
+    ],
+    "tags": [
+      "data-lifecycle-archiving"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3008",
+    "subdomain": "3.2",
+    "stem": "Transaction data was collected and processed for fraud detection. The marketing team now wants to use it to train a model that targets offers. What should the privacy team do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pseudonymize the transactions and then release them to the marketing team"
+      },
+      {
+        "id": "b",
+        "text": "Assess whether the new purpose is compatible and what lawful basis applies",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add the marketing use to the privacy notice and then proceed with training"
+      },
+      {
+        "id": "d",
+        "text": "Require the model to be trained with differential privacy to protect customers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Purpose limitation means data collected for one purpose is not reused for an incompatible one. The GDPR sets out factors for judging compatibility, and if the new use is incompatible it needs its own lawful basis, such as consent. Pseudonymization is a safeguard that feeds into that compatibility test, not a substitute for it. A notice update does not make incompatible processing lawful, and differential privacy protects individuals without answering whether the use is permitted.",
+    "sources": [
+      "GDPR Article 5(1)(b) (purpose limitation) and Article 6(4) (compatibility of further processing)."
+    ],
+    "tags": [
+      "purpose-limitation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3009",
+    "subdomain": "3.2",
+    "stem": "A support copilot sends the customer's full CRM record to an external LLM with every agent question, though most questions need only the order status. Which change BEST applies Privacy by Design?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require the LLM provider to encrypt any records it stores at rest"
+      },
+      {
+        "id": "b",
+        "text": "Show agents a banner reminding them not to ask about personal data"
+      },
+      {
+        "id": "c",
+        "text": "Cut the provider's prompt retention period from 30 days to 7 days"
+      },
+      {
+        "id": "d",
+        "text": "Send only the fields each type of question needs, fetched at request time",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Data minimization limits processing to what the purpose needs, and data never sent cannot leak, be retained or be used for anything else. This also makes privacy the default rather than relying on users. Shorter retention and provider-side encryption reduce exposure of data that should not have been sent in the first place. A banner relies on agent behavior and does not change what the system sends.",
+    "sources": [
+      "GDPR Article 5(1)(c) (data minimization) and Article 25 (data protection by design and by default); Cavoukian, 'Privacy by Design: The 7 Foundational Principles'."
+    ],
+    "tags": [
+      "data-minimization"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3010",
+    "subdomain": "3.2",
+    "stem": "A released training dataset is 5-anonymous on age band, ZIP code prefix and sex. In one group of five records every patient has the same diagnosis, so anyone who knows a neighbor is in that group learns the diagnosis. Which technique addresses this weakness MOST directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enforce l-diversity so each group holds several distinct sensitive values",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Raise k from 5 to 10 by generalizing the quasi-identifiers further"
+      },
+      {
+        "id": "c",
+        "text": "Replace patient names and record numbers with random pseudonyms"
+      },
+      {
+        "id": "d",
+        "text": "Apply static masking to the diagnosis field in the released copy"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "This is a homogeneity attack. k-anonymity hides which record is whose but not the sensitive value when a whole group shares it. l-diversity requires each equivalence class to contain several well-represented sensitive values. Raising k makes groups larger, but a larger group can still share one diagnosis. Pseudonymizing direct identifiers leaves the quasi-identifiers untouched, and masking the diagnosis removes the value the dataset exists to provide.",
+    "sources": [
+      "Machanavajjhala et al., 'l-Diversity: Privacy Beyond k-Anonymity', ACM Transactions on Knowledge Discovery from Data, 2007; Sweeney, 'k-Anonymity: A Model for Protecting Privacy', 2002; NIST SP 800-188, 'De-Identifying Government Datasets'."
+    ],
+    "tags": [
+      "anonymization-l-diversity"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3011",
+    "subdomain": "3.2",
+    "stem": "An analytics API adds fresh random noise to each answer it returns about a sensitive dataset. Users may repeat the same query as often as they like. Which weakness should concern the privacy team MOST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The noise lowers the accuracy of results for small subgroups"
+      },
+      {
+        "id": "b",
+        "text": "The noise makes answers differ between users, confusing reports"
+      },
+      {
+        "id": "c",
+        "text": "Averaging many answers to the same query cancels out the noise",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Generating fresh noise for every request raises the compute cost"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Independent noise averages out over repeated queries, so a patient user recovers the true value. Differential privacy handles this through composition: every answer spends part of a privacy budget, and the total must be tracked and capped, for example by refusing further queries or returning a cached noisy answer. Lower accuracy for small subgroups is a real side effect of noise and a fairness concern, but it is a loss of utility, not a privacy failure. Inconsistent answers and compute cost are operational issues.",
+    "sources": [
+      "NIST SP 800-226, 'Guidelines for Evaluating Differential Privacy Guarantees' (privacy budget and composition); Dwork and Roth, 'The Algorithmic Foundations of Differential Privacy' (2014)."
+    ],
+    "tags": [
+      "noise-injection-dp"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3012",
+    "subdomain": "3.2",
+    "stem": "A hospital wants to give a vendor de-identified data under HIPAA to train a readmission model. The model needs exact admission and discharge dates. Which de-identification method fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Expert Determination that the risk of re-identification is very small",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Safe Harbor, removing the listed identifiers but keeping the exact dates"
+      },
+      {
+        "id": "c",
+        "text": "Pseudonymizing record numbers, with the re-identification key held by the hospital"
+      },
+      {
+        "id": "d",
+        "text": "Tokenizing patient names and street addresses before the files are sent"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Safe Harbor requires removing all elements of dates, except the year, that relate directly to the individual, including admission and discharge dates, so it cannot keep exact dates. Expert Determination lets a qualified expert apply statistical methods, decide that the remaining risk of identification is very small, and document that finding, which can allow such fields to stay. Pseudonymizing or tokenizing a few direct identifiers does not meet either HIPAA standard on its own.",
+    "sources": [
+      "45 CFR 164.514(b)(1) (Expert Determination) and 164.514(b)(2)(i)(C) (Safe Harbor dates); HHS OCR, 'Guidance Regarding Methods for De-identification of Protected Health Information' (2012)."
+    ],
+    "tags": [
+      "hipaa-deidentification"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3013",
+    "subdomain": "3.2",
+    "stem": "Customers sometimes type full card numbers and security codes into a retailer's support chatbot. The transcripts are logged and later used to fine-tune the bot. Which action is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encrypt the transcript store and the fine-tuning datasets with AES-256"
+      },
+      {
+        "id": "b",
+        "text": "Detect card data on arrival and redact or tokenize it before logging",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add a system prompt telling the model never to repeat card numbers"
+      },
+      {
+        "id": "d",
+        "text": "Delete the transcripts once fine-tuning is done so card data is not kept"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "PCI DSS forbids keeping sensitive authentication data such as security codes after authorization, encrypted or not, and stored card numbers bring every system that holds them into scope. Removing card data at capture keeps it out of logs, training sets and the model. Encryption is one accepted way to make stored card numbers unreadable, but it does not permit keeping security codes and leaves the whole AI pipeline in scope. A prompt instruction does not remove data, and deleting transcripts after fine-tuning leaves the data in the model and in the logs until then.",
+    "sources": [
+      "PCI DSS v4.0.1, Requirement 3.3.1 (sensitive authentication data not stored after authorization, even if encrypted) and Requirement 3.5.1 (PAN rendered unreadable wherever stored); PCI SSC Information Supplement, 'PCI DSS Tokenization Guidelines'."
+    ],
+    "tags": [
+      "pci-dss"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3014",
+    "subdomain": "3.2",
+    "stem": "To protect privacy, a team removed race and sex from the data used to train a hiring model. Fairness reviewers now say they cannot test the model for bias. What is the BEST response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept the gap, because a model that never sees those attributes cannot discriminate"
+      },
+      {
+        "id": "b",
+        "text": "Infer each applicant's race and sex from names and ZIP codes for the fairness tests"
+      },
+      {
+        "id": "c",
+        "text": "Hold the attributes in a separately controlled store used only for bias testing",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Retrain with differential privacy, which also makes the model's outcomes fair"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Removing protected attributes does not stop a model from discriminating through proxies, and it takes away the data needed to measure that. Keeping the attributes apart, under strict access and used only for bias measurement, allows testing while limiting exposure. The EU AI Act, as amended in 2026, explicitly permits processing special categories of data where strictly necessary for bias detection and correction, under strict safeguards (Article 4a, which replaced Article 10(5)). Inferring attributes from names creates new, uncertain sensitive inferences, and differential privacy does not deliver fairness; its noise can hurt small groups most.",
+    "sources": [
+      "EU AI Act (Regulation (EU) 2024/1689), Article 4a as inserted by Regulation (EU) 2026/1744 (originally Article 10(5)); NIST SP 1270, 'Towards a Standard for Identifying and Managing Bias in Artificial Intelligence' (2022)."
+    ],
+    "tags": [
+      "bias-privacy-tradeoff"
+    ],
+    "status": "draft"
   }
 ]
