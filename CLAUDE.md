@@ -15,6 +15,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
   - `validate-cli.ts`: `npm run validate-pack`.
 - `shared/types.ts`: types shared by the server and the web app.
 - `web/`: React and Vite client. `src/pages/` holds Home, Run (exam and quiz), QuizSetup, Results, History and Guide; `src/api.ts` is the only place that calls the server.
+- `docs/BACKLOG.md`: known issues and checks still to run. Remove an entry in the change that fixes it.
 - `packs/example/`: a small fictional pack. It is the default pack, the test fixture and the demo.
 - `tests/`: Vitest, with supertest for the API. `tests/fixtures/packs/` holds fictional packs that exist only to test the app.
 
