@@ -4,6 +4,18 @@ A local web app for preparing for a certification exam. You take timed practice 
 
 The app knows nothing about any particular exam. Everything exam-specific comes from a **content pack**: a folder of JSON questions and Markdown study pages. To prepare for a different exam, write or load a different pack. All data stays on your machine.
 
+## Built from public information only
+
+Every pack is built only from publicly available information:
+- the published exam outline;
+- the certifying body's public reference lists, FAQs and exam pages;
+- public standards, regulations and documentation;
+- the general, publicly known format of that exam's questions.
+
+The questions are original. Nothing in this project comes from confidential exam content, and nothing represents knowledge we should not have. People who have sat an exam, or helped develop one, must not contribute anything drawn from that experience (see [CLAUDE.md](CLAUDE.md)).
+
+This is best-effort study material. Coverage follows each public outline closely, but there is no guarantee that it matches the exam's actual focus or weighting.
+
 ## Features
 
 - **Practice exams under exam conditions:** a countdown timer, one question at a time, no going back (linear), one best answer, and a flag to mark a guess. Use a fixed form, such as a baseline diagnostic, or a mock exam drawn from the bank by domain weight.
@@ -119,7 +131,11 @@ Change code and tests together, then run the app and use the change in a browser
 
 ## Disclaimer
 
-exam-prep is a study tool. A pack written for a real certification is unofficial practice material unless the certifying body says otherwise. Neither this project nor any pack is affiliated with or endorsed by a certifying body unless the pack itself says so.
+exam-prep is a study tool, and every page of the app shows this notice:
+
+> Built only from publicly available information: published exam outlines, public reference lists and FAQs, public standards and documentation, and the general, publicly known format of certification exam questions. All questions are original. Nothing here comes from confidential exam content or represents knowledge contributors should not have. Not affiliated with or endorsed by any certification body. Best effort: coverage follows the public outlines closely but is not guaranteed to match any exam's actual focus or weighting.
+
+A pack can add its own disclaimer, but it cannot replace this one. Certification names are trademarks of their owners and are used only to say which exam a pack covers.
 
 ## License
 

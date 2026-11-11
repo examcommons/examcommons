@@ -94,6 +94,54 @@ The repo ships one small fictional pack, `packs/example`, used by the tests and 
 - Exactly one option has `"correct": true`. The app shuffles the options each time it presents a question and shows the client only per-attempt tokens, so the ids a, b, c and d carry no meaning and never reach the browser.
 - `status` is `reviewed` or `draft`. Draft questions appear only when the user asks for them.
 
+### Provider, exam identity and study resources (v0.2, optional fields, still schemaVersion 1)
+
+```json
+{
+  "provider": { "id": "example-body", "name": "Example Certification Body", "url": "https://example.org" },
+  "exam": { "itemCount": 100, "timeLimitMinutes": 120, "linear": true,
+            "code": "EX-101", "name": "Example Certified Practitioner", "outlineVersion": "2026-01-01",
+            "officialUrl": "https://example.org/exams/ex-101" },
+  "resources": [
+    { "title": "Official exam outline", "url": "https://example.org/ex-101-outline.pdf",
+      "category": "official", "cost": "free",
+      "note": "The source of truth for domains and weights.", "lastChecked": "2026-11-11" },
+    { "title": "Public standard X", "url": "https://standards.example.org/x",
+      "category": "free", "cost": "free", "subdomains": ["2.1", "2.3"],
+      "note": "Primary source for the governance questions.", "lastChecked": "2026-11-11" }
+  ]
+}
+```
+
+- `provider` groups packs in the catalog. A pack without a `provider` is listed under "Other".
+- `exam.code`, `exam.name`, `exam.outlineVersion` and `exam.officialUrl` identify the exam and the outline the pack was written to.
+- **`resources` is the study-source hub for the exam.**
+  - `category` is one of `official` (the certifying body's own pages, outline, FAQ and reference list), `free` (open standards, documentation and free courses), `book`, `course`, `community` or `tool`.
+  - `cost` is `free`, `paid` or `mixed`.
+  - `note` says in one line why the source is worth the time.
+  - `subdomains` (optional) ties a resource to outline subdomains, so results and guide pages can point to it.
+  - `lastChecked` is the date someone last confirmed that the link works and the description is accurate.
+  - Resources are curated by the pack author, each for a stated reason. The app does not scrape or import third-party ratings.
+- Every resource must be publicly reachable. Paid resources are allowed when the listing itself is public, such as a book's publisher page.
+
+## App-wide notice
+
+Every page shows the same notice in the footer, and an About page carries it in full. Its text is fixed in the app; a pack can add its own `disclaimer` beside it but cannot change or hide it.
+
+> Built only from publicly available information: published exam outlines, public reference lists and FAQs, public standards and documentation, and the general, publicly known format of certification exam questions. All questions are original. Nothing here comes from confidential exam content or represents knowledge contributors should not have. Not affiliated with or endorsed by any certification body. Best effort: coverage follows the public outlines closely but is not guaranteed to match any exam's actual focus or weighting.
+
+## Link checking
+
+`npm run check-links <pack-dir> [--update]` requests every resource URL and reports the status, any redirect, and failures.
+
+- It uses a HEAD request and falls back to GET when the server does not support HEAD.
+- It sends a plain user agent, rate-limits requests, and treats a timeout as a failure.
+- With `--update` it writes today's date to `lastChecked` for the links that succeeded. It never removes a resource on its own.
+
+## Running in Docker
+
+`docker compose up` builds and runs the app on port 5317. Packs and data are mounted from the host (`./packs-local` and `./data` by default, set in `docker-compose.yml`), so the image holds no content beyond the example pack and attempts survive a rebuild. The image is multi-stage on `node:22-slim`, runs as a non-root user, and holds no secrets.
+
 ## Scoring and ratings
 
 For each subdomain:
@@ -138,6 +186,9 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 
 ## Screens
 
+- **Catalog (v0.2):** every loaded pack, grouped by provider, with its exam code, name and question count.
+- **Resources (v0.2):** the pack's study sources grouped by category, filterable by subdomain, each showing its cost, note and last-checked date. A subdomain's guide page and its results row link to the resources tagged with it.
+- **About (v0.2):** what the app is, the app-wide notice in full, and how packs are built.
 - **Home:** the pack and its disclaimer, the latest exam's readiness and weakest subdomains, the latest quiz's score when it is newer, and buttons for the forms, a mock exam, a quiz and the guide. The mock exam button states the count and time limit the mock will actually have, which are smaller than the real exam's when the bank is short.
 - **Exam:** one question at a time, a countdown, progress, a guess flag, and Next. In linear mode there is no Back.
 - **Quiz:** choose domains or subdomains and a question count. After each answer you see whether it was right, the rationale, the sources and a link to the guide section.

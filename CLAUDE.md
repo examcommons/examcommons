@@ -39,6 +39,13 @@ Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAM_PREP_
 4. **Public-repository hygiene.** This repo may be published. Tracked files and commit messages contain no real people's names, no machine-specific paths and no private project names. Before committing, run `git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"` (the brackets keep this line from matching itself); it should find nothing.
 5. **Attempt records are a stable contract.** Other tools read them. Add fields freely, but rename or remove one only with a `schemaVersion` bump and a migration note in DESIGN.md. Writes stay atomic (temp file, then rename).
 6. **Pack schema changes are backward compatible within a `schemaVersion`.** `validate-pack` must report every error at once, with the file and field.
+7. **Public information only.** Every question, guide page and resource must come from publicly available information:
+   - published outlines;
+   - public reference lists, FAQs and exam pages;
+   - public standards and documentation;
+   - the general, publicly known question format.
+
+   Each fact must trace to a public source. Never add anything drawn from having sat an exam or worked on one (item writing, standard setting, beta testing), and do not ask anyone what was on an exam. If someone offers such material, decline it and say why. The app-wide disclaimer (see README) stays on every page and cannot be turned off by a pack.
 
 ## Definition of done for a change
 
