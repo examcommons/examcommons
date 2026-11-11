@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, NavLink, Navigate, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "./api";
-import { Loading } from "./util";
+import { Loading, usePageTitle } from "./util";
 import Home from "./pages/Home";
 import QuizSetup from "./pages/QuizSetup";
 import Run from "./pages/Run";
@@ -18,18 +18,22 @@ const remembered = () => {
   }
 };
 
-function Shell({ children }: { children: React.ReactNode }) {
+/** `attemptRoute` marks /attempt/:id and /results/:id, whose pack comes from the attempt itself. */
+function Shell({ children, attemptRoute = false }: { children: React.ReactNode; attemptRoute?: boolean }) {
   const params = useParams();
   const nav = useNavigate();
   const { data } = useLoad(api.packs, "packs");
-  const packId = params.packId ?? remembered() ?? "";
+  const attempt = useLoad(() => api.attempt(params.id!), attemptRoute && params.id ? params.id : null);
+  // Until the attempt loads, show no pack rather than the last one viewed, which may differ.
+  const packId = (attemptRoute ? attempt.data?.packId : params.packId ?? remembered()) ?? "";
+  const ownPack = attemptRoute ? attempt.data?.packId : params.packId;
   useEffect(() => {
-    if (params.packId) {
+    if (ownPack) {
       try {
-        localStorage.setItem(STORE, params.packId);
+        localStorage.setItem(STORE, ownPack);
       } catch { /* storage unavailable */ }
     }
-  }, [params.packId]);
+  }, [ownPack]);
   const base = `/p/${packId}`;
   return (
     <>
@@ -44,7 +48,7 @@ function Shell({ children }: { children: React.ReactNode }) {
             <NavLink to={`${base}/history`}>History</NavLink>
           </nav>
         )}
-        {data && data.packs.length > 1 && (
+        {data && data.packs.length > 1 && packId && (
           <label className="pack-pick">
             <span className="sr-only">Pack</span>
             <select value={packId} onChange={(e) => nav(`/p/${e.target.value}`)}>
@@ -58,8 +62,14 @@ function Shell({ children }: { children: React.ReactNode }) {
   );
 }
 
+function NotFound() {
+  usePageTitle("Page not found");
+  return <><h1>Page not found</h1><p><Link to="/">Go to the home page</Link></p></>;
+}
+
 function Landing() {
   const { data, error } = useLoad(api.packs, "packs");
+  usePageTitle(data && data.packs.length === 0 ? "No packs found" : null);
   if (!data) return <Shell><Loading error={error} /></Shell>;
   if (data.packs.length === 0) {
     return (
@@ -79,6 +89,7 @@ function Landing() {
 
 export default function App() {
   const wrap = (el: React.ReactNode) => <Shell>{el}</Shell>;
+  const wrapAttempt = (el: React.ReactNode) => <Shell attemptRoute>{el}</Shell>;
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
@@ -87,9 +98,9 @@ export default function App() {
       <Route path="/p/:packId/history" element={wrap(<History />)} />
       <Route path="/p/:packId/guide" element={wrap(<Guide />)} />
       <Route path="/p/:packId/guide/:kind/:id" element={wrap(<Guide />)} />
-      <Route path="/attempt/:id" element={wrap(<Run />)} />
-      <Route path="/results/:id" element={wrap(<Results />)} />
-      <Route path="*" element={wrap(<p>Page not found. <Link to="/">Home</Link></p>)} />
+      <Route path="/attempt/:id" element={wrapAttempt(<Run />)} />
+      <Route path="/results/:id" element={wrapAttempt(<Results />)} />
+      <Route path="*" element={wrap(<NotFound />)} />
     </Routes>
   );
 }

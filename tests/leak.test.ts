@@ -1,0 +1,149 @@
+import fs from "node:fs";
+import path from "node:path";
+import request from "supertest";
+import { describe, expect, it } from "vitest";
+import { createApp } from "../server/app";
+import { loadPack } from "../server/packs";
+import { fixturePacksRoot, mulberry32, tmpDir } from "./helpers";
+
+// The fixture keys every question as option "a" and names "b" as the strongest distractor, so any
+// pack option id reaching the client would give the answer away.
+const skewed = loadPack(path.join(fixturePacksRoot, "skewed")).pack!;
+const PACK_OPTION_IDS = new Set(skewed.questions.flatMap((q) => q.options.map((o) => o.id)));
+const keyedText = new Set(skewed.questions.map((q) => q.options.find((o) => o.correct)!.text));
+const TOKEN = /^[0-9a-f]{8}$/;
+// The test finds the keyed option by its text, so every option text must be unique in the pack.
+const allTexts = skewed.questions.flatMap((q) => q.options.map((o) => o.text));
+if (new Set(allTexts).size !== allTexts.length) throw new Error("fixture option texts must be unique");
+
+function setup() {
+  const dataDir = tmpDir();
+  const app = createApp({ packsDirs: [fixturePacksRoot], dataDir, rng: mulberry32(7) });
+  return { app, dataDir };
+}
+
+/** Every key and string value in a response body. */
+function strings(x: unknown, out: string[] = []): string[] {
+  if (typeof x === "string") out.push(x);
+  else if (Array.isArray(x)) x.forEach((v) => strings(v, out));
+  else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) { out.push(k); strings(v, out); }
+  return out;
+}
+
+function expectNoPackOptionIds(body: unknown) {
+  const hits = strings(body).filter((s) => PACK_OPTION_IDS.has(s));
+  expect(hits).toEqual([]);
+}
+
+type Start = Record<string, unknown>;
+
+/** Walks an attempt to the end, checking every client-facing response. Returns the keyed option's position per question. */
+async function walk(app: ReturnType<typeof setup>["app"], start: Start) {
+  const a = (await request(app).post("/api/attempts").send({ packId: "skewed", ...start }).expect(201)).body;
+  expectNoPackOptionIds(a);
+  const positions: number[] = [];
+  const keyedTokens: string[] = [];
+  for (let i = 0; i < a.total; i++) {
+    const cur = (await request(app).get(`/api/attempts/${a.id}/current`).expect(200)).body;
+    expectNoPackOptionIds(cur);
+    const opts: { id: string; text: string }[] = cur.question.options;
+    for (const o of opts) {
+      expect(Object.keys(o).sort()).toEqual(["id", "text"]);
+      expect(o.id).toMatch(TOKEN);
+    }
+    expect(new Set(opts.map((o) => o.id)).size).toBe(opts.length);
+    const pos = opts.findIndex((o) => keyedText.has(o.text));
+    positions.push(pos);
+    keyedTokens.push(opts[pos]!.id);
+    // A pack option id is not accepted as an answer: only the tokens the client was sent are.
+    await request(app).post(`/api/attempts/${a.id}/answer`).send({ answer: "a", guess: false, secondsSpent: 1 }).expect(400);
+    const ans = (await request(app).post(`/api/attempts/${a.id}/answer`).send({ answer: opts[(i % 2) ? pos : (pos + 1) % opts.length]!.id, guess: false, secondsSpent: 1 }).expect(200)).body;
+    expectNoPackOptionIds(ans);
+    if (start.mode === "quiz") {
+      expect(ans.feedback.correctOption).toBe(opts[pos]!.id);
+      expect(ans.feedback.correct).toBe(i % 2 === 1);
+    } else {
+      expect(ans.feedback).toBeUndefined();
+    }
+    expectNoPackOptionIds((await request(app).get(`/api/attempts/${a.id}`)).body);
+  }
+  expectNoPackOptionIds((await request(app).get("/api/attempts?packId=skewed")).body);
+  await request(app).post(`/api/attempts/${a.id}/finish`).expect(200);
+  const res = (await request(app).get(`/api/attempts/${a.id}/results`).expect(200)).body;
+  expectNoPackOptionIds(res.review);
+  return { id: a.id as string, positions, keyedTokens, res };
+}
+
+describe("option ids never reach the client", () => {
+  it("validate-pack warns that the fixture's keys follow a pattern", () => {
+    const r = loadPack(path.join(fixturePacksRoot, "skewed"));
+    expect(r.warnings.join("\n")).toContain('option id "a" is the correct answer in 8 of 8 questions');
+  });
+
+  for (const [mode, start] of [
+    ["exam form", { mode: "exam", formId: "all" }],
+    ["mock exam", { mode: "exam", mock: true }],
+    ["quiz", { mode: "quiz", count: 8 }],
+  ] as [string, Start][]) {
+    it(`sends only opaque tokens in ${mode} mode, and the key cannot be read from them`, async () => {
+      const { app } = setup();
+      const { positions, keyedTokens, res } = await walk(app, start);
+      expect(positions).toHaveLength(8);
+      // The keyed option moves between positions and its token is never reused.
+      expect(new Set(positions).size).toBeGreaterThan(1);
+      expect(new Set(keyedTokens).size).toBe(keyedTokens.length);
+      // Results speak in display letters, in the order the options were shown.
+      for (const r of res.review) {
+        expect(r.options.map((o: any) => o.letter)).toEqual(["A", "B", "C", "D"]);
+        expect(r.options.every((o: any) => !("id" in o))).toBe(true);
+        expect(["A", "B", "C", "D"]).toContain(r.answer);
+        expect(["A", "B", "C", "D"]).toContain(r.strongestDistractor);
+        expect(r.options.find((o: any) => o.correct).letter).not.toBe(r.strongestDistractor);
+      }
+    });
+  }
+
+  it("gives a new attempt at the same question new tokens", async () => {
+    const { app } = setup();
+    const first = async () => {
+      const a = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" })).body;
+      return (await request(app).get(`/api/attempts/${a.id}/current`)).body.question.options.map((o: any) => o.id) as string[];
+    };
+    const [x, y] = [await first(), await first()];
+    expect(x.filter((t) => y.includes(t))).toEqual([]);
+  });
+
+  it("stores the token mapping in the attempt record and keeps answers as pack ids there", async () => {
+    const { app, dataDir } = setup();
+    const a = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" })).body;
+    const cur = (await request(app).get(`/api/attempts/${a.id}/current`)).body;
+    await request(app).post(`/api/attempts/${a.id}/answer`).send({ answer: cur.question.options[2].id, guess: false, secondsSpent: 1 }).expect(200);
+    const rec = JSON.parse(fs.readFileSync(path.join(dataDir, "attempts", `${a.id}.json`), "utf8"));
+    const item = rec.items[0];
+    expect(item.optionTokens).toEqual(cur.question.options.map((o: any) => o.id));
+    expect(item.answer).toBe(item.optionOrder[2]);
+  });
+
+  it("resumes an in-progress record written before tokens existed, and reads a finished one", async () => {
+    const { app, dataDir } = setup();
+    const file = (id: string) => path.join(dataDir, "attempts", `${id}.json`);
+    const stripTokens = (id: string) => {
+      const rec = JSON.parse(fs.readFileSync(file(id), "utf8"));
+      rec.items.forEach((i: any) => delete i.optionTokens);
+      fs.writeFileSync(file(id), JSON.stringify(rec));
+    };
+
+    const old = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" })).body;
+    stripTokens(old.id);
+    const cur = (await request(app).get(`/api/attempts/${old.id}/current`).expect(200)).body;
+    expectNoPackOptionIds(cur);
+    await request(app).post(`/api/attempts/${old.id}/answer`).send({ answer: cur.question.options[0].id, guess: false, secondsSpent: 1 }).expect(200);
+    const rec = JSON.parse(fs.readFileSync(file(old.id), "utf8"));
+    expect(rec.items.every((i: any) => i.optionTokens.length === 4)).toBe(true);
+
+    const done = await walk(app, { mode: "exam", formId: "all" });
+    stripTokens(done.id);
+    const res = (await request(app).get(`/api/attempts/${done.id}/results`).expect(200)).body;
+    expect(res.review).toHaveLength(8);
+  });
+});

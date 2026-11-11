@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, useLoad } from "../api";
-import { Loading } from "../util";
+import { Loading, usePageTitle } from "../util";
 
 export default function QuizSetup() {
   const { packId = "" } = useParams();
@@ -12,6 +12,7 @@ export default function QuizSetup() {
   const [count, setCount] = useState(10);
   const [drafts, setDrafts] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  usePageTitle(pack.data ? `Focus quiz: ${pack.data.title}` : null);
 
   const available = useMemo(() => {
     const m = new Map<string, number>();
@@ -52,13 +53,13 @@ export default function QuizSetup() {
               <legend>
                 <label className="check">
                   <input type="checkbox" checked={all} onChange={(e) => toggle(ids, e.target.checked)} />
-                  <strong>{d.id}. {d.title}</strong> <span className="muted">({d.weight}%)</span>
+                  <span><strong>{d.id}. {d.title}</strong> <span className="muted nowrap">({d.weight}%)</span></span>
                 </label>
               </legend>
               {d.subdomains.map((s) => (
                 <label key={s.id} className="check indent">
                   <input type="checkbox" checked={picked.has(s.id)} onChange={(e) => toggle([s.id], e.target.checked)} />
-                  {s.id} {s.title} <span className="muted">({available.get(s.id)} questions)</span>
+                  <span>{s.id} {s.title} <span className="muted nowrap">({available.get(s.id)} {available.get(s.id) === 1 ? "question" : "questions"})</span></span>
                 </label>
               ))}
             </fieldset>

@@ -6,6 +6,8 @@ import { loadPack } from "../server/packs";
 
 export const examplePackDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../packs/example");
 export const packsRoot = path.dirname(examplePackDir);
+/** Fictional packs that exist only to test the app, such as one whose key is always option "a". */
+export const fixturePacksRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "fixtures/packs");
 
 export function tmpDir(): string {
   return fs.mkdtempSync(path.join(os.tmpdir(), "exam-prep-test-"));

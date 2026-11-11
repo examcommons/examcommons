@@ -2,19 +2,23 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { PackMeta, ReviewItem } from "../../../shared/types";
-import { Loading, RatingBadge, fmtClock, fmtDate, pct, subdomainTitle } from "../util";
+import { Loading, RatingBadge, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle } from "../util";
 
 export default function Results() {
   const { id = "" } = useParams();
   const res = useLoad(() => api.results(id), id);
   const pack = useLoad(() => api.pack(res.data!.attempt.packId), res.data ? res.data.attempt.packId : null);
   const [showAll, setShowAll] = useState(false);
+  usePageTitle(res.data && pack.data ? `Results: ${res.data.attempt.title}` : null);
   if (!res.data || !pack.data) return <Loading error={res.error ?? pack.error} />;
   const { attempt: a, summary: s, review, inTime } = res.data;
   const p = pack.data;
-  const flagged = review.filter((r) => !r.correct || r.guess);
-  const shown = showAll ? review : flagged;
+  const answered = review.filter((r) => r.answer !== null);
+  const unanswered = review.filter((r) => r.answer === null);
+  const flagged = answered.filter((r) => !r.correct || r.guess);
+  const shown = showAll ? answered : flagged;
   const hasGuide = new Set(p.guide.subdomains);
+  const covered = coverage(s, p);
 
   return (
     <>
@@ -31,7 +35,10 @@ export default function Results() {
       <section aria-labelledby="overall" className="stats">
         <h2 id="overall" className="sr-only">Overall</h2>
         <div className="stat"><span className="n">{pct(s.overall.score)}</span><span>overall score ({s.overall.correct} of {s.overall.asked} correct)</span></div>
-        <div className="stat"><span className="n">{pct(s.readiness)}</span><span>readiness (weighted by domain)</span></div>
+        <div className="stat">
+          <span className="n">{pct(s.readiness)}</span>
+          <span>{covered < 1 ? `readiness for the domains covered only (${pct(covered)} of the exam's weight)` : "readiness (weighted by domain)"}</span>
+        </div>
         <div className="stat"><span className="n">{s.overall.guessed}</span><span>answers marked as guesses</span></div>
       </section>
       <p className="muted"><small>Correct guesses count {p.rating.guessCredit} of a point. Readiness is a guide only: certifying bodies rarely publish how they score.</small></p>
@@ -43,7 +50,7 @@ export default function Results() {
             const r = s.byDomain[d.id]!;
             return (
               <li key={d.id}>
-                <div className="bar-label"><span>{d.id}. {d.title} <span className="muted">(weight {d.weight}%)</span></span><strong>{pct(r.score)}</strong></div>
+                <div className="bar-label"><span>{d.id}. {d.title} <span className="muted nowrap">(weight {d.weight}%)</span></span><strong className="nowrap">{pct(r.score)}</strong></div>
                 <div className="bar-track" role="img" aria-label={`${pct(r.score)}, ${r.correct} of ${r.asked} correct`}><div className="bar-fill" style={{ width: pct(r.score) }} /></div>
                 <small className="muted">{r.correct} of {r.asked} correct</small>
               </li>
@@ -91,11 +98,19 @@ export default function Results() {
 
       <section aria-labelledby="review">
         <h2 id="review">Review</h2>
-        <label className="check">
-          <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show every question ({review.length}), not only missed or guessed ({flagged.length})
-        </label>
-        {shown.length === 0 && <p>No missed or guessed questions.</p>}
+        {answered.length > 0 && (
+          <label className="check">
+            <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show every answered question ({answered.length}), not only missed or guessed ({flagged.length})
+          </label>
+        )}
+        {answered.length > 0 && shown.length === 0 && <p>No missed or guessed questions.</p>}
         {shown.map((r) => <ReviewCard key={r.index} r={r} pack={p} />)}
+        {unanswered.length > 0 && (
+          <details className="card">
+            <summary><strong>Not answered: {unanswered.length} {unanswered.length === 1 ? "question" : "questions"}</strong> <span className="muted">(count as wrong)</span></summary>
+            {unanswered.map((r) => <ReviewCard key={r.index} r={r} pack={p} />)}
+          </details>
+        )}
       </section>
 
       <p className="actions">
@@ -109,26 +124,31 @@ export default function Results() {
 function ReviewCard({ r, pack }: { r: ReviewItem; pack: PackMeta }) {
   const status = r.answer === null ? "Not answered" : r.correct ? (r.guess ? "Correct, but marked as a guess" : "Correct") : "Missed";
   return (
-    <details className="card review" open={!r.correct}>
+    <details className="card review" open={r.answer !== null && !r.correct}>
       <summary>
         <strong>Question {r.index + 1}</strong>: {status}. <span className="muted">{subdomainTitle(pack, r.subdomain)}</span>
         {r.secondsSpent > 0 && <span className="muted"> ({fmtClock(r.secondsSpent)})</span>}
       </summary>
       <p className="stem">{r.stem}</p>
       <ul className="plain">
-        {r.options.map((o, i) => (
-          <li key={o.id} className={`option-review ${o.correct ? "right" : o.id === r.answer ? "wrong" : ""}`}>
-            <span aria-hidden="true">{String.fromCharCode(65 + i)}. </span>{o.text}
+        {r.options.map((o) => (
+          <li key={o.letter} className={`option-review ${o.correct ? "right" : o.letter === r.answer ? "wrong" : ""}`}>
+            {o.letter}. {o.text}
             {o.correct && <strong> (correct answer)</strong>}
-            {o.id === r.answer && !o.correct && <strong> (your answer)</strong>}
-            {o.id === r.answer && o.correct && <strong> (your answer)</strong>}
-            {o.id === r.strongestDistractor && !o.correct && o.id !== r.answer && <em> (strongest distractor)</em>}
+            {o.letter === r.answer && <strong> (your answer)</strong>}
+            {o.letter === r.strongestDistractor && !o.correct && o.letter !== r.answer && <em> (strongest distractor)</em>}
           </li>
         ))}
       </ul>
       <p>{r.rationale}</p>
       {r.sources.length > 0 && <p><strong>Sources:</strong> {r.sources.join("; ")}</p>}
-      {pack.guide.subdomains.includes(r.subdomain) && <p><Link to={`/p/${pack.id}/guide/subdomain/${r.subdomain}`}>Open the guide page for {r.subdomain}</Link></p>}
+      {pack.guide.subdomains.includes(r.subdomain) && (
+        <p>
+          <Link to={`/p/${pack.id}/guide/subdomain/${r.subdomain}`}>
+            Study guide: {subdomainTitle(pack, r.subdomain)}<span className="sr-only">, for question {r.index + 1}</span>
+          </Link>
+        </p>
+      )}
     </details>
   );
 }

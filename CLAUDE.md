@@ -16,7 +16,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `shared/types.ts`: types shared by the server and the web app.
 - `web/`: React and Vite client. `src/pages/` holds Home, Run (exam and quiz), QuizSetup, Results, History and Guide; `src/api.ts` is the only place that calls the server.
 - `packs/example/`: a small fictional pack. It is the default pack, the test fixture and the demo.
-- `tests/`: Vitest, with supertest for the API.
+- `tests/`: Vitest, with supertest for the API. `tests/fixtures/packs/` holds fictional packs that exist only to test the app.
 
 ## Commands
 
@@ -32,7 +32,7 @@ Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAM_PREP_
 
 ## Hard rules
 
-1. **No answers before answering.** For an unanswered question, the client must never receive `correct`, `rationale`, `sources` or `strongestDistractor`, in any mode or from any endpoint. The server grades. A test in `tests/api.test.ts` enforces this; extend it whenever you add an endpoint or a field.
+1. **No answers before answering.** For an unanswered question, the client must never receive `correct`, `rationale`, `sources` or `strongestDistractor`, in any mode or from any endpoint. Pack option ids never reach the client at all: it sees per-attempt tokens, and results use display letters. The server grades. `tests/api.test.ts` and `tests/leak.test.ts` (with the always-`a` fixture in `tests/fixtures/packs/skewed`) enforce this; extend them whenever you add an endpoint or a field.
 2. **The core stays exam-agnostic.** No exam names, domain lists or question text in code, tests or docs. Exam-specific behavior belongs in `pack.json` settings. If a pack needs something new, add a generic setting to the schema and document it in DESIGN.md.
 3. **No real exam content in the repo.** Only fictional fixtures go in `packs/`, and real packs live outside the repo. Never copy a user's pack into the repo, even temporarily.
 4. **Public-repository hygiene.** This repo may be published. Tracked files and commit messages contain no real people's names, no machine-specific paths and no private project names. Before committing, run `git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"` (the brackets keep this line from matching itself); it should find nothing.

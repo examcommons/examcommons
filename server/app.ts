@@ -1,11 +1,12 @@
 import express, { type NextFunction, type Request, type Response } from "express";
+import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { AttemptStore } from "./attempts";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
-import { mockExam, quizSelection, shuffle, type Rng } from "./sampling";
+import { mockExam, mockPlan, mockTimeLimit, quizSelection, shuffle, type Rng } from "./sampling";
 import { summarize } from "./scoring";
-import type { Attempt } from "./schema";
+import type { Attempt, AttemptItem } from "./schema";
 import type {
   AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, PackListResponse, PackMeta,
   ResultsResponse, ReviewItem, StartRequest,
@@ -16,6 +17,30 @@ class HttpError extends Error {
     super(message);
   }
 }
+
+/** Display letters in presented order: A, B, C... Results use these, never pack option ids. */
+const letter = (i: number) => String.fromCharCode(65 + i);
+
+/**
+ * Opaque tokens for one question's options. They are random so that nothing the client sees
+ * correlates with pack option ids, which a pack may assign in a pattern (the key always "a").
+ * A token never equals one of the question's own option ids.
+ */
+export function newTokens(optionIds: readonly string[]): string[] {
+  const used = new Set(optionIds);
+  return optionIds.map(() => {
+    let t: string;
+    do t = randomBytes(4).toString("hex");
+    while (used.has(t));
+    used.add(t);
+    return t;
+  });
+}
+
+const tokensOf = (item: AttemptItem): string[] => {
+  if (!item.optionTokens || item.optionTokens.length !== item.optionOrder.length) item.optionTokens = newTokens(item.optionOrder);
+  return item.optionTokens;
+};
 
 export interface AppOptions { packsDirs: string[]; dataDir: string; webDir?: string; rng?: Rng; now?: () => Date }
 
@@ -33,6 +58,11 @@ export function createApp(opts: AppOptions) {
   const attemptOf = (id: string): Attempt => {
     const a = /^[A-Za-z0-9._-]+$/.test(id) ? store.get(id) : null;
     if (!a) throw new HttpError(404, "unknown attempt");
+    // Records written before option tokens existed get them on first load, so they can be resumed.
+    if (!a.finishedAt && a.items.some((i) => i.optionTokens?.length !== i.optionOrder.length)) {
+      a.items.forEach(tokensOf);
+      store.save(a);
+    }
     return a;
   };
 
@@ -87,6 +117,7 @@ export function createApp(opts: AppOptions) {
         id: d.id, title: d.title, weight: d.weight,
         subdomains: d.subdomains.map((s) => ({ id: s.id, title: s.title, reviewed: count(s.id, "reviewed"), draft: count(s.id, "draft") })),
       })),
+      mock: { reviewed: mockPlan(p, false), withDrafts: mockPlan(p, true) },
       forms: p.def.forms.map((f) => ({
         id: f.id, title: f.title, description: f.description, itemCount: f.questionIds.length,
         timeLimitMinutes: f.timeLimitMinutes ?? null,
@@ -140,9 +171,7 @@ export function createApp(opts: AppOptions) {
       if (!sel.questions.length) throw new HttpError(400, "the pack has no questions to draw from");
       kind = "mock"; title = "Mock exam";
       questionIds = sel.questions.map((q) => q.id);
-      limit = sel.short
-        ? Math.max(1, Math.ceil((p.def.exam.timeLimitMinutes * questionIds.length) / sel.requested))
-        : p.def.exam.timeLimitMinutes;
+      limit = mockTimeLimit(p, questionIds.length);
       if (sel.short) note = `The question bank has ${questionIds.length} of the ${sel.requested} questions the real exam asks, so this mock uses all of them with a proportional time limit.`;
     } else if (b.mode === "quiz") {
       const count = Math.max(1, Math.min(500, Math.floor(Number(b.count) || 10)));
@@ -166,9 +195,9 @@ export function createApp(opts: AppOptions) {
       timerExpiredAtIndex: null,
       items: questionIds.map((qid) => {
         const q = p.byId.get(qid)!;
+        const optionOrder = shuffle(q.options.map((o) => o.id), rng);
         return {
-          questionId: qid, subdomain: q.subdomain,
-          optionOrder: shuffle(q.options.map((o) => o.id), rng),
+          questionId: qid, subdomain: q.subdomain, optionOrder, optionTokens: newTokens(optionOrder),
           answer: null, guess: false, correct: false, secondsSpent: 0,
         };
       }),
@@ -205,12 +234,14 @@ export function createApp(opts: AppOptions) {
     const item = a.items[index];
     if (!item) throw new HttpError(409, "every question is answered; finish the attempt");
     const q = packOf(a.packId).byId.get(item.questionId)!;
-    // Only id and text leave the server: no correct flag, rationale or sources.
+    // Only a per-attempt token and the text leave the server: no pack option id, correct flag,
+    // rationale or sources.
+    const tokens = tokensOf(item);
     const body: CurrentResponse = {
       attempt: progress(a), index,
       question: {
         id: q.id, stem: q.stem,
-        options: item.optionOrder.map((oid) => ({ id: oid, text: q.options.find((o) => o.id === oid)!.text })),
+        options: item.optionOrder.map((oid, i) => ({ id: tokens[i]!, text: q.options.find((o) => o.id === oid)!.text })),
       },
     };
     res.json(body);
@@ -223,8 +254,10 @@ export function createApp(opts: AppOptions) {
     const index = firstUnanswered(a);
     const item = a.items[index];
     if (!item) throw new HttpError(409, "every question is answered");
-    const answer = String(req.body?.answer);
-    if (!item.optionOrder.includes(answer)) throw new HttpError(400, "answer is not an option of this question");
+    const tokens = tokensOf(item);
+    const pos = tokens.indexOf(String(req.body?.answer));
+    if (pos < 0) throw new HttpError(400, "answer is not an option of this question");
+    const answer = item.optionOrder[pos]!;
     const q = packOf(a.packId).byId.get(item.questionId)!;
     item.answer = answer;
     item.guess = req.body?.guess === true;
@@ -237,7 +270,7 @@ export function createApp(opts: AppOptions) {
     if (a.mode === "quiz") {
       body.feedback = {
         correct: item.correct,
-        correctOptionId: q.options.find((o) => o.correct)!.id,
+        correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)!.id)]!,
         rationale: q.rationale, sources: q.sources, subdomain: q.subdomain,
       };
     }
@@ -263,14 +296,18 @@ export function createApp(opts: AppOptions) {
     const p = packOf(a.packId);
     const review: ReviewItem[] = a.items.map((it, index) => {
       const q = p.byId.get(it.questionId)!;
+      const letterOf = (oid: string | null | undefined) => {
+        const i = oid == null ? -1 : it.optionOrder.indexOf(oid);
+        return i < 0 ? null : letter(i);
+      };
       return {
         index, questionId: q.id, subdomain: q.subdomain, stem: q.stem,
-        options: it.optionOrder.map((oid) => {
+        options: it.optionOrder.map((oid, i) => {
           const o = q.options.find((x) => x.id === oid)!;
-          return { id: o.id, text: o.text, correct: o.correct === true };
+          return { letter: letter(i), text: o.text, correct: o.correct === true };
         }),
-        answer: it.answer, guess: it.guess, correct: it.correct, secondsSpent: it.secondsSpent,
-        strongestDistractor: q.strongestDistractor ?? null, rationale: q.rationale, sources: q.sources,
+        answer: letterOf(it.answer), guess: it.guess, correct: it.correct, secondsSpent: it.secondsSpent,
+        strongestDistractor: letterOf(q.strongestDistractor), rationale: q.rationale, sources: q.sources,
       };
     });
     const idx = a.timerExpiredAtIndex;

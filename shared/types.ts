@@ -18,9 +18,12 @@ export interface PackMeta extends PackSummary {
   exam: { itemCount: number; timeLimitMinutes: number; linear: boolean };
   rating: { thresholds: [number, number]; guessCredit: number };
   domains: DomainMeta[];
+  /** What a mock exam drawn now would hold, with reviewed questions only and with drafts too. */
+  mock: { reviewed: MockPlan; withDrafts: MockPlan };
   forms: FormMeta[];
   guide: GuideIndex;
 }
+export interface MockPlan { itemCount: number; timeLimitMinutes: number; short: boolean }
 export interface GuidePage { title: string; markdown: string }
 
 export interface StartRequest {
@@ -54,14 +57,17 @@ export interface AttemptProgress {
 export interface ClientQuestion {
   id: string;
   stem: string;
+  /** `id` is an opaque per-attempt token, never the pack's option id. */
   options: { id: string; text: string }[];
 }
 export interface CurrentResponse { attempt: AttemptProgress; index: number; question: ClientQuestion }
 
+/** `answer` is the token of the chosen option, as sent in ClientQuestion. */
 export interface AnswerRequest { answer: string; guess: boolean; secondsSpent: number }
 export interface AnswerFeedback {
   correct: boolean;
-  correctOptionId: string;
+  /** Token of the keyed option. */
+  correctOption: string;
   rationale: string;
   sources: string[];
   subdomain: string;
@@ -85,11 +91,14 @@ export interface ReviewItem {
   questionId: string;
   subdomain: string;
   stem: string;
-  options: { id: string; text: string; correct: boolean }[];
+  /** Options in the order they were presented, labelled A, B, C... */
+  options: { letter: string; text: string; correct: boolean }[];
+  /** Display letter of the chosen option, or null when unanswered. */
   answer: string | null;
   guess: boolean;
   correct: boolean;
   secondsSpent: number;
+  /** Display letter of the strongest distractor, when the pack names one. */
   strongestDistractor: string | null;
   rationale: string;
   sources: string[];

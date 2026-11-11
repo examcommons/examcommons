@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { AnswerFeedback, CurrentResponse } from "../../../shared/types";
-import { Loading, fmtClock } from "../util";
+import { Loading, fmtClock, usePageTitle } from "../util";
 
 function Countdown({ deadline, serverNow, onExpire }: { deadline: string; serverNow: string; onExpire: () => void }) {
   const offset = useRef(new Date(serverNow).getTime() - Date.now());
@@ -35,6 +35,11 @@ export default function Run() {
   const [expired, setExpired] = useState(false);
   const shownAt = useRef(Date.now());
   const heading = useRef<HTMLHeadingElement>(null);
+  const feedbackHeading = useRef<HTMLHeadingElement>(null);
+  const nextButton = useRef<HTMLButtonElement>(null);
+  const endButton = useRef<HTMLButtonElement>(null);
+  const yesButton = useRef<HTMLButtonElement>(null);
+  const confirmShown = useRef(false);
   const pack = useLoad(() => api.pack(cur!.attempt.packId), cur ? cur.attempt.packId : null);
 
   const finishAndGo = useCallback(async () => {
@@ -65,6 +70,20 @@ export default function Run() {
 
   const quiz = cur?.attempt.mode === "quiz";
   const last = cur ? cur.index === cur.attempt.total - 1 : false;
+  usePageTitle(cur ? `${cur.attempt.title}: question ${cur.index + 1} of ${cur.attempt.total}` : null, { focus: false });
+
+  // Feedback appears below the options, often below the fold on a phone: bring it into view and
+  // put focus on its heading, where Enter moves on.
+  useEffect(() => {
+    if (feedback) feedbackHeading.current?.focus();
+  }, [feedback]);
+
+  // The confirmation replaces "End early": focus its first button, and return to "End early" on cancel.
+  useEffect(() => {
+    if (confirmEnd) yesButton.current?.focus();
+    else if (confirmShown.current) endButton.current?.focus();
+    confirmShown.current = confirmEnd;
+  }, [confirmEnd]);
 
   const submit = useCallback(async () => {
     if (!cur || !selected || busy) return;
@@ -136,11 +155,11 @@ export default function Run() {
         <legend><h1 tabIndex={-1} ref={heading} className="stem">{q.stem}</h1></legend>
         <div className="options">
           {q.options.map((o, i) => {
-            const state = feedback ? (o.id === feedback.correctOptionId ? "right" : o.id === selected ? "wrong" : "") : "";
+            const state = feedback ? (o.id === feedback.correctOption ? "right" : o.id === selected ? "wrong" : "") : "";
             return (
               <label key={o.id} className={`option ${selected === o.id ? "chosen" : ""} ${state}`}>
                 <input type="radio" name="answer" value={o.id} checked={selected === o.id} onChange={() => setSelected(o.id)} />
-                <span className="letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+                <span className="letter">{String.fromCharCode(65 + i)}<span className="sr-only">.</span></span>
                 <span>
                   {o.text}
                   {state === "right" && <strong className="tag"> (correct answer)</strong>}
@@ -159,13 +178,24 @@ export default function Run() {
       )}
 
       {feedback && (
-        <section className={`feedback ${feedback.correct ? "right" : "wrong"}`} aria-live="polite">
-          <h2>{feedback.correct ? "Correct" : "Not quite"}</h2>
+        <section className={`feedback ${feedback.correct ? "right" : "wrong"}`}>
+          <h2 tabIndex={-1} ref={feedbackHeading}>{feedback.correct ? "Correct" : "Not quite"}</h2>
           <p>{feedback.rationale}</p>
           {feedback.sources.length > 0 && (
             <p><strong>Sources:</strong> {feedback.sources.join("; ")}</p>
           )}
-          {hasGuide && <p><Link to={`/p/${a.packId}/guide/subdomain/${feedback.subdomain}`} target="_blank">Guide: {subTitle ? `${subTitle.id} ${subTitle.title}` : feedback.subdomain}</Link> (opens in a new tab)</p>}
+          {hasGuide && (
+            <p>
+              {/* The page opens in a new tab; focus moves to "Next question" so Enter moves on, as the hint says. */}
+              <Link
+                to={`/p/${a.packId}/guide/subdomain/${feedback.subdomain}`} target="_blank"
+                onClick={() => setTimeout(() => nextButton.current?.focus(), 0)}
+              >
+                Guide: {subTitle ? `${subTitle.id} ${subTitle.title}` : feedback.subdomain}
+              </Link>{" "}
+              (opens in a new tab)
+            </p>
+          )}
         </section>
       )}
 
@@ -176,14 +206,14 @@ export default function Run() {
             {quiz ? "Check answer" : last ? "Finish" : "Next"}
           </button>
         ) : (
-          <button className="btn primary" onClick={() => void next()}>{last ? "See results" : "Next question"}</button>
+          <button ref={nextButton} className="btn primary" onClick={() => void next()}>{last ? "See results" : "Next question"}</button>
         )}
         {!confirmEnd ? (
-          <button className="btn" onClick={() => setConfirmEnd(true)}>End early</button>
+          <button ref={endButton} className="btn" onClick={() => setConfirmEnd(true)}>End early</button>
         ) : (
           <span className="confirm" role="alertdialog" aria-label="Confirm ending early">
             Finish now? Unanswered questions {quiz ? "are left out" : "count as wrong"}.{" "}
-            <button className="btn danger" onClick={() => void finishAndGo().catch((e: Error) => setError(e.message))}>Yes, finish</button>{" "}
+            <button ref={yesButton} className="btn danger" onClick={() => void finishAndGo().catch((e: Error) => setError(e.message))}>Yes, finish</button>{" "}
             <button className="btn" onClick={() => setConfirmEnd(false)}>Keep going</button>
           </span>
         )}

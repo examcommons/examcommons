@@ -1,5 +1,42 @@
-import type { ReactNode } from "react";
-import type { PackMeta, Rating } from "../../shared/types";
+import { useEffect, useRef, type ReactNode } from "react";
+import { useLocation } from "react-router-dom";
+import type { PackMeta, Rating, Summary } from "../../shared/types";
+
+// The first page of a visit leaves focus alone so the skip link stays first in the tab order.
+let firstPageShown = false;
+
+/**
+ * Sets document.title once the page knows its title, and on each in-app navigation moves focus
+ * to the page's h1 (or main), so keyboard and screen reader users start at the new content.
+ * Pages that manage their own focus pass `focus: false`.
+ */
+export function usePageTitle(title: string | null, { focus = true }: { focus?: boolean } = {}) {
+  const { pathname } = useLocation();
+  const focused = useRef<string | null>(null);
+  useEffect(() => {
+    if (title === null) return;
+    document.title = `${title} | exam-prep`;
+    if (focused.current === pathname) return;
+    focused.current = pathname;
+    if (!firstPageShown) {
+      firstPageShown = true;
+      return;
+    }
+    if (!focus) return;
+    const target = document.querySelector<HTMLElement>("main h1") ?? document.querySelector<HTMLElement>("main");
+    if (target) {
+      if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+      target.focus();
+    }
+  }, [title, pathname, focus]);
+}
+
+/** Share of the exam's domain weight that a summary covers: 1 for a full exam, less for a focused quiz. */
+export function coverage(summary: Summary, pack: PackMeta): number {
+  const total = pack.domains.reduce((n, d) => n + d.weight, 0);
+  const covered = pack.domains.filter((d) => summary.byDomain[d.id]).reduce((n, d) => n + d.weight, 0);
+  return total ? covered / total : 0;
+}
 
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 

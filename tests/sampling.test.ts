@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { allocate, mockExam, quizSelection } from "../server/sampling";
+import { allocate, mockExam, mockPlan, quizSelection } from "../server/sampling";
 import { examplePack, mulberry32 } from "./helpers";
 
 describe("allocate", () => {
@@ -57,5 +57,18 @@ describe("quizSelection", () => {
   });
   it("uses every subdomain when none is chosen", () => {
     expect(quizSelection(pack, [], 12, false, mulberry32(7))).toHaveLength(12);
+  });
+});
+
+describe("mockPlan", () => {
+  it("states the real count and a proportional time when the bank is short", () => {
+    const pack = examplePack();
+    pack.def.exam.itemCount = 160;
+    pack.def.exam.timeLimitMinutes = 180;
+    const reviewed = pack.questions.filter((q) => q.status === "reviewed").length;
+    expect(mockPlan(pack, false)).toEqual({ itemCount: reviewed, timeLimitMinutes: Math.ceil((180 * reviewed) / 160), short: true });
+    pack.def.exam.itemCount = 10;
+    pack.def.exam.timeLimitMinutes = 12;
+    expect(mockPlan(pack, false)).toEqual({ itemCount: 10, timeLimitMinutes: 12, short: false });
   });
 });

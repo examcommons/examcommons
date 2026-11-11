@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { StartRequest } from "../../../shared/types";
-import { Loading, fmtDate, pct, subdomainTitle, RatingBadge } from "../util";
+import { Loading, coverage, fmtDate, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
 
 export default function Home() {
   const { packId = "" } = useParams();
@@ -12,6 +12,7 @@ export default function Home() {
   const [error, setError] = useState<string | null>(null);
   const [drafts, setDrafts] = useState(false);
   const [starting, setStarting] = useState(false);
+  usePageTitle(pack.data ? pack.data.title : null);
 
   async function start(req: Omit<StartRequest, "packId">) {
     if (starting) return;
@@ -31,7 +32,12 @@ export default function Home() {
   const list = attempts.data ?? [];
   const inProgress = list.filter((a) => !a.finishedAt);
   const finished = list.filter((a) => a.finishedAt && a.summary);
-  const latest = finished[0];
+  // Readiness and the weakest subdomains come from the latest exam: a short quiz covers too little
+  // of the outline to stand for either.
+  const latest = finished.find((a) => a.kind !== "quiz");
+  const latestQuiz = finished.find((a) => a.kind === "quiz");
+  const quizIsNewer = latestQuiz && (!latest || latestQuiz.finishedAt! > latest.finishedAt!);
+  const mock = drafts ? p.mock.withDrafts : p.mock.reviewed;
   const draftCount = p.domains.reduce((n, d) => n + d.subdomains.reduce((m, s) => m + s.draft, 0), 0);
 
   return (
@@ -54,15 +60,16 @@ export default function Home() {
       )}
 
       <section aria-labelledby="latest">
-        <h2 id="latest">Latest result</h2>
+        <h2 id="latest">Latest exam</h2>
         {!latest?.summary ? (
-          <p className="muted">No finished attempts yet. Start with the baseline below.</p>
+          <p className="muted">No finished exams yet. {p.forms.length ? "Start with the baseline below." : "Start a mock exam below."}</p>
         ) : (
           <div className="card">
             <p>
-              <strong>{latest.title}</strong>, {fmtDate(latest.finishedAt!)}: readiness <strong>{pct(latest.summary.readiness)}</strong>, overall{" "}
+              <strong>{latest.title}</strong>, {fmtDate(latest.finishedAt!)}: readiness <strong>{pct(latest.summary.readiness)}</strong>
+              {coverage(latest.summary, p) < 1 && <> (for the domains covered only)</>}, overall{" "}
               <strong>{pct(latest.summary.overall.score)}</strong> ({latest.summary.overall.correct} of {latest.summary.overall.asked} correct).{" "}
-              <Link to={`/results/${latest.id}`}>Open results</Link>
+              <Link to={`/results/${latest.id}`}>Open results<span className="sr-only"> of {latest.title}</span></Link>
             </p>
             <h3>Weakest subdomains</h3>
             <ol className="plain">
@@ -75,6 +82,13 @@ export default function Home() {
             </ol>
           </div>
         )}
+        {quizIsNewer && latestQuiz.summary && (
+          <p>
+            Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
+            {latestQuiz.summary.overall.asked} correct) on the {Object.keys(latestQuiz.summary.bySubdomain).length === 1 ? "subdomain" : "subdomains"} it covered.{" "}
+            <Link to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
+          </p>
+        )}
       </section>
 
       <section aria-labelledby="start">
@@ -86,7 +100,7 @@ export default function Home() {
             </button>
           ))}
           <button className="btn" disabled={starting} onClick={() => start({ mode: "exam", mock: true })}>
-            Mock exam ({p.exam.itemCount} items, {p.exam.timeLimitMinutes} min)
+            Mock exam ({mock.itemCount} items, {mock.timeLimitMinutes} min)
           </button>
           <Link className="btn" to={`/p/${packId}/quiz`}>Focus quiz</Link>
           <Link className="btn" to={`/p/${packId}/guide`}>Study guide</Link>
@@ -98,7 +112,12 @@ export default function Home() {
             Include draft questions in mock exams ({draftCount} available)
           </label>
         )}
-        <p className="muted"><small>The mock exam draws questions across domains by weight. {p.questionCount} questions in the bank.</small></p>
+        <p className="muted">
+          <small>
+            The mock exam draws questions across domains by weight. {p.questionCount} questions in the bank.
+            {mock.short && ` The real exam has ${p.exam.itemCount} items in ${p.exam.timeLimitMinutes} minutes; the bank is smaller, so the mock uses every question with a proportional time limit.`}
+          </small>
+        </p>
       </section>
     </>
   );

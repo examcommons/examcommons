@@ -34,6 +34,12 @@ function listFiles(dir: string, ext: string): string[] {
     .sort();
 }
 
+/** A `{name}` token left over from a question template, such as `{S}` for a distractor's letter. */
+const PLACEHOLDER = /\{[A-Za-z_][A-Za-z0-9_]*\}/g;
+
+/** Below this many questions a skewed key is too likely to be chance to be worth a warning. */
+const KEY_SKEW_MIN_QUESTIONS = 8;
+
 export function pageTitle(markdown: string, fallback: string): string {
   const m = /^#\s+(.+)$/m.exec(markdown);
   return m?.[1]?.trim() ?? fallback;
@@ -113,6 +119,11 @@ export function loadPack(dir: string): PackResult {
         if (!optionIds.includes(qq.strongestDistractor)) problem(`strongestDistractor "${qq.strongestDistractor}" is not an option`);
         else if (correct[0]?.id === qq.strongestDistractor) problem("strongestDistractor is the correct option");
       }
+      const fields: [string, string][] = [["stem", qq.stem], ...qq.options.map((o, k): [string, string] => [`options[${k}].text`, o.text]), ["rationale", qq.rationale]];
+      for (const [field, text] of fields) {
+        const found = [...new Set(text.match(PLACEHOLDER) ?? [])];
+        if (found.length) warnings.push(`${label}: ${field}: placeholder ${found.join(", ")} would be shown as written`);
+      }
       if (!bad) {
         byId.set(qq.id, qq);
         questions.push(qq);
@@ -133,6 +144,18 @@ export function loadPack(dir: string): PackResult {
 
   for (const [sid] of subdomainDomain) {
     if (!questions.some((q) => q.subdomain === sid)) warnings.push(`subdomain ${sid} has no questions`);
+  }
+  if (questions.length >= KEY_SKEW_MIN_QUESTIONS) {
+    const keyCount = new Map<string, number>();
+    for (const q of questions) {
+      const k = q.options.find((o) => o.correct)!.id;
+      keyCount.set(k, (keyCount.get(k) ?? 0) + 1);
+    }
+    for (const [k, n] of keyCount) {
+      if (n / questions.length > 0.5) {
+        warnings.push(`option id "${k}" is the correct answer in ${n} of ${questions.length} questions; spread the keys so the ids carry no pattern`);
+      }
+    }
   }
 
   const guide = { overview: [] as GuideOverview[], domains: new Map<string, string>(), subdomains: new Map<string, string>() };

@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { AttemptListItem, PackMeta } from "../../../shared/types";
-import { Loading, fmtDate, pct } from "../util";
+import { Loading, coverage, fmtDate, pct, usePageTitle } from "../util";
 
 function Trend({ domainId, title, points }: { domainId: string; title: string; points: { at: string; score: number }[] }) {
   const W = 300, H = 120, L = 30, R = 8, T = 8, B = 16;
@@ -42,6 +42,7 @@ export default function History() {
   const { packId = "" } = useParams();
   const pack = useLoad(() => api.pack(packId), packId);
   const list = useLoad(() => api.attempts(packId), packId);
+  usePageTitle(pack.data ? `History: ${pack.data.title}` : null);
   if (!pack.data || !list.data) return <Loading error={pack.error ?? list.error} />;
   const trends = trendData(list.data, pack.data);
   const finished = list.data.filter((a) => a.summary);
@@ -60,7 +61,7 @@ export default function History() {
                   <td>{a.title}</td>
                   <td>{a.answered}/{a.total}</td>
                   <td>{a.summary ? pct(a.summary.overall.score) : "in progress"}</td>
-                  <td>{a.summary ? pct(a.summary.readiness) : ""}</td>
+                  <td>{a.summary ? <>{pct(a.summary.readiness)}{coverage(a.summary, pack.data!) < 1 && <> (partial)</>}</> : ""}</td>
                   <td><Link to={a.finishedAt ? `/results/${a.id}` : `/attempt/${a.id}`}>{a.finishedAt ? "Results" : "Resume"}</Link></td>
                 </tr>
               ))}

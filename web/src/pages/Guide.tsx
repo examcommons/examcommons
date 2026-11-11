@@ -1,7 +1,11 @@
+import { useEffect, useState } from "react";
 import { Link, NavLink, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import Markdown from "../Markdown";
-import { Loading } from "../util";
+import { Loading, usePageTitle } from "../util";
+
+const WIDE = "(min-width: 800px)";
+const wide = () => window.matchMedia(WIDE).matches;
 
 export default function Guide() {
   const { packId = "", kind, id } = useParams();
@@ -10,6 +14,13 @@ export default function Guide() {
   const first = p?.guide.overview[0] ? { kind: "overview", id: p.guide.overview[0].slug } : p?.guide.domains[0] ? { kind: "domain", id: p.guide.domains[0] } : null;
   const cur = kind && id ? { kind, id } : first;
   const page = useLoad(() => api.guide(packId, cur!.kind, cur!.id), p && cur ? `${packId}/${cur.kind}/${cur.id}` : null);
+  // The contents sit above the article on narrow screens, so they close once a page is chosen;
+  // usePageTitle then moves focus (and the view) to the new page's heading.
+  const [open, setOpen] = useState(wide);
+  useEffect(() => {
+    if (!wide()) setOpen(false);
+  }, [kind, id]);
+  usePageTitle(p ? (cur && page.data ? `${page.data.title}: ${p.title} guide` : !cur ? `${p.title} guide` : null) : null);
 
   if (!p) return <Loading error={pack.error} />;
   const base = `/p/${packId}/guide`;
@@ -17,7 +28,7 @@ export default function Guide() {
   const hasSub = new Set(p.guide.subdomains);
   return (
     <div className="guide">
-      <details className="guide-nav" open={window.matchMedia("(min-width: 800px)").matches}>
+      <details className="guide-nav" open={open} onToggle={(e) => setOpen(e.currentTarget.open)}>
         <summary>Guide contents</summary>
         <nav aria-label="Guide">
           {p.guide.overview.length > 0 && (
@@ -41,7 +52,7 @@ export default function Guide() {
           ))}
         </nav>
       </details>
-      <article aria-live="polite">
+      <article>
         {!cur ? <p className="muted">This pack has no guide pages.</p> : !page.data ? <Loading error={page.error} /> : (
           <>
             <Markdown>{page.data.markdown}</Markdown>

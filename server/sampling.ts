@@ -85,3 +85,16 @@ export function quizSelection(pack: Pack, subdomains: string[], count: number, i
   const pool = pack.questions.filter((q) => (chosen.size === 0 || chosen.has(q.subdomain)) && (includeDrafts || q.status === "reviewed"));
   return spread(pool, count, rng);
 }
+
+/** A mock exam's time limit: the real exam's limit, scaled down when the bank holds fewer questions. */
+export function mockTimeLimit(pack: Pack, count: number): number {
+  const { itemCount, timeLimitMinutes } = pack.def.exam;
+  return count < itemCount ? Math.max(1, Math.ceil((timeLimitMinutes * count) / itemCount)) : timeLimitMinutes;
+}
+
+/** What a mock exam drawn now would hold, so the UI can state the real count and time before it starts. */
+export function mockPlan(pack: Pack, includeDrafts: boolean): { itemCount: number; timeLimitMinutes: number; short: boolean } {
+  const eligible = pack.questions.filter((q) => includeDrafts || q.status === "reviewed").length;
+  const itemCount = Math.min(eligible, pack.def.exam.itemCount);
+  return { itemCount, timeLimitMinutes: mockTimeLimit(pack, itemCount), short: itemCount < pack.def.exam.itemCount };
+}

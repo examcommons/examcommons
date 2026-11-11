@@ -11,7 +11,7 @@ The app knows nothing about any particular exam. Everything exam-specific comes 
 - **Results that point to the next step:** overall score and weighted readiness, a chart by domain, a 1 to 3 rating for every subdomain, a "study next" list ranked by weakness times domain weight, and a review of every missed or guessed question.
 - **History:** every attempt is saved, with a trend for each domain.
 - **Study guide:** overview pages, domain introductions and one page per subdomain, rendered from Markdown, tables included.
-- **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet.
+- **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet. The browser sees each option only as a random per-attempt token, never the pack's option id, so a pack whose answer is always option "a" gives nothing away.
 - **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter moves on, and the layout works at phone width.
 
 ## Quick start
@@ -81,11 +81,13 @@ A question has a subdomain, a stem, exactly four options with one marked correct
 }
 ```
 
-The app shuffles the options each time it shows a question, so the option ids carry no meaning. To check a pack and see every problem at once:
+The app shuffles the options each time it shows a question and never sends option ids to the browser, so the ids carry no meaning. To check a pack and see every problem at once:
 
 ```sh
 npm run validate-pack path/to/my-pack
 ```
+
+It also warns about template placeholders left in the text (such as `{S}`) and about keys that follow a pattern (one option id keyed in more than half the questions).
 
 The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md).
 

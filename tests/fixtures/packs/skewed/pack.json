@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "skewed",
+  "title": "Skewed Key Fixture",
+  "description": "A fictional test pack whose keyed option id is always \"a\" and whose strongest distractor is always \"b\". It exists to prove the app never leaks option ids.",
+  "disclaimer": "Fictional test material.",
+  "exam": {
+    "itemCount": 8,
+    "timeLimitMinutes": 10,
+    "linear": true
+  },
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Imaginary Gardening",
+      "weight": 50,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Moon beans"
+        },
+        {
+          "id": "1.2",
+          "title": "Cloud soil"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Imaginary Weather",
+      "weight": 50,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Glass rain"
+        },
+        {
+          "id": "2.2",
+          "title": "Paper wind"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "all",
+      "title": "Every question",
+      "description": "All eight questions in a fixed order.",
+      "questionIds": [
+        "sk-01",
+        "sk-02",
+        "sk-03",
+        "sk-04",
+        "sk-05",
+        "sk-06",
+        "sk-07",
+        "sk-08"
+      ],
+      "timeLimitMinutes": 10,
+      "linear": true
+    }
+  ]
+}

@@ -46,6 +46,22 @@ describe("pack validation", () => {
     fs.writeFileSync(path.join(dir, "pack.json"), "{ not json");
     expect(loadPack(dir).errors[0]).toContain("pack.json");
   });
+  it("warns about template placeholders left in question text", () => {
+    const dir = copyExample();
+    edit(path.join(dir, "questions/domain-1.json"), (qs) => {
+      qs[0].rationale = "Option {S} is the strongest distractor.";
+      qs[1].stem = "Which {term} applies? Ignore {} and { spaced }.";
+    });
+    const r = loadPack(dir);
+    expect(r.errors).toEqual([]);
+    const text = r.warnings.join("\n");
+    expect(text).toMatch(/rationale: placeholder \{S\} would be shown as written/);
+    expect(text).toMatch(/stem: placeholder \{term\} would/);
+    expect(r.warnings.filter((w) => w.includes("placeholder"))).toHaveLength(2);
+  });
+  it("does not warn about key patterns in a pack with evenly spread keys", () => {
+    expect(loadPack(examplePackDir).warnings.join()).not.toContain("is the correct answer in");
+  });
   it("scans subdirectories with a pack.json and ignores the rest", () => {
     const root = tmpDir();
     fs.cpSync(examplePackDir, path.join(root, "good"), { recursive: true });

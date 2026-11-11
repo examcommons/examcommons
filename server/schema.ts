@@ -66,6 +66,9 @@ export const attemptItemSchema = z.object({
   questionId: z.string(),
   subdomain: z.string(),
   optionOrder: z.array(z.string()),
+  // Opaque per-attempt tokens, parallel to optionOrder: the client sees only these, never pack
+  // option ids. Optional so that records written before tokens existed still load.
+  optionTokens: z.array(z.string()).optional(),
   answer: z.string().nullable(),
   guess: z.boolean(),
   correct: z.boolean(),

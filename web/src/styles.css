@@ -1,5 +1,7 @@
 :root {
   --fg: #1a1a1a; --muted: #595959; --bg: #fff; --panel: #f5f6f8; --line: #c9ced6;
+  /* Borders that mark a control's edge and the focus ring need 3:1 against white and the panel (WCAG 1.4.11). */
+  --control-line: #6b7280; --focus: #b45309;
   --accent: #1d4ed8; --accent-fg: #fff; --bad: #b42318; --good: #1a6b34; --warn: #8a5a00;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.5; color: var(--fg); background: var(--bg);
 }
@@ -14,7 +16,10 @@ a { color: var(--accent); }
 .error { color: var(--bad); font-weight: 600; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: -999px; } .skip:focus { min-height: 44px; left: 8px; top: 8px; background: #fff; padding: 8px; z-index: 10; }
-:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Headings take focus only to mark where a new page or section starts; they are not controls. */
+h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus { outline: none; }
+.nowrap { white-space: nowrap; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: none; color: var(--fg); }
@@ -51,13 +56,13 @@ progress { width: 100%; height: 10px; margin: 8px 0; accent-color: var(--accent)
 .question legend { padding: 0; width: 100%; }
 .stem { font-size: 1.15rem; font-weight: 600; white-space: pre-wrap; margin: 0.4em 0; outline: none; }
 .options { display: grid; gap: 10px; margin-top: 12px; }
-.option { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--line); border-radius: 10px; padding: 12px; cursor: pointer; min-height: 48px; }
+.option { display: flex; gap: 12px; align-items: flex-start; border: 2px solid var(--control-line); border-radius: 10px; padding: 12px; cursor: pointer; min-height: 48px; }
 .option input { width: 20px; height: 20px; margin-top: 2px; flex: none; }
 .option .letter { font-weight: 700; width: 1.2em; flex: none; }
 .option.chosen { border-color: var(--accent); background: #eef3ff; }
 .option.right { border-color: var(--good); background: #e8f6ec; }
 .option.wrong { border-color: var(--bad); background: #fdecea; border-style: dashed; }
-.option:has(input:focus-visible) { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.option:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .feedback { border-left: 6px solid; padding: 4px 16px; margin: 12px 0; background: var(--panel); }
 .feedback.right { border-color: var(--good); } .feedback.wrong { border-color: var(--bad); }
 .feedback h2 { margin-top: 0.5em; }
@@ -69,6 +74,7 @@ progress { width: 100%; height: 10px; margin: 8px 0; accent-color: var(--accent)
 .bars { list-style: none; padding: 0; }
 .bars li { margin-bottom: 14px; }
 .bar-label { display: flex; justify-content: space-between; gap: 12px; }
+.bar-label strong { flex: none; white-space: nowrap; }
 .bar-track { height: 16px; border: 1px solid var(--fg); border-radius: 4px; background: #fff; overflow: hidden; }
 .bar-fill { height: 100%; background: var(--accent); }
 .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
