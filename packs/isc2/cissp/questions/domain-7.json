@@ -102,7 +102,7 @@
   {
     "id": "cissp-0088",
     "subdomain": "7.2",
-    "stem": "During an investigation, analysts could not put events from the firewall, the VPN and the domain controllers into a reliable sequence. All logs were present, complete and unaltered, but the devices' timestamps disagreed by up to several minutes. Which log management change BEST prevents this?",
+    "stem": "During an investigation, analysts could not put events from the firewall, the VPN and the domain controllers into a reliable sequence. The logs were complete and unaltered. Every device has NTP configured, but the domain controllers still point to a time server that was retired last year, and their clocks have drifted by several minutes. Which log management change BEST prevents this?",
     "options": [
       {
         "id": "a",
@@ -123,7 +123,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The logs were complete and intact; the problem was inconsistent time. SC-45(1) calls for comparing system clocks with an authoritative time source and synchronizing them, which gives uniform timestamps across networked systems. Hashing on receipt is the best answer when log integrity is in doubt, which the stem rules out. Longer retention helps when old logs are missing, and TLS protects logs in transit; neither aligns timestamps.",
+    "rationale": "Time synchronization is configured, but it is not working for the domain controllers because they point at a retired source. SC-45(1) calls for comparing system clocks with an authoritative time source and synchronizing them, which gives uniform timestamps across networked systems; a setting that names a dead server does not meet it. Hashing on receipt is the best answer when log integrity is in doubt, which the stem rules out. Longer retention helps when old logs are missing, and TLS protects logs in transit; neither aligns timestamps.",
     "sources": [
       "NIST SP 800-53 Rev. 5, SC-45 (System Time Synchronization) and SC-45(1)",
       "NIST SP 800-53 Rev. 5, AU-8 (Time Stamps)"
@@ -269,7 +269,7 @@
   {
     "id": "cissp-0093",
     "subdomain": "7.5",
-    "stem": "An analytics workload in a public cloud must compute on real customer values, and the data must stay protected even from the cloud provider's administrators while it is being processed. Encryption at rest and TLS between services are already in place. Which control addresses the remaining gap?",
+    "stem": "An analytics workload in a public cloud must compute on real customer values. The risk assessment's one remaining concern is narrow: exposure of the data to the cloud provider's administrators while it sits decrypted in memory during processing. Which control addresses that concern?",
     "options": [
       {
         "id": "a",
@@ -290,7 +290,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The gap is data in use. NIST IR 8320 describes confidential computing as using hardware-enabled features to isolate and process encrypted data in memory, reducing exposure to the underlying platform, through trusted execution environments. Tokenizing is the best answer when the analytics can work on surrogate values, but the stem says it must compute on real ones. Customer-managed keys protect data at rest, and mutual TLS protects data in transit; both states are already covered.",
+    "rationale": "The concern is data in use. NIST IR 8320 describes confidential computing as using hardware-enabled features to isolate and process encrypted data in memory, reducing exposure to the underlying platform, through trusted execution environments. Tokenizing is the best answer when the analytics can work on surrogate values, but the stem says it must compute on real ones. Customer-managed keys protect data at rest and mutual TLS protects data in transit; neither covers data in memory.",
     "sources": [
       "NIST IR 8320, Section 5 (Data Protection and Confidential Computing)"
     ],
@@ -434,7 +434,7 @@
   {
     "id": "cissp-0098",
     "subdomain": "7.7",
-    "stem": "Lobby kiosks run only a web browser in a locked-down session, yet malware keeps arriving on them from USB drives that visitors plug in. Signature-based anti-malware is installed and current, but each new variant runs before its signature exists. Which control BEST stops this?",
+    "stem": "Application allowlisting was deployed to the lobby kiosks last year to permit only the web browser. Malware still runs on them from USB drives that visitors plug in, and a review finds the allowlisting agent has been in audit mode since installation, logging each unlisted program rather than blocking it. Which change BEST stops this?",
     "options": [
       {
         "id": "a",
@@ -446,7 +446,7 @@
       },
       {
         "id": "c",
-        "text": "Allowlisting so only the browser can run",
+        "text": "Switching the allowlisting to enforcement mode",
         "correct": true
       },
       {
@@ -455,9 +455,9 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "SP 800-167 gives a kiosk limited to a web browser as the example where application allowlisting is most readily used: everything other than the approved application is blocked from running, so a new variant fails whether or not a signature exists. EDR is the best answer on general-purpose endpoints where an allowlist is impractical, but it detects and alerts after the code runs. Faster signature updates still trail new variants, and sandboxing USB files leaves other executables free to run.",
+    "rationale": "SP 800-167 describes two runtime modes: audit mode lets items that are not on the whitelist run and only logs them, while whitelist enforcement permits only listed items and blocks all others. A browser-only kiosk is the case where SP 800-167 says allowlisting is most readily used, and it is already deployed, so the fix is to enforce it. EDR is the strongest distractor and the best answer on general-purpose endpoints where an allowlist is impractical, but it detects after the code runs. Signature updates trail new variants, and sandboxing USB files leaves other executables free to run.",
     "sources": [
-      "NIST SP 800-167, Guide to Application Whitelisting, Section 2.1 (kiosk example)"
+      "NIST SP 800-167, Guide to Application Whitelisting, Section 2.3 (Application Whitelisting Modes) and Section 2.1 (kiosk example)"
     ],
     "tags": [
       "baseline"
@@ -533,11 +533,11 @@
   {
     "id": "cissp-0101",
     "subdomain": "7.9",
-    "stem": "Every change goes to the change advisory board, which approves on business benefit, outage risk and rollback plans. Last month an approved firewall change, implemented exactly as approved, exposed a database to the internet. Which process change BEST prevents a repeat?",
+    "stem": "Every change goes to the change advisory board, which approves on business benefit and outage risk. Last month an approved firewall change, implemented exactly as approved, exposed a database to the internet. Which process change BEST prevents a repeat?",
     "options": [
       {
         "id": "a",
-        "text": "A tested rollback plan required in every change request"
+        "text": "A post-implementation review of each change within a week"
       },
       {
         "id": "b",
@@ -554,7 +554,7 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The change was authorized and implemented as approved; what was missing was consideration of its security effect. CM-3 requires approving changes with explicit consideration of security and privacy impact analyses, and CM-4 requires analyzing changes for security impact before implementation. Weekly scans are the best answer for catching exposures from unauthorized changes, but they detect after the fact. Rollback plans already exist, and restricting who implements changes does not help when the approved design itself was wrong.",
+    "rationale": "The change was authorized and implemented as approved; what was missing was any consideration of its security effect. CM-3 requires approving changes with explicit consideration of security and privacy impact analyses, and CM-4 requires analyzing changes for security impact before implementation. Weekly scans are the best answer for catching exposures from unauthorized changes, but they detect after the fact, as does a post-implementation review. Restricting who implements changes does not help when the approved design itself was wrong.",
     "sources": [
       "NIST SP 800-53 Rev. 5, CM-3 (Configuration Change Control), item b",
       "NIST SP 800-53 Rev. 5, CM-4 (Impact Analyses)"
@@ -901,11 +901,11 @@
   {
     "id": "cissp-0112",
     "subdomain": "7.14",
-    "stem": "Any employee's badge opens the server hall, because its door reader uses the same access group as the office floors. Cameras already record the hall door, and the lobby guard checks every badge at the building entrance. Which internal control BEST fixes this?",
+    "stem": "The server hall door has its own badge access list, separate from the office floors. A review finds 400 people on it, nearly every employee, because onboarding adds each new hire to it by default and the list has never been reviewed. Cameras already record the hall door. Which internal control BEST fixes this?",
     "options": [
       {
         "id": "a",
-        "text": "Its own reviewed access list at the hall door",
+        "text": "Cutting the hall's list to those who need it, with reviews",
         "correct": true
       },
       {
@@ -922,9 +922,9 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "PE-2 requires a list of individuals authorized for the area where the system resides, reviewed and kept current, and PE-3 notes that interior access points to systems may need supplemental access controls. Giving the hall its own authorization list closes the gap at the interior door. Live camera monitoring is the strongest distractor and the best answer where a door cannot be restricted, but it watches people walk in rather than stopping them. Lobby checks happen at the perimeter, and the problem is employees, not visitors.",
+    "rationale": "The separate list exists but does not do its job. PE-2 requires a list of individuals with authorized access to the area where the system resides, reviewed at a set frequency, with people removed when access is no longer required; trimming it to those whose duties need the hall and reviewing it restores the control. Live camera monitoring is the strongest distractor and the best answer where a door cannot be restricted, but it watches people walk in rather than stopping them. Lobby checks happen at the perimeter, and the problem is employees, not visitors.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, PE-2 (Physical Access Authorizations)",
+      "NIST SP 800-53 Rev. 5, PE-2 (Physical Access Authorizations), items a, c and d",
       "NIST SP 800-53 Rev. 5, PE-3 (Physical Access Control), discussion"
     ],
     "tags": [
