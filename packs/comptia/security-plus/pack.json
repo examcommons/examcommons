@@ -1,0 +1,831 @@
+{
+  "schemaVersion": 1,
+  "id": "comptia-security-plus",
+  "title": "CompTIA Security+ SY0-801 (unofficial practice)",
+  "description": "Practice material written to the CompTIA Security+ SY0-801 V8 exam objectives (document version 2.0). The real exam has a maximum of 90 questions in 90 minutes, a mix of multiple-choice and performance-based items, and lets you flag questions and return to most of them. This pack uses single-answer multiple-choice questions only, so it tests the same skills without simulating the performance-based items.",
+  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: CompTIA's published SY0-801 exam objectives and exam pages, public standards, RFCs and vendor documentation, and the general format of CompTIA-style questions. The questions are original and are not CompTIA exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by CompTIA. The real exam includes performance-based items (simulations and virtual environments) that this app approximates with single-answer questions. Coverage follows the public objectives closely but may not match the exam's actual focus.",
+  "provider": {
+    "id": "comptia",
+    "name": "CompTIA",
+    "url": "https://www.comptia.org"
+  },
+  "exam": {
+    "itemCount": 90,
+    "timeLimitMinutes": 90,
+    "linear": false,
+    "code": "SY0-801",
+    "name": "CompTIA Security+ (V8)",
+    "outlineVersion": "2.0",
+    "officialUrl": "https://www.comptia.org/en-us/certifications/security/v8/"
+  },
+  "resources": [
+    {
+      "title": "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0 (PDF)",
+      "url": "https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928",
+      "category": "official",
+      "cost": "free",
+      "note": "The source of truth for the five domains, their weights and every objective and bullet this pack is written to; it also lists acronyms and a sample hardware and software lab list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Security+ V8 exam page",
+      "url": "https://www.comptia.org/en-us/certifications/security/v8/",
+      "category": "official",
+      "cost": "free",
+      "note": "CompTIA's page for SY0-801: launch date (November 17, 2026), question count, time limit, passing score, languages and the objectives summary.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Security+ certification overview (V7 and V8)",
+      "url": "https://www.comptia.org/en-us/certifications/security/",
+      "category": "official",
+      "cost": "free",
+      "note": "CompTIA's Security+ landing page, which describes V7 and V8 during the changeover and links to each version's page.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Security+ V7 exam page (SY0-701)",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/",
+      "category": "official",
+      "cost": "free",
+      "note": "For candidates who still sit SY0-701: CompTIA lists its English retirement as June 11, 2027. This pack is written to SY0-801, not to this version.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Security+ (V7) practice questions",
+      "url": "https://www.comptia.org/en-us/certifications/security/v7/practice-questions/",
+      "category": "official",
+      "cost": "free",
+      "note": "CompTIA's own free sample questions with answers. They target V7, so use them for CompTIA's question style rather than as a V8 coverage check.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Performance-based questions explained (CompTIA)",
+      "url": "https://www.comptia.org/en-us/resources/test-policies/exam-development/performance-based-questions-explained/",
+      "category": "official",
+      "cost": "free",
+      "note": "CompTIA's description of simulation and virtual PBQs, including which ones you can skip and return to; the format this app approximates with single-answer items.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA certification exam policies",
+      "url": "https://www.comptia.org/en-us/resources/test-policies/",
+      "category": "official",
+      "cost": "free",
+      "note": "The candidate agreement, retake policy, ID requirements and exam delivery rules; the objectives PDF adds CompTIA's rule that using brain-dump material can cost you the certification.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "3.2"
+      ],
+      "note": "The reference definition of Zero Trust: policy engine, policy administrator and policy enforcement point, behind the Zero Trust bullets in 1.1 and 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA Zero Trust Maturity Model",
+      "url": "https://www.cisa.gov/zero-trust-maturity-model",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2",
+        "1.1"
+      ],
+      "note": "Breaks Zero Trust into identity, devices, networks, applications and data pillars, matching the user, device health and application access bullets in 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.3"
+      ],
+      "note": "Key types, key lengths, cryptoperiods and key management practices behind objective 1.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.3",
+        "3.2"
+      ],
+      "note": "The protocol behind most transport encryption; read the overview and handshake sections for key exchange and certificate use.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 5280: Internet X.509 PKI Certificate and CRL Profile",
+      "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.3"
+      ],
+      "note": "Defines certificates, certificate paths and certificate revocation lists; OCSP, the online alternative to CRLs, is RFC 6960.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FIRST CVSS v4.0 specification",
+      "url": "https://www.first.org/cvss/v4.0/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "4.3"
+      ],
+      "note": "The scoring system named in 2.1; the specification and calculator show how base, threat and environmental metrics change a score.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST National Vulnerability Database",
+      "url": "https://nvd.nist.gov/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "4.3"
+      ],
+      "note": "CVE records (identifiers assigned through the CVE Program) enriched with CVSS scores and affected products, the usual starting point for vulnerability prioritization.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA Known Exploited Vulnerabilities Catalog",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.3",
+        "2.1"
+      ],
+      "note": "Vulnerabilities with confirmed exploitation in the wild; a practical input for prioritizing remediation beyond the CVSS score.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-40 Rev. 4: Enterprise Patch Management Planning",
+      "url": "https://csrc.nist.gov/pubs/sp/800/40/r4/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.3",
+        "2.4"
+      ],
+      "note": "Treats patching as preventive maintenance with risk-based prioritization, the remediation and verification side of 4.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.5",
+        "2.5",
+        "4.8",
+        "2.3"
+      ],
+      "note": "The knowledge base of adversary tactics and techniques, named in 5.5 as a reference source and useful for reading indicators in 2.5.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Lockheed Martin Cyber Kill Chain",
+      "url": "https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.5",
+        "4.7"
+      ],
+      "note": "The seven-phase intrusion model named in 5.5 as a reference source for assessments.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "MITRE ATLAS",
+      "url": "https://atlas.mitre.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.6"
+      ],
+      "note": "ATT&CK-style tactics and techniques for attacks on AI systems, such as poisoning, evasion and prompt injection.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST AI 100-2 E2025: Adversarial Machine Learning taxonomy",
+      "url": "https://csrc.nist.gov/pubs/ai/100/2/e2025/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.6"
+      ],
+      "note": "NIST's terminology for poisoning, evasion, privacy attacks and prompt injection, the threats listed in 2.6.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP Top 10 for Large Language Model Applications",
+      "url": "https://owasp.org/projects/top-10-for-large-language-model-applications",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.6",
+        "2.4",
+        "4.6"
+      ],
+      "note": "The OWASP project page for LLM risks such as prompt injection, sensitive information disclosure and excessive agency, with links to the current list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP Top 10:2025",
+      "url": "https://owasp.org/Top10/2025/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.5",
+        "2.4",
+        "4.1"
+      ],
+      "note": "The common web application risk categories, including injection and broken access control, behind the application attacks in 2.5 and application security in 4.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.1",
+        "2.4"
+      ],
+      "note": "Short, practical guides on input validation, session cookies, secrets handling and more, for the application security bullets in 4.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA #StopRansomware Guide",
+      "url": "https://www.cisa.gov/stopransomware/ransomware-guide",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.5",
+        "3.4",
+        "4.7"
+      ],
+      "note": "Prevention best practices and a response checklist for ransomware, linking indicators, backups and incident response.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
+      "url": "https://csrc.nist.gov/pubs/sp/800/145/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1"
+      ],
+      "note": "Three pages that define the cloud service and deployment models (public, private, community, hybrid) used in 3.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "AWS Shared Responsibility Model",
+      "url": "https://aws.amazon.com/compliance/shared-responsibility-model/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1"
+      ],
+      "note": "A cloud provider's own explanation of what the provider secures and what the customer secures, the responsibility consideration in 3.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Group Managed Service Accounts overview (Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/group-managed-service-accounts-overview",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2",
+        "4.5"
+      ],
+      "note": "Vendor documentation for gMSAs, named in 3.2 under identity management: service accounts with automatically managed passwords.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
+      "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.4",
+        "5.2",
+        "5.1"
+      ],
+      "note": "Business impact analysis, recovery strategies, alternate sites and plan testing, the core of 3.4 and the BIA bullet in 5.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2",
+        "3.3"
+      ],
+      "note": "How to sanitize media before disposal or reuse, the disposal and decommissioning step of the asset life cycle in 4.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CIS Benchmarks",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "category": "free",
+      "cost": "mixed",
+      "subdomains": [
+        "4.1",
+        "4.4",
+        "5.1"
+      ],
+      "note": "Consensus hardening baselines for operating systems, cloud and applications; free PDFs on registration, with paid tooling around them.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CIS Critical Security Controls",
+      "url": "https://www.cisecurity.org/controls",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2",
+        "5.1",
+        "1.1"
+      ],
+      "note": "A prioritized control set that starts with asset and software inventory, tying asset management to the rest of a security program.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 7489: Domain-based Message Authentication, Reporting, and Conformance (DMARC)",
+      "url": "https://www.rfc-editor.org/rfc/rfc7489.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.1"
+      ],
+      "note": "How DMARC builds on SPF (RFC 7208) and DKIM (RFC 6376) results with a published domain policy and reporting; BIMI in turn relies on DMARC enforcement.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.5"
+      ],
+      "note": "The current guidance on authenticators, MFA, passwords (length over complexity, no forced expiration) and compromised-password checks in 4.5.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FIDO Alliance: Passkeys",
+      "url": "https://fidoalliance.org/passkeys/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.5"
+      ],
+      "note": "What passkeys are and how phishing-resistant passwordless sign-in works, the passkey and passwordless bullets in 4.5.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.5"
+      ],
+      "note": "The authorization framework named in 4.5; know the roles (client, resource owner, authorization and resource servers) and that OAuth delegates authorization rather than proving identity.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OASIS Security Assertion Markup Language (SAML) 2.0 Technical Overview",
+      "url": "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.5"
+      ],
+      "note": "How identity providers, service providers and assertions work in SAML federation and single sign-on.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.7"
+      ],
+      "note": "NIST's current incident response guidance, organized around CSF 2.0; read it alongside CompTIA's own phase list in 4.7.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA Tabletop Exercise Packages",
+      "url": "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.7",
+        "3.4"
+      ],
+      "note": "Ready-made scenarios for running tabletop exercises, the preparation activities listed in 4.7.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
+      "url": "https://csrc.nist.gov/pubs/sp/800/86/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.8",
+        "4.7"
+      ],
+      "note": "Collection, examination and analysis of data from files, memory, network traffic and applications, with order of volatility, for 4.8 and the forensics bullets in 4.7.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST Cybersecurity Framework (CSF) 2.0",
+      "url": "https://www.nist.gov/cyberframework",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.1",
+        "5.2",
+        "5.5"
+      ],
+      "note": "The Govern, Identify, Protect, Detect, Respond and Recover functions, a common frame for governance programs and gap analyses.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments",
+      "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.2",
+        "2.1"
+      ],
+      "note": "Threat, vulnerability, likelihood and impact in a structured risk assessment, the core of 5.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management Practices",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.3",
+        "2.3"
+      ],
+      "note": "Supplier assessment, contract requirements and ongoing monitoring, the vendor selection and monitoring bullets in 5.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "General Data Protection Regulation (EU) 2016/679, official text",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.4",
+        "3.3"
+      ],
+      "note": "The primary source for controller and processor roles, the right to erasure and processing restrictions in 5.4 and the data roles in 3.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "PCI Security Standards Council document library",
+      "url": "https://www.pcisecuritystandards.org/document_library/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.5",
+        "3.3",
+        "5.4"
+      ],
+      "note": "The PCI DSS and its supporting documents, the best-known industry-based standard for financial data in 3.3 and 5.5.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.5",
+        "5.3",
+        "4.3"
+      ],
+      "note": "Planning and running reviews, scans and penetration tests, including rules of engagement, for 5.5 and the testing bullets in 5.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program",
+      "url": "https://csrc.nist.gov/pubs/sp/800/50/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.6"
+      ],
+      "note": "How to plan, deliver and measure security awareness and training, the subject of 5.6.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST CSRC Glossary",
+      "url": "https://csrc.nist.gov/glossary",
+      "category": "free",
+      "cost": "free",
+      "note": "Authoritative definitions with sources for almost every acronym in the objectives' acronym list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Security+ Study Guide: Exam SY0-801, 10th Edition (Chapple and Seidl, Wiley)",
+      "url": "https://www.wiley.com/en-us/CompTIA+Security%2B+Study+Guide%3A+Exam+SY0-801-p-9781394434305",
+      "category": "book",
+      "cost": "paid",
+      "note": "The Sybex study guide written to SY0-801; Wiley lists publication in January 2027.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA Security+ Certification All-in-One Exam Guide (SY0-801) (Rogers and Heath, series editor Meyers)",
+      "url": "https://totalsem.com/product/comptia-security-certification-all-in-one-exam-guide/",
+      "category": "book",
+      "cost": "paid",
+      "note": "The All-in-One guide written to SY0-801; the series editor's company lists the e-book for December 2026 and print for 2027.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA CertMaster Learn",
+      "url": "https://www.comptia.org/en/resources/certmaster-training/learn/",
+      "category": "course",
+      "cost": "paid",
+      "note": "CompTIA's own self-paced course, built to the exam objectives, with lessons, assessments and practice tests.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CompTIA CertMaster Labs",
+      "url": "https://www.comptia.org/en/resources/certmaster-training/labs/",
+      "category": "course",
+      "cost": "paid",
+      "note": "CompTIA's hands-on virtual labs, the closest official practice for performance-based items, which this app cannot simulate.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Professor Messer's SY0-701 Security+ training course",
+      "url": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/",
+      "category": "course",
+      "cost": "free",
+      "note": "A widely used free video course. It is written to SY0-701; no SY0-801 course was posted when this entry was checked, so use it for overlapping topics only.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Wireshark",
+      "url": "https://www.wireshark.org/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.4",
+        "4.8",
+        "2.5"
+      ],
+      "note": "The standard packet analyzer; capture and read traffic to practice the packet capture and protocol analysis in 4.4 and 4.8.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Nmap",
+      "url": "https://nmap.org/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.3",
+        "2.4",
+        "5.5"
+      ],
+      "note": "The standard network mapper and port scanner, for practicing discovery of ports and services and active reconnaissance.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Greenbone OpenVAS",
+      "url": "https://www.openvas.org/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.3",
+        "4.4"
+      ],
+      "note": "An open-source vulnerability scanner for practicing scans, reading findings and verifying remediation.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OpenSSL",
+      "url": "https://openssl-library.org/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "1.3"
+      ],
+      "note": "Generate keys and certificate signing requests, inspect certificates and compute hashes to make the PKI bullets in 1.3 concrete.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Security Onion",
+      "url": "https://securityonionsolutions.com/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.4",
+        "4.8",
+        "4.7"
+      ],
+      "note": "A free platform for threat hunting, network security monitoring and log management, a hands-on stand-in for a SIEM.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Microsoft Sysinternals",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "2.5",
+        "4.8"
+      ],
+      "note": "Windows utilities such as Process Explorer and Autoruns for examining processes, persistence and other host indicators.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CyberChef",
+      "url": "https://gchq.github.io/CyberChef/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "1.3",
+        "4.8"
+      ],
+      "note": "A browser tool for encoding, decoding, hashing and parsing data, useful for obfuscation, hashing and log-parsing practice.",
+      "lastChecked": "2026-11-11"
+    }
+  ],
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "General Security Concepts",
+      "weight": 16,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Explain security concepts and controls"
+        },
+        {
+          "id": "1.2",
+          "title": "Given a scenario, demonstrate the impact of change management processes on security"
+        },
+        {
+          "id": "1.3",
+          "title": "Explain the importance of using appropriate cryptographic solutions"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Threats, Vulnerabilities, and Attacks",
+      "weight": 24,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Explain characteristics of threats and vulnerabilities"
+        },
+        {
+          "id": "2.2",
+          "title": "Describe common threat actors and motivations"
+        },
+        {
+          "id": "2.3",
+          "title": "Describe threat vectors and sources"
+        },
+        {
+          "id": "2.4",
+          "title": "Explain types of vulnerabilities and attack surfaces"
+        },
+        {
+          "id": "2.5",
+          "title": "Given a scenario, analyze indicators of malicious activity"
+        },
+        {
+          "id": "2.6",
+          "title": "Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Security Architecture",
+      "weight": 19,
+      "subdomains": [
+        {
+          "id": "3.1",
+          "title": "Compare and contrast security implications of different architecture models"
+        },
+        {
+          "id": "3.2",
+          "title": "Given a scenario, manage the security architecture to best protect the infrastructure"
+        },
+        {
+          "id": "3.3",
+          "title": "Summarize concepts and strategies used to protect data"
+        },
+        {
+          "id": "3.4",
+          "title": "Explain the importance of resilience and recovery in security architecture"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Security Operations",
+      "weight": 27,
+      "subdomains": [
+        {
+          "id": "4.1",
+          "title": "Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment"
+        },
+        {
+          "id": "4.2",
+          "title": "Explain the security implications of proper hardware, software, and data asset management"
+        },
+        {
+          "id": "4.3",
+          "title": "Given a scenario, perform tasks associated with vulnerability management"
+        },
+        {
+          "id": "4.4",
+          "title": "Explain security alerting and monitoring concepts and tools"
+        },
+        {
+          "id": "4.5",
+          "title": "Given a scenario, apply concepts related to identity and access management"
+        },
+        {
+          "id": "4.6",
+          "title": "Given a scenario, apply automation and orchestration solutions to secure operations"
+        },
+        {
+          "id": "4.7",
+          "title": "Summarize concepts associated with incident response activities"
+        },
+        {
+          "id": "4.8",
+          "title": "Given a scenario, use data, artifacts and sources to support a security investigation"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Security Program Management and Oversight",
+      "weight": 14,
+      "subdomains": [
+        {
+          "id": "5.1",
+          "title": "Explain the importance of governance, risk, and compliance artifacts"
+        },
+        {
+          "id": "5.2",
+          "title": "Explain the impact of risk management processes on the security of the organization"
+        },
+        {
+          "id": "5.3",
+          "title": "Explain the assessment and management processes associated with third-party risk"
+        },
+        {
+          "id": "5.4",
+          "title": "Summarize elements of effective security compliance"
+        },
+        {
+          "id": "5.5",
+          "title": "Explain concepts associated with audit and assessment activities"
+        },
+        {
+          "id": "5.6",
+          "title": "Given a scenario, apply security awareness concepts to improve organizational security"
+        }
+      ]
+    }
+  ]
+}
