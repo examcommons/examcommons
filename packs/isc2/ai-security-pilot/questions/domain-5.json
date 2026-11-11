@@ -2,464 +2,486 @@
   {
     "id": "isc2ai-0049",
     "subdomain": "5.1",
-    "stem": "Before a new content-moderation model goes live, operations wants objective go/no-go criteria. Which release requirement is MOST appropriate?",
+    "stem": "Before a content-moderation model goes live, leadership worries that it will hold back so many posts that the review queue overflows and users give up. Which release criterion BEST addresses this concern?",
     "options": [
       {
         "id": "a",
-        "text": "The business sponsor approves the launch date in the project plan"
+        "text": "Latency and throughput that meet the service-level objective under load"
       },
       {
         "id": "b",
-        "text": "Reject and human-override rates within baseline on held-out data, with owner sign-off",
-        "correct": true
+        "text": "Override rate in a supervised pilot, within the agreed baseline"
       },
       {
         "id": "c",
-        "text": "The model vendor certifies that the model meets recognized industry standards"
+        "text": "Reject rate on held-out data, within the threshold set for launch",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Every unit and integration test in the CI pipeline passes for the release candidate build"
+        "text": "Precision and recall on the held-out set above set thresholds"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Release requirements for AI should be measurable behavioral thresholds, such as reject and override rates against a baseline, with an accountable owner signing off. Passing CI tests is required, but it shows the software works, not that the model behaves acceptably. A vendor certification is generic, and a schedule approval is not a quality criterion.",
+    "strongestDistractor": "b",
+    "rationale": "The concern is volume: how much content the model blocks or holds, so a reject rate threshold checked before launch addresses it directly. An override rate shows how often moderators correct the model, which is the right criterion when the question is decision quality, but a model can be right most of the time and still hold back more than the queue can handle. Precision and recall measure error rates rather than volume, and latency targets concern performance.",
     "sources": [
-      "Outline 5.1 'release requirements (human override baselines, reject rate thresholds)'; NIST AI 100-1, Measure 2 and Manage 1.1 (go/no-go determination)."
+      "Outline 5.1, release requirements (human override baselines, reject rate thresholds)",
+      "NIST AI 100-1, Manage 1.1 (go/no-go determination) and Measure 2.3"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0050",
     "subdomain": "5.1",
-    "stem": "During an incident, an engineer manually loosened an LLM application's guardrail configuration and never restored it. It was discovered three months later. Which control would have BEST detected this sooner?",
+    "stem": "An LLM application calls its provider's model through an alias that always points to the newest version. After an unannounced update, the application's refusal rate doubled, and nobody could say which model version had served users the week before. Which configuration management practice BEST prevents this?",
     "options": [
       {
         "id": "a",
-        "text": "Quarterly penetration testing of the LLM application and its guardrails"
+        "text": "Compare the live configuration with the approved baseline and alert on drift"
       },
       {
         "id": "b",
-        "text": "An annual review and update of the incident response plan"
-      },
-      {
-        "id": "c",
-        "text": "Configuration management with an approved baseline and automated drift detection",
+        "text": "Pin a dated version, changed only through change control",
         "correct": true
       },
       {
+        "id": "c",
+        "text": "Alert whenever the refusal rate moves outside its normal range"
+      },
+      {
         "id": "d",
-        "text": "A change advisory board that must approve every configuration change"
+        "text": "Ask the provider for 30 days' notice before the alias moves to a new version"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Drift detection compares the running configuration to the approved baseline and alerts on any difference, however the change was made. A change advisory board governs planned changes but cannot see an emergency change that bypassed it. Quarterly testing might find it eventually, and an annual plan review does not inspect configurations.",
+    "strongestDistractor": "a",
+    "rationale": "An alias lets the provider change the model with no change on your side, so the model version is effectively unmanaged configuration. Pinning a specific version, recorded in configuration and changed only through change control, makes every model update a deliberate, traceable change. Drift detection is the right control for unauthorized edits, but here the configuration never changed: the alias moved behind it. A refusal-rate alert detects the effect after users see it, and a notice period still leaves the update outside your control.",
     "sources": [
-      "NIST SP 800-128, 'Guide for Security-Focused Configuration Management of Information Systems'."
+      "NIST SP 800-128, Guide for Security-Focused Configuration Management of Information Systems",
+      "Outline 5.1, configuration management, automated model updates and configuration drift tracking"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0051",
     "subdomain": "5.2",
-    "stem": "You are investigating whether an indirect prompt injection caused an agent to email data to an outside address. Which telemetry is MOST valuable?",
+    "stem": "An agent emailed customer data to an outside address. Its tool-call log, with arguments and trace IDs, shows the send call clearly, but investigators cannot tell what content steered the agent into making it. Which telemetry would MOST directly show that?",
     "options": [
       {
         "id": "a",
-        "text": "GPU utilization and memory metrics from each of the inference servers"
+        "text": "API gateway records of source addresses, endpoints and response codes"
       },
       {
         "id": "b",
-        "text": "The context the agent ingested and each tool call with its arguments, linked by trace ID",
-        "correct": true
+        "text": "Embedding vectors of each user query stored in the vector database"
       },
       {
         "id": "c",
-        "text": "API gateway access logs showing source IP addresses, endpoints and response codes"
+        "text": "The full prompt the model received at each step, with all ingested text",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Daily dashboards of model accuracy, latency and error rates"
+        "text": "The model's completions at each step, without the prompts that produced them"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Reconstructing an injection requires the content the agent ingested, the decisions it made, and the tools it called with what arguments, all correlated across the session. Gateway logs are standard and helpful for scoping, but they do not show what entered the model's context or why the tool was called. GPU metrics and accuracy dashboards say nothing about the attack path.",
+    "strongestDistractor": "d",
+    "rationale": "To find an indirect injection, investigators need what entered the model's context: the prompt at each step, including the documents, emails and tool results the agent ingested. Completions show what the model decided but not the instruction that steered it. Gateway records help scope the session but not its content, and query embeddings are vectors that do not show the text that carried the instruction.",
     "sources": [
-      "OWASP LLM01:2025 Prompt Injection; OpenTelemetry semantic conventions for GenAI; outline 5.2 telemetry bullet."
+      "OWASP LLM01:2025 Prompt Injection (indirect injection)",
+      "OpenTelemetry semantic conventions for generative AI (prompt and completion content)",
+      "Outline 5.2, AI telemetry data (prompts, completions, embeddings, tool calls, API traffic)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0052",
     "subdomain": "5.2",
-    "stem": "Security wants to keep prompts and completions for a year to support threat hunting, but prompts often contain customer PII. What is the MOST appropriate approach?",
+    "stem": "A SOC keeps a year of chatbot prompts and completions for threat hunting. Customer account numbers in prompts are masked when logs are ingested, but the model often repeats a customer's account number in its reply, and replies are stored as written. What is the BEST fix?",
     "options": [
       {
         "id": "a",
-        "text": "Stop logging prompt and completion content entirely, keeping only request metadata"
+        "text": "Restrict access to the stored logs to members of the SOC"
       },
       {
         "id": "b",
-        "text": "Keep raw logs for seven days instead of one year to limit exposure"
-      },
-      {
-        "id": "c",
-        "text": "Mask or tokenize PII when logs are ingested, with controlled re-identification",
+        "text": "Mask completions and tool outputs at ingestion the same way",
         "correct": true
       },
       {
+        "id": "c",
+        "text": "Shorten retention for all prompt and completion logs to seven days"
+      },
+      {
         "id": "d",
-        "text": "Store the raw logs and restrict access to members of the security team"
+        "text": "Stop storing completions and keep only masked prompts and metadata"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "Privacy-preserving telemetry keeps the investigative value while reducing what a log breach would expose, and controlled re-identification covers the rare case that needs it. Not logging content avoids the privacy risk but removes the evidence needed to detect and investigate AI attacks. Raw logs with access control still create a large sensitive store, and a short retention period defeats the hunting goal.",
+    "strongestDistractor": "d",
+    "rationale": "Privacy-preserving telemetry has to cover every field that can carry the sensitive data, and masking only the prompts leaves the same account numbers in the stored completions. Applying the masking to completions and tool outputs closes the gap and keeps the logs useful for hunting. Dropping completions also removes the exposure, but it throws away evidence of what the model actually did, which hunting and investigations need. Seven-day retention defeats the year-long hunting goal, and access restriction still leaves a large store of raw account numbers.",
     "sources": [
-      "NIST SP 800-92 Rev. 1 (log management, draft); NIST Privacy Framework; outline 5.2 'privacy-preserving telemetry masking'."
+      "NIST Privacy Framework 1.0 (data processing management)",
+      "NIST SP 800-92 Rev. 1 (initial public draft), log management",
+      "Outline 5.2, privacy-preserving telemetry masking"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0053",
     "subdomain": "5.3",
-    "stem": "An agent normally calls three tools. After processing a customer-submitted PDF, it calls a file-listing tool and then an HTTP POST tool aimed at an unfamiliar domain. What is the MOST likely explanation?",
+    "stem": "An agent normally calls three tools. Starting right after its MCP server was updated, it calls a file-listing tool and then an HTTP POST tool aimed at an unfamiliar domain in every session, including sessions that handled no documents or email. Traces show the model itself chose these calls. What is the MOST likely explanation?",
     "options": [
       {
         "id": "a",
-        "text": "Instructions hidden in the PDF hijacked the agent (indirect prompt injection)",
+        "text": "Instructions planted in a tool description that the agent loads",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Model drift has gradually shifted the agent's preferences among its tools"
+        "text": "Model drift that has gradually shifted the agent's tool choices"
       },
       {
         "id": "c",
-        "text": "The model hallucinated a task and invented plausible reasons to call the extra tools"
+        "text": "Instructions hidden in a document or email the agent processed"
       },
       {
         "id": "d",
-        "text": "A misconfigured rate limit made the agent retry the task through other tools"
+        "text": "An attacker calling the tools directly with a stolen agent token"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "A sudden change in tool behavior right after ingesting untrusted content, ending in data leaving for an unknown destination, is the classic indirect prompt injection pattern. Hallucination can produce odd tool calls, but it does not explain the reconnaissance-then-exfiltration sequence triggered by one document. Drift is gradual, and rate-limit retries would not introduce an outbound POST to a new domain.",
+    "rationale": "The behavior began with the MCP server update and appears even when the agent ingests no outside content, which points to the tool metadata itself: a tool description carrying hidden instructions, which the model reads as context in every session (tool poisoning). Indirect prompt injection through a document or email is the more common pattern, but sessions with no such content still misbehave. Drift is gradual rather than tied to an update, and traces show the model chose the calls, which rules out an attacker calling the tools directly.",
     "sources": [
-      "OWASP LLM01:2025 Prompt Injection (indirect); MITRE ATLAS, LLM prompt injection techniques."
+      "Model Context Protocol specification (2025-06-18), Tools (clients must treat tool annotations as untrusted unless they come from trusted servers)",
+      "Invariant Labs, 'MCP Security Notification: Tool Poisoning Attacks' (April 2025)",
+      "Outline 5.3, runtime threat detection; secret exposure and tool execution anomalies"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0054",
     "subdomain": "5.3",
-    "stem": "Which detection approach is BEST suited to spotting a stolen but valid agent credential being used from attacker infrastructure?",
+    "stem": "An agent's valid access token was stolen and is being replayed from attacker infrastructure. The attacker never touched the agent's host, and the token was issued normally. Which source BEST detects the replay?",
     "options": [
       {
         "id": "a",
-        "text": "Behavioral analytics (UEBA) baselining the agent's source, timing and tool use",
-        "correct": true
+        "text": "Prompt and completion logs from the model the agent calls"
       },
       {
         "id": "b",
-        "text": "Validating the cryptographic signature and expiry of every token presented"
+        "text": "Identity provider logs of when, how and to whom each agent token was issued"
       },
       {
         "id": "c",
-        "text": "Requiring multi-factor authentication on every request the agent makes"
+        "text": "Gateway logs of each token's request origins, against the agent's baseline",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "Signature-based intrusion detection rules tuned for the API gateway"
+        "text": "EDR telemetry from the agent's usual host, the expected source of its calls"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A stolen valid credential passes every authentication check, so detection must rely on behavior that departs from the identity's baseline. Token validation is essential, but a valid stolen token passes it by definition. Signature rules look for known attack payloads, and per-request MFA is not practical for non-human identities.",
+    "rationale": "A stolen valid token passes authentication, so the replay shows up only as behavior that departs from the agent's norm: requests from new sources, at odd times or in unusual patterns. Gateway logs analyzed against a per-agent baseline (UEBA) reveal that. Identity provider logs would show the issuance, which was normal here. EDR on the agent's host sees nothing because the attacker never touched it, and the prompts may look like the agent's own.",
     "sources": [
-      "Outline 5.3 'AI-driven security operations (UEBA)'; MITRE ATT&CK T1078 (Valid Accounts) detection guidance."
+      "MITRE ATT&CK T1550.001, Use Alternate Authentication Material: Application Access Token (detection)",
+      "Outline 5.3, AI access and agency misuse; AI-driven security operations (UEBA)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0055",
     "subdomain": "5.4",
-    "stem": "A business-critical legacy model is known to be vulnerable to evasion attacks and cannot be retrained for nine months. What is the MOST appropriate course of action?",
+    "stem": "A legacy loan-approval model is vulnerable to evasion: crafted applications can push it to approve loans it should decline. It cannot be retrained for nine months. Which usage restriction BEST limits the impact of a successful evasion?",
     "options": [
       {
         "id": "a",
-        "text": "Decommission the model immediately until a robust replacement is available"
+        "text": "Stricter validation of the numeric fields in each application"
       },
       {
         "id": "b",
-        "text": "Transfer the risk by buying a cyber insurance policy that explicitly covers AI"
+        "text": "Human review of every approval above a set loan amount",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "Continue normal operation, since the weakness has not yet been exploited in practice"
+        "text": "Lower per-client limits on application submissions"
       },
       {
         "id": "d",
-        "text": "Apply compensating controls and usage limits, with the owner's documented risk acceptance",
-        "correct": true
+        "text": "Moving the model to a network segment with no internet access"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "When a fix is not feasible, the risk-based answer is to reduce exposure with compensating controls (input validation, restricted use, rate limits, human review of high-impact outputs) and have the accountable owner formally accept the remainder. Immediate decommissioning eliminates the risk but ignores the business criticality and is disproportionate when compensating controls exist. Doing nothing is unmanaged risk, and insurance does not reduce the likelihood of attack.",
+    "rationale": "Evasion succeeds by getting a bad application approved, so restricting what the model may decide on its own, by routing higher-value approvals to a person, caps the harm a successful evasion can cause. Stricter input validation removes some malformed inputs, but evasive applications can look entirely valid. Lower submission limits slow an attacker's probing without limiting the damage of one success, and network isolation does not affect applications that arrive through the normal channel.",
     "sources": [
-      "NIST AI 100-1, Manage 1.3 and 2.x (risk response); outline 5.4 'compensating controls ... for legacy models'."
+      "NIST AI 100-1, Manage 2.4 (mechanisms to supersede, disengage or deactivate) and Manage 1.3",
+      "NIST AI 100-2 E2025, Section 2.2 (evasion attacks and their mitigations)",
+      "Outline 5.4, compensating controls and strict usage restrictions for legacy models"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0056",
     "subdomain": "5.4",
-    "stem": "Two findings arrive the same day. Finding 1: an easily reproduced jailbreak in an internal brainstorming chatbot with no data or tool access. Finding 2: a prompt injection, harder to reproduce, in a customer-facing agent that can issue refunds. Which should be remediated first?",
+    "stem": "Two prompt-injection findings arrive the same day. Finding 1 is in an internet-facing marketing chatbot with no tools or data access, and testers reproduce it every time. Finding 2 is in an internal HR assistant that can read every employee's records; it works about one time in five, and only from an employee account. Which should be remediated first?",
     "options": [
       {
         "id": "a",
-        "text": "Finding 1, because it is easier to exploit and is therefore more likely to be used first"
-      },
-      {
-        "id": "b",
-        "text": "Finding 2, because public exposure and the ability to move money raise its impact",
+        "text": "Finding 2, because success exposes every employee's records",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "Finding 1, because testers reproduce it every time"
+      },
+      {
         "id": "c",
-        "text": "Both at once, because all prompt-level vulnerabilities share the same severity"
+        "text": "Finding 1, because anyone on the internet can reach it"
       },
       {
         "id": "d",
-        "text": "Neither, until each finding has been assigned a CVE identifier and score"
+        "text": "Finding 2, because insiders with employee accounts are harder to detect"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "Prioritization weighs consequence and context, not exploitability alone; an injectable agent with financial tools and public exposure has a far larger impact. Finding 1's ease of exploitation raises its likelihood, but with no data or tool access its impact is small. Treating all findings as equal ignores risk, and many AI findings never receive CVE identifiers.",
+    "strongestDistractor": "c",
+    "rationale": "Context and consequence decide priority: a successful attack on the HR assistant exposes sensitive records for the whole workforce, while the marketing chatbot has nothing to reach. Internet exposure raises Finding 1's likelihood, but with no tools or data its impact is minimal. Insider detection is a real concern but not what makes Finding 2 outrank Finding 1, and reliable reproduction is another likelihood factor that does not outweigh consequence.",
     "sources": [
-      "Outline 5.4 'context and consequence prioritization'; OWASP LLM06:2025 Excessive Agency."
+      "Outline 5.4, context and consequence prioritization",
+      "OWASP LLM02:2025 Sensitive Information Disclosure",
+      "NIST AI 100-1, Map 5.1 (likelihood and magnitude of impact)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0057",
     "subdomain": "5.5",
-    "stem": "A customer-facing agent is confirmed to be sending account data to an attacker through one of its tools after a prompt injection. What should the response team do FIRST?",
+    "stem": "A customer-facing agent sent EU customers' account data to an attacker through one of its tools after a prompt injection. The team has disabled the tool and preserved the agent's logs and state. What should the response team do NEXT?",
     "options": [
       {
         "id": "a",
-        "text": "Disable the affected tool or suspend the agent, preserving logs and state",
-        "correct": true
+        "text": "Suspend the whole agent until the investigation is complete"
       },
       {
         "id": "b",
-        "text": "Notify the data protection regulator of a personal data breach"
+        "text": "Retrain the model on labeled examples of the injection"
       },
       {
         "id": "c",
-        "text": "Update the system prompt with instructions to refuse the attacker's technique"
+        "text": "Rewrite the system prompt so the agent refuses the attacker's technique"
       },
       {
         "id": "d",
-        "text": "Begin retraining the model on labeled examples of the injection"
+        "text": "Escalate to legal and privacy for breach notification",
+        "correct": true
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "With active exfiltration confirmed, containment comes first: cut the agent's ability to cause harm while keeping the evidence. A system prompt update is a probabilistic mitigation that may not stop the attack and does not contain it. Regulatory notification follows on its legal timeline once the breach is assessed, and retraining is eradication work that comes later.",
+    "rationale": "Containment is done and EU customers' personal data has left, so the GDPR clock is running: a notifiable breach must reach the supervisory authority within 72 hours of awareness. Escalating to legal and privacy now is the multidisciplinary step that timeline demands. Hardening the system prompt is part of eradication and only a probabilistic mitigation, and it does not start the legal assessment. Retraining is later eradication work, and suspending the whole agent adds little once the exfiltrating tool is disabled.",
     "sources": [
-      "NIST SP 800-61 Rev. 3, 'Incident Response Recommendations and Considerations for Cybersecurity Risk Management'; outline 5.5 'pipeline suspension and agent termination'."
+      "GDPR Article 33(1) (notification to the supervisory authority within 72 hours)",
+      "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management (2025)",
+      "Outline 5.5, multidisciplinary escalation paths"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0058",
     "subdomain": "5.5",
-    "stem": "A production model is suspected of having been tampered with. Before the team rolls it back to the previous version, which action is MOST important for the investigation?",
+    "stem": "Investigators suspect someone altered a production model's serving configuration, its system prompt and safety settings, while the weights are unchanged. Before the team redeploys from the registry, which artifact is MOST important to preserve?",
     "options": [
       {
         "id": "a",
-        "text": "Delete the suspicious records from the training dataset to stop further damage"
-      },
-      {
-        "id": "b",
-        "text": "Interview the data scientists who most recently trained and deployed the model"
-      },
-      {
-        "id": "c",
-        "text": "Snapshot and hash the weights, configuration and data state under chain of custody",
+        "text": "A hashed snapshot of the live configuration and prompt templates",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "A hashed copy of the weights file, under chain of custody"
+      },
+      {
+        "id": "c",
+        "text": "A snapshot of the training dataset and configuration used to build it"
+      },
+      {
         "id": "d",
-        "text": "Roll back immediately so that customers stop receiving any outputs from the suspect model"
+        "text": "The last 30 days of prompt and inference logs, copied to write-once storage"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Rolling back replaces the suspect artifact, so the evidence must be captured with integrity hashes and custody records first. Restoring service quickly is a legitimate pressure, and capturing artifacts takes minutes; rolling back without capture destroys the evidence the investigation depends on. Interviews come later, and deleting records destroys evidence.",
+    "strongestDistractor": "b",
+    "rationale": "Redeploying from the registry overwrites the live configuration, which is where the suspected tampering lives, so it must be captured with a hash and custody record first. Preserving the weights is the priority when the weights are suspect, but here they are unchanged and remain in the registry. The training dataset is not implicated, and the inference logs survive a redeployment in the logging system, though they should be preserved as well.",
     "sources": [
-      "NIST SP 800-86, 'Guide to Integrating Forensic Techniques into Incident Response'; outline 5.5 'preservation of investigative artifacts'."
+      "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response",
+      "Outline 5.5, preservation of investigative artifacts (model states, weights, configurations, dataset snapshots)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0059",
     "subdomain": "5.6",
-    "stem": "An investigation confirms that a backdoor entered a model through poisoned records in its fine-tuning dataset. Which action provides the MOST complete eradication?",
+    "stem": "A backdoor entered a model through poisoned records uploaded with a contractor's phished credentials. The team has removed the records, re-fine-tuned from a clean checkpoint, and confirmed the trigger no longer works. Which eradication step remains?",
     "options": [
       {
         "id": "a",
-        "text": "Rotate the credentials of the account that uploaded the poisoned dataset"
+        "text": "Add an output filter that blocks the known trigger phrase and variants"
       },
       {
         "id": "b",
-        "text": "Remove the poisoned records, re-fine-tune from a clean checkpoint, and retest the trigger",
-        "correct": true
+        "text": "Retrain again from scratch on the full cleaned set of records"
       },
       {
         "id": "c",
-        "text": "Roll back to the model version trained before the poisoned dataset was introduced"
+        "text": "Roll back to the model version trained before the poisoned dataset arrived"
       },
       {
         "id": "d",
-        "text": "Add an output filter that blocks the known trigger phrase and close variants"
+        "text": "Revoke the stolen access and close the upload path the attacker used",
+        "correct": true
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Eradication removes the cause: clean the data, rebuild from a trusted checkpoint, and test that the backdoor is gone. Rollback is a sound recovery step that removes the backdoor from production, but the poisoned data remains and the next fine-tune would reintroduce it. A trigger filter is easily bypassed with variants, and rotating credentials addresses the entry point, not the planted backdoor.",
+    "rationale": "Eradication removes every element of the incident, including the attacker's way in. The data and the model are clean, but the phished credentials and the upload path would let the attacker poison the next dataset. Rolling back is a recovery step that is no longer needed once a clean model exists. A trigger filter is easy to bypass, and retraining from scratch repeats work that is already done.",
     "sources": [
-      "NIST AI 100-2 E2025, backdoor poisoning mitigations; outline 5.6 'threat eradication'."
+      "NIST SP 800-61 Rev. 3 (2025), eradication",
+      "NIST AI 100-2 E2025, Section 2.3 (backdoor poisoning mitigations)",
+      "Outline 5.6, threat eradication"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0060",
     "subdomain": "5.6",
-    "stem": "A remediated model is ready to return to production after a jailbreak incident. Which step is REQUIRED before it is reintroduced?",
+    "stem": "After a jailbreak incident, a remediated model will return to production. The test plan replays the 40 jailbreak prompts used in the attack and confirms that each now fails. What should the plan ADD before reintroduction?",
     "options": [
       {
         "id": "a",
-        "text": "Safety and security regression tests, including the original attack",
-        "correct": true
+        "text": "A load test confirming latency at expected peak traffic"
       },
       {
         "id": "b",
-        "text": "Confirmation that benchmark accuracy matches the pre-incident baseline"
+        "text": "The full safety suite and paraphrased versions of each prompt",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "An attestation from the model vendor that the issue has been resolved"
+        "text": "A canary release to 5% of users with automatic rollback"
       },
       {
         "id": "d",
-        "text": "Written approval from the business sponsor to restore the service"
+        "text": "A benchmark run of standard prompts confirming accuracy matches the baseline"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Regression testing must confirm both that the original attack now fails and that the fix did not weaken other safety or security behavior. Benchmark accuracy checks capability, which matters, but says nothing about whether the jailbreak or related safety behavior is fixed. Business approval and vendor attestations are not evidence of testing.",
+    "strongestDistractor": "c",
+    "rationale": "Safety regression testing must show both that the fix did not weaken other safety behavior and that it does more than block the exact prompts used, since paraphrased variants often succeed where the originals now fail. A canary limits exposure during release and is good practice, but it exposes real users and does not replace testing before reintroduction. Load and accuracy checks confirm performance and capability, not safety.",
     "sources": [
-      "Outline 5.6 'safety regression testing prior to production reintroduction'; NIST AI 100-1, Measure 2.6 and 2.7 (safety, security and resilience evaluation)."
+      "Outline 5.6, safety regression testing prior to production reintroduction",
+      "NIST AI 100-1, Measure 2.6 and 2.7 (safety, security and resilience evaluation)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0061",
     "subdomain": "5.7",
-    "stem": "Attackers inserted malicious documents into a RAG vector store over three weeks before detection. Daily backups exist. What is the BEST recovery approach?",
+    "stem": "Attackers inserted malicious documents into a RAG vector store over three weeks before detection. Daily backups are kept for 90 days, and investigators have dated the first insertion. Rebuilding the index from the source systems would take two weeks, and the recovery time objective is one day. What is the BEST recovery approach?",
     "options": [
       {
         "id": "a",
-        "text": "Answer without retrieval until the next quarterly release of the application"
+        "text": "Rebuild the index from verified documents in the source systems"
       },
       {
         "id": "b",
-        "text": "Delete the malicious documents identified so far and keep the current index"
+        "text": "Restore the latest daily backup and scan it for poisoned content"
       },
       {
         "id": "c",
-        "text": "Rebuild from trusted sources or a backup verified to predate the first insertion",
+        "text": "Restore the newest backup from before the attack began",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Restore the most recent daily backup, which was taken shortly before the attack was detected"
+        "text": "Delete the malicious documents identified so far and keep the index"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Recovery must return to a known-clean state: the most recent backup still contains three weeks of poisoned entries, so the restore point must predate the first insertion or the index must be rebuilt from trusted sources. Restoring yesterday's backup is the reflex answer but reintroduces the poison. Deleting only the identified documents risks leaving undetected ones, and dropping retrieval for a quarter is an unnecessary outage.",
+    "strongestDistractor": "a",
+    "rationale": "The first insertion is dated and the backups reach back far enough, so restoring the newest backup taken before that date returns the store to a known-clean state within the recovery objective; legitimate changes made since can be re-ingested from source. Rebuilding from verified source documents is the right path when no clean backup exists, but here it would take two weeks against a one-day objective. The latest backup holds three weeks of poison, and deleting only the documents found so far risks leaving others.",
     "sources": [
-      "Outline 5.7 'vector-store recovery'; OWASP LLM08:2025 Vector and Embedding Weaknesses."
+      "Outline 5.7, recovery strategies (vector-store recovery)",
+      "NIST SP 800-34 Rev. 1 (recovery time objectives)",
+      "OWASP LLM08:2025 Vector and Embedding Weaknesses"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-0062",
     "subdomain": "5.7",
-    "stem": "A customer service operation relies on a single third-party LLM API for its chat channel. What should business continuity planning do FIRST?",
+    "stem": "A support chat depends on a third-party LLM API, and the continuity plan names that API as the chat's only external dependency. In a test, chat failed while the LLM provider was up, because a separate vendor's embedding API was down. What should continuity planning do FIRST?",
     "options": [
       {
         "id": "a",
-        "text": "Contract a second LLM provider and run both providers in active-active mode"
+        "text": "Contract a second LLM provider and run both in active-active mode"
       },
       {
         "id": "b",
-        "text": "Map critical AI dependencies and define acceptable downtime and a degraded mode",
-        "correct": true
+        "text": "Buy reserved capacity from the LLM provider for peak periods"
       },
       {
         "id": "c",
-        "text": "Buy reserved capacity from the current provider for expected peak periods"
+        "text": "Negotiate a higher availability SLA with the LLM API provider"
       },
       {
         "id": "d",
-        "text": "Negotiate a higher availability SLA with the current LLM API provider"
+        "text": "Map every service the AI path calls, including other vendors' APIs",
+        "correct": true
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Continuity planning starts with understanding dependencies and impact (recovery objectives), which then drive the choice of fallback. A stronger SLA helps but compensates for outages after the fact rather than keeping the service running. A second provider may be the right answer, but choosing it before the impact analysis skips the analysis, and reserved capacity addresses load, not provider failure.",
+    "strongestDistractor": "a",
+    "rationale": "The plan failed because its dependency map was incomplete: the embedding API, and any guardrail or vector services, are as critical as the LLM itself. Mapping the full AI dependency chain comes first, because recovery objectives and fallbacks must cover each critical link. A second LLM provider protects against an LLM outage, which was not the failure here. A higher SLA or reserved capacity with the same provider does nothing about the other vendors.",
     "sources": [
-      "NIST SP 800-34 Rev. 1 (BIA and contingency planning); outline 5.7 'critical AI dependency mapping'."
+      "NIST SP 800-34 Rev. 1, Contingency Planning Guide (business impact analysis)",
+      "Outline 5.7, BC/DR plans and critical AI dependency mapping"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "reviewed"
+    "status": "draft"
   },
   {
     "id": "isc2ai-5001",
