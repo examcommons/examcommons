@@ -167,7 +167,7 @@
   {
     "id": "cissp-0042",
     "subdomain": "3.3",
-    "stem": "A new application runs in the company data center, where the facilities team implements, assesses and monitors physical access and fire protection for every system there. In NIST terms, what are those controls for the application?",
+    "stem": "A new application runs in the company data center, where the facilities team implements, assesses and monitors physical access and fire protection for every system there. In NIST terms, how are those controls BEST described for the application?",
     "options": [
       {
         "id": "a",

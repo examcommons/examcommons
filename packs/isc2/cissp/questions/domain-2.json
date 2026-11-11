@@ -2,7 +2,7 @@
   {
     "id": "cissp-0025",
     "subdomain": "2.1",
-    "stem": "Who should determine the classification of the sales department's customer database?",
+    "stem": "Who is MOST appropriate to determine the classification of the sales department's customer database?",
     "options": [
       {
         "id": "a",
@@ -234,7 +234,7 @@
   {
     "id": "cissp-0032",
     "subdomain": "2.4",
-    "stem": "A records series reached the end of its retention period last month. Legal counsel released the litigation hold on it last week, and no other hold or request applies. What should the records manager do?",
+    "stem": "A records series reached the end of its retention period last month. Legal counsel released the litigation hold on it last week, and no other hold or request applies. What is the BEST next step for the records manager?",
     "options": [
       {
         "id": "a",
