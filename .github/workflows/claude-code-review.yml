@@ -374,9 +374,12 @@ jobs:
   #                 be parsed. Red but re-runnable. A flaky run never reads as PASS.
   #
   # The `review-ack` override counts only when applied by someone with write,
-  # maintain or admin permission, after GitHub first ran checks on the current
-  # head commit. That time is GitHub's own record: the commit's author and
-  # committer dates are set by the pull request author and are never trusted.
+  # maintain or admin permission, after GitHub created this workflow run, that
+  # is, after the push or PR event that made the current commit the head. That
+  # time is GitHub's own record and stays fixed when jobs are re-run. The
+  # commit's author and committer dates are set by the pull request author and
+  # are never trusted. Nor is the first time GitHub saw the commit: a commit
+  # pushed earlier and pushed back as the head later would carry an old time.
   # A stale acknowledgement therefore cannot clear a finding on new code, and
   # clear-stale-ack also removes the label on every push.
   review-gate:
@@ -389,14 +392,14 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-      checks: read
+      actions: read
     steps:
       - name: Evaluate the verdict
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           PR: ${{ github.event.pull_request.number }}
-          SHA: ${{ github.event.pull_request.head.sha }}
+          RUN_ID: ${{ github.run_id }}
           REVIEW_RESULT: ${{ needs.claude-review.result }}
           EXTRACT_RESULT: ${{ needs.verdict-extract.result }}
           VERDICT_LINE: ${{ needs.verdict-extract.outputs.verdict_line }}
@@ -433,9 +436,9 @@ jobs:
               --jq "map(select(.event==\"labeled\" and .label.name==\"$ACK_LABEL\")) | last" 2>/dev/null || echo '{}')
             ack_actor=$(printf '%s' "$ev" | jq -r '.actor.login // ""')
             applied_at=$(printf '%s' "$ev" | jq -r '.created_at // ""')
-            # GitHub-recorded time the head commit first got check suites in this
-            # repository. Not the commit's own dates, which the author controls.
-            head_at=$(gh api "repos/$REPO/commits/$SHA/check-suites?per_page=100" --jq '[.check_suites[].created_at] | min // ""' 2>/dev/null || echo "")
+            # GitHub-recorded creation time of this run, set by the event that
+            # made the current commit the head (see the comment above the job).
+            head_at=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '.created_at // ""' 2>/dev/null || echo "")
             perm=$(gh api "repos/$REPO/collaborators/$ack_actor/permission" --jq '.permission // "none"' 2>/dev/null || echo none)
             # ISO-8601 timestamps sort lexically, so `sort -c` over head then
             # applied succeeds exactly when applied is at or after head. An empty
@@ -455,7 +458,7 @@ jobs:
           if [ "$verdict" = "PASS" ]; then
             gate="PASS"; reason="Review reported no HIGH/CRITICAL findings."
           elif [ "$override" = "yes" ]; then
-            gate="PASS"; reason="Overridden via \`${ACK_LABEL}\` (applied by maintainer @${ack_actor} after checks started on the current head commit). Original verdict: ${verdict}${count:+, ${count} blocking}."
+            gate="PASS"; reason="Overridden via \`${ACK_LABEL}\` (applied by maintainer @${ack_actor} after the current head commit was pushed). Original verdict: ${verdict}${count:+, ${count} blocking}."
           fi
 
           # 5) Post a sticky gate comment.
