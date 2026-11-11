@@ -2,28 +2,28 @@
   {
     "id": "cissp-0001",
     "subdomain": "1.1",
-    "stem": "A member of the public wants to file an ISC2 ethics complaint alleging that a certified member failed to provide diligent and competent service to the member's employer. How do ISC2's published complaint procedures treat this complaint?",
+    "stem": "A certified member's employer believes the member failed to provide diligent and competent service on a contract. A customer of the employer and a fellow ISC2 member both learn of it and want to complain too. Under ISC2's published complaint procedures, who has standing to complain about this alleged breach?",
     "options": [
       {
         "id": "a",
-        "text": "It is not accepted, because only principals may complain about violations of the third canon",
+        "text": "Only the employer, as the member's principal",
         "correct": true
       },
       {
         "id": "b",
-        "text": "It is accepted, because any member of the public may complain about a breach of any of the canons"
+        "text": "Any of the three, as members of the public"
       },
       {
         "id": "c",
-        "text": "It is accepted only if the complainant also holds an ISC2 certification"
+        "text": "Only the fellow ISC2 member, as a professional"
       },
       {
         "id": "d",
-        "text": "It is referred to the employer, which must investigate before ISC2 will act"
+        "text": "The employer and the fellow ISC2 member"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Diligent and competent service to principals is the third canon. ISC2's complaint procedures accept complaints only from people who claim to be injured by the behavior: any member of the public may complain about Canons I or II, only principals (those with an employer or contractor relationship with the member) about Canon III, and only other professionals about Canon IV. The strongest distractor states the rule for Canons I and II as if it covered every canon. Requiring the complainant to be certified is the Canon IV rule.",
+    "rationale": "Diligent and competent service to principals is the third canon. The procedures accept complaints only from those who claim injury: any member of the public may complain about Canons I or II, only principals (those with an employer or contractor relationship with the member) about Canon III, and only other professionals about Canon IV. So only the employer has standing here. The strongest distractor applies the Canon I and II rule; the fellow member would have standing only for a Canon IV complaint.",
     "sources": [
       "ISC2 Code of Ethics, Canons and Ethical Complaint Procedures, 'Standing of Complainant' (https://www.isc2.org/ethics)"
     ],
@@ -35,30 +35,30 @@
   {
     "id": "cissp-0002",
     "subdomain": "1.1",
-    "stem": "A company plans to use a machine learning model to rank job applicants before recruiters see them. As the security and risk adviser, which action should you recommend FIRST to address the ethical risks of this use?",
+    "stem": "A company has built, but not yet deployed, a machine learning model that ranks job applicants. Data access controls and a privacy review are already complete. As the risk adviser, which action should you recommend FIRST to address the ethical risks?",
     "options": [
       {
         "id": "a",
-        "text": "Publish the model's architecture so that applicants can see how it works"
+        "text": "Give rejected applicants an explanation and a route to human review"
       },
       {
         "id": "b",
-        "text": "Pilot the model in one region and respond to bias complaints as applicants raise them"
+        "text": "Restrict access to the model's outputs to the recruiting team only"
       },
       {
         "id": "c",
-        "text": "Assess the model for harmful bias and define human oversight of its decisions before deployment",
+        "text": "Test the model's rankings for harmful bias across applicant groups",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Encrypt the training data and restrict access to the model and its outputs to the recruiting team"
+        "text": "Monitor hiring outcomes by group and review any disparities quarterly"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The NIST AI Risk Management Framework lists 'fair, with harmful bias managed' among the characteristics of trustworthy AI and calls for defined, documented human oversight processes. An adviser addresses these before deployment, because a ranking model can harm applicants who never learn why they were screened out. Encryption and access limits protect confidentiality but do nothing about fairness or accountability. Publishing the architecture does not reveal bias, and waiting for complaints shifts the discovery of harm onto the people harmed.",
+    "rationale": "Before deployment, the first ethical control is to test whether the model treats applicant groups unfairly; NIST's AI RMF lists 'fair, with harmful bias managed' as a characteristic of trustworthy AI, and MEASURE 2.11 calls for evaluating and documenting fairness and bias. Outcome monitoring is the right control once the model is in production, which it is not yet. Explanations and human review are needed at deployment but do not reveal bias in the model. Access restriction is a security control the stem says is already done.",
     "sources": [
-      "NIST AI 100-1, AI Risk Management Framework 1.0, Section 3.7 (Fair, with harmful bias managed) and MAP 3.5 (human oversight) (https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Section 3.7 (Fair, with harmful bias managed) and MEASURE 2.11 (fairness and bias evaluated and documented)",
       "CISSP Exam Outline (effective April 15, 2027), subdomain 1.1: Ethics in Artificial Intelligence (AI)"
     ],
     "tags": [
@@ -69,28 +69,28 @@
   {
     "id": "cissp-0003",
     "subdomain": "1.2",
-    "stem": "A procurement system must give the organization evidence that will hold up in a dispute that a specific manager approved each purchase order. Which mechanism BEST provides this?",
+    "stem": "Purchase order approvals must produce evidence that an outside arbitrator can check without having to trust the organization's own servers or administrators. Which mechanism BEST provides proof of who approved each order?",
     "options": [
       {
         "id": "a",
-        "text": "A SHA-256 hash of each approved order stored in a separate database"
+        "text": "A timestamped hash of each order kept in write-once storage on site"
       },
       {
         "id": "b",
-        "text": "A digital signature created with the manager's private key",
+        "text": "A digital signature from a key pair issued to each approving manager",
         "correct": true
       },
       {
         "id": "c",
-        "text": "An HMAC computed with a key shared by the manager and the system"
+        "text": "An HMAC over each order using a key shared by the manager and the server"
       },
       {
         "id": "d",
-        "text": "TLS encryption of the connection the manager uses to approve orders"
+        "text": "A tamper-evident audit log of each authenticated approval on the server"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Non-repudiation needs evidence that only the approver could have produced. A digital signature is made with a private key that only the manager holds and can be verified by anyone with the public key, which is why FIPS 186-5 says a signature can serve as evidence to a third party (non-repudiation). An HMAC proves integrity and origin between the parties that share its key, but either key holder could have computed it, so it cannot prove to a third party which one did. TLS protects the session, and a plain hash proves only that the order has not changed.",
+    "rationale": "Non-repudiation needs evidence only the signer could have produced, verifiable by a third party; FIPS 186-5 says a recipient can use a digital signature as evidence to a third party that the signatory generated it. An audit log is good accountability evidence inside the organization, but the arbitrator would have to trust the servers and administrators that keep it. An HMAC key is held by both the manager and the server, so either could have produced the value. A hash shows the order has not changed, not who approved it.",
     "sources": [
       "NIST SP 800-53 Rev. 5, AU-10 Non-repudiation",
       "FIPS 186-5, Digital Signature Standard, Abstract and Applications statement (non-repudiation)"
@@ -136,31 +136,30 @@
   {
     "id": "cissp-0005",
     "subdomain": "1.3",
-    "stem": "A newly hired CISO is asked to propose the security program's priorities for the next three years. What should the CISO do FIRST?",
+    "stem": "A newly hired CISO must propose the security program's priorities for the next three years. A risk assessment and a framework gap analysis were finished last month, but no one has yet asked the executives about the organization's plans. What should the CISO do FIRST?",
     "options": [
       {
         "id": "a",
-        "text": "Benchmark the security budget against similar organizations"
+        "text": "Prioritize the framework gaps by their maturity scores and cost"
       },
       {
         "id": "b",
-        "text": "Understand the organization's mission, strategy and business objectives",
+        "text": "Meet the executives to learn the business strategy and planned initiatives",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Select a control framework and measure compliance against it"
+        "text": "Inventory critical systems and the data each one processes"
       },
       {
         "id": "d",
-        "text": "Run a vulnerability assessment of the most exposed internet-facing systems"
+        "text": "Review last month's risk assessment and its open treatment decisions"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Security governance starts by aligning the security function to the organization's mission and objectives; NIST CSF 2.0 makes this the first outcome of the GOVERN function (GV.OC-01: the organizational mission is understood and informs cybersecurity risk management). A vulnerability assessment is useful input, but without business context the CISO cannot tell which findings matter most to the organization. Benchmarks and framework gap analyses are also inputs, not the starting point.",
+    "rationale": "Security governance starts by aligning the security function with the organization's mission and objectives (CSF 2.0 GV.OC-01), and the stem says that input is the one still missing. The risk assessment and gap analysis are recent and can be read in the light of the strategy; without the strategy, the CISO cannot tell which risks and gaps matter most over the next three years. An asset inventory is useful but is not the missing input here.",
     "sources": [
-      "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0, GOVERN: Organizational Context (GV.OC-01)",
-      "CISSP Exam Outline (effective April 15, 2027), subdomain 1.3: alignment of the security function to business strategy"
+      "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0, GOVERN: Organizational Context (GV.OC-01)"
     ],
     "tags": [
       "baseline"
@@ -204,30 +203,30 @@
   {
     "id": "cissp-0007",
     "subdomain": "1.4",
-    "stem": "A payroll company processes employee data on behalf of an employer in the EU. The payroll company discovers a breach of that data. Under the GDPR, what must the payroll company do?",
+    "stem": "An EU retailer, acting as controller, discovers a breach of customer contact data. It judges that the breach is likely to pose some risk to customers' rights, but not a high risk. Under the GDPR, what must the retailer do?",
     "options": [
       {
         "id": "a",
-        "text": "Notify the employer without undue delay after becoming aware of the breach",
+        "text": "Notify the supervisory authority within 72 hours",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Notify the supervisory authority within 72 hours of becoming aware of the breach"
+        "text": "Notify the affected customers without undue delay"
       },
       {
         "id": "c",
-        "text": "Notify every affected employee directly within 72 hours"
+        "text": "Notify its controller without undue delay"
       },
       {
         "id": "d",
-        "text": "Notify the employer only if the breach is likely to cause a high risk"
+        "text": "Record the breach internally, with no notification"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The payroll company processes data on the employer's behalf, so it is a processor and the employer is the controller. Article 33(2) requires the processor to notify the controller without undue delay. The 72-hour notification to the supervisory authority in Article 33(1) is the controller's duty, as is communicating a high-risk breach to the data subjects under Article 34. The processor's duty has no risk threshold.",
+    "rationale": "A controller must notify the supervisory authority without undue delay and, where feasible, within 72 hours, unless the breach is unlikely to result in a risk (Article 33(1)); here a risk is likely. Communicating the breach to the data subjects is required only when the risk is high (Article 34), which the retailer judged it is not. Notifying a controller is a processor's duty (Article 33(2)), and recording the breach without notifying is enough only when no risk is likely, although every breach must be documented (Article 33(5)).",
     "sources": [
-      "Regulation (EU) 2016/679 (GDPR), Article 4(7) and 4(8) (controller, processor), Article 33(1) and 33(2), Article 34 (https://eur-lex.europa.eu/eli/reg/2016/679/oj)"
+      "Regulation (EU) 2016/679 (GDPR), Article 33(1), 33(2) and 33(5), Article 34(1) (https://eur-lex.europa.eu/eli/reg/2016/679/oj)"
     ],
     "tags": [
       "baseline"
@@ -237,30 +236,30 @@
   {
     "id": "cissp-0008",
     "subdomain": "1.4",
-    "stem": "An EU company wants to send employee personal data to a service provider in a country that has no EU adequacy decision. What should the privacy officer put in place so that the transfer is lawful under the GDPR?",
+    "stem": "An EU company will send employee data every day to an unrelated service provider in a country that has no EU adequacy decision. The company wants a mechanism that needs no specific authorization from a supervisory authority. Which mechanism fits?",
     "options": [
       {
         "id": "a",
-        "text": "A non-disclosure agreement signed by the provider's staff"
+        "text": "The European Commission's adequacy decision for the country"
       },
       {
         "id": "b",
-        "text": "The provider's written statement that it complies with the GDPR"
+        "text": "Contractual clauses drafted by the two companies' lawyers"
       },
       {
         "id": "c",
-        "text": "Standard data protection clauses adopted by the European Commission",
+        "text": "Standard data protection clauses adopted by the Commission",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Strong encryption of all the data before it leaves the European Union"
+        "text": "Binding corporate rules approved for the company's group"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Without an adequacy decision, Article 46 allows a transfer to a third country only with appropriate safeguards, and standard data protection clauses adopted by the Commission are one of the safeguards that need no specific authorization from a supervisory authority. Encryption is a sound security measure, but it is not one of the legal transfer mechanisms and does not by itself make the transfer lawful. An NDA and a self-declaration are not Article 46 safeguards either.",
+    "rationale": "Without an adequacy decision, Article 46 permits transfers with appropriate safeguards, and Commission-adopted standard data protection clauses need no specific authorization from a supervisory authority. Binding corporate rules suit transfers within a corporate group, and the provider is unrelated. An adequacy decision would be the simplest basis, but the country has none. Bespoke contractual clauses are possible under Article 46(3)(a), but they require the competent supervisory authority's authorization, which the company wants to avoid.",
     "sources": [
-      "Regulation (EU) 2016/679 (GDPR), Article 45 and Article 46(1) and 46(2)(c) (https://eur-lex.europa.eu/eli/reg/2016/679/oj)"
+      "Regulation (EU) 2016/679 (GDPR), Article 45, Article 46(1), 46(2)(c) and 46(3)(a), Article 47(1) (https://eur-lex.europa.eu/eli/reg/2016/679/oj)"
     ],
     "tags": [
       "baseline"
@@ -270,31 +269,30 @@
   {
     "id": "cissp-0009",
     "subdomain": "1.5",
-    "stem": "A company plans a civil lawsuit against a former employee who took trade secrets, while prosecutors weigh criminal charges for the same conduct. Which statement about the burden of proof is correct?",
+    "stem": "Police in the US want a warrant to search a former employee's home for stolen trade-secret files, before any charges are filed. What standard must the warrant application meet?",
     "options": [
       {
         "id": "a",
-        "text": "Criminal: preponderance of the evidence, since the state brings it"
+        "text": "Clear and convincing evidence"
       },
       {
         "id": "b",
-        "text": "Both: clear and convincing evidence, since the conduct is the same"
+        "text": "Preponderance of the evidence"
       },
       {
         "id": "c",
-        "text": "Civil: preponderance of the evidence. Criminal: beyond a reasonable doubt",
+        "text": "Probable cause",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Civil: beyond a reasonable doubt, since money damages are sought"
+        "text": "Beyond a reasonable doubt"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "In US courts a civil plaintiff must show that the claim is more likely true than not (a preponderance of the evidence), while a criminal conviction requires proof beyond a reasonable doubt. The two cases can proceed on the same facts under different standards. Clear and convincing evidence is an intermediate standard used in some civil matters; it does not replace both standards because the conduct is the same.",
+    "rationale": "Under the Fourth Amendment, probable cause must generally be shown before police make an arrest, conduct a search or obtain a warrant. Preponderance of the evidence is the burden in a civil trial, such as the company's own suit for damages. Beyond a reasonable doubt is the burden for a criminal conviction at trial, and clear and convincing evidence is an intermediate standard for certain matters; neither applies to a warrant.",
     "sources": [
-      "Cornell LII Wex, 'preponderance of the evidence' (https://www.law.cornell.edu/wex/preponderance_of_the_evidence)",
-      "Cornell LII Wex, 'beyond a reasonable doubt' (https://www.law.cornell.edu/wex/beyond_a_reasonable_doubt)"
+      "Cornell LII Wex: 'probable cause', 'preponderance of the evidence', 'beyond a reasonable doubt', 'clear and convincing evidence' (https://www.law.cornell.edu/wex/)"
     ],
     "tags": [
       "baseline"
@@ -304,28 +302,28 @@
   {
     "id": "cissp-0010",
     "subdomain": "1.5",
-    "stem": "During an administrative investigation of an employee's misuse of company systems, the investigator finds evidence that the employee has been embezzling funds. What should the security manager do FIRST?",
+    "stem": "An administrative investigation into an employee's misuse of company systems turns up evidence of embezzlement. The employee is on leave with all access already suspended, and the organization has made no decision about involving law enforcement. What should the security manager do FIRST?",
     "options": [
       {
         "id": "a",
-        "text": "Preserve the evidence and escalate to legal counsel and management to decide on referral",
+        "text": "Secure the evidence and brief legal counsel before any further step",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Report the matter to law enforcement directly and hand over the evidence collected so far"
+        "text": "Refer the case to law enforcement under the incident response plan"
       },
       {
         "id": "c",
-        "text": "Interview the employee to get an explanation before anyone else is told"
+        "text": "Suspend the employee's remaining access to the finance systems"
       },
       {
         "id": "d",
-        "text": "Finish the policy investigation and leave any criminal question to the auditors"
+        "text": "Widen the review to the employee's other financial transactions"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Finding evidence of a crime changes the investigation type. NIST SP 800-86 says forensic policy should address when to contact law enforcement, that IT staff should consult closely with legal counsel on specific situations, and that management approves significant actions. Preserving the evidence keeps every option open, and counsel and management decide whether and how to refer. Going straight to law enforcement skips that decision and may conflict with the organization's legal obligations or strategy. Interviewing the suspect first risks tipping them off.",
+    "rationale": "Evidence of a crime changes the investigation type, and NIST SP 800-86 says IT staff should consult closely with legal counsel and that management approves significant actions. With no referral decision yet, preserving the evidence and involving counsel comes first. Referral is the right step once counsel and management decide on it. Suspending access is containment, already done here. Widening the review before counsel weighs in risks tainting evidence or exceeding the investigation's authority.",
     "sources": [
       "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response, Executive Summary and Section 2.4 (Policies)"
     ],
@@ -370,31 +368,31 @@
   {
     "id": "cissp-0012",
     "subdomain": "1.6",
-    "stem": "A business unit reports that a legacy application cannot meet the organization's mandatory password standard. What is the BEST response from the security manager?",
+    "stem": "One legacy application cannot meet the organization's password standard, which was reviewed last month and fits every other system. The application will be retired in six months. What is the BEST response?",
     "options": [
       {
         "id": "a",
-        "text": "Let the business unit decide informally, since it owns and funds the application"
+        "text": "Block the application until the vendor adds compliant logins"
       },
       {
         "id": "b",
-        "text": "Handle it through a documented exception with compensating controls and risk acceptance by the owner",
+        "text": "Grant a time-limited exception with compensating controls",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Revise the password standard so that the legacy application complies with the standard as it is written"
+        "text": "Revise the standard so it allows the legacy configuration"
       },
       {
         "id": "d",
-        "text": "Block the application from the network until a vendor update brings it into compliance"
+        "text": "Require the application's replacement to be brought forward"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Standards are compulsory, so a system that cannot meet one needs a formal, documented exception: compensating controls reduce the gap and an official with the authority to accept the risk signs off. Revising the standard to fit one legacy system weakens it for every system. Blocking the application ignores the business need, and an informal decision leaves no record of who accepted the risk.",
+    "rationale": "When a single system cannot meet a current, compulsory standard for a short period, a documented, time-limited exception with compensating controls, approved by the accountable owner, manages the risk without weakening the standard. Revising the standard would be right if it were outdated or many systems could not comply, but it fits every other system. Accelerating the replacement or blocking the application imposes cost and disruption out of proportion to a six-month gap.",
     "sources": [
       "NIST SP 800-12 Rev. 1, Section 5.1 (standards are normally compulsory)",
-      "NIST SP 800-37 Rev. 2, Appendix D (authorizing official accepts risk)"
+      "NIST SP 800-37 Rev. 2, Appendix D (risk acceptance by the authorizing official)"
     ],
     "tags": [
       "baseline"
@@ -437,30 +435,30 @@
   {
     "id": "cissp-0014",
     "subdomain": "1.7",
-    "stem": "A business impact analysis shows that payroll depends entirely on one external software-as-a-service provider. What should the continuity manager do NEXT?",
+    "stem": "A business impact analysis shows that payroll depends entirely on one external software-as-a-service provider, and payroll's recovery time objective is 48 hours. The provider's contract commits only to restoring service within five days, and the provider will not change that. What should the continuity manager do NEXT?",
     "options": [
       {
         "id": "a",
-        "text": "Accept the dependency, since the provider is responsible for its own continuity"
+        "text": "Add a contract clause requiring yearly continuity plan tests"
       },
       {
         "id": "b",
-        "text": "Review the provider's continuity commitments and plan for an outage of that provider",
+        "text": "Arrange an alternate provider or manual process for an outage",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Ask the provider to add the organization to its customer incident notification list"
+        "text": "Report the dependency to the risk committee as a key risk"
       },
       {
         "id": "d",
-        "text": "Bring payroll processing back in-house to remove the external dependency"
+        "text": "Check the provider's recovery commitments against the 48-hour RTO"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "External dependencies are part of business continuity requirements. The organization still owns its recovery objectives, so it checks whether the provider's commitments (service levels, its own recovery capability) meet them and plans what to do if the provider is down. Moving payroll in-house may be an outcome, but deciding that before analyzing the provider's capability and the cost is premature. Accepting the dependency outright assumes the provider's plans meet the organization's needs.",
+    "rationale": "The comparison is already done: a five-day commitment cannot meet a 48-hour RTO, and the provider will not improve it. The organization still owns its recovery objective, so it needs a recovery strategy of its own, such as an alternate provider or a manual payroll process. Checking the commitments was the right step before they were known. A testing clause does not shorten the provider's commitment, and reporting the risk without a strategy leaves the gap open.",
     "sources": [
-      "NIST SP 800-34 Rev. 1, Section 3.2 (BIA: identify resource requirements) and Section 3.4.4 (vendor SLAs)",
+      "NIST SP 800-34 Rev. 1, Section 3.2 (BIA: resource requirements, recovery priorities) and Section 3.4 (recovery strategies)",
       "CISSP Exam Outline (effective April 15, 2027), subdomain 1.7: external dependencies"
     ],
     "tags": [
@@ -471,30 +469,30 @@
   {
     "id": "cissp-0015",
     "subdomain": "1.8",
-    "stem": "A system administrator will be terminated for cause at a meeting this afternoon. Which timing for disabling the administrator's access is BEST?",
+    "stem": "A payroll clerk with standard user access resigns on good terms, giving two weeks' notice, and will keep working until the last day. When should the clerk's accounts be disabled?",
     "options": [
       {
         "id": "a",
-        "text": "Disable it after the administrator hands over all credentials"
+        "text": "Once HR confirms the leaving date in the HR system"
       },
       {
         "id": "b",
-        "text": "Disable it at the end of the day, after the exit interview"
+        "text": "As soon as the resignation letter is received"
       },
       {
         "id": "c",
-        "text": "Disable it just before or as the administrator is told",
+        "text": "At the end of the clerk's final working day",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Disable it the next morning, once HR confirms the decision"
+        "text": "After a supervised handover of the clerk's duties"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "NIST SP 800-53 PS-4 says timely termination actions are essential for people terminated for cause and that organizations consider disabling accounts before the person is notified. A privileged user who learns of the termination while access remains has a window for sabotage or data theft. Waiting until after the exit interview leaves that window open for hours.",
+    "rationale": "NIST SP 800-53 PS-4 requires disabling system access within an organization-defined period upon termination of employment. The clerk is employed and working until the last day, so access ends at the end of that day. Disabling access immediately, before the person is told, is the practice for dismissals for cause or other high-risk departures, and here it would stop the clerk doing two weeks of work. Handover and HR confirmation happen during the notice period, while the clerk still needs access.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, PS-4 Personnel Termination (Discussion)"
+      "NIST SP 800-53 Rev. 5, PS-4 Personnel Termination (control and Discussion)"
     ],
     "tags": [
       "baseline"
@@ -538,28 +536,28 @@
   {
     "id": "cissp-0017",
     "subdomain": "1.9",
-    "stem": "A risk assessment of a new customer portal finds residual risk that the security team considers tolerable. Who should formally accept that residual risk?",
+    "stem": "A risk assessment of a new customer portal finds residual risk within the organization's stated tolerance. Who should formally accept that residual risk?",
     "options": [
       {
         "id": "a",
-        "text": "The senior official accountable for the portal's business operations",
+        "text": "The vice president who owns the portal and its business results",
         "correct": true
       },
       {
         "id": "b",
-        "text": "The internal audit director, who is independent of the project"
+        "text": "The chief risk officer, who maintains the enterprise risk register"
       },
       {
         "id": "c",
-        "text": "The lead developer, who understands the portal's design best"
+        "text": "The internal audit director, who reports to the board's audit committee"
       },
       {
         "id": "d",
-        "text": "The CISO, who leads the security team that performed the risk assessment"
+        "text": "The CISO, who reports to the CEO and runs the security program"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Risk is accepted by a senior official with the authority and accountability for the business outcome; in the NIST RMF this is the authorizing official, described as the only official who can accept the security and privacy risk, typically someone responsible for the mission or business operations. The CISO advises on the risk but does not own the business decision. Auditors must stay independent of the decisions they audit.",
+    "rationale": "Risk is accepted by the senior official accountable for the business the system supports; in the NIST RMF this is the authorizing official, a senior official responsible for the mission or business operations and the only one who can accept the risk. The CISO advises on the risk and the chief risk officer aggregates and oversees it, but neither owns the portal's business outcome. Internal audit must stay independent of the decisions it later audits.",
     "sources": [
       "NIST SP 800-37 Rev. 2, Appendix D (Authorizing Official)"
     ],
@@ -637,28 +635,28 @@
   {
     "id": "cissp-0020",
     "subdomain": "1.10",
-    "stem": "A product team asks when threat modeling a new system will deliver the MOST value. What is the BEST answer?",
+    "stem": "A product team changes its system's architecture every two weeks. When should it threat model to get the MOST value?",
     "options": [
       {
         "id": "a",
-        "text": "Do it during penetration testing, so findings map to threats"
+        "text": "Before each major release, as a release gate"
       },
       {
         "id": "b",
-        "text": "Do it after deployment, when the real attack surface is known"
+        "text": "After each penetration test, to update threats"
       },
       {
         "id": "c",
-        "text": "Do it once, after the design is final and before any coding starts"
+        "text": "At design, with a full review once each year"
       },
       {
         "id": "d",
-        "text": "Start early in design and revisit the model as the design changes",
+        "text": "At design, and again with each design change",
         "correct": true
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The Threat Modeling Manifesto states that threat modeling is best used through early and frequent analysis and should follow design changes in iterations. A single pass on a frozen design is better than nothing but misses threats introduced by later changes and comes too late to shape early decisions. Penetration testing and post-deployment analysis find problems when they are most expensive to fix.",
+    "rationale": "The Threat Modeling Manifesto says threat modeling is best used through early and frequent analysis that follows design changes in iterations. With architecture changing every two weeks, a yearly review or a release gate leaves months of changes unexamined, although a yearly cadence can suit a stable system. Updating the model after penetration tests finds threats only after they are built.",
     "sources": [
       "Threat Modeling Manifesto, Principles (https://www.threatmodelingmanifesto.org/)"
     ],
@@ -670,28 +668,28 @@
   {
     "id": "cissp-0021",
     "subdomain": "1.11",
-    "stem": "A critical vulnerability is announced in a widely used open-source logging library. Which supplier-provided artifact would MOST quickly show which of the organization's purchased software products contain it?",
+    "stem": "A critical vulnerability in an open-source logging library was announced last week. Every supplier has since published an advisory stating which of its products are affected. The organization never collected software bills of materials. Which information would MOST quickly show which purchased products are affected?",
     "options": [
       {
         "id": "a",
-        "text": "The code-signing certificate for each product"
+        "text": "Each product's third-party license notices"
       },
       {
         "id": "b",
-        "text": "A software bill of materials (SBOM) for each product",
+        "text": "Each supplier's security advisory for the flaw",
         "correct": true
       },
       {
         "id": "c",
-        "text": "A SOC 2 Type II report from each supplier"
+        "text": "Each product's software bill of materials"
       },
       {
         "id": "d",
-        "text": "Each supplier's secure development policy"
+        "text": "Each supplier's latest SOC 2 Type II report"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "An SBOM is a nested inventory of the components that make up a piece of software, so it can be searched for the affected library. A SOC 2 report describes a supplier's controls over a period; it can show the supplier manages vulnerabilities well but does not list the components in each product. A development policy and a code-signing certificate say nothing about which libraries a product includes.",
+    "rationale": "The suppliers' advisories already state which products are affected, so they answer the question directly. An SBOM is a nested inventory of components and would be the fastest source before advisories exist, but the organization has none, and requesting them now would take longer than reading the advisories. A SOC 2 report describes a supplier's controls, not product components, and license notices are not a maintained, versioned inventory.",
     "sources": [
       "CISA, Software Bill of Materials (SBOM) (https://www.cisa.gov/sbom)"
     ],
@@ -703,28 +701,28 @@
   {
     "id": "cissp-0022",
     "subdomain": "1.11",
-    "stem": "An organization is about to sign a contract with a new provider of a critical cloud service. Which action BEST reduces supply chain risk before signing?",
+    "stem": "An organization will sign a contract next week with a new provider of a critical cloud service. The provider has never been assessed, and the draft contract has no security terms. Which action BEST reduces supply chain risk before signing?",
     "options": [
       {
         "id": "a",
-        "text": "Require the provider to carry cybersecurity insurance that names the organization as an insured party"
+        "text": "Require annual independent audits and the right to read the reports"
       },
       {
         "id": "b",
-        "text": "Schedule annual audits of the provider once the service is running"
+        "text": "Require cyber insurance and indemnity for provider-caused incidents"
       },
       {
         "id": "c",
-        "text": "Limit the contract to one year so that the provider can be replaced easily"
+        "text": "Agree exit terms for data return and transfer to another provider"
       },
       {
         "id": "d",
-        "text": "Assess the provider's security and write minimum security requirements into the contract",
+        "text": "Assess the provider and add minimum security terms to the contract",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Third-party assessment and minimum security requirements are the outline's named supply chain mitigations, and NIST SP 800-161 Rev. 1 calls for building supply chain security requirements into contract language. Doing both before signing uses the organization's leverage when it is greatest. Insurance only transfers part of the financial impact; it does not make the provider more secure. Audits after the service starts are useful monitoring but cannot add requirements the contract lacks.",
+    "rationale": "The outline's supply chain mitigations include third-party assessment and minimum security requirements, and NIST SP 800-161 Rev. 1 calls for building those requirements into contract language. With no assessment and no security terms, this closes the largest gap while the organization still has leverage. Audit rights suit ongoing monitoring once a baseline exists, insurance only transfers part of the financial loss, and exit terms limit lock-in rather than security failures.",
     "sources": [
       "NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices (C-SCRM requirements in contracts)",
       "CISSP Exam Outline (effective April 15, 2027), subdomain 1.11: risk mitigations"
@@ -737,28 +735,28 @@
   {
     "id": "cissp-0023",
     "subdomain": "1.12",
-    "stem": "A security awareness program reports a 98 percent course completion rate. Leadership asks whether the program is actually working. Which measure BEST answers that question?",
+    "stem": "An auditor asks whether every employee in scope completed this year's mandatory awareness course. Which measure BEST answers that question?",
     "options": [
       {
         "id": "a",
-        "text": "The trend in the share of staff who report simulated phishing emails",
+        "text": "Course completion rates by department and role",
         "correct": true
       },
       {
         "id": "b",
-        "text": "The number of modules each employee completes per year"
+        "text": "Trend in average quiz scores at the end of each module"
       },
       {
         "id": "c",
-        "text": "Employee satisfaction ratings for the training content"
+        "text": "Learner satisfaction ratings for each module"
       },
       {
         "id": "d",
-        "text": "Average quiz scores at the end of each training module, tracked over time"
+        "text": "Trend in staff reports of simulated phishing emails"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Effectiveness means a change in workplace behavior. NIST SP 800-50 Rev. 1 gives 'behavior change per participant' as a metric, measured for example by how many people who receive a phishing test report it. Quiz scores show what people knew at the end of a module, not whether they act on it later. Completion counts and satisfaction ratings measure participation and reception.",
+    "rationale": "The auditor's question is about coverage of a mandatory requirement, which completion records answer; NIST SP 800-50 Rev. 1 lists course completion among its example metrics. Phishing report trends measure behavior change, the right measure for whether the program changes how people act, but they do not show who completed the course. Quiz scores measure knowledge, and satisfaction ratings measure how the content was received.",
     "sources": [
       "NIST SP 800-50 Rev. 1, Building a Cybersecurity and Privacy Learning Program, Section 2.4.2 (From Measurements to Metrics)"
     ],
@@ -770,31 +768,31 @@
   {
     "id": "cissp-0024",
     "subdomain": "1.12",
-    "stem": "A peer company lost money after an employee followed instructions in a deepfake voice call that imitated its CEO. What is the BEST action for the awareness program manager?",
+    "stem": "A peer company lost money when an employee obeyed a deepfake voice call imitating its CEO and wired funds. You are the finance controller who owns the payment process. Which action BEST reduces your company's exposure?",
     "options": [
       {
         "id": "a",
-        "text": "Ask executives to avoid speaking in public recordings"
+        "text": "Brief the board on deepfake fraud risk at its next meeting"
       },
       {
         "id": "b",
-        "text": "Buy a tool that detects synthetic voices on all incoming calls and flags them to staff"
+        "text": "Add deepfake scenarios and call-back checks to awareness content"
       },
       {
         "id": "c",
-        "text": "Add deepfake scenarios and call-back verification steps to the awareness content",
+        "text": "Require dual approval in the payment system for all wire transfers",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Wait for the annual content review to cover the new threat"
+        "text": "Deploy synthetic-voice detection on the executive phone lines"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The outline expects periodic content reviews that bring in emerging technologies such as AI, and NIST SP 800-50 Rev. 1 treats keeping material current as part of running the program. Teaching staff to recognize the scenario and to verify unusual payment requests through a known channel addresses the attack whatever voice the caller uses. A detection tool is a technical control outside the program manager's remit, and it would leave staff unaware of the scam. Waiting for the annual cycle leaves the gap open.",
+    "rationale": "As owner of the payment process, the controller can make sure no single person can release a wire, however convincing the caller; separation of duties reduces the risk of abuse without collusion. Updating awareness content is the best action for the awareness program manager, and it helps, but one deceived employee could still complete a transfer. Voice detection belongs to IT security, and a board briefing changes no control.",
     "sources": [
-      "CISSP Exam Outline (effective April 15, 2027), subdomain 1.12: periodic content reviews to include emerging technologies (AI)",
-      "NIST SP 800-50 Rev. 1, Section 2.4.1 (frequency of updating training material)"
+      "NIST SP 800-53 Rev. 5, AC-5 Separation of Duties (Discussion)",
+      "CISSP Exam Outline (effective April 15, 2027), subdomain 1.12: emerging technologies (AI)"
     ],
     "tags": [
       "baseline"
