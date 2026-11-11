@@ -8,10 +8,10 @@ The August 1, 2026 outline is the one in force. Every CCSP exam taken today is b
 
 If you study from a book or course written before August 2026, it follows the earlier outline. Check it against the current subdomain list, and look hardest at the AI content: 1.6 and 2.9 are AI subdomains, 4.1 names the Top 10 for Large Language Model Applications, and 5.6 lists AI among the tools for intelligent monitoring. This guide does not compare the two outlines item by item.
 
-Two quirks of the outline itself, kept as published:
+Quirks of the outline itself, and how this pack handles them:
 
 - **The PDF and the web page word some titles differently.** For example, 6.2 is "Understand privacy requirements" in the PDF and "Understand privacy issues" on the web page, and 3.1 adds "and platform" on the web page. This pack uses the PDF's titles.
-- **Some names are printed as ISC2 printed them.** The title of 5.3 spells HIPAA as "HIPPA" and Committee as "Comittee"; this pack keeps the outline's spelling in the title only.
+- **Subdomain 5.3 is shortened to its lead phrase, "Implement operational controls and standards".** The outline's full 5.3 title goes on to list specific operational frameworks as examples: NIST publications, ISO standards, HIPAA, COBIT, the CIS Controls, the COSO framework, ITIL and ISO/IEC 20000-1.
 - **Subdomain 1.5 names FIPS 140-2.** NIST's Cryptographic Module Validation Program moved FIPS 140-2 modules to its Historical list after September 21, 2026 and validates new modules to FIPS 140-3, so know both.
 
 ## How to use this guide

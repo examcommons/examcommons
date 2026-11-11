@@ -637,7 +637,7 @@
       "url": "https://www.wiley.com/en-us/ccsp-certified-cloud-security-professional-study-guide-4th-edition-p-9781394316236",
       "category": "book",
       "cost": "paid",
-      "note": "Wiley lists it for December 2026 and says it is written to the CCSP objectives effective 2026 to 2029, including the new AI coverage.",
+      "note": "A pre-order: Wiley lists a December 2026 publication date. Wiley says it is written to the CCSP objectives effective 2026 to 2029, including the new AI coverage.",
       "lastChecked": "2026-11-11"
     },
     {
@@ -869,7 +869,7 @@
         },
         {
           "id": "5.3",
-          "title": "Implement operational controls and standards (e.g., National Institute Of Standards And Technology (NIST), International Organization For Standardization (ISO), Health Insurance Portability and Accountability Act (HIPPA), Control Objectives For Information And Related Technology (COBIT), Center For Internet Security (CIS) Controls, Comittee Of Sponsoring Organizations (COSO), Information Technology Infrastructure Library (ITIL) International Organization For Standardization/International Electrotechnical Commission (ISO/IEC) 20000-1)"
+          "title": "Implement operational controls and standards"
         },
         {
           "id": "5.4",
