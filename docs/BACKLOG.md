@@ -41,6 +41,20 @@ These items were found by the independent v0.2 verify (November 11, 2026). Each 
 - **Duplicate attempts (from v0.1).** Starting a form while the same form is in progress creates a second attempt without a warning.
 - **Dependencies.** `npm audit` reports 9 moderate issues in the eslint and typescript-eslint dev dependencies.
 
+### `exam.linear` is never read
+
+- **What:** every exam and quiz runs linear (no going back), whatever `exam.linear` says. DESIGN.md's "In linear mode there is no Back" implies a non-linear mode that does not exist. Some real exams allow going back (CompTIA describes Next and Previous buttons), so a pack can now truthfully set `linear: false`, and the app ignores it.
+- **Where:** `server/app.ts` (attempt start), `web/src/pages/Run.tsx`, DESIGN.md "pack.json".
+- **Suggested fix:** either document `exam.linear` as descriptive only and drop the mode wording from DESIGN.md, or implement a Back button for exams whose pack sets `linear: false`, with tests that a linear attempt still refuses to go back.
+
+## Pack upkeep
+
+Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
+
+- **CompTIA Network+:** the pack is written to N10-009. CompTIA has published draft N10-010 objectives (version 1.2, September 2026) with no launch date and different weights. Move the pack when a launch date is public.
+- **CompTIA Security+:** the pack is written to SY0-801 (launches November 17, 2026; SY0-701 English retires June 11, 2027). Only two SY0-801 books had public listings in November 2026, and Professor Messer had no SY0-801 course yet. Refresh the book and course resources in early 2027.
+- **ISC2 CISSP:** the pack is written to the outline effective April 15, 2027. Candidates who test before then sit the April 15, 2024 outline; the pack's how-to-use page gives its weights.
+
 ## Checks still to run
 
 The v0.1 verify and the fix round that followed it did not do these. Run them before calling v0.1 done.
