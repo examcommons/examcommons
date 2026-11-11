@@ -68,6 +68,20 @@ Found by the independent verify of the batch (November 11, 2026). Each is LOW.
 Found by the independent review of the Security+ baseline (November 11, 2026). Each is LOW. The mock-exam count with all drafts, the pack switcher truncation and the repeated guide title are already listed above.
 - **Source punctuation in the review list.** A source that ends with a period renders as ".;" in the Results review list, because the list joins sources with "; ". Trim a trailing period before joining.
 
+### Debt remaining from the CI baseline
+
+Found by the independent verify of the CI and repository-controls branch (November 11, 2026). The review gate has had two fix rounds, so these are filed rather than fixed.
+- **MEDIUM, needs a race: the verdict can come from the wrong comment.** `verdict-extract` reads the latest comment by `claude[bot]`. If someone uses `@claude` on the pull request while the review is running, it can read the bot's reply instead of the review and report a false PASS. Fix by having the review write a fixed marker line and selecting only the comment that carries it for the current head SHA.
+- **LOW: long pull requests refuse the override.** With more than 30 issue events, `gh api --paginate --jq` applies the filter per page, so the label lookup finds nothing and the override is refused. It fails closed. Slurp the pages before filtering.
+- **LOW: applying `review-ack` does not re-run the gate.** Say in CONTRIBUTING.md (maintainer note) that after applying the label, re-run the failed `review-gate` job.
+- **LOW: a transient API error turns a passing gate red.** Retry the comment listing once before reporting INCONCLUSIVE.
+- **LOW: the publish runbook does not prove the maintainer is a direct collaborator,** which CODEOWNERS enforcement needs. Add a read-back of the collaborator permission.
+- **LOW: `claude.yml` does not say in the file why each write permission is needed.** Add one comment per permission.
+- **LOW: dependency review is not a required check.** Decide whether to require it at publish time.
+- **LOW: the hygiene check misses Windows paths** (`C:\Users\`). Extend the pattern in both CLAUDE.md rule 4 and `ci.yml`.
+
+Checks that can only run once the repository exists on GitHub: the gate's four states on real pull requests (including a deliberate BLOCK), the require-SHA setting against transitive actions, the guard that fails the review on a pull request that edits the review workflow, that a workflow run's creation time stays fixed across "re-run failed jobs", and CODEOWNERS enforcement.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
