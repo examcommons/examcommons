@@ -1,4 +1,4 @@
-# Contributing to exam-prep
+# Contributing to Exam Commons
 
 Thank you for helping. The project gets better with every exam added and every well-reviewed question. This guide covers adding an exam, adding questions, and what a pull request needs before it can be merged.
 

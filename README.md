@@ -1,15 +1,15 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-wordmark-dark.svg">
-    <img src="docs/assets/logo-wordmark.svg" alt="exam-prep" width="320">
+    <img src="docs/assets/logo-wordmark.svg" alt="Exam Commons" width="320">
   </picture>
 </p>
 
-# exam-prep
+# Exam Commons
 
 A local web app for preparing for a certification exam. You take timed practice exams that behave like the real thing, run focus quizzes with immediate feedback, see results by domain and subdomain, follow your trend over time, and read a study guide, all in one place.
 
-The app knows nothing about any particular exam. Everything exam-specific comes from a **content pack**: a folder of JSON questions and Markdown study pages. To prepare for a different exam, write or load a different pack. All data stays on your machine.
+It is a commons: a shared study resource that its community builds from public knowledge, for any certification and any provider. The app knows nothing about any particular exam. Everything exam-specific comes from a **content pack**: a folder of JSON questions and Markdown study pages. To prepare for a different exam, write or load a different pack. All data stays on your machine.
 
 ## Built from public information only
 
@@ -41,7 +41,7 @@ Requires Node 22 or newer.
 
 ```sh
 git clone <this repository>
-cd exam-prep
+cd examcommons
 ./start.sh          # installs if needed, builds, serves on http://localhost:5317
 ```
 
@@ -58,7 +58,7 @@ docker compose down         # stops it
 
 Packs and data stay on your machine. `docker-compose.yml` mounts `./packs-local` (put your own packs there, one folder per pack) at `/packs`, and `./data` (your attempt records) at `/data`. The image holds only the example pack, runs as a non-root user and is published on `127.0.0.1` only. On Linux, make `./data` writable by uid 1000 (`chown 1000 data`).
 
-The app loads every pack under `packs/`, a growing catalog of community-built exam packs grouped by provider (`packs/<provider>/<exam>/`), plus a small fictional demo pack, `packs/example`. To add packs you are still drafting, point `EXAM_PREP_PACKS_DIR` at them (see below).
+The app loads every pack under `packs/`, a growing catalog of community-built exam packs grouped by provider (`packs/<provider>/<exam>/`), plus a small fictional demo pack, `packs/example`. To add packs you are still drafting, point `EXAMCOMMONS_PACKS_DIR` at them (see below).
 
 For development, `npm run dev` runs the API on port 5317 and Vite on port 5318. Open http://localhost:5318, which proxies `/api` to the server.
 
@@ -68,17 +68,17 @@ Set these in the environment or in a `.env` file in the repo root. `.env` is git
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `EXAM_PREP_PACKS_DIR` | Directories separated by `:`. Every subdirectory that holds a `pack.json` is loaded as a pack. | `./packs` |
-| `EXAM_PREP_DATA_DIR` | Where attempt records are written, as plain JSON | `./data` |
-| `EXAM_PREP_PORT` | Server port | `5317` |
-| `EXAM_PREP_HOST` | Address to listen on. Leave it alone unless you run in a container. | `127.0.0.1` |
+| `EXAMCOMMONS_PACKS_DIR` | Directories separated by `:`. Every subdirectory that holds a `pack.json` is loaded as a pack. | `./packs` |
+| `EXAMCOMMONS_DATA_DIR` | Where attempt records are written, as plain JSON | `./data` |
+| `EXAMCOMMONS_PORT` | Server port | `5317` |
+| `EXAMCOMMONS_HOST` | Address to listen on. Leave it alone unless you run in a container. | `127.0.0.1` |
 
 ```sh
-EXAM_PREP_PACKS_DIR=./packs:/path/to/my/packs
-EXAM_PREP_DATA_DIR=/path/to/my/attempts
+EXAMCOMMONS_PACKS_DIR=./packs:/path/to/my/packs
+EXAMCOMMONS_DATA_DIR=/path/to/my/attempts
 ```
 
-Packs in `packs/` ship with the repo. Keep drafts and personal packs anywhere else and add that folder to `EXAM_PREP_PACKS_DIR`. Folders whose names start with `_` or `.` are skipped.
+Packs in `packs/` ship with the repo. Keep drafts and personal packs anywhere else and add that folder to `EXAMCOMMONS_PACKS_DIR`. Folders whose names start with `_` or `.` are skipped.
 
 ## Content packs
 
@@ -150,7 +150,7 @@ npm run check-links path/to/my-pack            # report status, redirects and fa
 npm run check-links path/to/my-pack --update   # also stamp today's date on the links that worked
 ```
 
-It sends a HEAD request (a GET if the server refuses HEAD), four at a time, with a timeout and the user agent `exam-prep-link-check`. `--update` changes only the `lastChecked` values and keeps the rest of the file as written. It never removes a resource; a failed link is reported and left for you to fix. The exit code is 1 when any link failed.
+It sends a HEAD request (a GET if the server refuses HEAD), four at a time, with a timeout and the user agent `examcommons-link-check`. `--update` changes only the `lastChecked` values and keeps the rest of the file as written. It never removes a resource; a failed link is reported and left for you to fix. The exit code is 1 when any link failed.
 
 The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md).
 
@@ -168,7 +168,7 @@ Each subdomain gets a score and a 1 to 3 rating. The score is correct answers ov
 
 ## Your data
 
-Attempts are saved after every answer to `EXAM_PREP_DATA_DIR`, one JSON file each, so reloading the page resumes an exam in progress. Nothing is sent anywhere else.
+Attempts are saved after every answer to `EXAMCOMMONS_DATA_DIR`, one JSON file each, so reloading the page resumes an exam in progress. Nothing is sent anywhere else.
 
 ## Development
 
@@ -195,7 +195,7 @@ Change code and tests together, then run the app and use the change in a browser
 
 ## Disclaimer
 
-exam-prep is a study tool, and every page of the app shows this notice:
+Exam Commons is a study tool, and every page of the app shows this notice:
 
 > Built only from publicly available information: published exam outlines, public reference lists and FAQs, public standards and documentation, and the general, publicly known format of certification exam questions. All questions are original. Nothing here comes from confidential exam content or represents knowledge contributors should not have. Not affiliated with or endorsed by any certification body. Best effort: coverage follows the public outlines closely but is not guaranteed to match any exam's actual focus or weighting.
 

@@ -12,11 +12,11 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
   if (env === process.env && fs.existsSync(envFile)) process.loadEnvFile(envFile);
   const resolve = (p: string) => path.resolve(repoRoot, p);
   return {
-    packsDirs: (env.EXAM_PREP_PACKS_DIR || "./packs").split(":").filter(Boolean).map(resolve),
-    dataDir: resolve(env.EXAM_PREP_DATA_DIR || "./data"),
-    port: Number(env.EXAM_PREP_PORT) || 5317,
+    packsDirs: (env.EXAMCOMMONS_PACKS_DIR || "./packs").split(":").filter(Boolean).map(resolve),
+    dataDir: resolve(env.EXAMCOMMONS_DATA_DIR || "./data"),
+    port: Number(env.EXAMCOMMONS_PORT) || 5317,
     // Loopback unless told otherwise: a container must listen on all interfaces to be reachable.
-    host: env.EXAM_PREP_HOST || "127.0.0.1",
+    host: env.EXAMCOMMONS_HOST || "127.0.0.1",
     webDir: path.join(repoRoot, "dist", "web"),
   };
 }

@@ -16,6 +16,12 @@ Known issues and checks that are not yet done. Each entry says what it is, where
 - **Where:** `web/src/pages/Run.tsx` (`shownAt`), and `items[].secondsSpent` in the attempt record.
 - **Suggested fix:** have the server record `shownAt` for the current item when `/current` first serves it (a new item field), and compute `secondsSpent` on `/answer` from the server clock, capped as now. Keep accepting the client value for records that lack `shownAt`.
 
+### check-links misses soft 404s
+
+- **What:** a URL that redirects to a "not found" page reports `ok 200`, because the final page returns 200.
+- **Where:** `npm run check-links`. Seen with a publisher's book page that redirected to its not-found page.
+- **Suggested fix:** flag a redirect whose final URL looks like an error page (for example, its path contains `notfound`, `not-found`, `404` or `error`), and report it as a warning with the final URL.
+
 ## Checks still to run
 
 The v0.1 verify and the fix round that followed it did not do these. Run them before calling v0.1 done.

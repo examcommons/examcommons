@@ -7,10 +7,10 @@ export default function About() {
     <div className="prose">
       <div className="about-head">
         <BrandMark size={72} />
-        <h1>About exam-prep</h1>
+        <h1>About Exam Commons</h1>
       </div>
       <p>
-        exam-prep is a local app for preparing for a certification exam. It runs timed practice exams, focus quizzes and a study guide,
+        Exam Commons is a local app for preparing for a certification exam. It runs timed practice exams, focus quizzes and a study guide,
         shows your results by domain and subdomain, and keeps every attempt on your own machine.
       </p>
       <p>

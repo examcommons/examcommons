@@ -10,7 +10,7 @@ export const packsRoot = path.dirname(examplePackDir);
 export const fixturePacksRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "fixtures/packs");
 
 export function tmpDir(): string {
-  return fs.mkdtempSync(path.join(os.tmpdir(), "exam-prep-test-"));
+  return fs.mkdtempSync(path.join(os.tmpdir(), "examcommons-test-"));
 }
 
 export function examplePack() {

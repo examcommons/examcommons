@@ -14,7 +14,7 @@ import Resources from "./pages/Resources";
 import About from "./pages/About";
 import { APP_NOTICE_SHORT } from "../../shared/notice";
 
-const STORE = "exam-prep.pack";
+const STORE = "examcommons.pack";
 const remembered = () => {
   try {
     return localStorage.getItem(STORE);
@@ -41,7 +41,7 @@ function ExamHeader({ attempt }: { attempt: AttemptProgress | null }) {
   const noun = attempt?.mode === "quiz" ? "quiz" : "exam";
   return (
     <header className="top compact">
-      <span className="brand"><BrandMark size={30} alt="exam-prep" /></span>
+      <span className="brand"><BrandMark size={30} alt="Exam Commons" /></span>
       <span className="attempt-title">{attempt?.title ?? ""}</span>
       {attempt && !leaving && (
         <button ref={leaveButton} className="btn quiet" onClick={() => setLeaving(true)}>Leave {noun}</button>
@@ -91,7 +91,7 @@ function Shell({ children, attemptRoute = false, running = false, appScope = fal
         <Link to="/" className="brand">
           <picture>
             <source srcSet="/logo-wordmark-dark.svg" media="(prefers-color-scheme: dark)" />
-            <img src="/logo-wordmark.svg" alt="exam-prep" width={143} height={34} />
+            <img src="/logo-wordmark.svg" alt="Exam Commons" width={179} height={34} />
           </picture>
         </Link>
         {packId && (

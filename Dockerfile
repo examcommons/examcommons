@@ -9,10 +9,10 @@ RUN npm run build
 # Final stage: production dependencies only, runs as the unprivileged "node" user.
 FROM node:22-slim
 ENV NODE_ENV=production \
-    EXAM_PREP_HOST=0.0.0.0 \
-    EXAM_PREP_PORT=5317 \
-    EXAM_PREP_PACKS_DIR=/app/packs \
-    EXAM_PREP_DATA_DIR=/data
+    EXAMCOMMONS_HOST=0.0.0.0 \
+    EXAMCOMMONS_PORT=5317 \
+    EXAMCOMMONS_PACKS_DIR=/app/packs \
+    EXAMCOMMONS_DATA_DIR=/data
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force

@@ -33,7 +33,7 @@ export default function Catalog() {
       </header>
       {data.packs.length === 0 && (
         <EmptyState title="No packs were loaded">
-          Add a content pack folder to a directory listed in <code>EXAM_PREP_PACKS_DIR</code>, then reload this page.
+          Add a content pack folder to a directory listed in <code>EXAMCOMMONS_PACKS_DIR</code>, then reload this page.
         </EmptyState>
       )}
       {groups.map((g) => (

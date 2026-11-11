@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export const USER_AGENT = "exam-prep-link-check";
+export const USER_AGENT = "examcommons-link-check";
 export const CONCURRENCY = 4;
 
 export interface LinkResult {

@@ -1,4 +1,4 @@
-# exam-prep: design
+# Exam Commons: design
 
 A local web app for preparing for a certification exam: timed practice exams, focus quizzes, results by domain and subdomain, and a study guide in one place. The app does not depend on any particular exam. All exam material comes from a **content pack**, a folder of JSON and Markdown files that the app loads at startup.
 
@@ -27,10 +27,10 @@ These are read from the environment, or from `.env` in the repo root (gitignored
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `EXAM_PREP_PACKS_DIR` | One or more directories (separated by `:`) whose subdirectories hold packs | `./packs` |
-| `EXAM_PREP_DATA_DIR` | Where attempt records are written | `./data` |
-| `EXAM_PREP_PORT` | Server port | `5317` |
-| `EXAM_PREP_HOST` | Listen address; the container sets `0.0.0.0` | `127.0.0.1` |
+| `EXAMCOMMONS_PACKS_DIR` | One or more directories (separated by `:`) whose subdirectories hold packs | `./packs` |
+| `EXAMCOMMONS_DATA_DIR` | Where attempt records are written | `./data` |
+| `EXAMCOMMONS_PORT` | Server port | `5317` |
+| `EXAMCOMMONS_HOST` | Listen address; the container sets `0.0.0.0` | `127.0.0.1` |
 
 Packs are found at `<root>/<pack>/` or `<root>/<provider>/<pack>/` under each packs directory. Deeper folders, and folders whose names start with `_` or `.`, are not searched. The repo's `packs/` holds the community catalog (`packs/<provider>/<exam>/`) and one fictional demo pack, `packs/example`, which the tests also use. Attempt data always stays outside the repo.
 
@@ -136,7 +136,7 @@ Every page shows the notice's first sentence in the footer with a "Read the full
 `npm run check-links <pack-dir> [--update]` requests every resource URL and reports the status, any redirect, and failures.
 
 - It uses a HEAD request and falls back to GET when the server does not support HEAD.
-- It sends the user agent `exam-prep-link-check`, runs at most four requests at a time, and treats a timeout as a failure.
+- It sends the user agent `examcommons-link-check`, runs at most four requests at a time, and treats a timeout as a failure.
 - With `--update` it writes today's date to `lastChecked` for the links that succeeded. It never removes a resource on its own.
 
 ## Running in Docker

@@ -16,7 +16,7 @@ export function usePageTitle(title: string | null, { focus = true, target = "mai
   const focused = useRef<string | null>(null);
   useEffect(() => {
     if (title === null) return;
-    document.title = `${title} | exam-prep`;
+    document.title = `${title} | Exam Commons`;
     if (focused.current === pathname) return;
     focused.current = pathname;
     if (!firstPageShown) {

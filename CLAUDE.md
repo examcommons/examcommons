@@ -1,4 +1,4 @@
-# exam-prep: instructions for agents
+# Exam Commons: instructions for agents
 
 A local, exam-agnostic certification practice app. The core knows nothing about any one exam. Every exam comes from a content pack (JSON questions plus Markdown guide pages). Read `README.md` for what the app does and `docs/DESIGN.md` for the spec: pack schema, scoring and rating rules, attempt record, screens. When code and DESIGN.md disagree, fix one of them in the same change.
 
@@ -6,7 +6,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 
 - `server/`: Express API, Node 22, TypeScript run through `tsx`.
   - `app.ts`: the routes, all under `/api`. They cover packs, pack meta, guide pages, starting an attempt, the current question, answering, finishing, results and the attempt list.
-  - `packs.ts`: finds and loads packs from `EXAM_PREP_PACKS_DIR`.
+  - `packs.ts`: finds and loads packs from `EXAMCOMMONS_PACKS_DIR`.
   - `schema.ts`: zod schemas for packs, questions and attempts.
   - `scoring.ts`: scores, 1 to 3 ratings, readiness and the study-next list.
   - `sampling.ts`: weighted mock-exam draws.
@@ -35,7 +35,7 @@ npm run check-links <pack-dir> [--update]   # network; never run it in tests
 docker compose up -d                # optional: the app in a container on 5317
 ```
 
-Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAM_PREP_DATA_DIR` at a scratch folder under `data/` while developing. Never write test attempts into a user's real data folder or a real pack folder.
+Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAMCOMMONS_DATA_DIR` at a scratch folder under `data/` while developing. Never write test attempts into a user's real data folder or a real pack folder.
 
 ## Hard rules
 
