@@ -2,16 +2,16 @@
   {
     "id": "ccsp-0001",
     "subdomain": "1.1",
-    "stem": "A retailer hires a firm to survey SaaS payroll providers, negotiate service terms and service level objectives with the one it selects, and set up the agreement. Once the payroll service goes live, the firm has no further part: the retailer and the provider deal with each other directly. In ISO/IEC 17789 terms, which role does the firm play?",
+    "stem": "A retailer signs a single contract with a firm that combines payroll, expense and HR services from three underlying cloud providers. The retailer's staff use only the firm's portal, support desk and billing for the life of the service, and never deal with the three providers. In ISO/IEC 17789 terms, which role does the firm play?",
     "options": [
       {
         "id": "a",
-        "text": "Cloud service broker",
+        "text": "Inter-cloud provider",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Inter-cloud provider"
+        "text": "Cloud service broker"
       },
       {
         "id": "c",
@@ -23,9 +23,9 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "ISO/IEC 17789 defines the cloud service broker as a cloud service partner sub-role that assesses the marketplace, acquires customers and sets up the legal agreement, and it acts only during the contracting phase, not during consumption of the service. An inter-cloud provider is a provider sub-role that aggregates or intermediates peer providers' services and stays in the service path, so the customer uses its interfaces; here the retailer deals with the payroll provider directly after go-live. A cloud auditor audits the provision and use of the service, and a cloud service integrator is a customer sub-role that integrates cloud services with existing systems.",
+    "rationale": "ISO/IEC 17789 defines the inter-cloud provider as a provider sub-role that relies on peer providers for part or all of its services, aggregating or intermediating them so that the customer uses only the inter-cloud provider's service, business and administration interfaces. That is the firm's position throughout the service. The cloud service broker is the strongest distractor because it also stands between customer and providers, but the standard says a broker is not itself a provider and acts only during contracting, not while the service is consumed. A cloud auditor audits the service, and a cloud service integrator is a customer sub-role that connects cloud services to the customer's own systems.",
     "sources": [
-      "ITU-T Y.3502 (08/2014), identical to ISO/IEC 17789:2014, clause 8.4.1.3 (cloud service broker) and clause 8.3.1.6 (CSP:inter-cloud provider)",
+      "ITU-T Y.3502 (08/2014), identical to ISO/IEC 17789:2014, clause 8.3.1.6 (CSP:inter-cloud provider) and clause 8.4.1.3 (cloud service broker)",
       "ITU-T Y.3502 (08/2014), identical to ISO/IEC 17789:2014, clause 8.4.1.2 (cloud auditor) and clause 8.2.1.4 (CSC:cloud service integrator)"
     ],
     "tags": [
@@ -102,15 +102,15 @@
   {
     "id": "ccsp-0004",
     "subdomain": "1.2",
-    "stem": "Five regional water utilities share the same regulator, security requirements and incident reporting rules. They jointly commission a cloud environment that only their five organizations may use. A third-party firm owns and operates it in its own facility. Under NIST SP 800-145, which deployment model is this?",
+    "stem": "A national water utility has five regional divisions, each with its own budget and managers. It commissions a cloud environment that only the utility's divisions may use. A third-party firm owns and operates the environment in the firm's own facility, away from the utility's premises. Under NIST SP 800-145, which deployment model is this?",
     "options": [
       {
         "id": "a",
-        "text": "Private cloud"
+        "text": "Community cloud"
       },
       {
         "id": "b",
-        "text": "Community cloud",
+        "text": "Private cloud",
         "correct": true
       },
       {
@@ -123,7 +123,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "NIST defines a community cloud as infrastructure provisioned for exclusive use by a specific community of consumers from organizations with shared concerns such as mission, security requirements, policy and compliance; it may be owned and operated by a third party and exist off premises. Private cloud is the strongest distractor because the use is exclusive and a third party may run a private cloud off premises, but a private cloud serves a single organization. Hybrid cloud composes two or more distinct infrastructures, and a public cloud is open to the general public.",
+    "rationale": "NIST defines a private cloud as infrastructure provisioned for exclusive use by a single organization comprising multiple consumers, such as business units, and says it may be owned and operated by a third party and exist off premises. Community cloud is the strongest distractor because several separately managed groups share the environment, but a community cloud serves multiple organizations with shared concerns, and the divisions belong to one organization. Third-party ownership and an off-site facility do not make it public, which means open to the general public, or hybrid, which composes two or more distinct infrastructures.",
     "sources": [
       "NIST SP 800-145, The NIST Definition of Cloud Computing, Section 2 (Deployment Models: private cloud, community cloud)"
     ],
@@ -135,30 +135,31 @@
   {
     "id": "ccsp-0005",
     "subdomain": "1.3",
-    "stem": "A company is closing its account with an IaaS provider. Its block volumes and snapshots held regulated data and were encrypted with keys the company manages in the provider's key management service. The provider will not identify, release or destroy specific physical drives. Which sanitization approach BEST gives the company assurance that the data cannot be recovered?",
+    "stem": "A company has exported its data and is closing its account with a SaaS file-sharing provider. The files held regulated data and were encrypted with the provider's own service-managed keys; the service offers no customer-managed key option, and the provider will not release or destroy specific drives. Which approach BEST gives the company assurance that its remaining data will be sanitized?",
     "options": [
       {
         "id": "a",
-        "text": "Overwrite each volume with zeros from an attached instance, then delete the volumes and snapshots"
+        "text": "Overwrite each file with random data through the API before deleting it"
       },
       {
         "id": "b",
-        "text": "Delete the volumes and snapshots, then schedule deletion of the keys that encrypted them",
+        "text": "Obtain the provider's independent audit report covering its deletion and media sanitization controls",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Obtain the provider's audit report covering its process for destroying failed and retired media"
+        "text": "Delete the files, then schedule deletion of the keys that encrypted them"
       },
       {
         "id": "d",
-        "text": "Delete the volumes and snapshots through the provider's API and rely on its deallocation process"
+        "text": "Delete everything, then request written confirmation of deletion from the provider"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "NIST SP 800-88 Rev. 2 says that for logical or virtual storage such as cloud storage, cryptographic erase may be the only viable purge technique, because the data owner has no access to the physical media. Destroying the customer-managed keys renders every copy encrypted under them unreadable, including copies the company cannot reach. The provider's media destruction report is the strongest distractor and is useful evidence, but it covers drives at end of life, not the company's data on drives still in service. Overwriting a virtual volume does not reach snapshots, replicas or blocks the provider has remapped, and deallocation alone gives no assurance.",
+    "strongestDistractor": "d",
+    "rationale": "The customer cannot reach the media or the keys, so it cannot sanitize anything itself; its assurance has to come from verified provider controls. NIST SP 800-88 Rev. 2 notes that for cloud storage the owner has no access to the physical media, so organizations should understand their sanitization options before storing sensitive data there. An independent audit report tests the provider's deletion and sanitization controls. A written confirmation is the strongest distractor because it is useful, but it is the provider's own statement. Deleting the keys is cryptographic erase, which is the right answer when the customer manages the keys, and the stem says it cannot. Overwriting through the API writes new versions without reaching earlier copies or replicas.",
     "sources": [
-      "NIST SP 800-88 Rev. 2 (September 2025), Section 3.1.2 (Purge Sanitization Method: logical storage such as cloud storage) and Section 3.2 (Use of Cryptography and Cryptographic Erase)"
+      "NIST SP 800-88 Rev. 2 (September 2025), Section 3.1.2 (Purge Sanitization Method: logical storage such as cloud storage) and Section 3.2 (Cryptographic Erase)",
+      "Microsoft Learn, System and Organization Controls (SOC) 2 Type 2 offering page (independent examination of a cloud provider's controls)"
     ],
     "tags": [
       "baseline"
@@ -168,11 +169,11 @@
   {
     "id": "ccsp-0006",
     "subdomain": "1.3",
-    "stem": "A web tier runs in an autoscaling group whose instances are replaced several times a day. Last month the operations team patched a critical library on the running instances with a remote command, but scanners found the vulnerable version again two days later. What should the security architect recommend?",
+    "stem": "Attackers are actively exploiting a critical flaw in an open-source library used by a public web tier. The library's maintainers have confirmed the flaw but have not yet released a fixed version, and no configuration setting disables the vulnerable feature. The web tier runs in an autoscaling group launched from a hardened golden image. What should the security architect recommend now?",
     "options": [
       {
         "id": "a",
-        "text": "Install a configuration management agent that reapplies the patch each time an instance boots"
+        "text": "Rebuild the golden image with the library's latest release and launch new instances from it"
       },
       {
         "id": "b",
@@ -180,18 +181,19 @@
       },
       {
         "id": "c",
-        "text": "Add a web application firewall rule that blocks exploits of the library until the next release"
+        "text": "Install a configuration management agent that reapplies library updates at every boot"
       },
       {
         "id": "d",
-        "text": "Rebuild the machine image with the patched library and launch new instances from it",
+        "text": "Add a web application firewall rule that blocks the exploit pattern until a fix ships",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The patch disappeared because new instances launch from the old image. Immutable infrastructure, as AWS Well-Architected describes it, makes no updates or patches in place on production; a change is built into new infrastructure and deployed. Rebuilding the image fixes every future instance at the source. A boot-time agent is the strongest distractor and would work for a mutable, long-lived fleet, but it leaves each instance briefly vulnerable at launch and keeps the image wrong. Weekly drift reports detect the problem without fixing it, and a firewall rule is a stopgap for when a fix cannot yet be deployed.",
+    "rationale": "With no fixed version available, neither patching nor rebuilding can remove the flaw, so the immediate step is a compensating control in front of the service: a firewall rule that blocks the exploit, a virtual patch, until the maintainers ship a fix. Rebuilding the image is the strongest distractor because it is the right way to patch an immutable fleet once a fix exists, and AWS Well-Architected describes immutable infrastructure as building every change into new infrastructure rather than patching in place; but the latest release is still vulnerable. An agent that reapplies updates has nothing to apply, and baseline drift checks do not detect a flaw that is in the baseline itself.",
     "sources": [
-      "AWS Well-Architected Framework, Reliability Pillar, REL08-BP04 Deploy using immutable infrastructure"
+      "AWS Well-Architected Framework, Reliability Pillar, REL08-BP04 Deploy using immutable infrastructure",
+      "NIST SP 800-53 Rev. 5, SI-2 Flaw Remediation and SC-7 Boundary Protection"
     ],
     "tags": [
       "baseline"
@@ -201,7 +203,7 @@
   {
     "id": "ccsp-0007",
     "subdomain": "1.4",
-    "stem": "A business impact analysis for an order-processing service finds that an outage costs about $20,000 per hour and that the business can tolerate at most 4 hours of downtime. The architect has costed four cloud disaster recovery designs. Which design is MOST appropriate?",
+    "stem": "A business impact analysis for an order-processing service finds that an outage costs about $20,000 per hour and that the business can tolerate at most 2 hours of downtime. The architect has costed four cloud disaster recovery designs. Which design is MOST appropriate?",
     "options": [
       {
         "id": "a",
@@ -209,11 +211,11 @@
       },
       {
         "id": "b",
-        "text": "Warm standby at reduced capacity: recovery in about 1 hour, $180,000 a year"
+        "text": "Pilot light with data replicated and servers off: recovery in about 3 hours, $60,000 a year"
       },
       {
         "id": "c",
-        "text": "Pilot light with data replicated and servers off: recovery in about 3 hours, $60,000 a year",
+        "text": "Warm standby at reduced capacity: recovery in about 1 hour, $180,000 a year",
         "correct": true
       },
       {
@@ -222,10 +224,10 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The BIA sets a 4-hour tolerable downtime, so the design must recover within 4 hours; among those that do, the cheapest wins the cost-benefit comparison. The pilot light meets 4 hours at $60,000. Warm standby is the strongest distractor: it recovers faster, but the extra $120,000 a year buys recovery time the business has said it does not need. Active-active costs ten times as much for the same reason, and backup and restore costs least but misses the 4-hour limit, exposing about $400,000 of loss per outage.",
+    "rationale": "The BIA sets a 2-hour tolerable downtime, so the design must recover within 2 hours; among those that do, the cheapest wins the cost-benefit comparison. Warm standby meets it at $180,000. The pilot light is the strongest distractor because it costs a third as much, but its 3-hour recovery exceeds the limit. Active-active costs $420,000 a year more for speed the business has said it does not need, and backup and restore misses the limit by nearly a day.",
     "sources": [
       "CCSP Exam Outline (effective August 1, 2026), subdomain 1.4: BIA, cost-benefit analysis and ROI",
-      "AWS Whitepaper, Disaster Recovery of Workloads on AWS: Recovery in the Cloud (backup and restore, pilot light, warm standby, multi-site active/active)"
+      "AWS Whitepaper, Disaster Recovery of Workloads on AWS: Recovery in the Cloud, Disaster recovery options in the cloud (backup and restore, pilot light, warm standby, multi-site active/active)"
     ],
     "tags": [
       "baseline"
@@ -302,28 +304,28 @@
   {
     "id": "ccsp-0010",
     "subdomain": "1.5",
-    "stem": "In November 2026, a US federal agency is selecting a key management service for a new system that will protect controlled unclassified information. One candidate's hardware security modules hold a FIPS 140-2 validation certificate that was active through September 2026. What should the agency's security architect conclude?",
+    "stem": "A US federal agency's production system, authorized in 2024, protects controlled unclassified information with hardware security modules whose FIPS 140-2 validation certificate moved to the CMVP Historical list after September 21, 2026. No change to the system is planned. What should the agency's security architect conclude?",
     "options": [
       {
         "id": "a",
-        "text": "Accept the modules, since agencies may use FIPS 140-2 modules in new systems until replacements exist"
+        "text": "Replace the modules at once, since FIPS 140-2 modules may no longer be used in any system"
       },
       {
         "id": "b",
-        "text": "Accept the modules if they also hold a Common Criteria certificate against a relevant protection profile"
+        "text": "Keep the modules only if they also hold a Common Criteria certificate for a relevant profile"
       },
       {
         "id": "c",
-        "text": "Require modules holding an active FIPS 140-3 validation, since 140-2 now covers existing systems only",
+        "text": "Keep using the modules in this existing system while planning a move to FIPS 140-3 modules",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Accept the modules if the authorizing official signs a risk acceptance for the validation gap"
+        "text": "Keep the modules only if the authorizing official signs a risk acceptance for the change"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "NIST's CMVP placed FIPS 140-2 modules on the Historical list after September 21, 2026, which allows agencies to keep using them in existing systems only; a new system needs a module with an active FIPS 140-3 validation. A signed risk acceptance is the strongest distractor because it is the usual governance route around a gap, but it does not turn a Historical module into a validated one for a new system. Common Criteria certification evaluates security functions against a protection profile and is not a substitute for FIPS 140 validation. The first option misreads the CMVP statement, which is about continuing to use 140-2 modules in existing systems until replacements exist.",
+    "strongestDistractor": "a",
+    "rationale": "NIST's CMVP says that after September 21, 2026 it places FIPS 140-2 modules on the Historical list, allowing agencies to continue using them for existing systems only, and that agencies should keep using them until replacement FIPS 140-3 modules are available. An unchanged production system is an existing system, so it may keep its modules while the agency plans replacement. Immediate replacement is the strongest distractor because it is what a new system would need, but the CMVP does not require it for existing systems. A Common Criteria certificate is not a substitute for FIPS 140 validation, and no risk acceptance is needed for a use the CMVP permits.",
     "sources": [
       "NIST CSRC, Cryptographic Module Validation Program project page (FIPS 140-2 sunset: Historical list after September 21, 2026; existing systems only)"
     ],
@@ -368,11 +370,11 @@
   {
     "id": "ccsp-0012",
     "subdomain": "1.6",
-    "stem": "A multinational's HR department plans to use a cloud AI service in the EU that scores and ranks job applicants from their CVs before any recruiter sees them. Under the EU AI Act, how is this use classified?",
+    "stem": "A multinational plans to use a cloud AI service at its EU offices that analyzes employees' webcam video during meetings to infer their emotions, and feeds the results into performance reviews. The use has no medical or safety purpose. Under the EU AI Act, how is this use classified?",
     "options": [
       {
         "id": "a",
-        "text": "A prohibited AI practice under Article 5"
+        "text": "A high-risk AI system under Annex III"
       },
       {
         "id": "b",
@@ -384,15 +386,15 @@
       },
       {
         "id": "d",
-        "text": "A high-risk AI system under Annex III",
+        "text": "A prohibited AI practice under Article 5",
         "correct": true
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Annex III, point 4(a), lists AI systems intended for the recruitment or selection of natural persons, including analyzing and filtering applications and evaluating candidates, and Article 6(2) makes Annex III systems high-risk. The Article 50 transparency duties are the strongest distractor because they apply to many systems that interact with people, but they do not displace the high-risk classification. Article 5 prohibits specific practices such as inferring emotions in the workplace, which ranking CVs is not, and the general-purpose model category concerns the model provider, not this use.",
+    "strongestDistractor": "a",
+    "rationale": "Article 5(1)(f) prohibits the use of AI systems to infer the emotions of natural persons in the workplace and in education, except for medical or safety reasons, and the stem rules out both. Annex III is the strongest distractor because point 4(b) makes systems that monitor and evaluate workers' performance high-risk, which would be the answer if the system scored meeting behavior without inferring emotions; the prohibition takes the use out of the high-risk regime altogether. The Article 50 transparency duties and the general-purpose model category do not fit a prohibited use.",
     "sources": [
-      "Regulation (EU) 2024/1689 (AI Act), Article 6(2) and Annex III point 4(a), EUR-Lex",
-      "Regulation (EU) 2024/1689, Article 5(1)(f) and Article 50"
+      "Regulation (EU) 2024/1689 (AI Act), Article 5(1)(f), EUR-Lex",
+      "Regulation (EU) 2024/1689, Annex III point 4(b) and Article 50"
     ],
     "tags": [
       "baseline"

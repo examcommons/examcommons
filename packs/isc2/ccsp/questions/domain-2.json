@@ -35,30 +35,30 @@
   {
     "id": "ccsp-0014",
     "subdomain": "2.1",
-    "stem": "A company keeps scanned customer contracts in object storage. Two requirements apply: the data must survive the loss of an entire data center, and national law requires that it never leave the country. The provider has one region in that country, with three availability zones. Which storage choice BEST meets both requirements?",
+    "stem": "An application stores millions of thumbnail images in object storage. The thumbnails are read only a few times a month, and if any are lost the application regenerates them automatically from the original photos, which are stored separately and protected. No law restricts where they are stored. The goal is to cut storage cost. Which storage choice BEST fits the thumbnails?",
     "options": [
       {
         "id": "a",
-        "text": "A single-zone storage class in that region, with versioning enabled"
+        "text": "A standard storage class that spreads data across the region's zones"
       },
       {
         "id": "b",
-        "text": "A multi-region storage class that also replicates to a neighboring country"
+        "text": "Standard storage with replication to a bucket in a second, distant region"
       },
       {
         "id": "c",
-        "text": "A standard storage class that spreads data across that region's zones",
+        "text": "An infrequent-access storage class that keeps data in a single zone",
         "correct": true
       },
       {
         "id": "d",
-        "text": "A single-zone storage class in that region, with nightly backups in the same zone"
+        "text": "An archive storage class whose objects must be restored before reading"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Dispersing data across the availability zones of the in-country region survives the loss of one data center and keeps the data in the country. AWS documents that its standard classes store data redundantly across multiple Availability Zones, while single-zone classes are not resilient to the loss of the zone. The multi-region class is the strongest distractor because it gives the most resilience, but it moves data out of the country. Versioning protects against overwrites and deletion, not zone loss, and backups in the same zone share its fate.",
+    "strongestDistractor": "a",
+    "rationale": "Dispersing data across zones or regions buys durability, which costs money; data that can be regenerated does not need it. AWS recommends its single-zone infrequent-access class for data that can be re-created if the Availability Zone fails, and says standard infrequent access suits data that cannot be re-created. Multi-zone standard storage is the strongest distractor because it is the safe default, but it pays for resilience the thumbnails do not need. Cross-region replication adds more cost for the same reason, and an archive class that must restore objects before reading does not suit images an application serves on request.",
     "sources": [
-      "Amazon S3 User Guide, Understanding and managing Amazon S3 storage classes (Standard and Standard-IA across multiple Availability Zones; One Zone-IA in a single zone)"
+      "Amazon S3 User Guide, Understanding and managing Amazon S3 storage classes (One Zone-IA: use if you can re-create the data if the Availability Zone fails; Standard and Standard-IA across multiple Availability Zones)"
     ],
     "tags": [
       "baseline"
@@ -402,30 +402,31 @@
   {
     "id": "ccsp-0025",
     "subdomain": "2.7",
-    "stem": "A company's collaboration suite deletes chat messages after two years under a retention policy. Counsel says litigation is now reasonably anticipated and names six employees whose messages are relevant; the oldest relevant messages are due for deletion next week. The suite will stay in use for years. What should the records manager do?",
+    "stem": "A company's contract with its SaaS collaboration suite ends in 30 days, and the provider deletes all tenant data at termination. Counsel says litigation is now reasonably anticipated and names six employees whose chat messages are relevant. The company's new suite cannot import the old chats. What should the records manager do?",
     "options": [
       {
         "id": "a",
-        "text": "Suspend the deletion policy across the whole tenant until the case ends"
+        "text": "Place a legal hold on the six employees' mailboxes and chats in the old suite"
       },
       {
         "id": "b",
-        "text": "Place a legal hold on the six employees' mailboxes and chats",
+        "text": "Export the six employees' messages into an archive the company controls and preserves",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Export the six employees' messages to an archive and leave the policy running"
+        "text": "Suspend the deletion policy across the whole old tenant until the case ends"
       },
       {
         "id": "d",
-        "text": "Extend the retention period for all chat content to seven years"
+        "text": "Extend the retention period for all chat content in the old suite to seven years"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "A legal hold preserves the named custodians' content, including messages created later, and in Microsoft 365 an item under eDiscovery hold cannot be permanently deleted by any retention policy. Exporting is the strongest distractor because it captures a copy now, but messages created after the export are still deleted on schedule, and a collected copy is not a hold. Suspending deletion tenant-wide or extending retention for everyone overreaches when counsel has named the custodians.",
+    "strongestDistractor": "a",
+    "rationale": "The duty to preserve outlives the old tenant, which the provider will delete at termination along with any hold or retention setting inside it. Collecting the custodians' messages into an archive the company controls, and preserving them there, is the only option that survives day 30. A legal hold is the strongest distractor and would be the answer if the suite were staying: in Microsoft 365, items under eDiscovery hold cannot be deleted by any retention policy. But a hold acts only inside the tenant. Suspending deletion and extending retention fail for the same reason, and both are broader than the six named custodians.",
     "sources": [
-      "Microsoft Learn, Learn about retention policies and retention labels: principles of retention (items under eDiscovery hold cannot be permanently deleted)"
+      "Microsoft Learn, Learn about retention policies and retention labels: principles of retention (items under eDiscovery hold cannot be permanently deleted)",
+      "CCSP Exam Outline (effective August 1, 2026), subdomain 2.7: legal hold (authorized access, deletion prevention)"
     ],
     "tags": [
       "baseline"
@@ -535,30 +536,30 @@
   {
     "id": "ccsp-0029",
     "subdomain": "2.9",
-    "stem": "A health insurer plans to expose a model trained on member claims through a public API. The privacy officer's main concern is that someone could query the model and work out whether a specific person's records were in the training data. Which measure MOST directly addresses this concern?",
+    "stem": "A health insurer exposes a claims-prediction model through a public API. The model was trained with differential privacy, and the privacy officer is satisfied on membership inference. The CISO's concern is that a competitor could send large numbers of queries and build a functionally equivalent copy of the model. Which measure MOST directly addresses the CISO's concern?",
     "options": [
       {
         "id": "a",
-        "text": "Remove names and member numbers from the training data before training"
+        "text": "Remove names and member numbers from the training data and retrain"
       },
       {
         "id": "b",
-        "text": "Encrypt the training data set at rest with keys held in a hardware security module"
+        "text": "Retrain the model with a smaller differential privacy budget"
       },
       {
         "id": "c",
-        "text": "Train the model with differential privacy at a set privacy budget",
+        "text": "Limit query volume per client and flag suspicious query patterns",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Rate-limit the API and require every client to authenticate"
+        "text": "Encrypt the model's weights at rest with keys held in an HSM"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "The concern is a membership inference attack. NIST AI 100-2 states that differential privacy, by definition, bounds an attacker's success at membership inference and data reconstruction. Removing direct identifiers is the strongest distractor because it is a sound privacy step, but membership inference works on the records' content and the model's behavior, not on names. Encryption at rest protects stored data, not what the model reveals, and rate limits slow queries without bounding what each one leaks.",
+    "strongestDistractor": "b",
+    "rationale": "Building an equivalent copy through queries is model extraction. NIST AI 100-2 lists limiting user queries and detecting suspicious queries as mitigations, while noting that determined attackers can circumvent them. A smaller privacy budget is the strongest distractor because it strengthens the existing control, but NIST states that differential privacy protects the training data, not the model, and gives no guarantee against model extraction. Removing identifiers is also a training-data measure, and encrypting the weights at rest protects the stored file, not what the API answers.",
     "sources": [
-      "NIST AI 100-2 E2025, Adversarial Machine Learning, Section 2.4.2 (Membership Inference) and Section 2.4.5 (Mitigations: differential privacy)"
+      "NIST AI 100-2 E2025, Adversarial Machine Learning, Section 2.4.4 (Model Extraction) and Section 2.4.5 (Mitigations)"
     ],
     "tags": [
       "baseline"
