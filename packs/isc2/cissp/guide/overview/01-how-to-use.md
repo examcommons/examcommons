@@ -12,7 +12,7 @@ ISC2 publishes two CISSP outlines at the moment:
 Both have the same eight domains and the same 62 numbered subdomains (1.1 to 8.5), so every guide page and question here applies to both. What changes:
 
 - Domain 1 is renamed from "Security and Risk Management" to "Security Governance and Risk Management".
-- The weights move closer together (table below). In the 2024 outline they are 16, 10, 13, 13, 13, 12, 13 and 10 percent.
+- The weights move closer together (table below). In the 2024 outline they are 16, 10, 13, 13, 13, 12, 13 and 10 percent for Domains 1 to 8.
 - Several subdomain titles are reworded, and some bullets are new. Examples: ethics in AI (1.1), HIPAA among the privacy laws (1.4), measuring the awareness program (1.12), cloud-native application protection platforms (2.6), two-person integrity (3.1), autonomous systems (3.5), post-quantum methods (3.6), AI threats such as model poisoning and deepfakes (3.7), passkeys (5.2), and the SSDF and SBOM requirements (8.1).
 
 If you test before April 15, 2027, study from the 2024 PDF's bullet lists and weights, and use this pack for practice.
