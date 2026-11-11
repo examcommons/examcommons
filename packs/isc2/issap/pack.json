@@ -537,6 +537,17 @@
       "lastChecked": "2026-11-11"
     },
     {
+      "title": "RFC 4511: Lightweight Directory Access Protocol (LDAP): The Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc4511",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2"
+      ],
+      "note": "Named in outline 4.2. The LDAP protocol: bind operations for authentication, and the search and modify operations directories use to serve identity data.",
+      "lastChecked": "2026-11-11"
+    },
+    {
       "title": "OASIS eXtensible Access Control Markup Language (XACML) 3.0",
       "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html",
       "category": "free",
