@@ -36,7 +36,7 @@
   {
     "id": "cissp-0116",
     "subdomain": "8.1",
-    "stem": "A software company wants an open model, specific to software security, that lets it score its current practices across governance, design, implementation, verification and operations, and then plan improvement level by level. Which model BEST fits?",
+    "stem": "A company that buys most of its software wants a common set of secure development practices that it can write into supplier contracts and ask suppliers to show they follow. It is not trying to score its own maturity levels. Which framework BEST fits?",
     "options": [
       {
         "id": "a",
@@ -44,7 +44,7 @@
       },
       {
         "id": "b",
-        "text": "NIST Secure Software Development Framework (SSDF)"
+        "text": "OWASP Software Assurance Maturity Model (SAMM)"
       },
       {
         "id": "c",
@@ -52,14 +52,14 @@
       },
       {
         "id": "d",
-        "text": "OWASP Software Assurance Maturity Model (SAMM)",
+        "text": "NIST Secure Software Development Framework (SSDF)",
         "correct": true
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "OWASP SAMM is an open, measurable maturity model for software security, organized into five business functions (governance, design, implementation, verification and operations) with fifteen security practices. The SSDF is the strongest distractor because it is software-security specific, but it is a set of practices rather than a maturity model with levels to score. CMM measures general process maturity, not software security, and SAFe is a delivery methodology.",
+    "rationale": "The SSDF is a core set of secure software development practices that software acquirers can use to communicate with suppliers in acquisition processes, which is what the company needs. OWASP SAMM is the strongest distractor and the best fit when an organization wants to score and improve its own software security maturity, which the stem rules out. CMM measures general process maturity, and SAFe is a delivery methodology.",
     "sources": [
-      "OWASP SAMM, The Model (https://owaspsamm.org/model/)",
+      "NIST SP 800-218 (SSDF 1.1), Abstract and Section 1 (Introduction)",
       "OWASP SAMM, About (https://owaspsamm.org/about/)"
     ],
     "tags": [
@@ -70,29 +70,30 @@
   {
     "id": "cissp-0117",
     "subdomain": "8.2",
-    "stem": "A network-facing parser written in C will be rewritten from scratch next quarter. Most of its past CVEs were buffer overflows and use-after-free bugs. Static analysis and fuzzing already run on the current code. Which decision for the rewrite BEST reduces this class of flaw?",
+    "stem": "A network-facing parser must stay in C for at least five years because its certified toolchain supports only C, so no rewrite is possible. Static analysis and fuzzing already run on every build. The team wants a build-level change that makes any remaining memory-safety bugs much harder to exploit for code execution. Which change BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "Writing the new parser in a memory-safe language",
+        "text": "Compiling with hardening options such as stack protection",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Compiling with stack canaries and hardening flags"
+        "text": "Adding a second static analysis tool to the pipeline"
       },
       {
         "id": "c",
-        "text": "Adding a second static analysis tool to the pipeline"
+        "text": "Rewriting the parser in a memory-safe language"
       },
       {
         "id": "d",
         "text": "Extending fuzzing to cover every input format"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "CISA and its partners state that memory-safe languages can eliminate memory safety vulnerabilities such as buffer overflows and use-after-free, and a planned rewrite is the moment to choose one. Compiler hardening is the strongest distractor and the best answer when the code must stay in C, but it makes exploitation harder rather than removing the bugs. More analysis and fuzzing find more instances but do not remove the class, and both already run.",
+    "strongestDistractor": "c",
+    "rationale": "The OpenSSF compiler hardening guide describes compiler and run-time options whose purpose is to mitigate exploitable memory vulnerabilities so that an attacker cannot turn them into code execution, a build-level change available in C. A memory-safe language is the strongest distractor and the best long-term answer, since CISA notes such languages can eliminate memory safety vulnerabilities, but the stem rules out a rewrite. Another static analyzer and broader fuzzing find more bugs, and both already run; they do not make the remaining bugs harder to exploit.",
     "sources": [
+      "OpenSSF, Compiler Options Hardening Guide for C and C++ (https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html)",
       "CISA and partners, The Case for Memory Safe Roadmaps (December 2023)"
     ],
     "tags": [
@@ -116,14 +117,14 @@
       },
       {
         "id": "c",
-        "text": "Software composition analysis (SCA)"
+        "text": "Manual source code review"
       },
       {
         "id": "d",
-        "text": "Manual source code review"
+        "text": "Software composition analysis (SCA)"
       }
     ],
-    "strongestDistractor": "c",
+    "strongestDistractor": "d",
     "rationale": "Dynamic analysis tests the running application from the outside and needs no source code, which fits a staged copy built from compiled modules. Software composition analysis is the strongest distractor and the best answer when the goal is to inventory third-party components and their known vulnerabilities, but it does not test how the assembled application and its configuration behave. SAST and manual review both need the source code, which is not available.",
     "sources": [
       "NIST SP 800-53 Rev. 5, SA-11(1) (Static Code Analysis) and SA-11(8) (Dynamic Code Analysis)"
@@ -169,15 +170,15 @@
   {
     "id": "cissp-0120",
     "subdomain": "8.3",
-    "stem": "One week before a fixed release date, testing finds a high-severity authorization logic flaw in an optional export feature. The fix will take six weeks. A web application firewall cannot see the flaw, and the rest of the release is unaffected. Which risk response BEST fits?",
+    "stem": "One week before a fixed release date, testing finds a high-severity SQL injection flaw in a parameter of the checkout API, which every order uses. The code fix will take six weeks. A web application firewall rule tested in staging blocks the injection without blocking valid orders. Which risk response BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "Release on time and fix the flaw next sprint"
+        "text": "Release with the checkout feature turned off"
       },
       {
         "id": "b",
-        "text": "Release with the export feature turned off",
+        "text": "Release behind the tested web application firewall rule",
         "correct": true
       },
       {
@@ -186,13 +187,14 @@
       },
       {
         "id": "d",
-        "text": "Release behind a new web application firewall rule"
+        "text": "Release on time and fix the flaw next sprint"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Disabling a vulnerable feature is one of the ways SP 800-40r4 lists to mitigate risk, and it removes the exposure while the rest of the release ships. Delaying the release is the strongest distractor and the best answer when the flaw sits in core functionality, but here the feature is optional. Shipping with the flaw accepts a high-severity risk, and the stem says a WAF rule cannot detect it.",
+    "rationale": "SP 800-40r4 lists deploying additional security controls as a way to mitigate a vulnerability, and OWASP describes a WAF rule that blocks exploitation of a known flaw as a virtual patch; a tested rule lets the release ship while the code fix proceeds. Turning the feature off is the best mitigation when a feature is optional, but every order uses checkout. Delaying six weeks is the strongest distractor and right when no control can block the flaw, which the tested rule does here. Shipping without any control accepts a high-severity risk.",
     "sources": [
-      "NIST SP 800-40r4, Section 2.1 (Risk Responses)"
+      "NIST SP 800-40r4, Section 2.1 (Risk Responses)",
+      "OWASP Virtual Patching Cheat Sheet, Definition: Virtual Patching"
     ],
     "tags": [
       "baseline"
@@ -202,30 +204,30 @@
   {
     "id": "cissp-0121",
     "subdomain": "8.4",
-    "stem": "A team is moving a nightly job to a managed function-as-a-service platform, using one of the platform's managed language runtimes. Which division of security responsibility applies?",
+    "stem": "A team is moving a nightly job to a managed function-as-a-service platform. The job needs a language the platform does not offer, so the team will package and supply its own custom runtime, while the platform still provides the underlying execution environment and its operating system. Which division of security responsibility applies?",
     "options": [
       {
         "id": "a",
-        "text": "Provider: OS and runtime. Team: function code and permissions.",
+        "text": "Provider: OS. Team: runtime, function code and permissions.",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Provider: hardware and hypervisor. Team: OS, runtime, code and permissions."
+        "text": "Provider: OS and runtime. Team: function code and permissions."
       },
       {
         "id": "c",
-        "text": "Provider: OS, runtime and application. Team: user access and data."
+        "text": "Provider: hardware and hypervisor. Team: OS, runtime, code and permissions."
       },
       {
         "id": "d",
-        "text": "Provider: OS. Team: runtime, function code and permissions."
+        "text": "Provider: OS, runtime and application. Team: user access and data."
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "For a managed FaaS such as AWS Lambda, the provider manages the infrastructure, operating system and application platform, including patching managed runtimes, and the customer secures its code and the access permissions for and within the function. The split where the team owns the runtime applies when the team supplies its own custom runtime, which the stem rules out. The hardware-and-hypervisor split describes IaaS, and the split where the provider runs the application describes SaaS.",
+    "strongestDistractor": "b",
+    "rationale": "AWS's Lambda security overview says the provider manages the infrastructure, operating system and application platform while customers secure their code and access permissions, and that for custom runtimes, maintenance of the runtime, including its security patches, becomes the customer's responsibility. The split where the provider patches the runtime is the strongest distractor and applies to managed runtimes, which the stem rules out. The hardware-and-hypervisor split describes IaaS, and the split where the provider runs the application describes SaaS.",
     "sources": [
-      "AWS, Security Overview of AWS Lambda (whitepaper), The Shared Responsibility Model"
+      "AWS, Security Overview of AWS Lambda (whitepaper), The Shared Responsibility Model and runtime maintenance"
     ],
     "tags": [
       "baseline"
@@ -243,7 +245,7 @@
       },
       {
         "id": "b",
-        "text": "Dynamic scanning of each application's running instance"
+        "text": "Penetration testing of the internet-facing applications"
       },
       {
         "id": "c",
@@ -252,10 +254,10 @@
       },
       {
         "id": "d",
-        "text": "Penetration testing of the internet-facing applications"
+        "text": "Dynamic scanning of each application's running instance"
       }
     ],
-    "strongestDistractor": "b",
+    "strongestDistractor": "d",
     "rationale": "Software composition analysis inventories the open-source components in each application, including transitive dependencies, and matches them against known vulnerabilities; the SSDF asks organizations to verify that acquired components are free of publicly known vulnerabilities. Dynamic scanning is the strongest distractor because it can detect some exploitable instances, but only on reachable running applications and only where a test exists, and it would not finish 300 applications in a day. SAST reviews the team's own code, and penetration tests cover only a sample.",
     "sources": [
       "NIST SP 800-218 (SSDF 1.1), PW.4.4",
@@ -302,20 +304,20 @@
   {
     "id": "cissp-0124",
     "subdomain": "8.5",
-    "stem": "A code review confirms that every data value in a reporting module's SQL is already passed as a bound parameter. The remaining injection point is the column name that users choose to sort by, which is inserted into the ORDER BY clause. Which fix BEST follows secure coding guidance?",
+    "stem": "A code review of a reporting module finds that the sort column already comes from a fixed, application-owned list. The remaining injection point is the customer name that users type into a search box, which is concatenated into the WHERE clause. Which fix BEST follows secure coding guidance?",
     "options": [
       {
         "id": "a",
-        "text": "Bind the column name as a query parameter"
+        "text": "Map the choice to a fixed list of allowed columns"
       },
       {
         "id": "b",
-        "text": "Map the choice to a fixed list of allowed columns",
+        "text": "Pass the search term as a bound query parameter",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Escape the column name with the database's escaping routine"
+        "text": "Escape the term with the database's escaping routine"
       },
       {
         "id": "d",
@@ -323,9 +325,9 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "OWASP's guidance is to use parameterized queries for data values and fixed, application-owned choices for table names, column names and sort order, which cannot be bound as parameters. Escaping is the strongest distractor because it is commonly suggested, but OWASP lists manual escaping as strongly discouraged. Binding a column name as a parameter is not possible, and a stored procedure that builds the same dynamic SQL is still injectable.",
+    "rationale": "OWASP's primary defense for dynamic data values is a parameterized query, which keeps the SQL structure separate from the data so a typed value cannot change the query. Mapping to a fixed list is the right defense for identifiers such as column names and sort order, but a free-text customer name cannot be limited to a list. Escaping is the strongest distractor because it is often suggested, but OWASP lists manual escaping as strongly discouraged, and a stored procedure that builds the same dynamic SQL is still injectable.",
     "sources": [
-      "OWASP SQL Injection Prevention Cheat Sheet, Primary Defenses (Allow-List Input Validation; Manually escaping, strongly discouraged) and SQL Injection inside Stored Procedures"
+      "OWASP SQL Injection Prevention Cheat Sheet, Primary Defenses (Parameterized Queries; Manually escaping, strongly discouraged) and SQL Injection inside Stored Procedures"
     ],
     "tags": [
       "baseline"

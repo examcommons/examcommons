@@ -39,11 +39,11 @@
     "options": [
       {
         "id": "a",
-        "text": "Notice of the test dates to the security operations center"
+        "text": "A credentialed vulnerability scan run by the testers first"
       },
       {
         "id": "b",
-        "text": "A credentialed vulnerability scan run by the testers first"
+        "text": "Notice of the test dates to the security operations center"
       },
       {
         "id": "c",
@@ -55,7 +55,7 @@
         "text": "A second signature from the portal owner on the rules"
       }
     ],
-    "strongestDistractor": "a",
+    "strongestDistractor": "b",
     "rationale": "The portal owner can authorize testing only of what the company controls. SP 800-115 says that where part of the environment is on a third party's network, the owner of that network usually must also consent in writing to the assessment plan. Telling the SOC is good practice and the best next step when all assets are the company's own, but it does not authorize traffic through someone else's network. A prior scan and a second signature do not address the third party.",
     "sources": [
       "NIST SP 800-115, Section 6.5 (Assessment Plan Development)"
@@ -68,31 +68,30 @@
   {
     "id": "cissp-0077",
     "subdomain": "6.2",
-    "stem": "Weekly authenticated vulnerability scans already cover every internet-facing host, and configuration checks run monthly. The board now asks whether an outside attacker could combine weaknesses to reach payroll data. Which activity BEST answers that question?",
+    "stem": "A penetration test aimed at the payroll data finished last month. The CISO now wants, every week, a list of internet-facing hosts with missing patches and known vulnerable software versions, gathered with minimal disruption. Which activity BEST provides it?",
     "options": [
       {
         "id": "a",
-        "text": "An authenticated vulnerability scan of all hosts"
+        "text": "A configuration compliance check against benchmarks"
       },
       {
         "id": "b",
-        "text": "A penetration test aimed at the payroll data",
+        "text": "An authenticated vulnerability scan of the hosts",
         "correct": true
       },
       {
         "id": "c",
-        "text": "A configuration compliance check against benchmarks"
+        "text": "A penetration test aimed at the payroll data"
       },
       {
         "id": "d",
         "text": "A review of perimeter firewall and IDS logs"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "Penetration testing mimics real attacks and looks for combinations of vulnerabilities that give more access than any single one, which is the board's question. A broader scan is the best answer when the goal is an inventory of known flaws, and scans already run weekly; they report weaknesses without showing whether they chain. Configuration checks find drift, and log review shows past attempts rather than what an attacker could achieve.",
+    "strongestDistractor": "c",
+    "rationale": "Vulnerability scanning identifies hosts and matches their operating systems and applications with known vulnerabilities, finding outdated software versions and missing patches, and it can run routinely with little disruption. A penetration test is the strongest distractor and the best answer when the question is whether weaknesses can be chained into real access, which last month's test answered; it is labor-intensive and not a weekly inventory. Configuration checks find drift from benchmarks, and log reviews show attempts rather than missing patches.",
     "sources": [
-      "NIST SP 800-115, Section 5.2 (Penetration Testing)",
-      "NIST SP 800-53 Rev. 5, CA-8 (Penetration Testing), discussion"
+      "NIST SP 800-115, Section 4.3 (Vulnerability Scanning) and Section 5.2 (Penetration Testing)"
     ],
     "tags": [
       "baseline"
@@ -115,14 +114,14 @@
       },
       {
         "id": "c",
-        "text": "A daily review of the application error logs"
+        "text": "A monthly load test of the payment flow"
       },
       {
         "id": "d",
-        "text": "A monthly load test of the payment flow"
+        "text": "A daily review of the application error logs"
       }
     ],
-    "strongestDistractor": "c",
+    "strongestDistractor": "d",
     "rationale": "Synthetic transactions are scripted runs that follow the same routes and actions as a customer on a schedule, so they detect a broken flow even when there is no customer traffic. Real-user monitoring depends on real users, who are absent at night. A daily log review is the best answer when the question is why failures happened, but it reports them the next day, which is the gap the stem describes. A load test checks capacity, not overnight availability.",
     "sources": [
       "Amazon CloudWatch User Guide, Synthetic monitoring (canaries) (https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Synthetics_Canaries.html)"
@@ -135,11 +134,11 @@
   {
     "id": "cissp-0079",
     "subdomain": "6.3",
-    "stem": "Policy says access for departing staff is removed within one business day. The auditor wants evidence that this happened for every departure in the past year, not just the departures the help desk was told about. Which data BEST supports that?",
+    "stem": "Policy says the help desk removes access within four hours of receiving a removal request. A separate control, already tested this year, matches every HR departure to account-disable times. The auditor now wants evidence on the help desk's own turnaround. Which data BEST supports that?",
     "options": [
       {
         "id": "a",
-        "text": "Help desk tickets closed for account removals"
+        "text": "HR departure dates matched to account-disable times"
       },
       {
         "id": "b",
@@ -151,15 +150,15 @@
       },
       {
         "id": "d",
-        "text": "HR departure dates matched to account-disable times",
+        "text": "Removal tickets with their received and closed times",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Matching the full HR list of departures against the time each account was disabled tests the PS-4 requirement for every case, including departures that never reached the help desk. Tickets show only the requests that were raised, which is the gap the auditor named; they are the best evidence when the question is how quickly the help desk acts. The policy shows the requirement, not whether it was met, and review sign-offs happen twice a year, so they cannot show one-day removal.",
+    "rationale": "The question is how quickly the help desk acts once a request arrives, so the tickets' received and closed times measure exactly that. Matching HR departures to disable times is the best evidence that every departure was handled, the completeness question the stem says is already tested; it cannot separate help desk delay from delay before the request was raised. The policy states the requirement without showing performance, and review sign-offs happen twice a year.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, PS-4 (Personnel Termination), item a",
-      "NIST SP 800-53 Rev. 5, AC-2 (Account Management), items h and l"
+      "NIST SP 800-53 Rev. 5, AC-2 (Account Management), items f and h",
+      "NIST SP 800-53 Rev. 5, PS-4 (Personnel Termination), item a"
     ],
     "tags": [
       "baseline"
@@ -203,31 +202,31 @@
   {
     "id": "cissp-0081",
     "subdomain": "6.4",
-    "stem": "During your penetration test, the testers found an exploitable flaw in an open-source library that your portal uses. The flaw is in the library's own code, not your configuration. The project publishes a security contact in a security.txt file and has a record of answering reports within days. What should you do with the finding FIRST?",
+    "stem": "During your penetration test, the testers found an exploitable flaw in an open-source library that your portal uses. The flaw is in the library's own code. Your team has reported it privately to the maintainers' published security contact three times over the past 60 days with no reply, and the project lists no other contact. What should you do NEXT?",
     "options": [
       {
         "id": "a",
-        "text": "Report it privately to the maintainers through the published contact",
+        "text": "Report it to a national coordination center to manage disclosure",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Publish an advisory so other users of the library can protect themselves"
+        "text": "Report it privately to the maintainers through the published contact"
       },
       {
         "id": "c",
-        "text": "Report it to a national coordination center to manage the disclosure"
+        "text": "Publish an advisory so other users of the library can protect themselves"
       },
       {
         "id": "d",
         "text": "Patch your local copy of the library and close the finding"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Responsible disclosure means telling the party that can fix the flaw, privately, through the channel it publishes, so a fix can be ready before details are public; security.txt (RFC 9116) exists so researchers can find that channel. A national coordinator such as CISA's CVD program is the best route when the vendor cannot be reached or does not respond, which the stem rules out. Publishing first exposes every user before a fix exists, and a private local patch leaves everyone else exposed.",
+    "strongestDistractor": "b",
+    "rationale": "Coordinated disclosure starts with the maintainers, and that has been tried three times without a reply. A coordinator such as CISA's CVD program identifies and contacts suppliers, tracks the timeline and mediates, and where a vendor is unresponsive CISA may disclose as early as 45 days after the first contact attempt. Reporting again through the same channel is the best first step when maintainers respond, which these have not. Publishing on your own exposes every user before any coordinated fix, and a local patch protects only you.",
     "sources": [
-      "RFC 9116, A File Format to Aid in Security Vulnerability Disclosure, Section 1",
-      "CISA, Coordinated Vulnerability Disclosure Program (https://www.cisa.gov/coordinated-vulnerability-disclosure-process)"
+      "CISA, Coordinated Vulnerability Disclosure Program (https://www.cisa.gov/coordinated-vulnerability-disclosure-process)",
+      "RFC 9116, A File Format to Aid in Security Vulnerability Disclosure, Section 1"
     ],
     "tags": [
       "baseline"
@@ -241,11 +240,11 @@
     "options": [
       {
         "id": "a",
-        "text": "CVSS 9.8 on the isolated lab server"
+        "text": "CVSS 7.5 on the internal file server"
       },
       {
         "id": "b",
-        "text": "CVSS 7.5 on the internal file server"
+        "text": "CVSS 8.1 on the internal HR application"
       },
       {
         "id": "c",
@@ -254,10 +253,10 @@
       },
       {
         "id": "d",
-        "text": "CVSS 8.1 on the internal HR application"
+        "text": "CVSS 9.8 on the isolated lab server"
       }
     ],
-    "strongestDistractor": "a",
+    "strongestDistractor": "d",
     "rationale": "Remediation priority should reflect the importance of both the vulnerability and the asset, including threat intelligence about exploitation, not the base score alone. A known-exploited flaw on an internet-facing payroll system carries the highest risk despite its lower score. The 9.8 finding is the best answer when scores are compared in isolation, but the lab server is isolated and holds no production data, so its exposure and impact are low.",
     "sources": [
       "NIST SP 800-40r4, Section 3.6 (Choose Actionable Enterprise-Level Patching Metrics)",
@@ -309,7 +308,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Rely on the provider's reports for every layer of the ERP"
+        "text": "Test every layer directly, including the provider's facilities"
       },
       {
         "id": "b",
@@ -318,14 +317,14 @@
       },
       {
         "id": "c",
-        "text": "Test every layer directly, including the provider's facilities"
+        "text": "Rely on the provider's reports for every layer of the ERP"
       },
       {
         "id": "d",
         "text": "Leave the cloud-hosted layers out of this year's scope"
       }
     ],
-    "strongestDistractor": "a",
+    "strongestDistractor": "c",
     "rationale": "Under IaaS the provider is responsible for the host, virtualization and facilities, and the customer is responsible for the guest operating system, applications and their configuration. The audit should test the customer's layers directly and rely on the provider's independent reports for the provider's layers. Relying on the reports for everything is the right answer only for layers the provider runs; the provider's reports do not cover the company's own settings. Direct testing of the facilities is not permitted, and dropping the cloud layers leaves the audit incomplete.",
     "sources": [
       "AWS Shared Responsibility Model (https://aws.amazon.com/compliance/shared-responsibility-model/)",
