@@ -1,0 +1,63 @@
+# exam-prep: instructions for agents
+
+A local, exam-agnostic certification practice app. The core knows nothing about any one exam. Every exam comes from a content pack (JSON questions plus Markdown guide pages). Read `README.md` for what the app does and `docs/DESIGN.md` for the spec: pack schema, scoring and rating rules, attempt record, screens. When code and DESIGN.md disagree, fix one of them in the same change.
+
+## Layout
+
+- `server/`: Express API, Node 22, TypeScript run through `tsx`.
+  - `app.ts`: the routes, all under `/api`. They cover packs, pack meta, guide pages, starting an attempt, the current question, answering, finishing, results and the attempt list.
+  - `packs.ts`: finds and loads packs from `EXAM_PREP_PACKS_DIR`.
+  - `schema.ts`: zod schemas for packs, questions and attempts.
+  - `scoring.ts`: scores, 1 to 3 ratings, readiness and the study-next list.
+  - `sampling.ts`: weighted mock-exam draws.
+  - `attempts.ts`: atomic JSON attempt store.
+  - `config.ts`: environment settings.
+  - `validate-cli.ts`: `npm run validate-pack`.
+- `shared/types.ts`: types shared by the server and the web app.
+- `web/`: React and Vite client. `src/pages/` holds Home, Run (exam and quiz), QuizSetup, Results, History and Guide; `src/api.ts` is the only place that calls the server.
+- `packs/example/`: a small fictional pack. It is the default pack, the test fixture and the demo.
+- `tests/`: Vitest, with supertest for the API.
+
+## Commands
+
+```sh
+npm install
+npm run dev                         # API on 5317, Vite on 5318 (proxies /api)
+./start.sh                          # production build, served on 5317
+npm test && npm run typecheck && npm run lint
+npm run validate-pack <pack-dir>
+```
+
+Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAM_PREP_DATA_DIR` at a scratch folder under `data/` while developing. Never write test attempts into a user's real data folder or a real pack folder.
+
+## Hard rules
+
+1. **No answers before answering.** For an unanswered question, the client must never receive `correct`, `rationale`, `sources` or `strongestDistractor`, in any mode or from any endpoint. The server grades. A test in `tests/api.test.ts` enforces this; extend it whenever you add an endpoint or a field.
+2. **The core stays exam-agnostic.** No exam names, domain lists or question text in code, tests or docs. Exam-specific behavior belongs in `pack.json` settings. If a pack needs something new, add a generic setting to the schema and document it in DESIGN.md.
+3. **No real exam content in the repo.** Only fictional fixtures go in `packs/`, and real packs live outside the repo. Never copy a user's pack into the repo, even temporarily.
+4. **Public-repository hygiene.** This repo may be published. Tracked files and commit messages contain no real people's names, no machine-specific paths and no private project names. Before committing, run `git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"` (the brackets keep this line from matching itself); it should find nothing.
+5. **Attempt records are a stable contract.** Other tools read them. Add fields freely, but rename or remove one only with a `schemaVersion` bump and a migration note in DESIGN.md. Writes stay atomic (temp file, then rename).
+6. **Pack schema changes are backward compatible within a `schemaVersion`.** `validate-pack` must report every error at once, with the file and field.
+
+## Definition of done for a change
+
+- Tests cover the change, and `npm test`, `npm run typecheck` and `npm run lint` pass.
+- **Run the app and use the change the way a person would.** Serve it (`./start.sh` or `npm run dev`) and exercise the change in a browser. For a client change, do this at desktop width and at phone width (about 390 px; if the window will not shrink that far, use device emulation or an iframe). Check the keyboard-only path, visible focus and the console. Passing tests do not show that the feature works.
+- **Accessibility:** controls have labels, contrast meets WCAG AA, and charts and ratings carry text, so nothing depends on color alone. Do not use browser `alert` or `confirm`; confirm inside the page instead.
+- **UI consistency:** use the existing styles in `web/src/styles.css` and the existing page patterns. Do not add one-off styles or new UI libraries without a reason recorded in DESIGN.md.
+- Update `README.md` (user-facing) and `docs/DESIGN.md` (spec) when behavior changes.
+
+## Working on question banks (in packs outside the repo)
+
+- One defensible best answer, plausible distractors, no length or wording tells, a rationale that names why the strongest distractor loses, and sources.
+- Check every specific fact (a standard's clause, a regulation's date, a list's item names) against a primary source. Leave out or mark `draft` anything that cannot be checked.
+- Answer each new question cold before keying it. If you hesitate between two options, fix the stem or drop the question.
+- Keep ids stable once a question has been used in an attempt, because attempt records refer to them. Retire a question by setting `status: draft`, not by reusing its id.
+- Run `npm run validate-pack` after every change.
+
+## Workflow
+
+- Work on a branch and commit at each natural boundary. `main` stays releasable.
+- Commit messages are plain and declarative. Each says what changed and why, and stands on its own without the conversation that produced it. Do not use em dashes in prose; use commas, colons, parentheses or separate sentences.
+- Code comments state constraints and reasons ("why this must stay atomic"), not history.
+- Keep it small: a few clear modules beat layers of abstraction. Dependencies are added deliberately.
