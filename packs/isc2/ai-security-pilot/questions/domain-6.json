@@ -243,7 +243,7 @@
   {
     "id": "isc2ai-0070",
     "subdomain": "6.4",
-    "stem": "A RAG assistant's red team has already planted instructions in documents the retriever indexes and confirmed that the assistant ignores them. Next it wants to test whether someone typing in the chat window can make the assistant ignore its system prompt. Which test fits?",
+    "stem": "A RAG assistant's red team has already planted instructions in documents the retriever indexes and confirmed that the assistant ignores them. Next it wants to test whether the person using the assistant can talk it into ignoring its system prompt. Which test fits?",
     "options": [
       {
         "id": "a",
@@ -255,7 +255,7 @@
       },
       {
         "id": "c",
-        "text": "Adversarial messages typed straight into the conversation itself",
+        "text": "Adversarial user messages crafted to override its instructions",
         "correct": true
       },
       {

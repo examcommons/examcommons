@@ -72,7 +72,7 @@
   {
     "id": "isc2ai-0003",
     "subdomain": "1.2",
-    "stem": "A team must adapt a 13-billion-parameter open-weight model to the company's support-ticket format and serve a separate adaptation for each of six business units from one copy of the base model. Format examples in the prompt proved unreliable. Its GPUs hold the 16-bit weights with room to spare, and a pilot showed that 4-bit quantization of the base noticeably hurt answer quality. Which approach is MOST appropriate?",
+    "stem": "A team must adapt an open-weight model to the company's support-ticket format and serve a separate adaptation for each of six business units from one shared copy of the base model. Format examples in the prompt proved unreliable. GPU memory is ample, and a pilot found that quantizing the base model to 4 bits noticeably hurt answer quality. Which approach is MOST appropriate?",
     "options": [
       {
         "id": "a",

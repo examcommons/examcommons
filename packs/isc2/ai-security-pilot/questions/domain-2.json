@@ -35,33 +35,31 @@
   {
     "id": "isc2ai-0008",
     "subdomain": "2.1",
-    "stem": "A company's risk team wants guidance on identifying, analyzing and treating risks specific to AI systems. It wants guidance that applies the ISO 31000 risk management process to AI, and it does not seek certification. Which document BEST fits?",
+    "stem": "A company's new AI governance committee must list every way the company uses AI, including AI features built into purchased SaaS tools that no internal team trained or deployed. For each, it needs to know who is accountable, what the AI is used for and how risky that use is, so it can decide which uses need deeper review. Which artifact BEST provides this?",
     "options": [
       {
         "id": "a",
-        "text": "NIST AI Risk Management Framework"
+        "text": "A model registry recording each model's owner, approval status and risk classification"
       },
       {
         "id": "b",
-        "text": "ISO/IEC 23894",
+        "text": "A centralized AI use-case inventory recording each use's owner, purpose and risk tier",
         "correct": true
       },
       {
         "id": "c",
-        "text": "ISO/IEC 42001"
+        "text": "An AI bill of materials listing each system's models, datasets, libraries and suppliers"
       },
       {
         "id": "d",
-        "text": "ISO/IEC 27005"
+        "text": "A data catalog recording each dataset's owner, classification and permitted uses"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "ISO/IEC 23894 is guidance on managing risk related to AI, and it adapts the ISO 31000 principles, framework and process to AI. The NIST AI RMF is also voluntary AI risk guidance, but it is a separate NIST framework with its own four functions, not an application of ISO 31000. ISO/IEC 42001 specifies requirements for a certifiable AI management system, and ISO/IEC 27005 applies risk management to information security in general rather than to AI-specific risks.",
+    "rationale": "A use-case inventory records each use of AI, wherever it comes from, with who is accountable, what it is for and its risk level, which is what the committee needs to decide where oversight goes. A model registry also records owners and risk classifications and is the right control for approving the models the company builds or deploys, but SaaS features that no team trained or deployed never enter it. An AIBOM lists one system's components for dependency and vulnerability tracking, and a data catalog describes datasets rather than the uses AI is put to.",
     "sources": [
-      "ISO/IEC 23894:2023, Information technology, Artificial intelligence, Guidance on risk management (scope and introduction)",
-      "ISO/IEC 27005:2022 (scope)",
-      "ISO/IEC 42001:2023 (scope)",
-      "NIST AI 100-1, AI RMF 1.0"
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Govern 1.6 (mechanisms are in place to inventory AI systems)",
+      "Outline 2.1, centralized AI use-case inventories"
     ],
     "tags": [
       "baseline"

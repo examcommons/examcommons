@@ -314,30 +314,30 @@
   {
     "id": "isc2ai-0044",
     "subdomain": "4.5",
-    "stem": "AI agents act for users across internal services under OAuth 2.0 Token Exchange. Policy says the authorization server may issue a delegated token only to an agent that the user's own token names as permitted to act for that user. Which claim in the user's token carries that permission?",
+    "stem": "AI agents call an HR API on behalf of employees. Auditors require that every change the API records show both the employee it was made for and the agent that made it, and they will not accept any identity that the agent itself supplies with its request. Which design meets this requirement?",
     "options": [
       {
         "id": "a",
-        "text": "act (actor)"
+        "text": "Impersonation: a token, limited in scope and time, under which the agent acts as the employee"
       },
       {
         "id": "b",
-        "text": "aud (audience)"
+        "text": "Client credentials: a token in the agent's own name, with the employee's ID sent as a request field"
       },
       {
         "id": "c",
-        "text": "may_act (authorized actor)",
+        "text": "Delegation: a token that names the employee as its subject and the agent as its actor",
         "correct": true
       },
       {
         "id": "d",
-        "text": "scope"
+        "text": "Token passthrough: the employee's own access token, with the agent's name sent in a header"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "In RFC 8693, the may_act claim in a subject token names the party authorized to act on behalf of the subject, so the authorization server can refuse an exchange requested by any other agent. The act claim appears in the issued token and records who is actually acting; it documents the delegation rather than authorizing it in advance. The audience names the intended recipient service, and scope lists permissions.",
+    "rationale": "Under the delegation semantics of OAuth 2.0 Token Exchange, the authorization server issues a token that identifies the employee as its subject and carries the acting agent in its act (actor) claim, so each recorded change shows both parties and neither identity comes from the agent. Impersonation also limits the agent to the employee's rights for a set scope and time, and suits a service that must see only the user, but the agent is then indistinguishable from the employee, so the record cannot show which agent acted. A request field or header naming the second party is exactly the self-supplied identity the auditors reject, and forwarding the employee's own token also lets a token issued for one service be used at another.",
     "sources": [
-      "IETF RFC 8693, OAuth 2.0 Token Exchange, Section 4.1 ('act' claim) and Section 4.4 ('may_act' claim)",
+      "IETF RFC 8693, OAuth 2.0 Token Exchange, Section 1.1 (delegation vs. impersonation semantics) and Section 4.1 ('act' claim)",
       "Outline 4.5, identity architectures for non-repudiation and verified accountability"
     ],
     "tags": [
