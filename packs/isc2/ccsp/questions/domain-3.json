@@ -1,0 +1,334 @@
+[
+  {
+    "id": "ccsp-0031",
+    "subdomain": "3.1",
+    "stem": "A company runs a private cloud on 200 hypervisor hosts. A post-incident review finds that an attacker, by compromising a single component, was able to create, modify and delete virtual machines and virtual networks on every host and for every tenant. Which component was compromised?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The hypervisor on one of the hosts"
+      },
+      {
+        "id": "b",
+        "text": "The cloud management plane",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The software-defined networking controller"
+      },
+      {
+        "id": "d",
+        "text": "The controller of the shared storage array"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The management plane is the interface through which a cloud's resources are created and configured; CSA describes gaining access to it as like gaining unfettered access to the data center. Only it spans both compute and networking for every host and tenant. The SDN controller is the strongest distractor because it can change networks everywhere, but it cannot create or delete virtual machines. A single hypervisor reaches only the guests on its host, and the storage controller reaches data, not machines and networks.",
+    "sources": [
+      "Cloud Security Alliance, Security Guidance v4.0, Domain 6 (Management Plane and Business Continuity), section on the management plane"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0032",
+    "subdomain": "3.1",
+    "stem": "A provider's network team moves routing decisions out of each switch into a central controller. The controller computes paths and programs the flow tables on the switches, which then forward packets at line rate. Under the SDN terminology of RFC 7426, which plane does the central controller implement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Control plane",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Forwarding plane"
+      },
+      {
+        "id": "c",
+        "text": "Management plane"
+      },
+      {
+        "id": "d",
+        "text": "Operational plane"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "RFC 7426 defines the control plane as the functions that control one or more network devices and instruct them how to process and forward packets, which is what the controller does. The management plane is the strongest distractor because a central controller sounds like management, but RFC 7426 assigns monitoring, configuring and maintaining devices to the management plane, not computing forwarding decisions. The forwarding plane is the switches' packet handling, and the operational plane is the state of the devices themselves.",
+    "sources": [
+      "RFC 7426, Software-Defined Networking (SDN): Layers and Architecture Terminology, Section 2"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0033",
+    "subdomain": "3.2",
+    "stem": "A payments company must run its own hardware for a new market, because its card network requires it to keep physical control of its hardware security modules. It must be live in that country within six months and has a limited capital budget. Which data center approach BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build a new company-owned facility in the country"
+      },
+      {
+        "id": "b",
+        "text": "Acquire an existing data center building in the country and refit it"
+      },
+      {
+        "id": "c",
+        "text": "Use a public cloud provider's dedicated HSM service in an in-country region"
+      },
+      {
+        "id": "d",
+        "text": "Lease a private cage in a colocation facility in the country",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A colocation cage gives the company its own hardware under its physical control, in the country, within months and without building costs. A dedicated cloud HSM service is the strongest distractor because it is fast and needs little capital, but the provider operates the facility and the card network requires the company's own physical control. Building or buying and refitting a facility provides full control but needs far more capital and usually more than six months.",
+    "sources": [
+      "CCSP Exam Outline (effective August 1, 2026), subdomain 3.2: physical design (location, buy or build)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0034",
+    "subdomain": "3.2",
+    "stem": "To meet its connectivity resilience requirement, a data center contracted two different telecom carriers. Last month a construction crew cut one conduit outside the building, and both circuits went down. What should the facility manager require to prevent a repeat?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A third carrier, contracted on the same terms as the first two"
+      },
+      {
+        "id": "b",
+        "text": "Automatic failover between the two circuits using SD-WAN appliances"
+      },
+      {
+        "id": "c",
+        "text": "Diverse cable routes and separate building entrances per carrier",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Higher bandwidth on each circuit so either can carry the full load"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Two carriers sharing one conduit are still a single point of failure. NIST SP 800-53 CP-8(2) warns that providers may share the same physical lines, and CP-8(3) calls for minimizing shared infrastructure between primary and alternate providers. Requiring diverse routes and entrances removes the shared path. Automatic failover is the strongest distractor because it is the fix when one circuit fails and traffic does not move, but here both circuits were down. A third carrier in the same conduit fails the same way, and more bandwidth helps only when one surviving circuit is too small.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CP-8(2) Telecommunications Services: Single Points of Failure, and CP-8(3) Separation of Primary and Alternate Providers"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0035",
+    "subdomain": "3.3",
+    "stem": "A risk assessment of a legacy reporting application on IaaS finds a medium risk that falls within the board's stated risk appetite. The only control that would reduce it costs ten times the expected annual loss, the application is scheduled to retire in nine months, and the system owner agrees with the analysis. Which risk treatment is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept the risk",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Transfer the risk through insurance"
+      },
+      {
+        "id": "c",
+        "text": "Mitigate the risk with the control"
+      },
+      {
+        "id": "d",
+        "text": "Avoid the risk by retiring the application now"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The risk is within appetite, the control costs far more than the loss it prevents, the exposure ends in nine months, and the owner concurs, so acceptance is the appropriate treatment. Retiring the application now is the strongest distractor because it removes the risk entirely, but it gives up nine months of the application's use to avoid a risk the board has already judged tolerable. Mitigation fails the cost-benefit test, and insurance costs money to transfer a loss the organization can absorb.",
+    "sources": [
+      "NIST SP 800-39, Managing Information Security Risk, Section 3.3 Responding to Risk, Task 3-1 (risk acceptance is appropriate when the risk is within tolerance)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0036",
+    "subdomain": "3.3",
+    "stem": "A penetration test shows that a web application on IaaS virtual machines can be tricked into sending HTTP GET requests to internal addresses, including the instance metadata endpoint, from which the tester retrieved the instance role's temporary credentials. The application code cannot be changed this quarter. Which control MOST directly closes this path?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reduce the instance role's permissions to the minimum the application actually needs"
+      },
+      {
+        "id": "b",
+        "text": "Require session tokens for all instance metadata requests on these instances",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Shorten the lifetime of the instance role's temporary credentials"
+      },
+      {
+        "id": "d",
+        "text": "Add a firewall rule that blocks requests containing the metadata address"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The attack forges simple GET requests. IMDSv2 requires a session token obtained with a PUT request and sent in a header, which AWS describes as defense in depth against SSRF; a GET-only forgery cannot get credentials. A firewall rule is the strongest distractor because it targets the same path without touching the instances, but address encodings and redirects can slip past string matching. Least privilege and shorter credential lifetimes reduce the damage once credentials are stolen, but they leave the path open.",
+    "sources": [
+      "Amazon EC2 User Guide, Configure the instance metadata service options and How Instance Metadata Service Version 2 works (session-oriented requests; PUT for the token; SSRF defense)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0037",
+    "subdomain": "3.4",
+    "stem": "A company's build pipeline runs on an external CI service and deploys to its cloud account with a long-lived access key stored as a pipeline secret. The key leaked through a build log. The CI service can issue a signed OpenID Connect token for each job, and the cloud provider accepts such tokens. What should replace the access key?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A new access key that is rotated automatically every 30 days"
+      },
+      {
+        "id": "b",
+        "text": "A new access key held in the provider's secrets manager and read at build time"
+      },
+      {
+        "id": "c",
+        "text": "A new access key limited by policy to the CI service's published IP ranges"
+      },
+      {
+        "id": "d",
+        "text": "A role the pipeline assumes with its OIDC token for short-lived credentials",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "AWS's IAM best practices call for workloads to use temporary credentials through roles, and an OIDC federation lets each pipeline job exchange its signed token for short-lived credentials, so no long-term secret exists to leak. Automatic rotation is the strongest distractor and is the right fallback when the CI service cannot federate, but a leaked key still works until the next rotation. A secrets manager still needs a credential to read it from outside the cloud, and an IP restriction does not help when the CI service's ranges are shared by every customer.",
+    "sources": [
+      "AWS IAM User Guide, Security best practices in IAM (require workloads to use temporary credentials with IAM roles)",
+      "AWS IAM User Guide, Create an OpenID Connect (OIDC) identity provider in IAM"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0038",
+    "subdomain": "3.4",
+    "stem": "An analyst suspects that a compromised virtual machine is sending customer records to an external address over an unencrypted protocol. Flow logs already show the connections, their byte counts and their times. To confirm what data is leaving, the analyst needs the contents of the traffic from now on. Which mechanism should the analyst enable?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Flow logs at a one-minute aggregation interval with every available field"
+      },
+      {
+        "id": "b",
+        "text": "DNS query logging for the virtual network"
+      },
+      {
+        "id": "c",
+        "text": "Traffic mirroring from the VM's interface to a packet capture tool",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Control-plane API audit logging for the account"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Flow logs record information about IP traffic (addresses, ports, bytes and times), not the payload. Traffic mirroring copies the packets from a network interface to monitoring appliances for content inspection, which is what the analyst needs. Finer-grained flow logs are the strongest distractor because they add detail, but only more of the same metadata. DNS query logs show which names the VM resolved, and API audit logs show management actions, not data on the wire.",
+    "sources": [
+      "Amazon VPC User Guide, Logging IP traffic using VPC Flow Logs",
+      "Amazon VPC Traffic Mirroring Guide, What is Traffic Mirroring? (copies traffic for content inspection)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0039",
+    "subdomain": "3.5",
+    "stem": "A company's order database in one cloud region is backed up nightly to a second region. The business has now set a recovery point objective of 15 minutes and a recovery time objective of 24 hours for a regional outage. Which change BEST meets the new objectives?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ship the database's transaction log backups to the second region every five minutes",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Keep a warm standby database in the second region, restored from each nightly backup"
+      },
+      {
+        "id": "c",
+        "text": "Add a synchronous replica of the database in a second zone of the same region"
+      },
+      {
+        "id": "d",
+        "text": "Test the restore of the nightly backup in the second region every quarter"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A 15-minute RPO means losing at most 15 minutes of data in a regional outage; nightly backups can lose up to a day. Shipping log backups to the second region every five minutes meets the RPO, and the 24-hour RTO leaves time to restore. A synchronous replica in a second zone is the strongest distractor because it loses no data in a zone failure, but it is in the same region and does not survive a regional outage. A warm standby improves recovery time, which already meets its objective, and restore tests prove the backups without changing how much data can be lost.",
+    "sources": [
+      "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, Section 3.2.1 (RTO and RPO)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "ccsp-0040",
+    "subdomain": "3.5",
+    "stem": "A company has just written its first cloud disaster recovery plan. No one on the recovery team has used it, and leadership wants to find gaps in roles, decisions and the order of steps before any system is touched. What should the BC/DR manager schedule FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A functional exercise in which the team performs recovery in a simulated environment"
+      },
+      {
+        "id": "b",
+        "text": "A discussion-based tabletop exercise in which the team walks through a scenario",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A failover of production to the recovery region during a maintenance window"
+      },
+      {
+        "id": "d",
+        "text": "A restore of last night's backups into an isolated account, with application checks"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-84 describes tabletop exercises as discussion-based sessions in which participants work through their roles, responsibilities, coordination and decisions for a scenario, without deploying equipment or other resources. That fits a new plan and leadership's wish to touch no system. A functional exercise is the strongest distractor and is the natural next step, but it has staff perform their duties in a simulated operational environment. A production failover proves recovery time but risks production, and an isolated restore tests the backups, not the team's roles.",
+    "sources": [
+      "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities, Section 1 and Section 4 (tabletop exercises) and Section 5 (functional exercises)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
