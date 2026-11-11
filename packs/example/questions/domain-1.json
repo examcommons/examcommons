@@ -1,0 +1,188 @@
+[
+  {
+    "id": "ex-0001",
+    "subdomain": "1.1",
+    "stem": "Which layer of the OSI model is responsible for routing packets between networks?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Network layer",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Data link layer"
+      },
+      {
+        "id": "c",
+        "text": "Transport layer"
+      },
+      {
+        "id": "d",
+        "text": "Session layer"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The network layer (layer 3) handles logical addressing and routing between networks. The data link layer moves frames within one network segment, which is why it is the tempting wrong answer.",
+    "sources": [
+      "Example Networking Basics, guide page 1.1"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0002",
+    "subdomain": "1.1",
+    "stem": "A host sends data to another host on the same switch. Which address does the switch use to forward the frame?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Destination IP address"
+      },
+      {
+        "id": "b",
+        "text": "Destination MAC address",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Source port number"
+      },
+      {
+        "id": "d",
+        "text": "Default gateway address"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Switches forward frames by MAC address. IP addresses matter to routers, which is why the IP option is the strongest distractor.",
+    "sources": [
+      "Example Networking Basics, guide page 1.1"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0003",
+    "subdomain": "1.1",
+    "stem": "Which protocol provides reliable, ordered delivery of a byte stream?",
+    "options": [
+      {
+        "id": "a",
+        "text": "UDP"
+      },
+      {
+        "id": "b",
+        "text": "ICMP"
+      },
+      {
+        "id": "c",
+        "text": "TCP",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "ARP"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "TCP acknowledges and retransmits data to give reliable ordered delivery. UDP is connectionless and does not guarantee delivery.",
+    "sources": [
+      "Example Networking Basics, guide page 1.1"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0004",
+    "subdomain": "1.2",
+    "stem": "A device has the address 192.168.10.37 with the mask 255.255.255.0. Which address is its network address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "192.168.0.0"
+      },
+      {
+        "id": "b",
+        "text": "192.168.10.255"
+      },
+      {
+        "id": "c",
+        "text": "192.168.10.37"
+      },
+      {
+        "id": "d",
+        "text": "192.168.10.0",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A /24 mask keeps the first three octets and zeroes the host part, giving 192.168.10.0. The .255 address is the broadcast address.",
+    "sources": [
+      "Example Networking Basics, guide page 1.2"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0005",
+    "subdomain": "1.2",
+    "stem": "What is the main purpose of a default gateway?",
+    "options": [
+      {
+        "id": "a",
+        "text": "To forward traffic destined for other networks",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "To assign addresses to hosts"
+      },
+      {
+        "id": "c",
+        "text": "To translate names to addresses"
+      },
+      {
+        "id": "d",
+        "text": "To encrypt traffic on the local segment"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Hosts send traffic for any off-link destination to the default gateway. Address assignment is DHCP and name translation is DNS.",
+    "sources": [
+      "Example Networking Basics, guide page 1.2"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0006",
+    "subdomain": "1.2",
+    "stem": "How many usable host addresses does a /30 IPv4 subnet provide?",
+    "options": [
+      {
+        "id": "a",
+        "text": "4"
+      },
+      {
+        "id": "b",
+        "text": "2",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "6"
+      },
+      {
+        "id": "d",
+        "text": "30"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A /30 has four addresses, and the network and broadcast addresses are not usable, leaving two. Four is the total, not the usable count.",
+    "sources": [
+      "Example Networking Basics, guide page 1.2"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  }
+]

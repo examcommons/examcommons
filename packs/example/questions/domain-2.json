@@ -1,0 +1,188 @@
+[
+  {
+    "id": "ex-0007",
+    "subdomain": "2.1",
+    "stem": "Which service translates a domain name into an IP address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "DHCP"
+      },
+      {
+        "id": "b",
+        "text": "NTP"
+      },
+      {
+        "id": "c",
+        "text": "DNS",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "SNMP"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "DNS resolves names to addresses. DHCP hands out addresses and configuration to hosts, so it is the closest wrong answer.",
+    "sources": [
+      "Example Networking Basics, guide page 2.1"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0008",
+    "subdomain": "2.1",
+    "stem": "A client receives an address, mask, gateway and DNS server automatically when it joins a network. Which service provided this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "DNS"
+      },
+      {
+        "id": "b",
+        "text": "HTTP"
+      },
+      {
+        "id": "c",
+        "text": "SMTP"
+      },
+      {
+        "id": "d",
+        "text": "DHCP",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "DHCP leases addresses and related settings. DNS only answers name queries.",
+    "sources": [
+      "Example Networking Basics, guide page 2.1"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0009",
+    "subdomain": "2.1",
+    "stem": "Which port does HTTPS use by default?",
+    "options": [
+      {
+        "id": "a",
+        "text": "443",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "80"
+      },
+      {
+        "id": "c",
+        "text": "22"
+      },
+      {
+        "id": "d",
+        "text": "25"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "HTTPS defaults to TCP 443. Port 80 is plain HTTP, which is why it tempts people who recall only the web ports.",
+    "sources": [
+      "Example Networking Basics, guide page 2.1"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0010",
+    "subdomain": "2.2",
+    "stem": "A user can ping a server by IP address but not by name. Which component is the most likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The default gateway"
+      },
+      {
+        "id": "b",
+        "text": "DNS resolution",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The switch port"
+      },
+      {
+        "id": "d",
+        "text": "The subnet mask"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Reachability by address proves routing and the local network work, so name resolution is the likely fault. A bad gateway would also break the ping by IP.",
+    "sources": [
+      "Example Networking Basics, guide page 2.2"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0011",
+    "subdomain": "2.2",
+    "stem": "Which command shows the path packets take to a destination, hop by hop?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ping"
+      },
+      {
+        "id": "b",
+        "text": "nslookup"
+      },
+      {
+        "id": "c",
+        "text": "traceroute",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "netstat"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "traceroute lists each router along the path. ping only reports whether the destination answers.",
+    "sources": [
+      "Example Networking Basics, guide page 2.2"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-0012",
+    "subdomain": "2.2",
+    "stem": "Two hosts on one subnet cannot talk, and a capture shows ARP requests with no replies. What does this point to?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A DNS misconfiguration"
+      },
+      {
+        "id": "b",
+        "text": "An expired TLS certificate"
+      },
+      {
+        "id": "c",
+        "text": "A wrong default gateway"
+      },
+      {
+        "id": "d",
+        "text": "The target host is down or not on that segment",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "ARP resolves a local IP address to a MAC address. Unanswered requests mean the target is absent from the segment. Gateways and DNS are not involved in local ARP.",
+    "sources": [
+      "Example Networking Basics, guide page 2.2"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  }
+]

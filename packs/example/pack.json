@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "id": "example",
+  "title": "Example Networking Basics",
+  "description": "A small fictional pack that ships with the app. It shows the pack format and powers the tests and the demo.",
+  "disclaimer": "Fictional practice material for demonstration. Not affiliated with any certifying body.",
+  "exam": {
+    "itemCount": 10,
+    "timeLimitMinutes": 12,
+    "linear": true
+  },
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Network Fundamentals",
+      "weight": 60,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Layers and protocols"
+        },
+        {
+          "id": "1.2",
+          "title": "Addressing and subnets"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Network Services and Troubleshooting",
+      "weight": 40,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Core services"
+        },
+        {
+          "id": "2.2",
+          "title": "Troubleshooting"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "Six items across all four subdomains. Take it before studying.",
+      "questionIds": [
+        "ex-0001",
+        "ex-0004",
+        "ex-0005",
+        "ex-0007",
+        "ex-0010",
+        "ex-0011"
+      ],
+      "timeLimitMinutes": 8,
+      "linear": true
+    }
+  ]
+}
