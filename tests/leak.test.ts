@@ -4,7 +4,7 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../server/app";
 import { loadPack } from "../server/packs";
-import { fixturePacksRoot, mulberry32, tmpDir } from "./helpers";
+import { examplePackDir, fixturePacksRoot, mulberry32, tmpDir } from "./helpers";
 
 // The fixture keys every question as option "a" and names "b" as the strongest distractor, so any
 // pack option id reaching the client would give the answer away.
@@ -145,5 +145,29 @@ describe("option ids never reach the client", () => {
     stripTokens(done.id);
     const res = (await request(app).get(`/api/attempts/${done.id}/results`).expect(200)).body;
     expect(res.review).toHaveLength(8);
+  });
+});
+
+describe("the profile in pack meta carries no answers", () => {
+  const example = loadPack(examplePackDir).pack!;
+  const secret = new Set(example.questions.flatMap((q) => [q.stem, q.rationale, ...q.options.map((o) => o.text), ...q.sources]));
+  const FORBIDDEN_KEYS = new Set(["correct", "rationale", "sources", "strongestDistractor", "options", "questions"]);
+
+  it("serves the profile in meta and the card facts in the list without any question field or text", async () => {
+    const app = createApp({ packsDirs: [path.dirname(examplePackDir)], dataDir: tmpDir(), rng: mulberry32(7) });
+    const meta = (await request(app).get("/api/packs/example").expect(200)).body;
+    const list = (await request(app).get("/api/packs").expect(200)).body;
+    expect(meta.profile).toBeTruthy();
+    for (const body of [meta.profile, meta.card, list]) {
+      const all = strings(body);
+      expect(all.filter((s) => FORBIDDEN_KEYS.has(s))).toEqual([]);
+      expect(all.filter((s) => secret.has(s))).toEqual([]);
+    }
+  });
+  it("sends a null profile and null card for a pack that has none", async () => {
+    const { app } = setup();
+    const meta = (await request(app).get("/api/packs/skewed").expect(200)).body;
+    expect(meta.profile).toBeNull();
+    expect(meta.card).toBeNull();
   });
 });

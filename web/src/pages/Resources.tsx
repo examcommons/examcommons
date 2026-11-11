@@ -10,6 +10,7 @@ const CATEGORIES: { id: ResourceCategory; heading: string; blurb: string }[] = [
   { id: "book", heading: "Books", blurb: "Books with a public listing." },
   { id: "course", heading: "Courses", blurb: "Instructor-led and self-paced courses." },
   { id: "community", heading: "Community", blurb: "Forums, study groups and discussions." },
+  { id: "lab", heading: "Labs", blurb: "Hands-on practice environments: free ranges, paid lab platforms and build-your-own labs." },
   { id: "tool", heading: "Tools", blurb: "Software for practice and review." },
 ];
 const COST: Record<ResourceCost, string> = { free: "Free", paid: "Paid", mixed: "Free and paid" };

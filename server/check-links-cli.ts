@@ -9,14 +9,17 @@ if (!dir) {
   process.exit(2);
 }
 const report = await checkPack(path.resolve(dir), { update });
+// A profile source is often cited by many facts and a resource may repeat one; report each distinct URL once.
+const seen = new Set<string>();
+const shown = report.results.filter((r) => !seen.has(r.url) && !!seen.add(r.url));
 let failed = 0;
-report.results.forEach((r) => {
+for (const r of shown) {
   if (r.ok) console.log(`ok     ${r.status}  ${r.url}${r.redirectedTo ? `  (redirects to ${r.redirectedTo})` : ""}`);
   else {
     failed++;
     console.log(`FAILED ${r.status ?? "---"}  ${r.url}  (${r.error})`);
   }
-});
-console.log(`${report.results.length - failed} of ${report.results.length} links ok, ${failed} failed.`);
-if (update) console.log(`Updated lastChecked on ${report.updated} resource(s). Nothing was removed.`);
+}
+console.log(`${shown.length - failed} of ${shown.length} links ok, ${failed} failed.`);
+if (update) console.log(`Updated lastChecked on ${report.updated} resource and profile entries. Nothing was removed.`);
 process.exit(failed ? 1 : 0);

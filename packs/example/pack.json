@@ -9,6 +9,162 @@
     "name": "Example Certification Body",
     "url": "https://example.org"
   },
+  "profile": {
+    "audience": {
+      "value": "Support technicians and junior administrators who configure and troubleshoot small networks.",
+      "source": "https://example.org/exams/ex-101/about",
+      "lastChecked": "2026-11-11"
+    },
+    "level": {
+      "value": "entry",
+      "source": "https://example.org/exams/ex-101/about",
+      "lastChecked": "2026-11-11"
+    },
+    "validates": {
+      "value": "The holder can explain the layered model, plan simple address schemes and diagnose common faults, according to the body's exam page.",
+      "source": "https://example.org/exams/ex-101/about",
+      "lastChecked": "2026-11-11"
+    },
+    "eligibility": {
+      "experience": {
+        "value": "Six months of hands-on help-desk or lab work is recommended, not required.",
+        "source": "https://example.org/exams/ex-101/eligibility",
+        "lastChecked": "2026-11-11"
+      },
+      "paths": [
+        {
+          "value": "Experience path: six months in a networking support role.",
+          "source": "https://example.org/exams/ex-101/eligibility",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Training path: complete the body's introductory course, then sit the exam.",
+          "source": "https://example.org/exams/ex-101/eligibility",
+          "lastChecked": "2026-11-11"
+        }
+      ],
+      "waivers": [
+        {
+          "value": "A completed degree in a networking field waives the experience recommendation.",
+          "source": "https://example.org/exams/ex-101/eligibility",
+          "lastChecked": "2026-11-11"
+        }
+      ],
+      "entryRoute": {
+        "value": "Candidates with no experience can sit the exam and earn the Associate title until they log the recommended experience.",
+        "source": "https://example.org/exams/ex-101/associate",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "stats": {
+      "format": {
+        "value": "Linear, multiple choice, no going back.",
+        "source": "https://example.org/exams/ex-101/format",
+        "lastChecked": "2026-11-11"
+      },
+      "passingScore": {
+        "value": "700 on a scaled range of 100 to 1000.",
+        "source": "https://example.org/exams/ex-101/format",
+        "lastChecked": "2026-11-11"
+      },
+      "languages": {
+        "value": [
+          "English",
+          "Spanish"
+        ],
+        "source": "https://example.org/exams/ex-101/format",
+        "lastChecked": "2026-11-11"
+      },
+      "delivery": {
+        "value": [
+          "Test center",
+          "Online proctoring"
+        ],
+        "source": "https://example.org/exams/ex-101/format",
+        "lastChecked": "2026-11-11"
+      },
+      "fee": {
+        "value": {
+          "amount": 250,
+          "currency": "USD"
+        },
+        "source": "https://example.org/exams/ex-101/fees",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "keeping": {
+      "validity": {
+        "value": "Valid for three years from the pass date.",
+        "source": "https://example.org/exams/ex-101/maintenance",
+        "lastChecked": "2026-11-11"
+      },
+      "continuingEducation": {
+        "value": "Earn 30 continuing-education units in each three-year cycle.",
+        "source": "https://example.org/exams/ex-101/maintenance",
+        "lastChecked": "2026-11-11"
+      },
+      "maintenanceFee": {
+        "value": {
+          "amount": 40,
+          "currency": "USD",
+          "note": "per year"
+        },
+        "source": "https://example.org/exams/ex-101/maintenance",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "careers": {
+      "roles": [
+        {
+          "value": "Network support technician",
+          "source": "https://example.org/exams/ex-101/careers",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Junior network administrator",
+          "source": "https://example.org/exams/ex-101/careers",
+          "lastChecked": "2026-11-11"
+        }
+      ],
+      "niceRoles": [
+        {
+          "value": {
+            "id": "EX-NET-001",
+            "title": "Fictional Network Operations Specialist"
+          },
+          "source": "https://example.org/frameworks/work-roles",
+          "lastChecked": "2026-11-11"
+        }
+      ],
+      "dod8140": [
+        {
+          "value": "Listed for the fictional Technical Support work role, foundational tier.",
+          "source": "https://example.org/frameworks/qualification-listing",
+          "lastChecked": "2026-11-11"
+        }
+      ]
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "example-advanced",
+          "name": "Example Advanced Networking"
+        },
+        "source": "https://example.org/exams/ex-101/path",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "sibling",
+          "name": "Example Cloud Basics",
+          "url": "https://example.org/exams/ex-201"
+        },
+        "source": "https://example.org/exams/ex-101/path",
+        "lastChecked": "2026-11-11"
+      }
+    ]
+  },
   "exam": {
     "itemCount": 10,
     "timeLimitMinutes": 12,
@@ -134,6 +290,17 @@
         "2.1"
       ],
       "note": "Practice reading captures for the core services.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Fictional Practice Range",
+      "url": "https://example.com/labs/practice-range",
+      "category": "lab",
+      "cost": "free",
+      "subdomains": [
+        "2.2"
+      ],
+      "note": "A hosted range with broken networks to diagnose, as a hands-on practice environment.",
       "lastChecked": "2026-11-11"
     }
   ]
