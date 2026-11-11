@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-wordmark-dark.svg">
+    <img src="docs/assets/logo-wordmark.svg" alt="exam-prep" width="320">
+  </picture>
+</p>
+
 # exam-prep
 
 A local web app for preparing for a certification exam. You take timed practice exams that behave like the real thing, run focus quizzes with immediate feedback, see results by domain and subdomain, follow your trend over time, and read a study guide, all in one place.
@@ -26,6 +33,7 @@ This is best-effort study material. Coverage follows each public outline closely
 - **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet. The browser sees each option only as a random per-attempt token, never the pack's option id, so a pack whose answer is always option "a" gives nothing away.
 - **Catalog and study resources:** every loaded pack is listed by provider with its exam code and name. Each pack has a Resources page of curated public study sources (official, free, books, courses, community, tools) with cost, a one-line note and a last-checked date, filterable by subdomain. Guide pages and results link to the resources tagged with a subdomain.
 - **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter moves on, and the layout works at phone width.
+- **Light and dark:** the app follows your system's color scheme. During an exam the header shrinks to the exam's title and a "Leave exam" button that asks first, so the question has the screen.
 
 ## Quick start
 
