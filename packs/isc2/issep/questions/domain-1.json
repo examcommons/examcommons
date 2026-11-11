@@ -1,0 +1,401 @@
+[
+  {
+    "id": "issep-0001",
+    "subdomain": "1.1",
+    "stem": "A design team integrates three elements that each carry their own assurance evidence: a validated cryptographic module, an operating system evaluated against a protection profile, and a database with a recent penetration test. The team proposes to state the integrated system's trustworthiness as equal to that of its least trustworthy element, because the evidence for each element already exists. Which SP 800-160 design principle does this proposal MOST directly violate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Commensurate Trustworthiness"
+      },
+      {
+        "id": "b",
+        "text": "Compositional Trustworthiness",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Substantiated Trustworthiness"
+      },
+      {
+        "id": "d",
+        "text": "Hierarchical Protection"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-160 Vol. 1 Rev. 1 principle E.7, Compositional Trustworthiness, says the trustworthiness of an aggregate cannot be assumed from the trustworthiness claims of its elements, and cannot be assumed equal to that of the least trustworthy element; it must be determined by treating the aggregate as a single element. That is exactly the shortcut the team proposes. Substantiated Trustworthiness (E.29) is the strongest distractor: it requires judgments to rest on evidence, and here evidence exists for each element. The flaw is not missing evidence but the assumption that element evidence composes. Commensurate Trustworthiness (E.6) ties an element's required trustworthiness to the consequences of its failure, and Hierarchical Protection (E.13) concerns not protecting an element from more trustworthy ones.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E: E.6, E.7, E.13 and E.29 (https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0002",
+    "subdomain": "1.1",
+    "stem": "A contractor holds ISO/IEC 27001 certification for its information security management system. A new contract requires evidence, before acceptance, that the delivered system's design satisfies that system's security requirements. The capture manager plans to submit the certificate as that evidence. What should the systems security engineer advise?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Submit the certificate with its statement of applicability, which together show the controls the company applies"
+      },
+      {
+        "id": "b",
+        "text": "Extend the certification scope to cover development of this system, then submit the updated certificate"
+      },
+      {
+        "id": "c",
+        "text": "Provide verification evidence that traces each security requirement to design elements and test results",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Map the system's planned controls to ISO/IEC 27001 Annex A and submit the mapping with the certificate"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "ISO/IEC 27001 sets requirements for establishing, implementing, maintaining and improving an organization's information security management system. Certification shows the company manages information security risk; it says nothing about whether one system's design meets that system's requirements. SP 800-160 treats trustworthiness as something substantiated by evidence (E.29), produced by verification against the system's own requirements, so the contract needs requirement-to-design-to-test evidence for this system. The strongest distractor, the certificate plus statement of applicability, would be the right submission if the contract asked for proof of an organizational management system; the statement of applicability is still an organization-level record of control decisions. Widening the certification scope or mapping to Annex A also stays at the management-system level.",
+    "sources": [
+      "ISO/IEC 27001:2022 catalog page, abstract (https://www.iso.org/standard/27001)",
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), E.29 Substantiated Trustworthiness and Appendix H.9 Verification process"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0003",
+    "subdomain": "1.2",
+    "stem": "A security engineer supports two systems at a federal civilian agency: a public benefits portal, and a system the agency has designated a national security system under the statutory definition. CISA issues a new binding operational directive on vulnerability remediation. How does the directive apply to these two systems?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It binds both systems, because both are operated by a federal civilian agency"
+      },
+      {
+        "id": "b",
+        "text": "It binds neither system until the agency adopts it in an internal policy"
+      },
+      {
+        "id": "c",
+        "text": "It binds only the portal's internet-facing assets; internal assets follow agency policy"
+      },
+      {
+        "id": "d",
+        "text": "It binds the benefits portal, but not the system designated a national security system",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A binding operational directive is compulsory direction to federal executive branch agencies, issued under 44 U.S.C. 3553(b)(2), and agencies must comply under 44 U.S.C. 3554(a)(1)(B)(ii). The same statute excludes statutorily defined national security systems, and CISA's directives state that they do not apply to them. So the directive binds the benefits portal, an external authority the agency's internal policy cannot override, but not the national security system, which falls under its own governance. The strongest distractor treats the operator rather than the system type as the test. A directive needs no internal adoption to bind, and BOD 26-04 covers agency assets in any federal information system; public exposure changes how fast a fix is due, not whether the directive applies.",
+    "sources": [
+      "CISA, BOD 26-04: Prioritizing Security Updates Based on Risk, preamble and Scope (https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk)",
+      "Federal Information Security Modernization Act of 2014, 44 U.S.C. 3553(b) and (d) (https://www.govinfo.gov/app/details/PLAW-113publ283)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0004",
+    "subdomain": "1.2",
+    "stem": "A platform will stay in service for about 25 years. Its owner has already been told that the public-key algorithms it uses for message protection must be replaced during that life, and the program cannot fund requalification of the whole platform when that happens. Which design concept BEST fits the message-protection subsystem?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A modular design that isolates the cryptography behind a defined interface, replaceable on its own",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "An integrated proprietary design from one vendor, whose contract covers future algorithm upgrades"
+      },
+      {
+        "id": "c",
+        "text": "An open design that uses only published, standardized algorithms, so outsiders can review the scheme"
+      },
+      {
+        "id": "d",
+        "text": "A fixed design that carries both the current and a candidate replacement algorithm from the start"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The constraint is that a known future replacement must not force requalification of the whole platform. A modular design with a well-defined interface isolates the cryptographic function so the module can be replaced and requalified alone; SP 800-160 describes modularity as isolating functions into well-defined units (E.28) with simple, well-defined interfaces (E.2). The strongest distractor, open design, is sound practice and would be the best answer if the concern were reliance on secret algorithms, but publishing the algorithms does nothing to contain the cost of replacing them. An integrated single-vendor design ties the replacement to the whole product, and a fixed dual-algorithm design bets on knowing the successor today and still needs a redesign if that bet is wrong.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E: E.2 Clear Abstractions and E.28 Structured Decomposition and Composition"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0005",
+    "subdomain": "1.3",
+    "stem": "The mission owner has approved a set of protection needs, including that only analysts with a stated need may see the identities of sources. The security engineer now writes statements such as 'The system shall enforce attribute-based access to the source-identity field and log every grant and denial', each with a verification method. Under SP 800-160 Vol. 1 Rev. 1, which life cycle process does this work belong to?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stakeholder Needs and Requirements Definition"
+      },
+      {
+        "id": "b",
+        "text": "Business or Mission Analysis"
+      },
+      {
+        "id": "c",
+        "text": "System Requirements Definition",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "System Architecture Definition"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-160 (Appendix H.3) gives System Requirements Definition the purpose of transforming the stakeholder, user-oriented view of capabilities into a technical view of a solution, and its security purpose is to represent the stakeholder protection needs accurately and completely in the system requirements. Writing verifiable 'shall' statements from approved protection needs is that transformation. The strongest distractor, Stakeholder Needs and Requirements Definition (H.2), is where the protection needs were identified and approved; that step is already done in the stem. Business or Mission Analysis defines the problem space, and System Architecture Definition allocates requirements to architectural elements.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix H.2 and H.3 (purpose and security purpose statements)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0006",
+    "subdomain": "1.3",
+    "stem": "A system security requirement states that the module protecting stored keys shall hold a current FIPS 140-3 validation certificate. The verification engineer must choose a verification technique for this requirement. Which technique is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Test: run known-answer vectors against the module under controlled conditions"
+      },
+      {
+        "id": "b",
+        "text": "Inspection: examine the validation record for the module's exact version",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Analysis: model the module's key protection to show compliance on paper"
+      },
+      {
+        "id": "d",
+        "text": "Demonstration: have operators show the module working in normal use"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The requirement is about a documented property, holding a current validation for this module, so the verification is an examination of documentation. SEBoK describes inspection as examination that needs no stimuli and is used for characteristics best determined by observation, including documentation. The strongest distractor, test, applies controlled stimuli to measure functional or performance characteristics; known-answer testing would check that the algorithms work, not that the module holds the validation the requirement names. Analysis shows theoretical compliance where testing is impractical, and demonstration shows observable operation without measurement.",
+    "sources": [
+      "SEBoK, System Verification, Table 3 Verification Techniques (https://sebokwiki.org/wiki/System_Verification)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0007",
+    "subdomain": "1.4",
+    "stem": "Six months after an agency added an automated patch pipeline, its CIO asks one question: are critical fixes now reaching production servers sooner than before? Which measure answers that question MOST directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Percentage of production servers whose patch levels match the approved baseline"
+      },
+      {
+        "id": "b",
+        "text": "Number of incidents traced to unpatched software over the last two quarters"
+      },
+      {
+        "id": "c",
+        "text": "Share of the security budget spent operating the patch pipeline each year"
+      },
+      {
+        "id": "d",
+        "text": "Median days from a critical patch's release to its installation in production",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The CIO asks about speed. SP 800-55 Vol. 1 calls measures of timeliness, how quickly controls act and issues are addressed, efficiency measures, and elapsed time from patch release to installation is one. The strongest distractor, the percentage of servers at baseline, is an implementation measure: it shows coverage at a point in time, not whether fixes arrive faster. Incidents traced to unpatched software speak to effectiveness, and budget share is an impact measure.",
+    "sources": [
+      "NIST SP 800-55 Vol. 1, Measurement Guide for Information Security (December 2024), Section 3.3 Types of Measures (https://csrc.nist.gov/pubs/sp/800/55/v1/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0008",
+    "subdomain": "1.4",
+    "stem": "A program's configuration control board reviews every change request, and every approved change carries a security impact analysis. An outside audit nevertheless finds production servers that differ from the approved baseline through changes nobody requested, and the program had no way to see this on its own. Which phase of security-focused configuration management in SP 800-128 is the program missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Monitoring",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Planning"
+      },
+      {
+        "id": "c",
+        "text": "Identifying and Implementing Configurations"
+      },
+      {
+        "id": "d",
+        "text": "Controlling Configuration Changes"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SP 800-128 organizes security-focused configuration management into four phases: Planning; Identifying and Implementing Configurations; Controlling Configuration Changes; and Monitoring. Monitoring validates that the system adheres to the approved baseline and identifies unauthorized changes, and the publication notes that planning and change control alone usually do not keep a system secure. The strongest distractor, Controlling Configuration Changes, is the phase the program already runs well: the board and impact analyses govern changes that are requested. Changes made outside that process are only caught by monitoring.",
+    "sources": [
+      "NIST SP 800-128, Guide for Security-Focused Configuration Management (updated October 2019), Section 2.2 and 2.2.4 (https://csrc.nist.gov/pubs/sp/800/128/upd1/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0009",
+    "subdomain": "1.5",
+    "stem": "During performance of a civilian agency contract that includes FAR 52.204-25, a contractor's engineer finds that a network switch essential to the delivered design is telecommunications equipment produced by a ZTE subsidiary. What does the clause require the contractor to do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Assess the switch's supply chain risk and record in the risk register whether to keep or replace it"
+      },
+      {
+        "id": "b",
+        "text": "Tell the contracting officer within one business day; send mitigation details within ten",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Report it to DoD through the DIBNet site within 72 hours, treating it as a cyber incident"
+      },
+      {
+        "id": "d",
+        "text": "Replace it at the next planned technology refresh and record the change in the baseline"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "FAR 52.204-25 defines covered telecommunications equipment to include equipment produced by Huawei or ZTE or their subsidiaries or affiliates. Paragraph (d) requires a contractor that identifies such equipment as a substantial or essential component during performance to report it to the contracting officer (for DoD, to DIBNet) within one business day, and to give further mitigation information within ten business days. The strongest distractor, a supply chain risk assessment, is the right response to a supplier concern that no prohibition covers; here the law has already decided, so the duty is to report and mitigate. The 72-hour DIBNet report is the DFARS 252.204-7012 cyber incident duty, a different clause for a different event.",
+    "sources": [
+      "FAR 52.204-25, Prohibition on Contracting for Certain Telecommunications and Video Surveillance Services or Equipment, paragraphs (a) and (d) (https://www.acquisition.gov/far/52.204-25)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0010",
+    "subdomain": "1.5",
+    "stem": "A contract requires the supplier to deliver an independent penetration test report for the release it ships. The report arrives on time from an accredited firm, with no high-risk findings. The engineer sees that the tested build is two releases older than the build being delivered, and the release notes list authentication changes since then. What should the engineer recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept the report, since the firm is accredited and found no high-risk issues"
+      },
+      {
+        "id": "b",
+        "text": "Accept the report and open a POA&M item to retest authentication next year"
+      },
+      {
+        "id": "c",
+        "text": "Reject the deliverable and require a test of the build being delivered",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Run an internal test of the changed authentication and attach it to the report"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A contractual deliverable is reviewed against what the contract requires, and this one requires a test of the release being shipped. A report on an older build does not meet that requirement, and the untested changes touch authentication, a security-critical function, so the deliverable should be rejected and the supplier held to testing the delivered build. The strongest distractor, accepting with a POA&M item, would suit a deliverable that met the contract but left a known weakness to fix; here the evidence itself is for the wrong object. The firm's accreditation does not change what was tested, and an internal test shifts the supplier's contractual obligation onto the buyer.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, Security and Privacy Controls, SA-11 Developer Testing and Evaluation (https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final)",
+      "ISC2 ISSEP Certification Exam Outline (August 1, 2025), 1.5: review security related contractual deliverables"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0011",
+    "subdomain": "1.6",
+    "stem": "A business impact analysis sets a maximum tolerable downtime (MTD) of 8 hours for a claims process. After the claims system is restored, staff need 3 hours to reprocess the transactions that were in flight. Restoring the system currently takes 6 hours on average. What does this mean for the design?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It meets the MTD, because 6 hours of system recovery is less than 8 hours"
+      },
+      {
+        "id": "b",
+        "text": "It meets the MTD only if the recovery point objective is under 2 hours"
+      },
+      {
+        "id": "c",
+        "text": "It misses the MTD; system recovery must take no more than 2 hours"
+      },
+      {
+        "id": "d",
+        "text": "It misses the MTD; system recovery must take no more than 5 hours",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-34 Rev. 1 says the recovery time objective must keep the MTD from being exceeded, and that reprocessing time after an outage must be added to the RTO to stay within the MTD. Here 6 hours of recovery plus 3 hours of reprocessing is 9 hours, over the 8-hour MTD, so recovery must fall to 5 hours or less. The strongest distractor compares recovery time alone with the MTD and ignores reprocessing. The RPO measures tolerable data loss and, as SP 800-34 notes, is not part of the MTD.",
+    "sources": [
+      "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, Section 3.2.1, Determine Business Processes and Recovery Criticality (MTD, RTO and RPO) (https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issep-0012",
+    "subdomain": "1.6",
+    "stem": "A program has a detailed work breakdown structure, and each element has a low, most likely and high cost estimate from its engineers. The sponsor wants the budget figure that gives an 80 percent chance of not overrunning. Which approach BEST produces that figure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Simulate total cost from each element's range and read the 80th percentile",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Sum the most likely values of all elements and add a fixed management reserve"
+      },
+      {
+        "id": "c",
+        "text": "Scale the actual cost of the most similar past program for differences in size"
+      },
+      {
+        "id": "d",
+        "text": "Apply cost estimating relationships fitted to historical data from similar programs"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The sponsor asks for a confidence level, which needs a distribution of total cost, not a point. A Monte Carlo simulation samples each element's range to build the cumulative distribution (the S-curve) from which the 80th percentile is read; the NASA Cost Estimating Handbook describes this cost-risk step for reaching a desired confidence level. The strongest distractor, summing most likely values plus a reserve, gives one number with no stated confidence, and the handbook notes that the sum of most likely estimates understates the most likely total. Analogy and parametric methods suit earlier phases with less definition; this program already has a detailed breakdown with ranges.",
+    "sources": [
+      "NASA Cost Estimating Handbook v4.0 (February 2015), Sections 2.3.1 and 2.3.2 and Tables 1 and 2 (https://www.nasa.gov/pdf/263676main_2008-NASA-Cost-Handbook-FINAL_v6.pdf)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
