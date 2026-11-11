@@ -1,0 +1,334 @@
+[
+  {
+    "id": "netplus-0041",
+    "subdomain": "5.1",
+    "stem": "A technician has questioned users, identified the symptoms and theorized that a firmware update broke a switch's uplink. Rolling back the firmware on an identical lab switch clears the same fault, confirming the theory. What should the technician do NEXT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Document the findings and close the ticket"
+      },
+      {
+        "id": "b",
+        "text": "Roll back the firmware on the production switch right away"
+      },
+      {
+        "id": "c",
+        "text": "Plan the rollback and identify its potential effects",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Verify full system functionality across the network"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "In CompTIA's methodology, once a theory is confirmed the next step is to establish a plan of action to resolve the problem and identify potential effects, then implement the solution or escalate, verify full system functionality and document. The strongest distractor jumps to implementation and skips planning, such as scheduling the rollback and checking what else it affects. Verification and documentation come after the fix.",
+    "sources": [
+      "CompTIA Network+ N10-009 Exam Objectives, document version 6.0, Objective 5.1 (troubleshooting methodology): https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0042",
+    "subdomain": "5.1",
+    "stem": "A technician suspects a faulty patch cable is causing a workstation's intermittent disconnects. After the technician swaps in a known-good cable, the disconnects continue. According to the troubleshooting methodology, what should the technician do NEXT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Establish a new theory of probable cause or escalate",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Replace the access switch, since the cable is ruled out"
+      },
+      {
+        "id": "c",
+        "text": "Verify full system functionality and add preventive measures"
+      },
+      {
+        "id": "d",
+        "text": "Document the cable replacement as the resolution"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "When testing does not confirm a theory, the methodology says to establish a new theory or escalate. The strongest distractor acts on a new, untested theory and skips the test step. Verification and documentation follow a working fix, and the cable swap did not fix the problem.",
+    "sources": [
+      "CompTIA Network+ N10-009 Exam Objectives, document version 6.0, Objective 5.1 (troubleshooting methodology): https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0043",
+    "subdomain": "5.2",
+    "stem": "A switch port's CRC error counter climbs steadily, and the user on that port sees slow transfers. Both ends are set to 1 Gbps full duplex, the port is up, and the UTP cable runs through the ceiling beside an elevator motor and fluorescent light ballasts. What is the MOST likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The port is error-disabled after a security violation"
+      },
+      {
+        "id": "b",
+        "text": "The port is assigned to the wrong VLAN"
+      },
+      {
+        "id": "c",
+        "text": "A duplex mismatch between the switch and the workstation"
+      },
+      {
+        "id": "d",
+        "text": "Electromagnetic interference corrupting frames on the cable",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Cisco lists FCS (CRC) errors as typically physical, such as cabling, a bad port or a bad NIC, though they can also indicate a duplex mismatch. Duplex has been confirmed matched, and a UTP run beside motors and ballasts invites interference that corrupts frames, so rerouting the cable or using shielded cable, then retesting, is the fix. An error-disabled port would be down, and a wrong VLAN stops connectivity rather than corrupting frames.",
+    "sources": [
+      "Cisco, Troubleshoot Switch Port and Interface Problems: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html (FCS-Err and CRC common causes)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0044",
+    "subdomain": "5.2",
+    "stem": "A PoE+ switch with a 370 W PoE budget powers 14 wireless APs that each draw about 25 W. A technician connects two more APs of the same model to free ports over certified cable runs. The switch log says power was not allocated to either port. What is the MOST likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The two new ports are set to half duplex"
+      },
+      {
+        "id": "b",
+        "text": "The new APs would push the switch past its PoE power budget",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The APs need 802.3bt, and the switch supports only 802.3at"
+      },
+      {
+        "id": "d",
+        "text": "The cable runs to the new APs exceed 100 meters"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A switch's PoE power budget is the total power its PoE controller can allocate, and the controller does not power a port if that would exceed the budget. Fourteen APs at about 25 W use about 350 W, leaving about 20 W, less than one more AP needs. The strongest distractor fails because 14 identical APs already run on this switch, and 802.3at supplies up to 30 W per port. The runs are certified, and duplex does not govern power allocation.",
+    "sources": [
+      "Juniper Networks (HPE), Understanding PoE on EX Series Switches (802.3at power and the maximum PoE power budget): https://networkingdocs.hpe.com/documentation/us/en/software/junos/poe/topics/concept/poe-overview.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0045",
+    "subdomain": "5.3",
+    "stem": "After a new access switch is added, traffic between two distribution switches takes a slow path through it, and spanning tree shows the new access switch as the root bridge. Every switch uses the default bridge priority. What is the BEST fix?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Lower the bridge priority on the intended root",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Disable spanning tree on the new access switch"
+      },
+      {
+        "id": "c",
+        "text": "Set the new access switch's bridge priority to 0"
+      },
+      {
+        "id": "d",
+        "text": "Shut down the links between the distribution switches"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The bridge with the lowest bridge ID, made of a configurable priority plus the MAC address, becomes root, and when priorities are equal the lowest MAC address wins. That is how the new switch took over. Lowering the priority on the intended root makes the election deterministic. The strongest distractor removes the wrong root but also removes loop protection on redundant links, which risks a broadcast storm. Priority 0 on the access switch locks in the wrong root, and shutting links removes redundancy.",
+    "sources": [
+      "Juniper Networks (HPE), Spanning Tree Protocol Overview (root bridge election): https://networkingdocs.hpe.com/documentation/us/en/software/junos/stp-l2/topics/topic-map/spanning-tree-overview.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0046",
+    "subdomain": "5.3",
+    "stem": "A workstation is configured with IP address 192.168.1.50, subnet mask 255.255.255.0 and default gateway 192.168.2.1. It reaches other hosts in 192.168.1.0/24 but nothing on other networks. What is the MOST likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Another host is using the same IP address"
+      },
+      {
+        "id": "b",
+        "text": "The default gateway is not on the workstation's subnet",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The DHCP scope has run out of addresses"
+      },
+      {
+        "id": "d",
+        "text": "The subnet mask is too short for the local network"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A host sends traffic for other networks to a first-hop gateway on its own connected network. 192.168.2.1 lies outside 192.168.1.0/24, so the workstation cannot reach it directly. The strongest distractor fails because the /24 mask matches the local network the workstation already reaches. A duplicate address causes intermittent failures for both hosts, and a static configuration does not depend on the DHCP pool.",
+    "sources": [
+      "RFC 1122, Requirements for Internet Hosts, Sections 3.3.1.1 (local/remote decision) and 3.3.1.2 (gateway selection): https://www.rfc-editor.org/rfc/rfc1122"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0047",
+    "subdomain": "5.4",
+    "stem": "Users say VoIP calls sound choppy, while file transfers and web pages perform normally. A 100-packet ping test to the call server shows 0% loss and an average round-trip time of 35 ms, with individual replies ranging from 5 ms to 140 ms. Which issue BEST explains the symptom?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Insufficient bandwidth"
+      },
+      {
+        "id": "b",
+        "text": "Latency"
+      },
+      {
+        "id": "c",
+        "text": "Packet loss"
+      },
+      {
+        "id": "d",
+        "text": "Jitter",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Jitter is variation in packet delay, and real-time voice is sensitive to it because packets arrive unevenly. Replies swinging from 5 ms to 140 ms show large variation. The strongest distractor, latency, is the average delay, and 35 ms is modest. The test shows no loss, and a bandwidth shortage would slow file transfers too.",
+    "sources": [
+      "RFC 3550, RTP, Section 6.4.1 (interarrival jitter): https://www.rfc-editor.org/rfc/rfc3550",
+      "RFC 3393, IP Packet Delay Variation Metric, Section 1.2: https://www.rfc-editor.org/rfc/rfc3393"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0048",
+    "subdomain": "5.4",
+    "stem": "Forty-eight users connect at 1 Gbps to an access switch that has one 1 Gbps uplink to the core. In the morning, iperf3 tests between two users on the access switch reach about 940 Mbps, while tests from a user to a data center server reach about 120 Mbps, and the uplink shows 100% utilization. What is the MOST likely cause of the slow transfers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A duplex mismatch on the user's access port"
+      },
+      {
+        "id": "b",
+        "text": "A routing loop in the core network"
+      },
+      {
+        "id": "c",
+        "text": "Congestion on the oversubscribed uplink",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Wireless interference near the users' desks"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The full-speed local test clears the user's port and NIC, and the uplink running at 100% while 48 gigabit users share it shows a bottleneck from oversubscription. Adding uplink capacity, such as link aggregation or a faster uplink, or applying QoS addresses it. The strongest distractor would slow the local test too. A routing loop drops traffic outright, and the users are wired.",
+    "sources": [
+      "Cisco, Troubleshoot Switch Port and Interface Problems: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html (Connectivity Issues due to Oversubscription section)",
+      "iperf3 documentation (bandwidth testing): https://software.es.net/iperf/"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0049",
+    "subdomain": "5.5",
+    "stem": "Users at a branch cannot reach a server at headquarters. From a branch workstation, the technician can ping the branch router but not the server. Which command BEST shows the hop at which packets stop along the path?",
+    "options": [
+      {
+        "id": "a",
+        "text": "netstat -an on the branch workstation"
+      },
+      {
+        "id": "b",
+        "text": "tracert (or traceroute) to the server's IP address",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "arp -a on the branch workstation"
+      },
+      {
+        "id": "d",
+        "text": "nslookup for the server's fully qualified host name"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "tracert sends probes with increasing TTL values; each router decrements the TTL and reports back when it expires, so the output lists the hops until replies stop. The strongest distractor checks name resolution, which does not explain a failed ping to an IP address. netstat shows the workstation's own connections, and arp -a shows its local MAC mappings.",
+    "sources": [
+      "Microsoft Learn, tracert: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "netplus-0050",
+    "subdomain": "5.5",
+    "stem": "A technician knows the MAC address of a misbehaving IP camera but not which access switch port it connects to. Which command on the access switch identifies the port?",
+    "options": [
+      {
+        "id": "a",
+        "text": "show mac address-table",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "show interfaces status"
+      },
+      {
+        "id": "c",
+        "text": "show arp"
+      },
+      {
+        "id": "d",
+        "text": "show vlan"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A switch learns end-device MAC addresses in its MAC address (CAM) table, which lists the port where each address was learned. The strongest distractor maps IP addresses to MAC addresses on a Layer 3 device but does not show the access port. show vlan lists ports per VLAN, and show interfaces status lists each port's state, VLAN, speed and duplex but no MAC addresses.",
+    "sources": [
+      "Cisco, Troubleshoot Switch Port and Interface Problems: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-6500-series-switches/12027-53.html (Cannot Ping End Device section)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
