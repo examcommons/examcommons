@@ -5,6 +5,7 @@ Written November 11, 2026, from the CompTIA *Network+ N10-009 Exam Objectives* (
 ## How to use this guide
 
 - **Learn the ports and the OSI layers first.** Objectives 1.1 and 1.4 recur everywhere: a troubleshooting scenario in Domain 5 often turns on knowing which layer a symptom lives at or which port a service uses.
+- **SMTPS and port 587.** The objectives' port table pairs SMTPS with 587. The IANA port registry and RFC 8314 (Section 3.3) assign 465 to message submission over implicit TLS and 587 to message submission, which usually upgrades to TLS with STARTTLS. Know both pairings for the exam. The questions in this pack follow IANA and RFC 8314 and never key an answer on the objectives' SMTPS pairing alone.
 - **Work one objective at a time.** Each objective page has four parts: (a) what you must be able to do, (b) the core concepts, covering every bullet the objectives list, (c) how CompTIA will likely test it, (d) sources.
 - **Use part (c) for drills.** Turn each decision rule into two or three "what should the technician do FIRST" or "which is the MOST likely cause" questions and answer them a few days later.
 - **Rate yourself against the real objective list.** The N10-009 objectives have **25 numbered objectives** across five domains (1.1 to 1.8, 2.1 to 2.4, 3.1 to 3.5, 4.1 to 4.3, 5.1 to 5.5).
