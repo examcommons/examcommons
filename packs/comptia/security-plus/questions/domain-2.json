@@ -241,7 +241,7 @@
   {
     "id": "secplus-0014",
     "subdomain": "2.4",
-    "stem": "A developer pushed a cloud access key to a public repository. The team revoked the key within minutes, and the provider's logs show it was never used. The security lead now wants to stop secrets from reaching repositories in the first place. Which control BEST meets that goal?",
+    "stem": "A developer pushed a cloud access key to a public repository, and the incident response team is now handling that key. Separately, the application security lead has been asked to stop secrets from reaching any of the company's repositories in the future. Which control BEST meets the application security lead's goal?",
     "options": [
       {
         "id": "a",
@@ -262,7 +262,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Push protection checks each push for secrets and blocks it before the secret reaches the repository, which is the stated goal. Purging the commit cleans up this exposure but does nothing to stop the next one, and revocation has already removed the risk from this key. Log review is done, and rotating unrelated keys does not prevent new leaks.",
+    "rationale": "Push protection checks each push for secrets and blocks it before the secret reaches the repository, across every repository, which is the lead's prevention goal. Purging the commit from history is a real step for the incident team, but it cleans up this one exposure and does nothing to stop the next. Reviewing audit logs and rotating the developer's other keys are also response steps for this incident, not prevention.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 2.4 (code: hardcoded secrets; public repositories) and 4.1 (repositories: secrets scanning).",
       "GitHub Docs, About push protection: https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection"

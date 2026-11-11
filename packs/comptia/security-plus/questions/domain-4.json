@@ -105,11 +105,11 @@
   {
     "id": "secplus-0030",
     "subdomain": "4.2",
-    "stem": "All hardware purchases go through procurement, which records each device and its owner in the inventory. Staff often move devices between offices without telling IT, so the inventory's locations are frequently wrong. Which change BEST keeps the locations accurate?",
+    "stem": "A company has 3,000 laptops and desktops across 40 offices, and IT staff work at only two of them. Staff often move devices between offices without telling anyone, so the inventory's locations are frequently wrong. Which change BEST keeps the locations accurate?",
     "options": [
       {
         "id": "a",
-        "text": "Route every hardware purchase through procurement first"
+        "text": "Have IT staff audit every office's devices twice a year"
       },
       {
         "id": "b",
@@ -125,8 +125,8 @@
         "text": "Record the disposal of each device in the inventory"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Locations drift after devices are bought and issued, so ongoing monitoring and asset tracking is what keeps them current. Naming an owner at issue supports accountability and helps find a device, but it does not update the record when the device moves. Procurement registration is already in place, and disposal records cover end of life.",
+    "strongestDistractor": "a",
+    "rationale": "Scheduled discovery records where each device actually connects, so the inventory follows the device without relying on staff to report moves or on IT visits, the active tracking and correcting of assets that CIS Control 1 calls for. Physical audits are the classic way to verify an inventory, but with IT at two of 40 offices they are costly and the data goes stale between visits. Naming an owner at issue supports accountability but records no move, and disposal records cover end of life.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.2 (monitoring/asset tracking, assignment/accounting, acquisition/procurement).",
       "CIS Critical Security Control 1: Inventory and Control of Enterprise Assets: https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets"
@@ -241,11 +241,11 @@
   {
     "id": "secplus-0034",
     "subdomain": "4.4",
-    "stem": "A SIEM rule has already been tuned to exclude the backup service account, and it still produces about 40 valid alerts a day. For each one an analyst runs the same three lookups (asset owner, recent sign-ins and threat intelligence on the IP address) before deciding anything. Which change BEST reduces the analysts' workload without losing detection?",
+    "stem": "A SIEM rule that alerts on mass file access was tuned last month to exclude the backup service account. It still raises about 40 alerts a day, and a review shows that 37 of them come from the backup job, which IT moved to a new service account last week. Which change BEST reduces the analysts' workload without losing detection?",
     "options": [
       {
         "id": "a",
-        "text": "Tune the rule further to exclude the backup service account"
+        "text": "Use an orchestration playbook to enrich each alert automatically"
       },
       {
         "id": "b",
@@ -257,12 +257,12 @@
       },
       {
         "id": "d",
-        "text": "Use an orchestration playbook to gather the lookups",
+        "text": "Add the new service account to the rule's exclusion",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The alerts are valid and the work is repetitive enrichment, which orchestration (listed among the monitoring tools in SY0-801 objective 4.4) automates while the detection stays intact. Tuning is the right fix for false positives, but the exclusion is already in place and the remaining alerts are real. Lowering severity or disabling the rule reduces work by reducing detection.",
+    "rationale": "Nearly all the alerts are false positives from one known, benign source that the existing exclusion no longer matches, so tuning the exclusion removes them while the rule still fires on everything else. An orchestration playbook (listed among the monitoring tools in SY0-801 objective 4.4) is the right answer when the alerts are valid and the work is repetitive enrichment, but here analysts would still triage 37 benign alerts a day, just faster. Lowering severity or disabling the rule reduces work by reducing detection.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.4 (activities: alerting, alert tuning; tools: SIEM, orchestration)."
     ],
@@ -376,15 +376,15 @@
   {
     "id": "secplus-0038",
     "subdomain": "4.6",
-    "stem": "Employee accounts are disabled automatically when HR records a termination. Contractors are not in the HR system, however, and several contractor accounts stayed active for months after their contracts ended. Which automation BEST closes this gap?",
+    "stem": "Employee and contractor records both live in the HR system, and contracts often end early or are extended. The HR-to-directory integration disables an account when HR records a termination, but it reads only the employee record type, so several contractor accounts stayed active for months after their contracts ended. Which automation change BEST closes this gap?",
     "options": [
       {
         "id": "a",
-        "text": "Link the HR system to the directory so terminations disable accounts"
+        "text": "Set an expiration date on each contractor account when it is created"
       },
       {
         "id": "b",
-        "text": "Set an expiration date on each contractor account when it is created",
+        "text": "Extend the HR integration to process contractor terminations",
         "correct": true
       },
       {
@@ -397,7 +397,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Contractors have a known end date, so setting the account to expire at creation removes access automatically without depending on HR records. HR-driven deprovisioning is the right automation for employees and is already in place, but contractors never appear in HR, so it cannot reach them. A stale-account report and quarterly tickets find the problem months later.",
+    "rationale": "HR already records contractor terminations; the integration simply ignores that record type, so extending it gives contractors the same event-driven deprovisioning employees get, including when a contract ends early. A fixed expiration date is the usual fix when contractors are not in HR at all, but here contracts end early or are extended, so a date set at creation would leave access open after an early end or cut it off during an extension. The report and the quarterly tickets find stale accounts weeks or months late.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.6 (use cases: user provisioning; workflows: automation).",
       "NIST SP 800-53 Rev. 5, controls AC-2 Account Management and PS-4 Personnel Termination: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
@@ -444,11 +444,11 @@
   {
     "id": "secplus-0040",
     "subdomain": "4.7",
-    "stem": "An incident response team has run two discussion-based tabletop exercises this year. It now wants to see whether SOC staff actually detect and escalate a realistic intrusion, with attack tools run against a copy of the environment and without touching production. Which preparation activity fits BEST?",
+    "stem": "A newly formed incident response team wants to learn whether SOC staff actually detect and escalate a realistic intrusion. Attack tools must run against a copy of the environment, and production must not be touched. Which preparation activity fits BEST?",
     "options": [
       {
         "id": "a",
-        "text": "Another tabletop exercise"
+        "text": "A tabletop exercise"
       },
       {
         "id": "b",
@@ -464,8 +464,8 @@
         "text": "A penetration test of production"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "A simulation has staff perform their duties in a simulated operational environment, which tests actual detection and escalation without production impact; NIST SP 800-84 calls these functional exercises. A penetration test also uses real attack tools, but against production, which the team wants to avoid, and its focus is finding weaknesses rather than exercising the response. Another tabletop stays discussion-based, and a failover test checks recovery systems.",
+    "strongestDistractor": "a",
+    "rationale": "A simulation has staff perform their duties in a simulated operational environment, which tests actual detection and escalation without production impact; NIST SP 800-84 calls these functional exercises. A tabletop exercise is the usual first exercise for a new team, but it is discussion-based, so it cannot show whether staff actually detect an intrusion. A penetration test runs attack tools against production, which is ruled out, and a failover test checks recovery systems.",
     "sources": [
       "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.7 (preparation: simulation, tabletop exercises, testing).",
       "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities, Section 1 (exercise types): https://csrc.nist.gov/pubs/sp/800/84/final"
