@@ -1,0 +1,547 @@
+[
+  {
+    "id": "secplus-0027",
+    "subdomain": "4.1",
+    "stem": "Phishing emails show the company's exact domain in the From header. The domain already publishes SPF and signs its mail with DKIM, yet receiving servers still deliver the spoofed messages. What should the email administrator add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A BIMI record that displays the company's logo next to its messages"
+      },
+      {
+        "id": "b",
+        "text": "A DMARC record with a policy of quarantine or reject",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "More of the company's mail server addresses in the SPF record"
+      },
+      {
+        "id": "d",
+        "text": "A new, longer DKIM signing key to replace the current one"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "DMARC ties SPF and DKIM results to the domain in the visible From header through alignment, and its p= policy asks receivers to quarantine or reject mail that fails. Adding addresses to SPF does not help, because SPF checks the envelope sender, which a spoofer can set to a domain they control while forging the From header. BIMI only shows a logo, and a longer DKIM key does not stop unsigned spoofed mail.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.1 (email security: DMARC, SPF, DKIM, BIMI).",
+      "RFC 9989, Domain-Based Message Authentication, Reporting, and Conformance (DMARC), policy tag p and identifier alignment: https://www.rfc-editor.org/rfc/rfc9989.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0028",
+    "subdomain": "4.1",
+    "stem": "Visitors in conference rooms have been plugging their own laptops into wall jacks and reaching the internal network. Which control BEST ensures that only authenticated corporate devices get access through wired ports?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A captive portal that asks users to accept the guest terms of use"
+      },
+      {
+        "id": "b",
+        "text": "Port security that allows only the first MAC address seen on each port"
+      },
+      {
+        "id": "c",
+        "text": "A wireless intrusion prevention system that watches for rogue devices"
+      },
+      {
+        "id": "d",
+        "text": "802.1X port authentication backed by a RADIUS server",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "With 802.1X, the switch acts as authenticator and passes no normal traffic until the device (the supplicant) proves its identity to the authentication server, typically RADIUS. MAC-based port security is weaker because MAC addresses are easy to spoof and the first device seen could be a visitor's. A captive portal gates guest web access by agreement, not corporate device identity, and WIPS covers wireless only.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.1 (network access control: 802.1X, captive portals).",
+      "RFC 3580, IEEE 802.1X RADIUS Usage Guidelines, Section 1.1 terminology: https://www.rfc-editor.org/rfc/rfc3580.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0029",
+    "subdomain": "4.2",
+    "stem": "A company is selling 200 retired laptops to a reseller. What should happen BEFORE the laptops leave the company's custody?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sanitize and verify each drive, then record it in the inventory",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Delete user profiles and reinstall the OS from the recovery partition"
+      },
+      {
+        "id": "c",
+        "text": "Remove them from device management so the reseller can enroll them"
+      },
+      {
+        "id": "d",
+        "text": "Run a quick format on each drive and mark the laptops disposed"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Disposal requires media sanitization with a method suited to the data, verification that it worked, and a record such as a certificate of sanitization tied to the asset inventory. Reinstalling the operating system replaces files but leaves earlier data recoverable from the drive. Releasing devices from management and quick formatting also leave data recoverable.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.2 (disposal/decommissioning, assignment/accounting).",
+      "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization, Section 4.5.1 and Appendix C: https://csrc.nist.gov/pubs/sp/800/88/r2/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0030",
+    "subdomain": "4.2",
+    "stem": "A critical flaw is announced in a brand of VPN appliance. The asset inventory lists none, but a network scan finds two that a regional office bought directly from a reseller. Which change BEST prevents this kind of gap from recurring?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run network discovery scans every week instead of every quarter"
+      },
+      {
+        "id": "b",
+        "text": "Ask regional managers to email IT whenever they buy any new network equipment"
+      },
+      {
+        "id": "c",
+        "text": "Require purchases to go through procurement, which registers each asset",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Subscribe the team to every network vendor's security advisories"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The gap began when equipment was acquired outside the process that records assets and their owners, so routing purchases through procurement closes it at the source. More frequent discovery scans are a good detective backstop, but they find unregistered assets after the fact and do not stop the next one. An email request depends on memory, and advisories do not reveal what the company owns.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.2 (acquisition/procurement process, monitoring/asset tracking).",
+      "CIS Critical Security Control 1: Inventory and Control of Enterprise Assets: https://www.cisecurity.org/controls/inventory-and-control-of-enterprise-assets"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0031",
+    "subdomain": "4.3",
+    "stem": "A patch for a critical vulnerability was pushed to 300 servers, and the patch tool reports success on all of them. What should the vulnerability management team do to confirm the remediation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Close the finding, since the patch tool reported success on every server"
+      },
+      {
+        "id": "b",
+        "text": "Update the risk register to mark the risk as accepted"
+      },
+      {
+        "id": "c",
+        "text": "Ask each server owner to confirm the patch by email"
+      },
+      {
+        "id": "d",
+        "text": "Rescan the servers and confirm the vulnerability no longer appears",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Verification checks independently that the patch is installed and has taken effect; NIST SP 800-40r4 lists verifying deployment as its own step. A deployment tool's success report is not proof, since installs can need a reboot or leave the vulnerable component in place. Marking the risk accepted is a different decision, and owner emails are not evidence.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.3 (remediation, verification).",
+      "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning, Section 2.3.3 Verify Deployment: https://csrc.nist.gov/pubs/sp/800/40/r4/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0032",
+    "subdomain": "4.3",
+    "stem": "A company runs workloads in three cloud provider accounts and keeps finding storage buckets that were accidentally made public. Which tool BEST identifies such misconfigurations continuously across all three accounts?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cloud security posture management (CSPM)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "IP address management (IPAM)"
+      },
+      {
+        "id": "c",
+        "text": "Static analysis of the company's application code"
+      },
+      {
+        "id": "d",
+        "text": "A network vulnerability scanner aimed at its public IP ranges"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "CSPM tools read cloud configurations through provider APIs and flag misconfigurations, such as public storage, continuously across multiple providers. A network vulnerability scanner looks at hosts and services reachable on IP addresses; it does not read storage access settings. IPAM tracks address allocation, and static code analysis reviews source code, not deployed cloud settings.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.3 (identification methods: CSPM, scanning, IPAM, source code review).",
+      "Microsoft Learn, Cloud security posture management (CSPM) in Defender for Cloud: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0033",
+    "subdomain": "4.4",
+    "stem": "An analyst needs to know which internal hosts talked to a suspicious external address over the past 30 days, with ports and byte counts, without storing packet contents. Which data source BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Full packet capture from a network tap"
+      },
+      {
+        "id": "b",
+        "text": "NetFlow or IPFIX flow records",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "SNMP interface counters from the core switches"
+      },
+      {
+        "id": "d",
+        "text": "Syslog messages from the internal DNS servers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Flow records summarize each conversation's addresses, ports, byte counts and times without payload, so they cover 30 days cheaply; IPFIX (RFC 7011) standardizes this export. Full packet capture would answer the question but stores every payload, which is exactly what the analyst wants to avoid and is costly to keep for 30 days. SNMP counters total traffic per interface, not per conversation, and DNS logs show lookups, not connections.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.4 (protocols: NetFlow; tools: packet analyzer).",
+      "RFC 7011, IP Flow Information Export (IPFIX) Protocol, Section 2 terminology: https://www.rfc-editor.org/rfc/rfc7011.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0034",
+    "subdomain": "4.4",
+    "stem": "A SIEM rule fires about 600 times a day on routine nightly backup jobs, and analysts have started ignoring its alerts. What is the BEST action?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Disable the rule until the team has more analysts"
+      },
+      {
+        "id": "b",
+        "text": "Raise the rule's severity so its alerts stand out"
+      },
+      {
+        "id": "c",
+        "text": "Tune the rule to exclude the known backup accounts and hosts",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Send the rule's alerts to a separate mailbox that is reviewed once a week"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Alert tuning removes known-good activity so the rule still detects the behavior it was written for, and analysts can trust its alerts again. Disabling the rule ends the noise but also ends the detection. Raising severity adds urgency to false positives, and a weekly mailbox delays any true positive by days.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.4 (activities: alerting, alert tuning; tools: SIEM)."
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0035",
+    "subdomain": "4.5",
+    "stem": "Help desk tickets spike because users must change passwords every 60 days and include upper case, lower case, digits and symbols. The company wants to follow NIST SP 800-63B-4 for passwords used as a single factor. Which policy change is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require 15 or more characters, block breached passwords, end forced expiry",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Keep the character-type rules and lengthen the change interval to 180 days"
+      },
+      {
+        "id": "c",
+        "text": "Lower the minimum length to eight characters but require two symbols"
+      },
+      {
+        "id": "d",
+        "text": "Accept any password but require users to change it every 30 days"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "NIST SP 800-63B-4 requires at least 15 characters for single-factor passwords, screening against lists of common or compromised passwords, no other composition rules, and no periodic changes unless there is evidence of compromise. Extending the interval while keeping the character rules still breaks two of those requirements. Eight characters is the floor only for passwords used within multifactor authentication.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.5 (password best practices: length, complexity, expiration, compromised credential monitoring).",
+      "NIST SP 800-63B-4, Section 3.1.1.2 Password Verifiers: https://pages.nist.gov/800-63-4/sp800-63b.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0036",
+    "subdomain": "4.5",
+    "stem": "Five administrators hold permanent Global Administrator rights in the cloud identity platform but use them only a few times a month. Which change BEST reduces risk while letting them do their work?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allow the role only during business hours with time-based access rules"
+      },
+      {
+        "id": "b",
+        "text": "Grant the role just in time, for a limited period, after approval",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Require the administrators to change their passwords every month"
+      },
+      {
+        "id": "d",
+        "text": "Move the administrators into a role-based group named for their team"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Just-in-time access removes standing privilege: the role is activated only when needed, for a limited time and with approval, which is how privileged identity management tools work. Time-based rules still leave the role active for every administrator all day, every business day. Password changes do not reduce privilege, and renaming the group does not change what it can do.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.5 (access control models: just-in-time, time-based, role-based).",
+      "Microsoft Learn, What is Microsoft Entra Privileged Identity Management?: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0037",
+    "subdomain": "4.6",
+    "stem": "A SOC plans to let an AI agent disable user accounts automatically when it detects signs of compromise. Which guardrail is MOST important before enabling this in production?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give the agent a broad admin role so playbooks never fail on permissions"
+      },
+      {
+        "id": "b",
+        "text": "Let the agent act on every alert to make response as fast as possible"
+      },
+      {
+        "id": "c",
+        "text": "Have the agent email the SOC a weekly summary of the actions it took"
+      },
+      {
+        "id": "d",
+        "text": "Require human approval for high-impact actions and log every action",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Guardrails bound what automation can do: a human approves high-impact actions such as disabling executive or service accounts, and every action is logged; OWASP lists human-in-the-loop approval and least privilege as controls against excessive agency. A weekly summary gives visibility only after the damage. A broad admin role and unrestricted autonomy are the excessive permissions and autonomy OWASP warns against.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.6 (considerations: guardrails, process risks; AI capabilities: agentic).",
+      "OWASP Top 10 for LLM Applications 2025, LLM06:2025 Excessive Agency: https://genai.owasp.org/llmrisk/llm062025-excessive-agency/"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0038",
+    "subdomain": "4.6",
+    "stem": "The HR system is the source of truth for employment. Accounts of departing employees stay active for days because IT disables them by hand from emailed tickets. Which automation BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Link HR to the identity system so a termination disables the account",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Run a weekly script that lists accounts unused for 90 days"
+      },
+      {
+        "id": "c",
+        "text": "Set a ticket SLA so IT must act on every HR email within one business day"
+      },
+      {
+        "id": "d",
+        "text": "Turn on anomaly detection for sign-ins by recently departed staff"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Driving deprovisioning from the authoritative HR event removes the manual delay entirely, which is the user provisioning use case for automation. A tighter ticket SLA shortens the gap but keeps the manual step and still leaves accounts live for up to a day. A stale-account report and anomaly detection find problems after the account has stayed active.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.6 (use cases: user provisioning; workflows: integrations).",
+      "NIST SP 800-53 Rev. 5, control PS-4 Personnel Termination: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0039",
+    "subdomain": "4.7",
+    "stem": "EDR confirms that a finance workstation is beaconing to a known command-and-control server. The incident response plan has been activated. What should the responder do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reimage the workstation from the standard build"
+      },
+      {
+        "id": "b",
+        "text": "Power off the workstation to stop the beaconing"
+      },
+      {
+        "id": "c",
+        "text": "Isolate the workstation from the network through the EDR console",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Notify law enforcement and wait for its instructions before acting"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Network isolation contains the threat by cutting the command-and-control channel while keeping the machine running, so volatile evidence survives for the investigation. Reimaging is eradication and recovery, which comes later and destroys the evidence needed to learn the scope. Powering off loses memory contents (RFC 3227 advises not to shut down before collection), and waiting on law enforcement leaves the channel open.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.7 (containment: quarantine/isolation; investigation: preservation).",
+      "NIST SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management: https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "RFC 3227, Guidelines for Evidence Collection and Archiving, Section 2.2: https://www.rfc-editor.org/rfc/rfc3227.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0040",
+    "subdomain": "4.7",
+    "stem": "An incident response manager wants key staff to walk through a ransomware scenario together, discussing who does what at each step, at low cost and without touching any systems. Which preparation activity fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A full-scale simulation of the attack in the production environment"
+      },
+      {
+        "id": "b",
+        "text": "A tabletop exercise",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A failover test of the disaster recovery site"
+      },
+      {
+        "id": "d",
+        "text": "A penetration test of the file servers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A tabletop exercise is discussion-based: a facilitator presents a scenario and participants talk through their roles and decisions without deploying any equipment. A simulation tests the response under more realistic conditions, but it costs more to run and, in production, touches the very systems the manager wants left alone. Failover and penetration tests exercise systems, not staff roles.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.7 (preparation: tabletop exercises, simulation, roles).",
+      "NIST SP 800-84, Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities, Section 1 (exercise types) and Section 4: https://csrc.nist.gov/pubs/sp/800/84/final",
+      "CISA Tabletop Exercise Packages: https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0041",
+    "subdomain": "4.8",
+    "stem": "A responder must collect evidence from a running physical server suspected of hosting fileless malware. Which item should be collected FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A bit-level copy of the system disk"
+      },
+      {
+        "id": "b",
+        "text": "Firewall logs for the server held in the SIEM"
+      },
+      {
+        "id": "c",
+        "text": "Photographs of the server's physical cabling"
+      },
+      {
+        "id": "d",
+        "text": "A dump of the server's memory",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Evidence is collected from most to least volatile, and memory comes before disk in RFC 3227's order of volatility; fileless malware lives largely in memory, which is lost when the system stops. The bit-level disk copy is essential but the disk will still hold its data after the memory capture. Logs already held in the SIEM and the physical configuration are among the least volatile items.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.8 (system image: memory dump, bit-level copy).",
+      "RFC 3227, Guidelines for Evidence Collection and Archiving, Section 2.1 Order of Volatility: https://www.rfc-editor.org/rfc/rfc3227.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "secplus-0042",
+    "subdomain": "4.8",
+    "stem": "An investigator collects web server logs that may be used in a disciplinary hearing. Which step BEST lets the investigator later show that the logs were not altered after collection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compute and record a cryptographic hash of each file when it is collected",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Copy the logs to a network share that only the investigator is able to write to"
+      },
+      {
+        "id": "c",
+        "text": "Compress the logs into a password-protected archive"
+      },
+      {
+        "id": "d",
+        "text": "Note each file's last-modified timestamp in the case notes"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Recording a message digest at collection and comparing it later proves integrity, which is how NIST SP 800-86 says to show that data has not been tampered with. A restricted share limits who could change the files but cannot prove that nobody did. Password-protected archives and timestamps can be altered and prove nothing about content.",
+    "sources": [
+      "CompTIA Security+ SY0-801 V8 Exam Objectives, document version 2.0, objective 4.8 (file/log integrity).",
+      "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response, Section 3.1.2: https://csrc.nist.gov/pubs/sp/800/86/final"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
