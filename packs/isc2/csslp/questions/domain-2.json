@@ -1,0 +1,608 @@
+[
+  {
+    "id": "csslp-0005",
+    "subdomain": "2.1",
+    "stem": "A product team is moving from waterfall to two-week Scrum sprints and will deploy to production at the end of every sprint. Under waterfall, security was checked by a penetration test in the final test phase, and the budget still covers only two external penetration tests a year. How should the security lead BEST build security checks into the new method?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Schedule a dedicated hardening sprint after every fourth feature sprint"
+      },
+      {
+        "id": "b",
+        "text": "Add security acceptance criteria to stories and to the Definition of Done",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Hold a security sign-off review at the end of each quarterly planning cycle"
+      },
+      {
+        "id": "d",
+        "text": "Run an external penetration test on each sprint's increment before it deploys"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "With a release every two weeks, security has to be part of the work in each sprint. SSDF PO.4.1 gives adding software security criteria to existing checks, such as the Definition of Done in agile methods, as an example, so every increment is checked before it ships. A penetration test of each increment is the strongest distractor and fits a team that releases a few times a year or has the budget, but two tests a year cannot cover twenty-six releases. A hardening sprint every fourth sprint and a quarterly sign-off both let three or more releases reach production unchecked.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PO.4.1, Example 3 (security criteria in the Definition of Done)",
+      "CSSLP Exam Outline (effective September 15, 2023), 2.1"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0006",
+    "subdomain": "2.1",
+    "stem": "On a Scrum team, the security architect has written three security stories for an internet-facing API and wants them worked on before new features. The developers say they will take whatever is ordered first in the Product Backlog. Under the Scrum Guide, who decides where these stories are ordered in the Product Backlog?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Scrum Master"
+      },
+      {
+        "id": "b",
+        "text": "The security architect who wrote the stories"
+      },
+      {
+        "id": "c",
+        "text": "The Developers, during Sprint Planning"
+      },
+      {
+        "id": "d",
+        "text": "The Product Owner",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The 2020 Scrum Guide makes the Product Owner accountable for effective Product Backlog management, which includes ordering Product Backlog items, so the security architect has to make the case to the Product Owner. The security architect is the strongest distractor: the architect supplies the risk information and writes the stories, but does not own the order. The Developers choose how much to take into a Sprint from the top of the ordered backlog, and the Scrum Master serves the team and the process without ordering the backlog.",
+    "sources": [
+      "The Scrum Guide (November 2020), The Product Owner (accountable for Product Backlog management, including ordering items)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0007",
+    "subdomain": "2.2",
+    "stem": "A software company wants an open, free model it can use to self-assess its current software security practices, set a target maturity level for each practice, and plan improvements in phases. It does not need to compare itself with other firms or write requirements into supplier contracts. Which framework BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "OWASP Software Assurance Maturity Model (SAMM)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Building Security In Maturity Model (BSIMM)"
+      },
+      {
+        "id": "c",
+        "text": "NIST Secure Software Development Framework (SSDF)"
+      },
+      {
+        "id": "d",
+        "text": "OWASP Application Security Verification Standard (ASVS)"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SAMM describes itself as a prescriptive, measurable self-assessment model with defined maturity levels across security practices and clear pathways for improving them, which is exactly the need. BSIMM is the strongest distractor: it is also a maturity model, but it is descriptive, built from activities observed in other firms, and is most useful when an organization wants to compare itself with peers, which the stem rules out. The SSDF is a set of practices well suited to supplier communication and attestation, and ASVS is a list of verification requirements for individual applications.",
+    "sources": [
+      "OWASP SAMM, About (https://owaspsamm.org/about/)",
+      "Black Duck, BSIMM assessment page (https://www.blackduck.com/services/security-program/bsimm-maturity-model.html): descriptive, built on observed practices, benchmarking against other organizations",
+      "NIST SP 800-218 (SSDF 1.1), Abstract (practices for communicating with suppliers)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0008",
+    "subdomain": "2.2",
+    "stem": "After a breach review, a company finds that every engineer completed the same annual secure coding module, yet its testers had never learned to test for authorization flaws and its architects had never run a threat model. Which change to the training program BEST addresses this finding?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the existing module every quarter and add a required passing score"
+      },
+      {
+        "id": "b",
+        "text": "Require each engineer to earn an industry secure coding certification"
+      },
+      {
+        "id": "c",
+        "text": "Replace the single module with training designed for each job role",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Name a security champion in each team to answer questions as they arise"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The gap is that one generic module did not teach the tasks each role performs. SSDF PO.2.2 calls for role-based training for everyone whose responsibilities contribute to secure development, with outcomes defined for each role and proficiency reviewed over time. A champions network is the strongest distractor and helps teams get answers day to day, but champions do not give testers and architects the skills their own work needs. Running the same module more often repeats the same content, and a coding certification targets developers, not testers or architects.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PO.2.2 (role-based training) and its examples"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0009",
+    "subdomain": "2.3",
+    "stem": "A team plans to make its pipeline fail any build with a high-severity static analysis finding. A ten-year-old service already has 400 such findings, so turning the rule on as written would block every release of it for months. The goal is to stop new high-severity flaws now without halting delivery. Which break/build criterion BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Exempt this service from the rule for one year under a signed exception"
+      },
+      {
+        "id": "b",
+        "text": "Report findings only as warnings for this service until the backlog is cleared"
+      },
+      {
+        "id": "c",
+        "text": "Fail builds only on new high findings, and track existing ones to a fix date",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Fail builds only on critical findings until the high backlog has been fixed"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Gating on findings introduced by the change stops new high-severity flaws immediately, while the existing backlog is tracked to dates instead of blocking delivery. SSDF PO.4.1 asks organizations to define criteria for software security checks and track them through the SDLC, and recording exceptions in the workflow is one of its examples. Warning-only mode is the strongest distractor and suits a pilot where the team is still tuning the tool, but it lets new high-severity flaws ship. Gating only on critical findings and a one-year exemption both leave new high findings unblocked.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PO.4.1 (criteria for security checks) and Example 5 (record exception requests)",
+      "CSSLP Exam Outline (effective September 15, 2023), 2.3 (break/build criteria)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0010",
+    "subdomain": "2.3",
+    "stem": "A program uses waterfall with formal stage gates. The security lead wants a completed threat model to be an exit criterion at the gate where its findings can still change the architecture before any code is written. At which gate should the threat model be required?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The design review gate",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The requirements approval gate"
+      },
+      {
+        "id": "c",
+        "text": "The code complete gate"
+      },
+      {
+        "id": "d",
+        "text": "The release readiness gate"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A threat model analyzes a proposed architecture, so it needs a design to work on, and its findings are cheapest to act on before code exists. SSDF PW.1 places risk modeling such as threat modeling in design, noting that addressing security during design (secure by design) improves both security and efficiency. The requirements gate is the strongest distractor: security requirements and abuse cases belong there, but the architecture a threat model examines does not exist yet. At code complete or release readiness, findings mean rework.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PW.1 and PW.1.1 (risk modeling during design)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0011",
+    "subdomain": "2.4",
+    "stem": "An assessor arriving next month asks for the document that gives an overview of the application's security requirements and describes the security controls in place or planned for meeting them. Which document should the team provide?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The threat model"
+      },
+      {
+        "id": "b",
+        "text": "The secure coding standard"
+      },
+      {
+        "id": "c",
+        "text": "The requirements traceability matrix"
+      },
+      {
+        "id": "d",
+        "text": "The system security plan",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "FIPS 200 defines the system security plan as a formal document that gives an overview of a system's security requirements and describes the controls in place or planned for meeting them, and NIST SP 800-53 PL-2 sets out what it must contain. The traceability matrix is the strongest distractor: it links each requirement to its design, code and tests, which is the right answer when the question is whether every requirement was built and verified, but it does not describe the controls as a whole. A threat model records threats and mitigations, and a coding standard tells developers how to write code.",
+    "sources": [
+      "NIST CSRC Glossary, system security plan (from FIPS 200)",
+      "NIST SP 800-53 Rev. 5, PL-2 (System Security and Privacy Plans)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0012",
+    "subdomain": "2.4",
+    "stem": "A vendor ships its product with most security features turned off and publishes a 60-page hardening guide. Support data shows that most customers never apply it. Following the joint CISA-led Secure by Design guidance, which documentation change should the vendor make?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make the hardening guide part of the onboarding training for customer administrators"
+      },
+      {
+        "id": "b",
+        "text": "Ship secure settings on by default, with a guide to the risks of turning each off",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add screenshots and a one-page checklist so the hardening guide is easier to follow"
+      },
+      {
+        "id": "d",
+        "text": "Provide a script that applies all of the hardening guide's settings in one step"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The Secure by Design guidance says hardening guides often go unread and can be a roadmap for attackers, and recommends shipping secure by default with a loosening guide that explains, in plain language, the risks of each change a customer makes. A clearer guide with a checklist is the strongest distractor and would help if the guide were the only option, but it still leaves the product insecure until each customer acts. A hardening script and onboarding training share the same flaw: customers must still take a step that the data shows they skip.",
+    "sources": [
+      "CISA and partners, Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design Software (April 2023, updated October 2023), Hardening vs Loosening Guides"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0013",
+    "subdomain": "2.5",
+    "stem": "Six months after rolling out secure coding training, the CISO asks whether trained teams now introduce fewer flaws in the code they write. Which metric BEST answers this question?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Percentage of developers who have completed the training, by team and role"
+      },
+      {
+        "id": "b",
+        "text": "Average time to remediate critical findings, by application and by quarter"
+      },
+      {
+        "id": "c",
+        "text": "Number of applications scanned each month by the static analysis tool"
+      },
+      {
+        "id": "d",
+        "text": "New flaws per thousand lines changed, before versus after the training",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The question is about an outcome, the rate at which new flaws enter code, so the metric must normalize for the amount of code written and compare periods. Training completion is the strongest distractor and is the right measure when the question is whether people took the training, but it says nothing about the code. Remediation time measures how fast flaws are fixed, not whether fewer are introduced, and scan coverage measures tool deployment. SSDF PO.4.1 lists KPIs and other measures among the criteria for checking software security, and PO.2.2 asks that training outcomes be measured.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PO.4.1, Example 2 (KPIs and other measures) and PO.2.2, Example 5 (measure outcome performance)",
+      "CSSLP Exam Outline (effective September 15, 2023), 2.5"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0014",
+    "subdomain": "2.5",
+    "stem": "A program reports one number to leadership: the average remediation time across all 300 of its applications. The number looks healthy, but the internet-facing payments service is late on its fixes, and fast fixes in low-risk internal tools hide its delays. Which change to the metric BEST supports leadership decisions?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Report the total number of open findings instead of remediation time"
+      },
+      {
+        "id": "b",
+        "text": "Report remediation time by application criticality and finding severity",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Report remediation time for each development team, ranked fastest to slowest"
+      },
+      {
+        "id": "d",
+        "text": "Report the median remediation time instead of the average across applications"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The portfolio average mixes critical and low-risk applications, so a late critical service disappears into it. Segmenting by criticality level, which the outline names as a metric dimension, and by finding severity shows leadership where risk is actually building. The median is the strongest distractor and is the right fix when a few extreme values distort an average, but the problem here is that unlike applications are pooled, and a median pools them too. A count of open findings drops timeliness altogether, and a team ranking says nothing about which applications matter most.",
+    "sources": [
+      "CSSLP Exam Outline (effective September 15, 2023), 2.5 (criticality level, average remediation time)",
+      "NIST SP 800-218 (SSDF 1.1), PO.4.1, Example 1 (criteria should show how effectively security risk is managed)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0015",
+    "subdomain": "2.6",
+    "stem": "A company retired a marketing site and deleted the cloud storage bucket that hosted it, but left in place the DNS CNAME record that pointed its subdomain at the bucket's hostname. An attacker created a bucket with the same name and began serving pages under the company's subdomain. Which end-of-life step did the company miss?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Service-level agreement closure"
+      },
+      {
+        "id": "b",
+        "text": "Credential removal"
+      },
+      {
+        "id": "c",
+        "text": "Configuration removal",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "License cancellation"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The attack worked because a DNS record, part of the application's configuration, still pointed at a resource that no longer existed; the OWASP Web Security Testing Guide describes exactly this subdomain takeover, where a record is left pointing at a non-active external service. Removing the record during decommissioning would have prevented it. Credential removal is the strongest distractor and is the step that matters when an old API key or service account is abused, but no credential was used here. License cancellation and closing service-level agreements deal with cost and contracts, not exposure.",
+    "sources": [
+      "OWASP Web Security Testing Guide, WSTG-CONF-10, Test for Subdomain Takeover (Summary and examples)",
+      "CSSLP Exam Outline (effective September 15, 2023), 2.6 (EOL policies: credential removal, configuration removal)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0016",
+    "subdomain": "2.6",
+    "stem": "An application is being decommissioned, and the retention period for its customer records has ended. Before the database is destroyed, the team learns that a billing report in another system still reads two of its tables every night. What should the team do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move the billing report to an approved data source, then destroy the database",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Cryptographically erase the database storage, as the retention schedule allows"
+      },
+      {
+        "id": "c",
+        "text": "Archive a full offline copy of the database, then destroy the original"
+      },
+      {
+        "id": "d",
+        "text": "Extend the retention period for the whole database by one more year"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Data disposition must account for dependencies: destroying the database now would break a live business process. Moving the report to an approved source first resolves the dependency, after which destruction can proceed on schedule. Cryptographic erase is the strongest distractor and is the right disposal method once nothing depends on the data, but done first it breaks billing. An offline archive and a blanket one-year extension both keep customer records past their retention period, which defeats the disposition the schedule calls for.",
+    "sources": [
+      "CSSLP Exam Outline (effective September 15, 2023), 2.6 (data disposition: retention, destruction, dependencies)",
+      "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (sanitization methods, including cryptographic erase)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0017",
+    "subdomain": "2.7",
+    "stem": "Developers say the monthly security report reaches them weeks after the code it covers was merged, by which time they have moved on and fixes cost more. The security lead wants a feedback loop that reaches each developer while the change is still open. Which reporting mechanism BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Comments on the pull request that introduced each finding",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A weekly email digest of new findings sent to each team lead"
+      },
+      {
+        "id": "c",
+        "text": "A quarterly report to the board on application risk trends"
+      },
+      {
+        "id": "d",
+        "text": "A dashboard of open findings by team, refreshed every week"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The requirement is timing: the developer should see a finding while the change is still open. Posting findings on the pull request puts them in front of the author at that moment, matching SSDF PW.7.2's example of automated tools that find and fix unsafe practices continuously as code is checked in. A weekly team dashboard is the strongest distractor and is good for team leads watching trends, but it still arrives after many changes have merged. An email digest to leads and a board report serve other readers on longer cycles.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PW.7.2, Example 6 (continuous checks as code is checked in)",
+      "CSSLP Exam Outline (effective September 15, 2023), 2.7 (feedback loops)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0018",
+    "subdomain": "2.7",
+    "stem": "An external assessor preparing an annual compliance assessment asks the application security team for a report. The assessor must decide whether each required control operated as designed during the year. Which report BEST serves this reader?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A burndown of security stories for each product team, sprint by sprint"
+      },
+      {
+        "id": "b",
+        "text": "A trend of overdue critical findings by business unit, against risk appetite"
+      },
+      {
+        "id": "c",
+        "text": "Control test results with dates and evidence, mapped to each requirement",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Open findings for each repository, with file locations and fix guidance"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "An assessor deciding whether controls operated over a period needs evidence: what was tested, when, with what result, mapped to the requirements being assessed. The risk-appetite trend is the strongest distractor and is the right report for a board or executive deciding whether risk is acceptable, but it does not show that particular controls operated. Repository findings with fix guidance serve developers, and story burndowns serve product owners planning sprints.",
+    "sources": [
+      "CSSLP Exam Outline (effective September 15, 2023), 2.7 (reports, dashboards, feedback loops)",
+      "NIST SP 800-160 Vol. 1 Rev. 1, VE-3.3 (traceability of verification results and evidence to requirements)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0019",
+    "subdomain": "2.8",
+    "stem": "A team can fix only one of two flaws this sprint. Flaw A has a CVSS base score of 9.8 and sits in an internal reporting tool on an isolated network that holds no sensitive data. Flaw B has a base score of 6.5 and lets any signed-in customer read other customers' payment card data through the public API. Which flaw should the team fix this sprint, and why?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Flaw A, because a higher base score means a higher risk to the organization"
+      },
+      {
+        "id": "b",
+        "text": "Neither yet; both should first be rescored with full environmental metrics"
+      },
+      {
+        "id": "c",
+        "text": "Flaw A, because isolated networks are often less closely monitored"
+      },
+      {
+        "id": "d",
+        "text": "Flaw B, because of the data and the users it exposes in this environment",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "CVSS base scores describe a vulnerability's severity under reasonable worst-case assumptions across environments, and the specification tells consumers to add environmental and other factors, such as the criticality of the affected system and regulatory requirements, before making remediation decisions. Flaw B exposes regulated card data to any customer on a public interface, so its business risk is far higher. Rescoring first is the strongest distractor and is the right step when the environment is unknown, but the stem already gives the facts that decide it, and delay leaves the card data exposed. Treating the base score as the organization's risk is the misreading the specification warns against.",
+    "sources": [
+      "FIRST, CVSS v4.0 Specification Document, Introduction (base score reflects severity; consumers enrich with threat and environmental metrics for risk assessment)",
+      "CSSLP Exam Outline (effective September 15, 2023), 2.8 (technical risk vs. business risk)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0020",
+    "subdomain": "2.8",
+    "stem": "A SaaS company processes personal data on behalf of its business customers, which are the controllers under the GDPR. It discovers that an attacker copied one customer's personal data from its platform. Under GDPR Article 33, what is the SaaS company's own notification duty?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Notify the affected data subjects directly, without undue delay"
+      },
+      {
+        "id": "b",
+        "text": "Notify the controller without undue delay after becoming aware",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Notify only if the breach is likely to result in a risk to individuals"
+      },
+      {
+        "id": "d",
+        "text": "Notify the competent supervisory authority within 72 hours of becoming aware"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Article 33(2) gives the processor one duty: notify the controller without undue delay after becoming aware of a personal data breach. Notifying the supervisory authority within 72 hours is the strongest distractor, and it is the controller's duty under Article 33(1); the processor's prompt notice is what lets the controller meet it. Notifying data subjects is also the controller's decision, under Article 34, and the risk threshold applies to the controller's notice to the authority, not to the processor's notice to the controller.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 33(1) and 33(2); Article 34"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0021",
+    "subdomain": "2.9",
+    "stem": "A federal agency's new case management application has finished its security assessment. The system owner has the assessment report and a plan of action and milestones for the remaining weaknesses. Under the NIST Risk Management Framework, who decides whether the residual risk is acceptable and the system may operate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The senior agency information security officer"
+      },
+      {
+        "id": "b",
+        "text": "The authorizing official",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The system owner"
+      },
+      {
+        "id": "d",
+        "text": "The control assessor"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "In the RMF Authorize step, Task R-4, the authorizing official determines whether the risk from operating the system is acceptable and approves or denies the authorization; authorizing officials are the ones responsible for accepting security and privacy risk. The system owner is the strongest distractor: the owner prepares the authorization package and the plan of action and milestones, but does not accept the risk. The assessor produces the assessment report, and the senior agency information security officer supports the program without making the authorization decision.",
+    "sources": [
+      "NIST SP 800-37 Rev. 2, Task R-4 (Authorization Decision) and Appendix D (authorizing official role)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0022",
+    "subdomain": "2.9",
+    "stem": "Before release, testers confirm that the login feature locks an account after five failed attempts, exactly as the approved requirements specification says. Pilot users later report that anyone can now lock a colleague out on purpose, which the business never wanted. The testers' pre-release check was an example of which activity?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validation"
+      },
+      {
+        "id": "b",
+        "text": "Certification"
+      },
+      {
+        "id": "c",
+        "text": "Accreditation"
+      },
+      {
+        "id": "d",
+        "text": "Verification",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Verification confirms, with objective evidence, that specified requirements have been fulfilled, which is what the testers did against the specification. Validation is the strongest distractor: it confirms that the requirements for the intended use are met, that the system meets stakeholders' real needs, and it is the activity that would have caught the lockout problem the pilot users found. Certification and accreditation are assessment and authorization terms, not testing activities.",
+    "sources": [
+      "NIST CSRC Glossary, verification (from NIST SP 800-160 Vol. 1 Rev. 1, adapted from ISO 9000:2015) and validation (from NIST SP 800-160 Vol. 1 Rev. 1)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
