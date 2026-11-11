@@ -1,0 +1,135 @@
+[
+  {
+    "id": "issap-0001",
+    "subdomain": "1.1",
+    "stem": "A retailer is designing an analytics platform for the purchase histories of its customers in the EU. Analysts must follow each customer's purchases over several years to model churn, and the privacy office requires that analysts cannot learn who any customer is. Which design BEST meets both requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Aggregate purchases into cohorts of at least 50 customers before loading, so that no record describes one person."
+      },
+      {
+        "id": "b",
+        "text": "Encrypt the analytics store at rest, with the encryption keys managed in the cloud provider's key service."
+      },
+      {
+        "id": "c",
+        "text": "Swap customer identifiers for keyed tokens at ingestion, with the token key in a service analysts cannot reach.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Host the platform in an EU region and limit access to analysts employed by the company's EU subsidiary."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Keyed tokens are pseudonymisation as GDPR Article 4(5) defines it: the data can no longer be attributed to a person without additional information (the token key), and that information is kept separately under its own controls. Article 25(1) names pseudonymisation as a data protection by design measure. The token stays stable per customer, so analysts can still follow one customer's purchases for years. Cohort aggregation is the stronger privacy measure when individual histories are not needed, but here it destroys the per-customer histories the churn model depends on. Encryption at rest and EU hosting do not stop authorized analysts from seeing identities. Pseudonymised data is still personal data (Recital 26), so the rest of the GDPR still applies.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 4(5) definition of pseudonymisation, Article 25(1) and Recital 26 (EUR-Lex, CELEX 32016R0679)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0002",
+    "subdomain": "1.1",
+    "stem": "A software company signs a contract to run a case management service for a government agency. The contract requires that the agency be told within 24 hours of any incident affecting agency data, by any party that handles that data. The company's design uses a managed detection provider for monitoring and a hosted logging service that stores the agency's audit records. Which step BEST makes the notice requirement hold across the whole design?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Obtain each provider's latest independent assurance report and confirm it covers incident response."
+      },
+      {
+        "id": "b",
+        "text": "Add both providers to the third-party risk register, with a full reassessment every year."
+      },
+      {
+        "id": "c",
+        "text": "Tokenize the agency audit records before they reach the hosted service, so it holds no agency data."
+      },
+      {
+        "id": "d",
+        "text": "Write the 24-hour notice obligation into the company's own contracts with both providers.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The agency contract binds the company, not its providers. The obligation reaches the providers only if the company flows it down into its own contracts with them, which is what NIST SP 800-53 SR-3(3) (sub-tier flow down) and SP 800-161r1 Section 3.1.2 describe. An assurance report shows that a provider can respond to incidents, but it creates no duty to notify the company within the agency's window. The risk register and annual reassessment are ongoing oversight, not an obligation. Tokenizing the logs might take the logging service out of scope, but the managed detection provider still handles agency data, and tokenized audit records may still be agency data.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SR-3(3) Sub-tier Flow Down",
+      "NIST SP 800-161r1-upd1, Section 3.1.2 The Role of C-SCRM in the Acquisition Process (flow-down control requirements to subcontractors)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0003",
+    "subdomain": "1.2",
+    "stem": "A risk assessment rates the anonymous upload feature of a legacy file-transfer server as high risk, above the organization's risk appetite. The vendor will not fix the flaw. A year of usage logs shows that no business process uses anonymous upload, and every partner signs in with a named account. Which risk treatment should the architect recommend to the system owner?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mitigate: place a web application firewall in front of the server with rules for the exploit."
+      },
+      {
+        "id": "b",
+        "text": "Transfer: extend the cyber insurance policy to cover a breach through this server."
+      },
+      {
+        "id": "c",
+        "text": "Avoid: disable anonymous upload and keep named-account transfers running as they are.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Accept: record the risk with the owner's sign-off and review it every quarter."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-39 says risk avoidance may be the right response when a risk exceeds tolerance, and it works by eliminating the activity or technology that causes the risk. Here the risky feature serves no business process, so removing it costs nothing and removes the risk. A web application firewall would be the right choice if the feature were needed, but it leaves an unneeded exposure in place, with residual risk from rule bypass. Transfer shifts some financial loss but not the exposure, and acceptance is not appropriate for a risk above appetite. The architect advises; the system owner decides.",
+    "sources": [
+      "NIST SP 800-39, Section 3.3 Responding to Risk, Task 3-1 (risk avoidance)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0004",
+    "subdomain": "1.2",
+    "stem": "An architect is designing recovery for an order-processing platform. The current business impact analysis, approved by the business owner this year, sets a maximum tolerable downtime of 4 hours for order intake. The IT disaster recovery plan, last updated three years ago, gives the platform a recovery time objective of 24 hours. Which recovery target should the design use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A 24-hour recovery time, matching the disaster recovery plan until that plan is formally revised."
+      },
+      {
+        "id": "b",
+        "text": "A recovery time below 4 hours that allows for reprocessing, with the plan flagged for update.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A recovery time of exactly 4 hours, because the recovery time objective equals the downtime limit."
+      },
+      {
+        "id": "d",
+        "text": "A 4-hour recovery point objective, because downtime tolerance is set by how much data may be lost."
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The business impact analysis is the current, owner-approved statement of what the business can tolerate, so it governs the design. NIST SP 800-34 Rev. 1 Section 3.2.1 says the RTO must ensure the MTD is not exceeded, so the RTO must normally be shorter than the MTD, because reprocessing time is added after recovery. Setting the RTO exactly equal to the MTD leaves no room for that work. The outdated 24-hour plan would breach the MTD six times over, so it should be updated, not followed. The RPO measures tolerable data loss, which 800-34 says is not part of the MTD.",
+    "sources": [
+      "NIST SP 800-34 Rev. 1, Section 3.2.1 Determine Business Processes and Recovery Criticality (MTD, RTO, RPO)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]

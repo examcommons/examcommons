@@ -1,0 +1,136 @@
+[
+  {
+    "id": "issap-0005",
+    "subdomain": "2.1",
+    "stem": "An enterprise already runs its architecture program on the TOGAF ADM. The board has written what the business needs in its own words, such as 'available to customers around the clock', 'auditable' and 'confidential to the client'. It wants every security control justified by one of those needs, with links that can be traced in both directions. Which approach BEST meets the board's request?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Integrate SABSA with the ADM, building a business attributes profile and tracing controls to it.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Build NIST CSF 2.0 current and target profiles and report the gaps between them to the board."
+      },
+      {
+        "id": "c",
+        "text": "Model each system's threats with STRIDE and justify every control by the threat it counters."
+      },
+      {
+        "id": "d",
+        "text": "Adopt a cloud provider's reference architecture and map its controls to the board's stated needs."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SABSA is business-driven: its requirements engineering framework, attributes profiling, expresses business needs as attributes, and it offers two-way traceability from business objectives to controls. The SABSA Institute also states that it integrates with TOGAF, so the existing ADM program keeps running. CSF 2.0 profiles describe the CSF outcomes an organization achieves now and those it targets, organized by the CSF's own functions rather than the board's attributes, so they report posture well but do not tie each control to a business need. STRIDE justifies controls by threats, not business needs. A reference architecture speeds delivery, but its controls come from the vendor's design.",
+    "sources": [
+      "The SABSA Institute, SABSA Executive Summary (https://sabsa.org/sabsa-executive-summary/)",
+      "NIST CSWP 29, The NIST Cybersecurity Framework (CSF) 2.0, Section 3.1 CSF Profiles"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0006",
+    "subdomain": "2.1",
+    "stem": "A design team applied STRIDE to the data flow diagram of a new payments service that is still at the design stage, and it listed 60 threats. The first release can address only about ten of them. The team wants to choose those ten by what adversaries are actually doing to payment companies today. Which approach BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Score each threat with CVSS v4.0 and address the ten threats with the highest scores first."
+      },
+      {
+        "id": "b",
+        "text": "Repeat STRIDE at a finer level of decomposition to find the most specific threats in the design."
+      },
+      {
+        "id": "c",
+        "text": "Map the threats to ATT&CK techniques used by groups targeting the sector, and rank them by use.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Rank the threats by the value of the data that each element of the diagram stores or handles."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The team's ranking criterion is real adversary behavior, which is what threat intelligence provides. MITRE ATT&CK tracks named groups and the techniques they are known to use, so mapping design threats to those techniques shows which ones attackers of payment companies actually use. CVSS measures the technical severity of vulnerabilities relative to each other. A design has threats but no vulnerabilities to score yet, and a severity score says nothing about which threats adversaries pursue. A finer STRIDE pass finds more threats rather than ranking them, and data value ranks by impact, not by adversary activity.",
+    "sources": [
+      "MITRE ATT&CK, Groups (https://attack.mitre.org/groups/)",
+      "FIRST, CVSS v4.0 Specification Document, Introduction (https://www.first.org/cvss/v4-0/specification-document)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0007",
+    "subdomain": "2.2",
+    "stem": "Design validation for a new clinical portal finds a gap. The design standard requires multifactor authentication for administrative access, but the portal's licensed scheduling component supports only local passwords. The vendor has no MFA on its roadmap, and replacing the component is budgeted for two years from now. The portal goes live in three months. What should the architect recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the risk owner to accept the gap for two years and record it in the risk register until replacement."
+      },
+      {
+        "id": "b",
+        "text": "Make the component's admin interface reachable only through a privileged access gateway enforcing MFA.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Bring the replacement forward so that a component with native MFA is in place before go-live."
+      },
+      {
+        "id": "d",
+        "text": "Write the MFA requirement into the vendor's renewal contract so the next release must support it."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A compensating control is one used in place of a required control that gives equivalent or comparable protection (NIST SP 800-53 Rev. 5 glossary). Forcing every administrative session through a gateway that enforces MFA meets the intent of the standard now, even though the component cannot do MFA itself. Acceptance would be the answer if no comparable control were feasible, but one is, so leaving the gap open for two years is not justified. Bringing the replacement forward is ruled out by budget and the three-month timeline, and a contract clause cannot change a product that has no MFA on its roadmap in time.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, Appendix A Glossary: compensating controls"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0008",
+    "subdomain": "2.2",
+    "stem": "A team's pipeline runs static analysis on every commit, a dynamic scan before each release, and a software composition analysis tool that reads the libraries declared in the project manifest. A breach came through a known vulnerability in a library that was not in the manifest; one of the declared libraries had pulled it in. Which change BEST closes the gap the breach exposed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make composition analysis resolve the full dependency tree from the lockfile and the built artifact.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Add custom static analysis rules that flag calls to the vulnerable library's riskiest functions."
+      },
+      {
+        "id": "c",
+        "text": "Require a manual peer review of every pull request that changes the project manifest file."
+      },
+      {
+        "id": "d",
+        "text": "Extend the dynamic scan with authenticated crawling so that it reaches every endpoint before release."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Known vulnerabilities in third-party code are what software composition analysis finds, and the tool was in place but blind to transitive dependencies because it read only the manifest. The NIST SSDF (SP 800-218) calls for reviewing software composition data for all software components (RV.1.1) and for composition analysis of each component (PW.4.4), which includes libraries pulled in indirectly. Resolving the whole tree, from the lockfile and the built artifact, fixes that. Custom static rules would catch this one library after the fact but not the next vulnerable transitive dependency. Manual review of manifest changes would not see a library the manifest never names, and better crawling does not identify vulnerable components.",
+    "sources": [
+      "NIST SP 800-218 (SSDF) Version 1.1, practices PW.4.4 and RV.1.1 (Example 3)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]

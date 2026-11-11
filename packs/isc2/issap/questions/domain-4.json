@@ -1,0 +1,266 @@
+[
+  {
+    "id": "issap-0015",
+    "subdomain": "4.1",
+    "stem": "An online lender's remote account opening checks each applicant's driver's license image for security features and compares a live selfie with the license photo. Fraud analysis shows a wave of accounts opened with well-made licenses that carry the fraudsters' own photos, along with names and license numbers never issued to any real person. Which addition BEST counters this pattern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validate each license's data against the issuing source or an authoritative service.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Add liveness detection to the selfie step to defeat printed photos, replays and masks."
+      },
+      {
+        "id": "c",
+        "text": "Require a phishing-resistant authenticator at the customer's first sign-in after opening."
+      },
+      {
+        "id": "d",
+        "text": "Send a confirmation code to the applicant's phone number and require it to be returned."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "This is synthetic identity fraud: evidence for an identity that belongs to no real person (NIST SP 800-63A-4 Section 6, Table 2). Under Section 2.4.2, validation confirms that evidence is genuine and accurate, and the core attributes must be checked with an authoritative or credible source, such as the issuing source of a driver's license. That check fails for numbers that were never issued. The selfie comparison passes because the photo on each license is the fraudster's own, and liveness detection only confirms that a live person is present, which these applicants are. A confirmation code proves control of a phone, and a strong authenticator protects the account after it exists. Neither shows that the identity is real.",
+    "sources": [
+      "NIST SP 800-63A-4, Section 2.4.2 Identity Evidence and Attribute Validation, and Section 6 Tables 2 and 3"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0016",
+    "subdomain": "4.1",
+    "stem": "An audit of a bank's identity program finds that staff who transfer between departments keep their old entitlements for months. Leavers are disabled within an hour through the HR feed, and managers complete their quarterly access reviews on time. Which change should the identity architect recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move access reviews from quarterly to monthly for every department in the bank."
+      },
+      {
+        "id": "b",
+        "text": "Remove the old role's entitlements on the HR transfer event, after a short handover period.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add separation-of-duties rules that block toxic pairs of entitlements at request time."
+      },
+      {
+        "id": "d",
+        "text": "Require the receiving manager to approve every new entitlement a transferred employee requests."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The gap is in the movers process. NIST SP 800-53 PS-5 calls for reviewing and modifying access when people are transferred, within a defined time after the formal transfer action. The HR feed already drives leavers reliably, so driving movers from the transfer event closes the gap at its source. Quarterly reviews are already done on time and still miss months-old access, so making them monthly adds cost to a detective control that is not catching the problem. Separation-of-duties rules block conflicting pairs but do not remove access that is merely no longer needed, and approving new entitlements says nothing about old ones.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PS-5 Personnel Transfer"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0017",
+    "subdomain": "4.2",
+    "stem": "Staff at a payments firm sign in with synced passkeys, which meet AAL2. A risk assessment says that releasing any single payment above $1 million requires AAL3. Finance leaders insist that ordinary sign-ins must not get any harder. Which design BEST meets the requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require step-up with a hardware-bound security key to release any payment over the threshold.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Replace synced passkeys with hardware-bound security keys for every sign-in by every staff member."
+      },
+      {
+        "id": "c",
+        "text": "Require a second staff member to approve any payment over the threshold before it is released."
+      },
+      {
+        "id": "d",
+        "text": "Cut the reauthentication timeout for finance staff to 12 hours, matching the AAL3 limit."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "NIST SP 800-63B-4 says syncable authenticators shall not be used at AAL3 because their keys are exportable (Section 2.3.2), and that a session authenticated at one AAL can be raised by step-up authentication when a higher AAL is required (Section 1). Stepping up with a hardware-bound key only at the high-value release meets AAL3 where it is needed and leaves ordinary sign-ins alone. Replacing every authenticator also meets AAL3, but it makes every sign-in harder, which the stem rules out. Dual approval is a useful fraud control but does not change the assurance level of either user's authentication. A 12-hour timeout is one AAL3 requirement (Section 2.3.3), but it cannot make a synced passkey an AAL3 authenticator.",
+    "sources": [
+      "NIST SP 800-63B-4, Section 1 (step-up authentication), Section 2.3.2 Authenticator and Verifier Requirements, Section 2.3.3 Reauthentication"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0018",
+    "subdomain": "4.2",
+    "stem": "A company is building a native mobile app that will call its API on behalf of customers who sign in at the company's own authorization server. The app is distributed through public app stores, and the API must receive only the scopes each customer approves. Which design BEST follows current OAuth guidance for this client?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Authorization code flow with a client secret built into the app and presented at the token endpoint."
+      },
+      {
+        "id": "b",
+        "text": "Authorization code flow with PKCE, with the sign-in page opened in the device's system browser.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Authorization code flow with PKCE, with the sign-in page shown in a web view embedded in the app."
+      },
+      {
+        "id": "d",
+        "text": "SAML 2.0 browser SSO, with the app passing the returned assertion to the API as its credential."
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "RFC 8252, OAuth 2.0 for Native Apps, says public native app clients must implement PKCE (Section 6) and must not use embedded user-agents for authorization requests (Section 8.12), because the app hosting a web view can capture the user's full credentials. The system browser keeps the credentials away from the app, and the authorization code flow carries the scopes the customer approved. The embedded web view still uses PKCE, but it breaks the second rule. A secret built into an app that is distributed to many users cannot be treated as confidential (Section 8.5); that design fits a server-side web client. SAML browser SSO is designed for web single sign-on, not for delegated, scoped API access.",
+    "sources": [
+      "RFC 8252, OAuth 2.0 for Native Apps (BCP 212), Sections 6, 8.5 and 8.12"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0019",
+    "subdomain": "4.3",
+    "stem": "A regulator requires an insurer to produce each quarter, in advance of any access, a list of exactly which people can approve claim payments. The insurer's entitlements follow about 30 job functions that rarely change, and no access decision depends on time, location or device. Which authorization approach BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Attribute-based access control, with policies evaluated at request time on subject and resource attributes."
+      },
+      {
+        "id": "b",
+        "text": "Mandatory access control, with clearances and sensitivity labels assigned by a central authority."
+      },
+      {
+        "id": "c",
+        "text": "Discretionary access control, with each data owner granting access to the records they own."
+      },
+      {
+        "id": "d",
+        "text": "Role-based access control, with permissions assigned to job-function roles and people assigned to roles.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With stable job functions and no contextual conditions, roles express the policy directly, and listing who can approve payments means reading the members of the roles that hold that permission. NIST SP 800-162 Section 3.1.2.3 notes that some regulations require knowing each person's access before requests are made (before-the-fact audit), and that ABAC may not lend itself to such audits efficiently, because finding who can reach an object may require simulating requests for every subject. ABAC is the better fit when decisions depend on attributes like location or time, which would cause role explosion in RBAC, but neither applies here. MAC suits clearance-based classified environments, and DAC leaves the answer scattered across owners' choices.",
+    "sources": [
+      "NIST SP 800-162, Section 2.1 The Benefit of ABAC (RBAC limits and role explosion) and Section 3.1.2.3 Need to Review Privilege and Monitor Authorizations"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0020",
+    "subdomain": "4.3",
+    "stem": "An outsourcing provider's engineers patch 30 production servers during a two-hour window each month. The provider's staff turn over often. The servers' own logs must show which engineer ran each command, and no administrative access may remain usable outside the window. Which design BEST meets these needs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A vaulted shared admin account on each server, checked out by engineers and rotated after each window."
+      },
+      {
+        "id": "b",
+        "text": "Named accounts for each engineer, given admin rights just in time for the window and revoked automatically.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Named admin accounts for each engineer, reviewed each quarter and disabled when the provider reports a leaver."
+      },
+      {
+        "id": "d",
+        "text": "A jump host run by the provider, with its own admin account on each server and full session recording."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Just-in-time elevation of named accounts meets both needs. Each command is logged under the engineer's own account, and the rights exist only for the window, which matches NIST SP 800-53 AC-2(6) dynamic privilege management and the automatic removal pattern of AC-2(2). A vaulted shared account records who checked out the password and is rotated afterward, and IA-2(5) accepts shared accounts when users authenticate individually first, but the servers' own logs still show only the shared account, so they cannot say which engineer ran a command. Standing named accounts with quarterly review leave access usable between windows and depend on the provider reporting leavers. A provider-run jump host puts both the accounts and the recording in the provider's hands.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-2(2) Automated Temporary and Emergency Account Management, AC-2(6) Dynamic Privilege Management, IA-2(5) Individual Authentication with Group Authentication"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0021",
+    "subdomain": "4.4",
+    "stem": "Fraudsters changed the bank account on 40 supplier records in an accounts payable system. The system logged each change as 'payee updated' with the user name and time, sent the events to the SIEM, and kept them for a year. Investigators still could not tell where the requests came from or what each account had been changed from and to. Which change to the logging design BEST addresses this failure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add more event types, such as record views and searches, to the system's audit policy."
+      },
+      {
+        "id": "b",
+        "text": "Extend the retention of these events in the SIEM from one year to seven years."
+      },
+      {
+        "id": "c",
+        "text": "Add a SIEM alert for bursts of payee changes made by any single user account."
+      },
+      {
+        "id": "d",
+        "text": "Add the source address, the outcome, and the old and new values to each change record.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The right event was captured, sent and kept, but the record lacked the content the investigation needed. NIST SP 800-53 AU-3 requires audit records to establish what happened, when, where, the source, the outcome and the identity of the subjects and objects involved, and its discussion lists source addresses and event-specific results. Adding the source and the old and new values fixes exactly what investigators were missing. A burst alert would help detect the next attack sooner, but its events would still lack that content. More event types and longer retention do not add detail to the payee-change record itself.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AU-3 Content of Audit Records (control and discussion)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "issap-0022",
+    "subdomain": "4.4",
+    "stem": "Application servers ship their logs nightly to a central write-once store, run by a separate team, which keeps them for seven years. In a recent intrusion the attacker gained root on a server in the afternoon and deleted that day's local logs before the nightly transfer. Which change BEST protects this evidence in future?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stream log events to the central store continuously instead of in a nightly batch.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Hash-chain the local log files and keep the latest chain value on the same server."
+      },
+      {
+        "id": "c",
+        "text": "Add file integrity monitoring to each server's log directory, alerting the SOC."
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the local log volume with a key held in the platform's key management service."
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The central store already protects records once they arrive. The gap is the hours they spend only on the server, where an attacker with root can delete them. NIST SP 800-53 AU-4(1) has the organization set how often records are off-loaded to a different system, and AU-9(2) explains that a separate repository keeps a compromise of the audited system from also compromising its records. Streaming shrinks the window from hours to seconds. File integrity monitoring may alert on the deletion, but the deleted records are still gone, and a root attacker can often stop the monitor. A root attacker can also recompute a hash chain kept on the same host, and encryption does not stop deletion.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AU-4(1) Transfer to Alternate Storage and AU-9(2) Store on Separate Physical Systems or Components"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
