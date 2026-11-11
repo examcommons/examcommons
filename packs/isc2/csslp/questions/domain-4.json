@@ -1,0 +1,475 @@
+[
+  {
+    "id": "csslp-0039",
+    "subdomain": "4.1",
+    "stem": "A medical sensor maker already signs firmware updates, and devices reject unsigned images sent over the air. A penetration tester shows that someone with brief physical access can write a modified image straight to flash through a debug header, and the device runs it at the next power-on. Which control BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Secure boot that checks the image from a hardware root of trust",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Sign over-the-air updates with a longer key and a stronger hash function"
+      },
+      {
+        "id": "c",
+        "text": "Store the device's private keys in a secure element instead of in flash"
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the firmware images so their contents cannot be read from flash"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Update signing checks only images that arrive through the update path, so an image written directly to flash bypasses it. Secure boot, anchored in a hardware root of trust that checks the image at every start, catches corruption however it got there; SP 800-193 calls this detection, rooted in a Root of Trust for Detection that can detect corrupted firmware. A secure element is the strongest distractor and is the right way to protect device keys, but it does not stop the device from running modified code. Encrypting images protects their confidentiality, and stronger update signatures still leave the debug path unchecked.",
+    "sources": [
+      "NIST SP 800-193, Platform Firmware Resiliency Guidelines, Section 4.1.3 (Root of Trust for Detection)",
+      "NIST IR 8320, Hardware-Enabled Security, footnote on verified boot and measured boot",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.1 (embedded software: secure boot, secure update)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0040",
+    "subdomain": "4.1",
+    "stem": "An enterprise architect wants a security architecture method that starts from a profile of business attributes, keeps every security service traceable to a business requirement, and works at both enterprise and solution level. Which method BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "TOGAF"
+      },
+      {
+        "id": "b",
+        "text": "STRIDE"
+      },
+      {
+        "id": "c",
+        "text": "OWASP ASVS"
+      },
+      {
+        "id": "d",
+        "text": "SABSA",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SABSA is a business-driven, risk-focused method for security architectures at enterprise and solution level that traceably support business objectives, and its business requirements engineering framework is known as attributes profiling. TOGAF is the strongest distractor; it is a general enterprise architecture method and the right choice for overall IT architecture, and SABSA is designed to integrate security into such methods, but TOGAF does not start from a profile of security attributes. STRIDE is a threat categorization for threat modeling, and ASVS is a list of application verification requirements.",
+    "sources": [
+      "The SABSA Institute, SABSA Executive Summary (https://sabsa.org/sabsa-executive-summary/)",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.1 (secure architecture and design patterns: SABSA)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0041",
+    "subdomain": "4.2",
+    "stem": "A SaaS product's administrative API listens on the same public endpoint as its customer API. Administrators already sign in with phishing-resistant multi-factor authentication. A design review asks for a change that keeps attackers on the internet from reaching the administrative functions at all. Which change BEST meets that goal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add rate limiting and account lockout to the administrative sign-in"
+      },
+      {
+        "id": "b",
+        "text": "Log every administrative call to the SIEM and alert on unusual use"
+      },
+      {
+        "id": "c",
+        "text": "Serve the admin API only on a separate management network interface",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Put the shared endpoint behind a web application firewall with admin rules"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The goal is reachability, not stronger sign-in. SP 800-53 SC-7(15) calls for routing networked privileged access through a dedicated, managed interface, and a separate management interface takes the admin functions off the internet-facing endpoint entirely. A WAF is the strongest distractor and filters known attack patterns on an endpoint that must stay public, but the admin API would still be reachable from the internet. Rate limiting adds to sign-in protection that is already strong, and SIEM alerts detect misuse after the fact.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SC-7(15) (Networked Privileged Accesses)",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.2 (security management interfaces, out-of-band management)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0042",
+    "subdomain": "4.2",
+    "stem": "A banking API's design uses self-contained JWT access tokens that are valid for 24 hours. A new requirement says that when the fraud team revokes a session, the very next API call made with that session's token must fail. Which design change BEST meets this requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encrypt the JWTs so that clients cannot read the claims inside them"
+      },
+      {
+        "id": "b",
+        "text": "Cut the JWT lifetime to five minutes and issue refresh tokens"
+      },
+      {
+        "id": "c",
+        "text": "Sign the JWTs with an asymmetric algorithm instead of a shared secret"
+      },
+      {
+        "id": "d",
+        "text": "Opaque reference tokens, checked by introspection on every call",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A self-contained token stays valid until it expires, because the API checks it without asking the issuer. Reference tokens checked through OAuth 2.0 token introspection (RFC 7662) let the API ask the authorization server on every call whether the token is still active, so a revocation takes effect on the next request. Five-minute JWTs are the strongest distractor and are the usual answer when a few minutes of exposure is acceptable, but the requirement is the very next call. Asymmetric signing and encryption change who can verify or read a token, not whether a revoked one is still accepted.",
+    "sources": [
+      "IETF RFC 7662, OAuth 2.0 Token Introspection, Sections 1 and 2.2 (active state; revoked tokens)",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.2 (protocol design choices: state)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0043",
+    "subdomain": "4.3",
+    "stem": "Support analysts query a customer database directly with a reporting tool, and the application in front of the database cannot be changed. The analysts must see only the last four digits of each account number, and only rows for customers in their own region. Which database feature BEST meets this need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Transparent data encryption on the database files and on all backups"
+      },
+      {
+        "id": "b",
+        "text": "Views that mask the column and filter rows, granted instead of the table",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "TLS on the connections between the reporting tool and the database"
+      },
+      {
+        "id": "d",
+        "text": "Triggers that copy each row the analysts change into a separate audit table"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The need is to limit what a direct database user can see, at column and row level, without touching the application. A view can expose a masked column and only the analyst's region, and granting analysts access to the view but not the base table enforces it, as the PostgreSQL documentation shows for views used as an access control mechanism. Transparent encryption is the strongest distractor and protects data on disk and in backups, but an authorized query still returns the full values. TLS protects data in transit, and audit triggers record changes without limiting reads.",
+    "sources": [
+      "PostgreSQL Documentation, Rules and Privileges (views used to restrict access to columns and rows)",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.3 (database security: views, privilege management)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0044",
+    "subdomain": "4.3",
+    "stem": "A key management service must release a disk decryption key to a server only after it has proof that the server booted the expected firmware and boot loader. UEFI Secure Boot is already enabled on every server. What should the design add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Measured boot into the TPM, with the service checking a signed quote",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Full disk encryption with a password typed in at each boot"
+      },
+      {
+        "id": "c",
+        "text": "A hardware security module to protect the keys in the key service"
+      },
+      {
+        "id": "d",
+        "text": "A second Secure Boot signing key, held separately by the security team"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Secure Boot enforces signature checks on the server itself, but it gives the key service nothing it can check. Measured boot records hashes of each boot component in TPM registers, and a quote signed by the TPM lets a remote party verify what actually booted before releasing a key; NIST IR 8320 notes that keys can be released to workloads once such proof shows the platform is trusted. A second Secure Boot key is the strongest distractor and changes who may sign boot code, but still produces no evidence for the service. A boot password and an HSM in the key service protect keys without proving the server's state.",
+    "sources": [
+      "NIST IR 8320, Hardware-Enabled Security, Section 3 (Platform Integrity Verification; attestation and key release) and the note that verified and measured boot are complementary",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.3 (trusted computing: TPM)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0045",
+    "subdomain": "4.4",
+    "stem": "In a threat modeling session, the team notes that the refund service accepts any message on the shared queue that claims to come from the payments service, without checking who actually sent it. Under STRIDE, which threat category does this finding MOST directly represent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Elevation of privilege"
+      },
+      {
+        "id": "b",
+        "text": "Tampering"
+      },
+      {
+        "id": "c",
+        "text": "Repudiation"
+      },
+      {
+        "id": "d",
+        "text": "Spoofing",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Spoofing is pretending to be someone or something else, and it violates authentication; any service that can post to the queue can pose as the payments service because the sender is never authenticated. Tampering is the strongest distractor, and it applies when an attacker modifies a genuine message in transit or at rest, which violates integrity; here a forged message is created instead. Repudiation is denying an action, and elevation of privilege is doing something one is not authorized to do; both may follow, but the root finding is the unauthenticated sender.",
+    "sources": [
+      "SEI, Threat Modeling: A Summary of Available Methods (2018), Table 1 (STRIDE threat categories and properties violated)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0046",
+    "subdomain": "4.4",
+    "stem": "Executives want the threat model for a new trading platform to begin with business objectives and a business impact analysis, simulate how attackers would pursue those objectives, and rank the resulting threats by business risk. Which methodology BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PASTA",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "STRIDE"
+      },
+      {
+        "id": "c",
+        "text": "The Hybrid Threat Modeling Method (hTMM)"
+      },
+      {
+        "id": "d",
+        "text": "CVSS"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "PASTA, the Process for Attack Simulation and Threat Analysis, is a risk-centric, seven-stage method that starts by defining business objectives and a business impact analysis and works through attack modeling to threats scored by risk, bringing business and technical views together. STRIDE is the strongest distractor; it is the most mature method for finding threats against a detailed design, element by element, but it does not start from business objectives. hTMM combines security cards, personae non gratae and SQUARE, and CVSS scores individual vulnerabilities.",
+    "sources": [
+      "SEI, Threat Modeling: A Summary of Available Methods (2018), sections on PASTA, STRIDE and hTMM"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0047",
+    "subdomain": "4.5",
+    "stem": "A design review of a new orders service finds that it trusts a user ID header set by the API gateway, but other workloads in the same cluster can also call the service directly. The platform team says network policies cannot be enforced in this cluster until next year. Which design change should the review require?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check that the header holds a well-formed user ID before the service uses it"
+      },
+      {
+        "id": "b",
+        "text": "Have the gateway pass a signed token that the service checks on every call",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Require TLS on calls to the service, using the cluster's server certificate"
+      },
+      {
+        "id": "d",
+        "text": "Apply a network policy so that only the gateway can reach the service"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The flaw is a trust boundary problem: any workload that can reach the service can set the header and act as any user. The OWASP Microservices Security Cheat Sheet recommends propagating the authenticated user context in a form each receiving service can validate, such as a signed token, which the service can check whatever path the request took. A network policy is the strongest distractor and would be a good layer to restrict callers, but the stem says it cannot be enforced this year. Format checks do not prove who set the header, and server-side TLS encrypts traffic without authenticating the caller.",
+    "sources": [
+      "OWASP Microservices Security Cheat Sheet, External Entity Identity Propagation",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.5"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0048",
+    "subdomain": "4.5",
+    "stem": "A design review covers the API gateway for a funds transfer service. The design says that if the authorization service cannot be reached, the gateway keeps serving requests. The business has stated that a permission revoked even a minute ago must never be honored. Which behavior should the review require when the authorization service cannot be reached?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Allow read requests, and queue transfer requests for later approval"
+      },
+      {
+        "id": "b",
+        "text": "Use cached authorization decisions that are no more than five minutes old"
+      },
+      {
+        "id": "c",
+        "text": "Deny requests until the authorization service can be reached again",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Allow requests and log them for review once the service is back"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-53 SA-8(24), secure failure and recovery, says a failure must not lead to a violation of security policy, and Saltzer and Schroeder's fail-safe defaults base access on permission, so the default is no access. With the business rule stated, denying requests is the only behavior that never honors a revoked permission. Cached decisions are the strongest distractor and are a common resilience pattern where brief staleness is acceptable, but a five-minute cache can honor a permission revoked one minute ago. Allowing and logging fails open, and serving reads without a check also honors revoked permissions.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SA-8(24) (Secure Failure and Recovery)",
+      "Saltzer and Schroeder, The Protection of Information in Computer Systems (1975), Section I.A.3, design principle (b), fail-safe defaults"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0049",
+    "subdomain": "4.6",
+    "stem": "Business owners of an order system say they can live with the system being down for up to eight hours after a failure, but losing more than fifteen minutes of orders already placed would be unacceptable. Which non-functional requirement captures the fifteen-minute concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The recovery point objective",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The recovery time objective"
+      },
+      {
+        "id": "c",
+        "text": "The maximum tolerable downtime"
+      },
+      {
+        "id": "d",
+        "text": "The mean time between failures"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The recovery point objective is the point in time before an outage to which data can be recovered, a measure of how much data loss the business can tolerate, so it is the fifteen-minute figure. The recovery time objective is the strongest distractor; it is how long the system may stay down before recovery, which is the eight-hour figure here. Maximum tolerable downtime is the outer limit that the RTO must stay within, and mean time between failures measures reliability, not data loss.",
+    "sources": [
+      "NIST SP 800-34 Rev. 1, Section 3.2.1 (RPO and RTO; RPO is about tolerable data loss)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0050",
+    "subdomain": "4.6",
+    "stem": "A battery-powered field sensor needs authenticated encryption for the readings it sends. Its microcontroller has no AES hardware, and AES in software uses more energy than the battery budget allows. Project rules require a NIST-standardized algorithm. Which choice BEST fits these constraints?",
+    "options": [
+      {
+        "id": "a",
+        "text": "ChaCha20-Poly1305"
+      },
+      {
+        "id": "b",
+        "text": "RSA-OAEP"
+      },
+      {
+        "id": "c",
+        "text": "AES-GCM"
+      },
+      {
+        "id": "d",
+        "text": "Ascon-AEAD128",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "NIST SP 800-232 (August 2025) standardizes Ascon-AEAD128 for resource-constrained devices such as IoT sensors and embedded systems, as an alternative where AES may not perform well. AES-GCM is the strongest distractor and is the usual NIST-approved choice on hardware with AES support, but the stem rules it out on energy. ChaCha20-Poly1305 is efficient in software but is an IETF standard, not a NIST one, and RSA-OAEP is public-key encryption, too costly for each reading and not an authenticated encryption mode for bulk data.",
+    "sources": [
+      "NIST SP 800-232, Ascon-Based Lightweight Cryptography Standards for Constrained Devices (August 2025), Abstract and Section 4"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0051",
+    "subdomain": "4.7",
+    "stem": "A software consumer wants to verify, for each artifact it downloads, that the artifact was built by the producer's hosted CI platform from a specific source commit, and not on a developer's laptop. Which control on the producer's side BEST provides this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A signed Git tag on each release commit"
+      },
+      {
+        "id": "b",
+        "text": "A software bill of materials published with each release"
+      },
+      {
+        "id": "c",
+        "text": "Signed provenance generated by the hosted build platform",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Code signing of each artifact with the team's release key"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SLSA build provenance describes what entity built an artifact, what process it used and what the inputs were, and at Build L2 the hosted build platform itself generates and signs it, so a consumer can check that the artifact came from that platform and that commit. An SBOM is the strongest distractor; it lists the components inside an artifact, which is the right request for vulnerability matching, but it says nothing about where the build ran. A team release key could sign a laptop build too, and a signed tag vouches for the source commit, not for the build.",
+    "sources": [
+      "SLSA v1.1, Security levels, Build track (Build L1 to L3; signed provenance generated by a hosted build platform)",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.7 (CI/CD)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0052",
+    "subdomain": "4.7",
+    "stem": "The main branch already requires two approving reviews before a merge. A review of the delivery pipeline finds that its production deploy job runs for any branch whose name starts with release-, and any developer can create such a branch. What should the team change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require signed commits on every branch in the repository"
+      },
+      {
+        "id": "b",
+        "text": "Run the deploy job only from the protected branch, behind an approval",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add a static analysis stage that must pass before the deploy job can run"
+      },
+      {
+        "id": "d",
+        "text": "Require multi-factor authentication on every developer account"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Branch protection is in place, but the pipeline's flow control lets anyone ship unreviewed code by naming a branch. The OWASP Top 10 CI/CD Security Risks lists this as insufficient flow control and recommends that no single entity can push code to production without review, including limiting production deployments to protected branches and requiring approval. Signed commits are the strongest distractor; they prove who wrote a commit, but a signed, unreviewed commit still deploys. Static analysis catches some flaws, not malicious intent, and MFA protects accounts that are already allowed to create release branches.",
+    "sources": [
+      "OWASP Top 10 CI/CD Security Risks, CICD-SEC-1: Insufficient Flow Control Mechanisms (description and recommendations)",
+      "CSSLP Exam Outline (effective September 15, 2023), 4.7 (CI/CD)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
