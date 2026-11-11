@@ -94,7 +94,7 @@
     },
     "keeping": {
       "validity": {
-        "value": "Valid for three years from the pass date.",
+        "value": "Three years from the pass date.",
         "source": "https://example.org/exams/ex-101/maintenance",
         "lastChecked": "2026-11-11"
       },
