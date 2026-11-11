@@ -35,7 +35,7 @@ export function usePageTitle(title: string | null, { focus = true, target = "mai
 /** Share of the exam's domain weight that a summary covers: 1 for a full exam, less for a focused quiz. */
 export function coverage(summary: Summary, pack: PackMeta): number {
   const total = pack.domains.reduce((n, d) => n + d.weight, 0);
-  const covered = pack.domains.filter((d) => summary.byDomain[d.id]).reduce((n, d) => n + d.weight, 0);
+  const covered = pack.domains.filter((d) => summary.byDomain[d.id] && !summary.byDomain[d.id]!.notReached).reduce((n, d) => n + d.weight, 0);
   return total ? covered / total : 0;
 }
 
@@ -53,6 +53,21 @@ export function RatingBadge({ rating }: { rating: Rating }) {
       {RATING_LABEL[rating]}
     </span>
   );
+}
+
+/** Shown for a subdomain with no answered items: untested, not weak. Distinct text, glyph and border from the ratings. */
+export function NotReachedBadge() {
+  return (
+    <span className="badge not-reached">
+      <span aria-hidden="true">– </span>
+      Not reached
+    </span>
+  );
+}
+
+/** "1 of 2 answered" when an area was only partly answered, else null. Old records lack `answered`. */
+export function partialNote(r: { asked: number; answered?: number }): string | null {
+  return r.answered !== undefined && r.answered > 0 && r.answered < r.asked ? `${r.answered} of ${r.asked} answered` : null;
 }
 
 export function subdomainTitle(pack: PackMeta, id: string): string {

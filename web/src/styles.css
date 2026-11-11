@@ -223,6 +223,7 @@ ul.plain li, ol.plain li { padding: var(--space-1) 0; }
 .badge.rating-1 { border-color: var(--rating-1); border-style: dashed; background: var(--rating-1-bg); }
 .badge.rating-2 { border-color: var(--rating-2); border-style: dotted; background: var(--rating-2-bg); }
 .badge.rating-3 { border-color: var(--rating-3); border-style: solid; background: var(--rating-3-bg); }
+.badge.not-reached { border-color: var(--text-muted); border-style: double; border-width: 4px; background: var(--sunken); }
 .badge.cost, .badge.meta { font-size: var(--text-xs); padding: 0 8px; background: var(--sunken); border-width: 1px; }
 
 /* Exam and quiz: the question is the hero; everything else stays quiet. */
@@ -289,6 +290,7 @@ kbd { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 6px; border
 .cell.rating-1 { border-color: var(--rating-1); border-style: dashed; background: var(--rating-1-bg); }
 .cell.rating-2 { border-color: var(--rating-2); border-style: dotted; background: var(--rating-2-bg); }
 .cell.rating-3 { border-color: var(--rating-3); background: var(--rating-3-bg); }
+.cell.not-reached { border-color: var(--text-muted); border-style: double; border-width: 4px; background: var(--sunken); }
 .cell .badge { background: var(--panel); }
 /* Block, not flex: summaries mix text and inline elements that must flow as one sentence. */
 details > summary { cursor: pointer; min-height: var(--tap); display: block; padding: 10px 0; list-style: none; }

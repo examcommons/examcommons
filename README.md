@@ -166,7 +166,7 @@ The full schema, the scoring and rating rules, and the attempt record format are
 
 ## Scoring
 
-Each subdomain gets a score and a 1 to 3 rating. The score is correct answers over questions asked, with partial credit for correct guesses; the rating comes from thresholds the pack sets. Domain scores are computed over all their questions. **Readiness** is the weighted average of the domain scores, using the pack's weights. It is a study aid, not a pass prediction: certifying bodies rarely publish how they score.
+Each subdomain gets a score and a 1 to 3 rating. The score is correct answers over questions answered, with partial credit for correct guesses; a subdomain you never reached (after ending early) shows as "Not reached" rather than as weak, while the overall score still counts unanswered questions as wrong; the rating comes from thresholds the pack sets. Domain scores are computed over their answered questions. **Readiness** is the weighted average of the domain scores, using the pack's weights. It is a study aid, not a pass prediction: certifying bodies rarely publish how they score.
 
 ## Your data
 
