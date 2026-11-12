@@ -6,7 +6,7 @@ Written November 11, 2026, from the ISC2 *CSSLP Certification Exam Outline* effe
 
 One CSSLP outline is public, and it is in force: the one effective **September 15, 2023**. ISC2 has announced no newer one. As of November 11, 2026, its outline page carries only that effective date and links only that PDF.
 
-- ISC2 refreshes its exams on a three-year cycle that starts with a Job Task Analysis (JTA). It asked CSSLP holders for input before a CSSLP JTA workshop planned for February 2025. A new outline may follow, so check the outline page before you book.
+- ISC2 revises its exam outlines periodically, so check the outline page before you book.
 - The September 2023 refresh renamed and reordered the domains. Older books and courses use the previous order (for example, Secure Software Requirements was Domain 2 and is now Domain 3, and Secure Software Lifecycle Management moved from Domain 6 to Domain 2). ISC2's Domain Refresh FAQ maps the old order to the new one.
 - ISC2's outline page and its *Exam Guidance for Artificial Intelligence* (September 2026) describe how AI security fits into each of the eight domains, without changing the outline itself. Expect AI-integrated software to appear inside ordinary CSSLP topics: abuse cases against an embedded chatbot, prompt injection in input handling, AI components in the supply chain.
 - The outline's web page shortens the title of 3.6 to "Develop misuse and abuse". This pack uses the PDF wording, "Develop misuse and abuse cases".
@@ -34,7 +34,7 @@ One CSSLP outline is public, and it is in force: the one effective **September 1
 | Scoring | Compensatory: one pass or fail result on all scored items, so strength in one domain can offset weakness in another, with no guarantee | ISC2 CAT FAQ (stated for ISC2 exams in general) |
 | Unscored items, item review | Not stated in the outline or on the CSSLP pages; confirm in the exam tutorial (unverified) | |
 
-**How this pack's mock exams differ.** A mock here is 125 items in 3 hours, drawn across domains by the outline weights, so it matches the real exam's length and pace. The app runs it with no Back button. Every item is single-answer multiple choice, which tests the same skills as ISC2's advanced item types in a different form.
+**How this pack's mock exams differ.** A mock here draws items across domains by the outline weights. Once the bank holds 125 reviewed questions, a mock matches the real exam's 125 items in 3 hours; until then it uses every reviewed question, with the time scaled to the real exam's pace, and the start screen says so. The app runs it with no Back button. Every item is single-answer multiple choice, which tests the same skills as ISC2's advanced item types in a different form.
 
 **Experience requirement (outline p. 2).** Four years cumulative, full-time experience in one or more of the eight domains. A bachelor's or master's degree in computer science, IT or a related field can satisfy one year (one year maximum). Part-time work and internships can count. If you pass without the experience, you become an Associate of ISC2 and have five years to earn it.
 

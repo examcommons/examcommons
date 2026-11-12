@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "isc2-csslp",
   "title": "ISC2 CSSLP (unofficial practice)",
-  "description": "Practice material written to the ISC2 CSSLP Certification Exam Outline effective September 15, 2023, the outline in force in November 2026; ISC2 has published no newer one. The real exam is linear (fixed form, not adaptive): 125 items in 3 hours, in English. Mock exams here match that: 125 items in 3 hours, drawn across domains by the outline weights. The real exam also uses advanced item types; this pack uses single-answer multiple choice that tests the same skills.",
+  "description": "Practice material written to the ISC2 CSSLP Certification Exam Outline effective September 15, 2023, the outline in force in November 2026; ISC2 has published no newer one. The real exam is linear (fixed form, not adaptive): 125 items in 3 hours, in English. Mock exams here draw across domains by the outline weights and match that length once the bank holds 125 reviewed questions; until then they use every reviewed question at the same pace. The real exam also uses advanced item types; this pack uses single-answer multiple choice that tests the same skills.",
   "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: ISC2's published CSSLP exam outline, its public exam pages, suggested-reference list and FAQs, public standards and frameworks, and the general format of ISC2-style questions. The questions are original and are not ISC2 exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by ISC2. Coverage follows the public outline closely but may not match the exam's actual focus.",
   "provider": {
     "id": "isc2",
