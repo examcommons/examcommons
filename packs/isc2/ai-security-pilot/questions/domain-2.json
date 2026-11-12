@@ -950,5 +950,477 @@
       "inclusiveness-codesign"
     ],
     "status": "draft"
+  },
+  {
+    "id": "isc2ai-2015",
+    "subdomain": "2.3",
+    "stem": "A refund agent makes erroneous refunds about 4 times a year, with an average loss of $25,000 each. A proposed human approval step for refunds over $500 would cost $60,000 a year in staff time and is expected to cut erroneous refunds to 1 a year at the same average loss. What is the control's net annual value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$15,000",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "$40,000"
+      },
+      {
+        "id": "c",
+        "text": "$75,000"
+      },
+      {
+        "id": "d",
+        "text": "-$35,000"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Expected annual loss falls from $100,000 (4 x $25,000) to $25,000 (1 x $25,000), a reduction of $75,000. Subtracting the control's $60,000 annual cost leaves a net value of $15,000. $75,000 is the strongest distractor: it is the loss reduction before the control's cost. $40,000 subtracts the cost from the original loss, and -$35,000 subtracts the cost from the remaining loss.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 5.1 (likelihood and magnitude of impacts) and MANAGE 1.2 (treatment prioritized by impact, likelihood and resources)"
+    ],
+    "tags": [
+      "ai-risk-quantification-ale"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2016",
+    "subdomain": "2.3",
+    "stem": "An enterprise risk register lists 'customer service chatbot' as one asset with one overall AI risk rating. When a control owner asks which risks a new retrieval filter reduces, no one can say, and the assessment cannot show whether the tools the bot can call were ever assessed. Which change to the risk mapping BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Express the overall rating as an annual loss range"
+      },
+      {
+        "id": "b",
+        "text": "Tag the chatbot's risk entry with matching MITRE ATLAS techniques"
+      },
+      {
+        "id": "c",
+        "text": "Reassess the chatbot's overall rating every quarter, not yearly"
+      },
+      {
+        "id": "d",
+        "text": "Map risks and controls to the model, prompts, data and tools",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The questions are about which component a control protects and whether every component was assessed, so risks and controls must be mapped per component, including third-party tools. Tagging ATLAS techniques is the strongest distractor; it maps threats for coverage analysis, but on a single entry it still cannot show which component a control covers. A loss range quantifies the same single rating, and more frequent reviews repeat it.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 4.1 (risks mapped for all components, including third-party software and data) and MAP 4.2 (internal risk controls for components identified and documented)"
+    ],
+    "tags": [
+      "component-level-risk-mapping"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2017",
+    "subdomain": "2.3",
+    "stem": "An impact assessment covers four capabilities of a customer service agent. Account closure needs a human click and is soft-deleted for 30 days. Address changes run without approval and are logged and easily reversed. Order-status lookups are read-only. Refunds of up to $200 are issued without approval, and the money cannot be recovered once sent. Which capability should carry the highest impact rating for autonomous action?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Closing customer accounts"
+      },
+      {
+        "id": "b",
+        "text": "Changing shipping addresses"
+      },
+      {
+        "id": "c",
+        "text": "Issuing refunds to customers",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Looking up order status"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "For autonomous actions, impact turns on what the system can do without a human and whether the action can be undone. Refunds are both unapproved and irreversible. Account closure is the strongest distractor because it sounds the most severe, but it needs a human click and can be restored for 30 days. Address changes are autonomous but logged and easily reversed, and lookups change nothing.",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.3 impact assessments (autonomous actions)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 5.1 (likelihood and magnitude of impacts)",
+      "ISO/IEC 42005:2025, AI system impact assessment"
+    ],
+    "tags": [
+      "autonomous-action-impact"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2018",
+    "subdomain": "2.3",
+    "stem": "Under a company's tiering scheme, a use case's tier depends on both its human impact and its technical complexity, including autonomy and how many systems it can change. A meeting-notes summarizer sits in the lowest tier. The team now wants it to create tickets and send follow-up emails automatically in five internal systems. Its human impact is unchanged. What should happen to its tier?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Keep it in the lowest tier, since its human impact has not changed"
+      },
+      {
+        "id": "b",
+        "text": "Reassess it, since autonomy and integrations raise its complexity",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Move it to the top tier, since it will now act without a human"
+      },
+      {
+        "id": "d",
+        "text": "Keep its tier, and log every ticket and email that it creates"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The scheme tiers on two axes, and the change raises one of them: the summarizer gains autonomy and write access to five systems. That calls for reassessing the tier, which may raise it and add controls. Keeping the lowest tier because human impact is unchanged is the strongest distractor, but it ignores the complexity axis the scheme defines. Jumping straight to the top tier skips the assessment, and logging is a control that might follow from it, not a tier decision.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.3 (level of risk management activity set by risk tolerance) and MAP 5.1",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.3 use-case risk tiers based on human impact and technical complexity"
+    ],
+    "tags": [
+      "tiering-technical-complexity"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2019",
+    "subdomain": "2.3",
+    "stem": "An AI sales assistant can offer discounts on its own. Red-team tests show prompt injection can make it grant unauthorized discounts, and no guardrail tried so far brings that rate within the risk appetite. Sales confirms that discounts are rarely offered and staff can handle them. The rest of the assistant is within appetite. Which treatment is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Insure against unauthorized-discount losses"
+      },
+      {
+        "id": "b",
+        "text": "Have the sales director sign off on accepting the risk"
+      },
+      {
+        "id": "c",
+        "text": "Remove the assistant's ability to grant discounts",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Add another guardrail layer and repeat the red-team test"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "When a risk stays above appetite after mitigation attempts and the feature that creates it is not needed, avoiding the risk by removing that capability is the best response, and it keeps the rest of the assistant in service. Another guardrail layer is the strongest distractor, and it would be reasonable if a promising control were untested, but repeated attempts have failed and the feature is dispensable. Insurance transfers some financial loss but not the exposure, and accepting a risk above appetite is outside what a sales director should approve.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MANAGE 1.3 (responses include mitigating, transferring, avoiding or accepting) and MANAGE 1.4 (residual risk documented)",
+      "ISO/IEC 23894:2023, AI risk management guidance (risk treatment)"
+    ],
+    "tags": [
+      "risk-treatment-avoid"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2020",
+    "subdomain": "2.3",
+    "stem": "Four changes were made this month to an approved internal HR policy assistant. Which one should trigger a reassessment of its risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its retrieval index now also includes employee grievance files",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Its server operating system received the monthly security patches"
+      },
+      {
+        "id": "c",
+        "text": "Its drift metric rose from 2% to 3%, against a 5% alert threshold"
+      },
+      {
+        "id": "d",
+        "text": "Its usage doubled among the same employees it already served"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Adding a new data source, especially one holding sensitive personal records, changes what the assistant can disclose and to whom, so it is a reassessment trigger. The drift increase is the strongest distractor because behavioral drift is a trigger, but this one is still below the alert threshold the organization set. Routine operating system patching goes through normal change management, and more use by the same population does not change the risk profile.",
+    "sources": [
+      "ISO/IEC 42001:2023, clause 8.2 (AI risk assessment at planned intervals or when significant changes are proposed or occur)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.5 (ongoing monitoring and periodic review)"
+    ],
+    "tags": [
+      "reassessment-trigger-new-data-source"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2021",
+    "subdomain": "2.3",
+    "stem": "A city's social welfare office in the EU will deploy a vendor's high-risk AI system to assess eligibility for housing benefits. The vendor has completed its conformity assessment, and the office has completed a data protection impact assessment. Once the Act's high-risk obligations apply, which assessment must the office itself complete before first use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A conformity assessment of the system"
+      },
+      {
+        "id": "b",
+        "text": "A further data protection impact assessment"
+      },
+      {
+        "id": "c",
+        "text": "A post-market monitoring plan for the system"
+      },
+      {
+        "id": "d",
+        "text": "A fundamental rights impact assessment",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Article 27 requires deployers that are bodies governed by public law to assess the impact on fundamental rights before deploying an Annex III high-risk system. A data protection impact assessment is the strongest distractor: the office has one, and Article 27(4) lets it cross-reference that DPIA, but the DPIA does not replace the fundamental rights impact assessment. Conformity assessment and post-market monitoring are the provider's obligations.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 27(1) and 27(4) (fundamental rights impact assessment), Art. 43, Art. 72, and Art. 113(c)(i) (Annex III obligations apply from 2 December 2027)"
+    ],
+    "tags": [
+      "fundamental-rights-impact-assessment"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2022",
+    "subdomain": "2.4",
+    "stem": "An aerospace engineer wants to paste ITAR-controlled technical data into the company's approved enterprise LLM to summarize a test report. The provider decrypts prompts for processing in data centers in several countries, and its support staff include foreign persons. The company already has a zero-retention agreement and a data processing agreement with the provider. What should happen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove part numbers and names from the report before pasting it"
+      },
+      {
+        "id": "b",
+        "text": "Keep it out of this LLM and use an environment approved for ITAR",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Rely on the zero-retention agreement, since nothing will be stored"
+      },
+      {
+        "id": "d",
+        "text": "Send the prompt over TLS 1.3 so the data is encrypted in transit"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Under ITAR, releasing technical data to a foreign person, or causing it to be unencrypted outside the United States, is an export that needs authorization, and a prompt the provider decrypts abroad or that foreign-person staff can see does both. The data belongs only in an environment approved for ITAR data. Zero retention is the strongest distractor, but the export happens when the data is processed, whether or not it is stored. TLS protects transit only, and the carve-out for encrypted data does not cover data decrypted for processing; removing names and part numbers does not remove the technical data.",
+    "sources": [
+      "22 CFR 120.50(a)(2) and (a)(6) (export), 120.56(a)(3) and (a)(4) (release) and 120.54(a)(5) (end-to-end encrypted data), eCFR as of 2026-11-01"
+    ],
+    "tags": [
+      "export-controlled-data-in-prompts"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2023",
+    "subdomain": "2.4",
+    "stem": "A provider is training a general-purpose AI model that it will place on the EU market. Its crawler collects publicly available web pages, and some sites state in robots.txt and page metadata that their content is reserved from text and data mining. The provider's U.S. counsel believes the training is fair use. What does the EU AI Act require for those sites?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rely on the fair-use analysis, since the training takes place in the U.S."
+      },
+      {
+        "id": "b",
+        "text": "Keep the content, and list those sites in the public training summary"
+      },
+      {
+        "id": "c",
+        "text": "Honor the reservation and leave that content out unless licensed",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Keep the content, since anyone can read it without signing in"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Article 53(1)(c) requires GPAI providers to have a copyright policy that identifies and complies with rights reservations made under Article 4(3) of the DSM Directive, which may be machine-readable for online content. Recital 106 says this applies regardless of where training takes place, which defeats the fair-use argument. Listing the sites in the training summary is the strongest distractor because the summary is also required (Art. 53(1)(d)), but it does not satisfy the reservation. Public availability does not override an express reservation.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 53(1)(c) and (d)",
+      "Regulation (EU) 2024/1689, Recital 106",
+      "Directive (EU) 2019/790, Art. 4(3)"
+    ],
+    "tags": [
+      "gpai-tdm-opt-out"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2024",
+    "subdomain": "2.4",
+    "stem": "One shared fine-tuning pipeline will serve every business unit, including a health-insurance unit whose claims data is PHI and a defense unit whose test data is ITAR technical data. Other units' models will be used by staff and partners in environments with no HIPAA or export controls. Which design BEST keeps those obligations from spreading to every model the pipeline produces?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Classify at ingestion and send regulated data to separate pipelines",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Encrypt all of the training data at rest with customer-managed keys"
+      },
+      {
+        "id": "c",
+        "text": "Apply DLP to prompts that staff send to the deployed models"
+      },
+      {
+        "id": "d",
+        "text": "Filter identifiers out of model outputs before they are returned"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A model can memorize and reproduce its training data, so a model trained on PHI or ITAR technical data can carry those obligations wherever it is deployed. Classifying data at ingestion and keeping regulated data in separate pipelines and models stops that contamination at its source. Output filtering is the strongest distractor and is a reasonable layer for a model already trained on regulated data, but it leaves the obligations attached to every model and misses data it does not recognize. Encryption at rest protects stored data, not what models learn, and prompt DLP addresses what users send.",
+    "sources": [
+      "NIST AI 600-1, Generative AI Profile (2024), Section 2.4 (data privacy: training data memorization and leakage)",
+      "45 CFR 164.514(a) and (b) (when health information is de-identified)",
+      "22 CFR 120.56(a) (release of technical data)"
+    ],
+    "tags": [
+      "regulatory-contamination-segregation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2025",
+    "subdomain": "2.4",
+    "stem": "An EU employer deploys a vendor's high-risk AI system to rank job applicants. Once the AI Act's high-risk obligations apply, how long should it keep the system's automatically generated logs that are under its control? Its recruiters need them for 30 days, no other law sets a period, and its privacy policy keeps personal data no longer than necessary.",
+    "options": [
+      {
+        "id": "a",
+        "text": "30 days, the period its recruiters need, then delete on schedule"
+      },
+      {
+        "id": "b",
+        "text": "Delete each log once its ranking is done"
+      },
+      {
+        "id": "c",
+        "text": "Seven years, the period it already uses for payroll records"
+      },
+      {
+        "id": "d",
+        "text": "At least six months, then delete on a set schedule",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 26(6) requires deployers of high-risk systems to keep the logs under their control for a period appropriate to the intended purpose of at least six months, unless other Union or national law provides otherwise; here none does. Storage limitation then calls for deleting them on schedule once that period ends. Thirty days is the strongest distractor because it matches the business need and data minimization, but it falls below the legal minimum. Immediate deletion breaks the duty entirely, and seven years keeps personal data far longer than the purpose needs.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 26(6) and Art. 113(c)(i)",
+      "GDPR, Regulation (EU) 2016/679, Art. 5(1)(e) (storage limitation)"
+    ],
+    "tags": [
+      "high-risk-log-retention"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2026",
+    "subdomain": "2.4",
+    "stem": "A photo-editing app makes new users accept, as a condition of using the app, that their photos will be used to train the company's AI models. Users can already withdraw that consent at any time in settings. The company wants to keep relying on consent for the training. Which change is needed for the consent to be valid under GDPR?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Explain the training purpose in a clearer, layered privacy notice"
+      },
+      {
+        "id": "b",
+        "text": "Make training consent separate and optional for using the app",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Ask users to re-confirm consent every year"
+      },
+      {
+        "id": "d",
+        "text": "Keep a timestamped record of each user's acceptance of the terms"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Consent is presumed not freely given when a service is made conditional on consent to processing the service does not need, and training models is not needed to edit photos. Consent must be separate from the terms and optional. A clearer notice is the strongest distractor and helps consent be informed, but it does not cure the bundling. Annual re-confirmation repeats bundled consent, and a record of acceptance helps the company demonstrate consent that is still invalid.",
+    "sources": [
+      "GDPR, Regulation (EU) 2016/679, Art. 7(2) and 7(4) and Recital 43 (conditionality and freely given consent)"
+    ],
+    "tags": [
+      "consent-unbundling"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2027",
+    "subdomain": "2.4",
+    "stem": "A marketing team generated a campaign image entirely from a series of detailed text prompts. A designer then hand-edited the lettering and arranged the image with the team's own photographs. The company wants U.S. copyright protection. What can it claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The whole image, since the detailed prompts were creative"
+      },
+      {
+        "id": "b",
+        "text": "Nothing, since any AI material makes the work unprotectable"
+      },
+      {
+        "id": "c",
+        "text": "The human edits and arrangement, but not the parts generated from prompts",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The whole image, since the AI provider's license assigns it"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The U.S. Copyright Office concluded that prompts alone do not give users enough control to be authors of the output, while human-authored modifications and the selection and arrangement of material can be protected. The whole-image claim based on detailed prompts is the strongest distractor, and it is the argument the Office rejected for current technology. AI material does not void protection for the human contributions, and a provider's license can assign whatever rights exist but cannot create authorship.",
+    "sources": [
+      "U.S. Copyright Office, Copyright and Artificial Intelligence, Part 2: Copyrightability (January 29, 2025), conclusions on prompts and on human modifications and arrangement"
+    ],
+    "tags": [
+      "ai-output-copyright-authorship"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2028",
+    "subdomain": "2.4",
+    "stem": "A hospital uses an LLM to turn clinical notes into short case summaries with no names or record numbers, and stores them in a general analytics workspace without HIPAA safeguards. Each summary still gives the patient's town, exact admission and discharge dates, and diagnosis. No expert determination was done. How should the summaries be treated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As PHI, since town and dates are identifiers that Safe Harbor removes",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "As de-identified, since names and record numbers are gone"
+      },
+      {
+        "id": "c",
+        "text": "As a limited data set, which may then be shared without any agreement"
+      },
+      {
+        "id": "d",
+        "text": "As de-identified, because the model wrote new text rather than copying"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Under Safe Harbor, health information is de-identified only if all listed identifiers are removed, including geographic units smaller than a state and all date elements except the year for dates such as admission and discharge. These derived summaries keep both, so they remain PHI and need HIPAA safeguards. Removing names and record numbers is the strongest distractor, but those are only two of the identifiers. A limited data set may keep such dates and towns, but it may be disclosed only under a data use agreement, and rewording by a model does not remove identifiers.",
+    "sources": [
+      "45 CFR 164.514(b)(2)(i)(B) and (C) (Safe Harbor identifiers) and 164.514(e) (limited data set and data use agreement), eCFR as of 2026-11-01"
+    ],
+    "tags": [
+      "derived-data-phi-safe-harbor"
+    ],
+    "status": "draft"
   }
 ]
