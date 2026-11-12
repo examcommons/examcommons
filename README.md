@@ -223,7 +223,7 @@ Each subdomain gets a score and a 1 to 3 rating. The score is correct answers ov
 
 ## Your data
 
-Attempts are saved after every answer to `EXAMCOMMONS_DATA_DIR`, one JSON file each, so reloading the page resumes an exam in progress. Nothing is sent anywhere else.
+Attempts are saved after every answer to the `attempts/` folder in `EXAMCOMMONS_DATA_DIR`, one JSON file each, so reloading the page resumes an exam in progress. Nothing is sent anywhere else. If a sync tool leaves a copy of a record (such as `<id> (1).json`), the app skips the copy with a warning in the server log.
 
 ## Development
 
