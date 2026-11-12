@@ -80,7 +80,7 @@ cd examcommons
 ./start.sh          # installs if needed, builds, serves on http://localhost:5317
 ```
 
-Or step by step: `npm install && npm run build && npm start`.
+Or step by step: `npm ci --ignore-scripts && npm run build && npm start`. `--ignore-scripts` keeps dependency install scripts from running, as `start.sh`, CI and the Docker image do.
 
 ### With Docker (optional)
 

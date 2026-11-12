@@ -27,7 +27,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 ## Commands
 
 ```sh
-npm install
+npm ci --ignore-scripts             # dependency install scripts never run, as in CI and Docker
 npm run dev                         # API on 5317, Vite on 5318 (proxies /api)
 ./start.sh                          # production build, served on 5317
 npm test && npm run typecheck && npm run lint
