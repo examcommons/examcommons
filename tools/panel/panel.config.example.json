@@ -1,0 +1,59 @@
+{
+  "$comment": "Example panel. Copy to tools/panel/panel.config.json (git ignores it) and edit: the model names, efforts and timeouts here are examples, and each CLI must be installed and signed in on your machine. Programs are found on your PATH. See tools/panel/README.md.",
+  "panelists": [
+    {
+      "name": "codex",
+      "family": "OpenAI (Codex CLI)",
+      "description": "Read-only sandbox, no session saved, structured output enforced with the answer schema. Add \"-m\", \"<model>\" to pin a model.",
+      "argv": [
+        "codex", "exec", "-s", "read-only", "--skip-git-repo-check", "--ephemeral",
+        "-c", "model_reasoning_effort=high",
+        "--output-schema", "{schemaFile}", "-o", "{outFile}", "-"
+      ],
+      "prompt": "stdin",
+      "answer": { "from": "file" },
+      "timeoutSeconds": 900
+    },
+    {
+      "name": "claude",
+      "family": "Anthropic (Claude Code CLI)",
+      "description": "Isolated: no tools, no settings files, no MCP servers and a plain system prompt, so it answers from its own knowledge without the operator's instructions or plugins.",
+      "argv": [
+        "claude", "-p", "--model", "claude-sonnet-5-5", "--output-format", "text",
+        "--tools", "", "--setting-sources", "", "--strict-mcp-config",
+        "--system-prompt", "You are a certification exam candidate. Follow the user's instructions exactly."
+      ],
+      "prompt": "stdin",
+      "answer": { "from": "stdout" },
+      "timeoutSeconds": 900
+    },
+    {
+      "name": "gemini",
+      "family": "Google (Antigravity)",
+      "description": "Antigravity companion ask: runs the model in an empty folder and reports why a call failed. Set AGY_COMPANION to the path of agy-companion.mjs, or write the path here in your local copy.",
+      "argv": [
+        "node", "{env:AGY_COMPANION}", "ask", "--prompt-file", "{promptFile}", "--schema", "{schemaFile}",
+        "--model", "gemini-4-carbon", "--effort", "high", "--timeout", "{timeoutMinutes}", "--json"
+      ],
+      "prompt": "file",
+      "answer": { "from": "envelope", "field": "answer", "outcomeField": "outcome", "successValue": "success", "detailFields": ["quota_resets_at"] },
+      "timeoutSeconds": 900,
+      "graceSeconds": 300,
+      "retry": { "outcomes": ["unavailable"], "delaySeconds": 60 }
+    },
+    {
+      "name": "gptoss",
+      "family": "Open weights (Antigravity)",
+      "description": "An open-weights model through the same Antigravity companion call.",
+      "argv": [
+        "node", "{env:AGY_COMPANION}", "ask", "--prompt-file", "{promptFile}", "--schema", "{schemaFile}",
+        "--model", "gpt-oss-120b", "--effort", "medium", "--timeout", "{timeoutMinutes}", "--json"
+      ],
+      "prompt": "file",
+      "answer": { "from": "envelope", "field": "answer", "outcomeField": "outcome", "successValue": "success", "detailFields": ["quota_resets_at"] },
+      "timeoutSeconds": 900,
+      "graceSeconds": 300,
+      "retry": { "outcomes": ["unavailable"], "delaySeconds": 60 }
+    }
+  ]
+}

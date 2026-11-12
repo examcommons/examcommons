@@ -20,7 +20,8 @@
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p web/tsconfig.json",
     "lint": "eslint .",
     "validate-pack": "tsx server/validate-cli.ts",
-    "check-links": "tsx server/check-links-cli.ts"
+    "check-links": "tsx server/check-links-cli.ts",
+    "panel": "tsx tools/panel/cli.ts"
   },
   "dependencies": {
     "express": "^5.3.0",
