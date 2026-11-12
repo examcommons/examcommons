@@ -224,13 +224,18 @@ jobs:
           # request) the action itself adds Glob, Grep, LS, Read, its
           # tracking-comment tool and its CI-status tools, and runs in
           # acceptEdits mode, which would allow file edits in the workspace.
-          # The code-review plugin needs `gh pr view`, `gh pr diff` and
-          # `gh pr comment` (the action's documented review set) and the
+          # The code-review plugin needs `gh pr view`, `gh pr diff` and the
           # inline-comment tool; listing that tool is also what makes the
           # action start its inline-comment server. Allowed and denied lists
           # are unioned and a denied tool wins, so the deny list removes file
           # writes, web access, git and the commit tools. Bare Bash is never
           # allowed: the gh rules are prefix-scoped.
+          # `gh pr comment` is denied even though the plugin's own frontmatter
+          # grants it: a prompt-injected review could otherwise post a comment
+          # the verdict extractor reads as this run's review, rewrite the
+          # tracking comment with --edit-last, or publish any runner file with
+          # --body-file. The review goes in the action's tracking comment and in
+          # inline comments, which the extractor never reads.
           #
           # Keep claude_args after prompt (the last key of this step): the local review pack stops reading the
           # prompt at the next key, and reads the review model from the first model flag in this file, so no
@@ -301,8 +306,8 @@ jobs:
             you are not confident is a real, reachable defect. When in doubt it is MEDIUM.
           claude_args: |
             --model opus
-            --allowedTools "Read,Grep,Glob,LS,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),mcp__github_inline_comment__create_inline_comment"
-            --disallowedTools "Edit,MultiEdit,Write,NotebookEdit,WebFetch,WebSearch,Bash(git:*),mcp__github_file_ops__commit_files,mcp__github_file_ops__delete_files"
+            --allowedTools "Read,Grep,Glob,LS,Bash(gh pr view:*),Bash(gh pr diff:*),mcp__github_inline_comment__create_inline_comment"
+            --disallowedTools "Edit,MultiEdit,Write,NotebookEdit,WebFetch,WebSearch,Bash(git:*),Bash(gh pr comment:*),mcp__github_file_ops__commit_files,mcp__github_file_ops__delete_files"
 
   # Verdict extractor (the gate's second pass). A cheap, single-purpose call
   # whose only job is to read this run's review and report its own
