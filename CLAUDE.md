@@ -5,7 +5,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 ## Layout
 
 - `server/`: Express API, Node 22, TypeScript run through `tsx`.
-  - `app.ts`: the routes, all under `/api`. They cover packs, pack meta, guide pages, starting an attempt, the current question, answering, finishing, results and the attempt list.
+  - `app.ts`: the routes, all under `/api`. They cover the app notice, packs, pack meta, guide pages, starting an attempt, an attempt's progress, the current question, answering, finishing, results and the attempt list.
   - `packs.ts`: finds and loads packs from `EXAMCOMMONS_PACKS_DIR`.
   - `schema.ts`: zod schemas for packs (including the optional certification `profile`), questions and attempts.
   - `scoring.ts`: scores, 1 to 3 ratings, readiness and the study-next list.
@@ -45,7 +45,7 @@ Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAMCOMMON
 3. **Packs in the repo meet the contribution bar.** Exam packs live in `packs/<provider>/<exam>/`, and fictional packs live only in `packs/example` and `tests/fixtures/`. A pack in the repo must:
    - be built from public information only (rule 7);
    - contain original questions;
-   - pass `validate-pack` and `check-links`;
+   - pass `validate-pack` and `check-links` (the fictional `packs/example` uses placeholder links, so it is exempt from `check-links`);
    - carry a `disclaimer`.
 
    New questions arrive as `draft` and become `reviewed` only after someone other than their author reviews them. Never copy an official outline PDF, a copyrighted question bank or a book excerpt into the repo; link to it instead.

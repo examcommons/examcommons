@@ -3,7 +3,7 @@ dist/
 .env
 .env.*
 !.env.example
-# Real content packs and attempt data live outside the repo (see docs/DESIGN.md).
+# Packs mounted into the container (docker-compose.yml) and attempt records stay out of the repo.
 packs-local/
 data/
 # docker compose cp examcommons:/data ./data-export (see README) copies attempt records here.

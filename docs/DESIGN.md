@@ -27,7 +27,7 @@ These are read from the environment, or from `.env` in the repo root (gitignored
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `EXAMCOMMONS_PACKS_DIR` | One or more directories (separated by `:`) whose subdirectories hold packs | `./packs` |
+| `EXAMCOMMONS_PACKS_DIR` | One or more directories (separated by `:`) that hold packs, one or two levels down | `./packs` |
 | `EXAMCOMMONS_DATA_DIR` | Where attempt records are written | `./data` |
 | `EXAMCOMMONS_PORT` | Server port | `5317` |
 | `EXAMCOMMONS_HOST` | Listen address; the container sets `0.0.0.0` | `127.0.0.1` |
@@ -95,8 +95,8 @@ Packs are found at `<root>/<pack>/` or `<root>/<provider>/<pack>/` under each pa
 }
 ```
 
-- Exactly one option has `"correct": true`. The app shuffles the options each time it presents a question and shows the client only per-attempt tokens, so the ids a, b, c and d carry no meaning and never reach the browser.
-- `status` is `reviewed` or `draft`. Draft questions appear only when the user asks for them.
+- A question has two to six options (the packs in the repo use four), and exactly one has `"correct": true`. The app shuffles the options each time it presents a question and shows the client only per-attempt tokens, so the ids a, b, c and d carry no meaning and never reach the browser.
+- `status` is `reviewed` or `draft`, and a question without one is `reviewed`. Mock exams and quizzes include drafts only when the user asks for them; a form always presents the questions it lists.
 
 ### Provider, exam identity and study resources (v0.2, optional fields, still schemaVersion 1)
 
@@ -198,7 +198,7 @@ Every page shows the notice's first sentence in the footer with a "Read the full
 
 ## Running in Docker
 
-`docker compose up -d` builds and runs the app on port 5317. Extra packs are mounted from the host (`./packs-local` at `/packs`), and attempt records live in a named Docker volume at `/data` (set in `docker-compose.yml`), which Docker creates owned by the image's non-root user. The image includes the packs in the repo's `packs/`; extra packs mount at `/packs`, and attempts survive a rebuild. The port is published on loopback only. The image is multi-stage on `node:22-slim`, runs as a non-root user, and holds no secrets.
+`docker compose up -d` builds and runs the app on port 5317. The image includes the packs in the repo's `packs/`, and extra packs mount read-only from the host (`./packs-local` at `/packs`). Attempt records live in a named Docker volume at `/data` (set in `docker-compose.yml`), which Docker creates owned by the image's non-root user, so they survive a rebuild. The port is published on loopback only. The image is multi-stage on `node:22-slim`, runs as a non-root user, and holds no secrets.
 
 ## Scoring and ratings
 
@@ -279,10 +279,12 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 
 - Accessible: works fully from the keyboard, has visible focus, uses labelled controls, and meets WCAG AA contrast. Charts carry text labels or a table equivalent and never depend on color alone.
 - Works at phone width (about 390 px) and on desktop, with no sideways scrolling.
-- Tests (Vitest): scoring and ratings, pack validation, mock exam sampling, and the API, including the rule that unanswered questions never expose their answers.
+- Tests (Vitest): scoring and ratings, pack and profile validation, mock exam sampling, the link checker, damaged and copied attempt records, and the API, including the rule that unanswered questions never expose their answers.
 - `npm run validate-pack <dir>` checks a pack against this schema and reports every error found. It also warns, without failing, about:
   - a `{name}` placeholder left in a stem, an option or a rationale (for example `{S}`), which the app would show as written;
-  - an option id that is the key in more than half of the questions, in a pack of 8 or more. The app hides ids from the client, but a pattern like that usually means the questions were written to a template.
+  - an option id that is the key in more than half of the questions, in a pack of 8 or more. The app hides ids from the client, but a pattern like that usually means the questions were written to a template;
+  - a subdomain with no questions or no guide page;
+  - a related `packId` that is not in the scanned catalog (see the certification profile).
 - Every page sets its own `document.title`. On in-app navigation, focus moves to the new page's `h1`, so keyboard and screen reader users start at the new content.
 
 ## Public repository hygiene

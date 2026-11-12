@@ -128,7 +128,7 @@ my-pack/
   guide/subdomains/<id>.md  one study page per subdomain
 ```
 
-A question has a subdomain, a stem, exactly four options with one marked correct, a rationale, sources, and a status of `reviewed` or `draft`:
+A question has a subdomain, a stem, two to six options (the packs here use four) with exactly one marked correct, a rationale, sources, and a status of `reviewed` or `draft`:
 
 ```json
 {
@@ -228,7 +228,7 @@ Attempts are saved after every answer to the `attempts/` folder in `EXAMCOMMONS_
 ## Development
 
 ```sh
-npm test            # Vitest: scoring, pack validation, sampling, API
+npm test            # Vitest: scoring, sampling, pack and profile validation, the link checker, the attempt store, the API and leak tests
 npm run typecheck
 npm run lint
 ```
