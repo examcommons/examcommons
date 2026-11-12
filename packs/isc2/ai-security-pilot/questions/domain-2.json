@@ -475,5 +475,1660 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2001",
+    "subdomain": "2.1",
+    "stem": "A company already holds ISO/IEC 42001 certification for its AI management system. It will now place a new high-risk AI system for screening job applicants on the EU market. Once the EU AI Act's obligations for such systems apply, what must the company complete before placing the system on the market?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A surveillance audit of its ISO/IEC 42001 certification"
+      },
+      {
+        "id": "b",
+        "text": "A NIST AI RMF profile for the system"
+      },
+      {
+        "id": "c",
+        "text": "A conformity assessment under the EU AI Act",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "An ISO/IEC 23894 risk process reviewed by an outside firm"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A provider must put a high-risk AI system through the conformity assessment procedure in Article 43 before placing it on the market; for Annex III systems such as recruitment tools this is mainly internal control against the Act's requirements. ISO/IEC 42001 certification is the strongest distractor because it is independent evidence of a sound AI management system, but it certifies the organization's management system, not the product's compliance with the Act, and it does not replace the conformity assessment. The NIST AI RMF and ISO/IEC 23894 are voluntary guidance.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 16 (provider obligations), Art. 43 (conformity assessment), Annex III point 4 and Art. 113(c)(i)",
+      "ISO/IEC 42001:2023, Artificial intelligence: Management system (iso.org/standard/81230.html)"
+    ],
+    "tags": [
+      "ai-act-conformity-vs-42001"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2002",
+    "subdomain": "2.1",
+    "stem": "A company's AI risk method already adds criteria for harm to people, such as biased outcomes, to its usual confidentiality, integrity and availability ratings. Its change process triggers a review only when code or configuration changes. A resume-screening model is retrained every month on new hiring outcomes, with no code or configuration change. What should AI governance add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Review triggered by retraining and by shifts in the model's behavior",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Criteria for harm to applicants, such as biased rejection by group"
+      },
+      {
+        "id": "c",
+        "text": "Code review of every change made to the training pipeline scripts"
+      },
+      {
+        "id": "d",
+        "text": "A penetration test of the screening application before each release"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "An AI system's behavior can change without any change to code or configuration, because it is learned from data; NIST lists frequent retraining and drift among the ways AI risk differs from traditional software. A review process tied only to code changes never sees a monthly retrain, so governance must add retraining and behavioral change as review triggers. Harm criteria are the strongest distractor, but the method already has them. Code review and penetration testing are traditional IT controls that a retrain with unchanged code never reaches.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Appendix B (how AI risks differ from traditional software risks) and GOVERN 1.5 (ongoing monitoring and periodic review)"
+    ],
+    "tags": [
+      "ai-vs-it-governance-retraining-trigger"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2003",
+    "subdomain": "2.1",
+    "stem": "The AI governance committee approved a policy that confidential data may be entered only into approved AI tools. Teams now ask how to request that a new tool be evaluated: where to send the request, which form to use and which review steps follow in what order. Where should this be written?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A standard"
+      },
+      {
+        "id": "b",
+        "text": "A guideline"
+      },
+      {
+        "id": "c",
+        "text": "A policy amendment"
+      },
+      {
+        "id": "d",
+        "text": "A procedure",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A procedure gives the detailed, ordered steps for carrying out a task, here requesting and reviewing a new tool. A standard is the strongest distractor and is where the list of approved tools and their mandatory settings belongs, but it states what is required rather than how to carry out a task. A guideline is advice that may be adapted, and a policy states broad management intent.",
+    "sources": [
+      "NIST SP 800-12 Rev. 1, An Introduction to Information Security, Section 5.1 (standards, guidelines and procedures)"
+    ],
+    "tags": [
+      "policy-standard-procedure-hierarchy"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2004",
+    "subdomain": "2.1",
+    "stem": "A company's AI use-case inventory is fed by its model registry and by a procurement checklist that asks, at every SaaS renewal, whether the product adds AI features. An audit finds that the checklist question is optional, and a CRM renewal that switched on a generative AI feature by default skipped it. Which change BEST closes this gap in the inventory?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have every team re-attest its uses of AI each quarter"
+      },
+      {
+        "id": "b",
+        "text": "Make the renewal AI-feature question mandatory",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Scan egress for AI provider domains"
+      },
+      {
+        "id": "d",
+        "text": "Require a registry entry before any model is deployed"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The right control exists but does not work, because an optional question can be skipped, as it was here. Making the AI-feature question a required step in renewal approval closes the gap at its source. Quarterly re-attestation is the strongest distractor, but the team did not know the feature was AI, so it would not report it. The feature runs in the CRM vendor's cloud, so egress logs show only the CRM, and a registry entry covers models the company itself deploys.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.6 (mechanisms to inventory AI systems) and GOVERN 6.1 (third-party AI risks)"
+    ],
+    "tags": [
+      "inventory-embedded-saas-ai"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2005",
+    "subdomain": "2.1",
+    "stem": "A support chatbot uses a persona with a human first name and a warm, casual style. It tells users it is an AI at the start of every chat, and legal has confirmed that this meets every applicable law. Several staff still object that the persona encourages lonely users to form emotional attachments. Under the company's AI governance charter, which role should own the review of this concern and decide whether to escalate it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The data protection officer"
+      },
+      {
+        "id": "b",
+        "text": "The AI ethics officer",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The chief AI officer"
+      },
+      {
+        "id": "d",
+        "text": "The chatbot's AI champion"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The concern is ethical, not legal: the design is lawful, but staff think it may harm vulnerable users. The AI ethics officer owns responsible-AI principles, ethics review and escalation. The chief AI officer is the strongest distractor, as the executive accountable for the AI program, and is a likely escalation point, but does not run individual ethics reviews. The data protection officer covers personal data compliance, which is not the issue raised, and an AI champion is a business-unit first point of contact.",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.1 organizational roles",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.1 (roles and lines of communication documented) and GOVERN 4.1 (critical thinking and safety-first mindset)"
+    ],
+    "tags": [
+      "ai-ethics-officer-role"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2006",
+    "subdomain": "2.1",
+    "stem": "Business units submit AI use-case intake forms that are often incomplete, and staff say they do not know whom to ask about approved tools. The central AI governance team of five people serves 40 units. Which role would BEST address this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A chief AI officer to own the AI program"
+      },
+      {
+        "id": "b",
+        "text": "An AI ethics officer to review each use case"
+      },
+      {
+        "id": "c",
+        "text": "A governance council with one member per unit"
+      },
+      {
+        "id": "d",
+        "text": "AI champions embedded in each business unit",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "AI champions are embedded advocates who act as the first point of contact in their units, help people use approved tools and complete intake properly, and extend a small central team's reach. A governance council with a member from each unit is the strongest distractor, but a council approves policy and high-risk uses at its meetings; it does not give everyday help across 40 units. A chief AI officer provides executive accountability, and an ethics officer reviews ethical concerns; neither fixes day-to-day guidance and intake quality.",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.1 organizational roles",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.1 (roles, responsibilities and lines of communication)"
+    ],
+    "tags": [
+      "ai-champions-role"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2007",
+    "subdomain": "2.1",
+    "stem": "A university lab in Germany develops a model to study patterns in anonymized hospital records. The model is built and used solely for the lab's scientific research; it is not placed on the market, and no one outside the research uses it or its output. How does the EU AI Act treat it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Act does not apply to solely scientific research",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The Act applies, since the lab is established in the EU"
+      },
+      {
+        "id": "c",
+        "text": "The Act applies as high-risk, since it uses health records"
+      },
+      {
+        "id": "d",
+        "text": "It applies once the lab publishes"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Article 2(6) excludes AI systems and models, including their output, that are specifically developed and put into service for the sole purpose of scientific research and development. That the lab is established in the EU is the strongest distractor, since establishment in the Union normally brings deployers within scope under Article 2(1)(b), but the research exclusion applies regardless. Health data does not by itself make a system high-risk, and publishing findings does not place the system on the market.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 2(1) and 2(6) (scope and the scientific research exclusion)"
+    ],
+    "tags": [
+      "eu-ai-act-research-exclusion"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2008",
+    "subdomain": "2.2",
+    "stem": "A skin-lesion classifier has a much higher error rate for patients with darker skin. Analysis traces the gap to very few training images of darker skin; dermatologists verified that the labels are accurate. The team owns the training pipeline and retrains every month. Which mitigation BEST addresses the cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set a separate decision threshold for each skin-tone group"
+      },
+      {
+        "id": "b",
+        "text": "Add a penalty for gaps in group error rates to the training loss"
+      },
+      {
+        "id": "c",
+        "text": "Collect more darker-skin images and rebalance the training set",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Have a second dermatologist relabel the darker-skin images"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The cause is underrepresentation in the training data, and the team controls that data, so pre-processing that adds and rebalances examples fixes the cause. A fairness penalty in the loss (in-processing) is the strongest distractor; it is the right tool when the data is adequate but the objective drives a disparity, but it cannot supply the visual information the model never saw and may trade away accuracy. Per-group thresholds (post-processing) suit a model you cannot retrain, and relabeling addresses label bias, which was ruled out.",
+    "sources": [
+      "NIST SP 1270, Towards a Standard for Identifying and Managing Bias in AI (2022), Section 3.1 (datasets) and Section 3.2.2 (pre-, in- and post-processing mitigation)"
+    ],
+    "tags": [
+      "bias-mitigation-preprocessing"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2009",
+    "subdomain": "2.2",
+    "stem": "A university's model flags applicants for a scholarship interview. The concern raised is that, among the applicants it flags, those from one group turn out to qualify less often than flagged applicants from other groups. Which fairness measure tests exactly this concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Equal opportunity: equal true positive rates across groups"
+      },
+      {
+        "id": "b",
+        "text": "Predictive parity: equal precision of flags across groups",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Demographic parity: equal flag rates across groups"
+      },
+      {
+        "id": "d",
+        "text": "Calibration: equal outcome rates at each score across groups"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The concern is about flagged applicants and how often a flag is right in each group, which is precision (positive predictive value), so predictive parity tests it. Equal opportunity is the strongest distractor, but it starts from applicants who qualify and asks how many are flagged, the true positive rate. Demographic parity compares flag rates regardless of qualification, and calibration compares outcome rates at each score level rather than for the flag decision.",
+    "sources": [
+      "Hardt, Price and Srebro, Equality of Opportunity in Supervised Learning (NeurIPS 2016)",
+      "NIST SP 1270, Towards a Standard for Identifying and Managing Bias in AI (2022), Section 3.2 (TEVV considerations)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MEASURE 2.11"
+    ],
+    "tags": [
+      "fairness-metric-predictive-parity"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2010",
+    "subdomain": "2.2",
+    "stem": "A lender is choosing a new credit model. Its examiners must be able to trace exactly how each input contributes to every decision, from the model itself rather than from an approximation of it. A points-based scorecard comes within one point of the accuracy of a gradient-boosted ensemble. Which approach BEST meets the requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Counterfactual explanations for each rejected applicant"
+      },
+      {
+        "id": "b",
+        "text": "SHAP attributions computed for every ensemble decision"
+      },
+      {
+        "id": "c",
+        "text": "Global feature importance computed over the validation set"
+      },
+      {
+        "id": "d",
+        "text": "Adopt the scorecard, whose logic can be read directly",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "An inherently interpretable model such as a scorecard is its own explanation, so examiners can trace every decision exactly, and here it costs almost no accuracy. SHAP attributions are the strongest distractor because they explain individual decisions of the ensemble, but they are a post-hoc model of the model, which the requirement rules out. Counterfactuals tell an applicant what would change the outcome, and global importance describes the model on average.",
+    "sources": [
+      "Rudin, Stop Explaining Black Box Machine Learning Models for High Stakes Decisions and Use Interpretable Models Instead (Nature Machine Intelligence, 2019)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Section 3.5 (explainable and interpretable)"
+    ],
+    "tags": [
+      "interpretable-model-choice"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2011",
+    "subdomain": "2.2",
+    "stem": "A support team uses a large LLM to draft replies to about two million tickets a month, and tests show no smaller model drafts acceptable replies. The company's goal is to cut the carbon emissions of its AI workloads. Its provider offers the same model, at the same latency, in a region whose grid is mostly carbon-free. Which choice BEST meets the goal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move the workload to the region with the mostly carbon-free grid",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Switch the drafting to a smaller fine-tuned model to save energy"
+      },
+      {
+        "id": "c",
+        "text": "Batch the drafting calls overnight when grid demand is lower"
+      },
+      {
+        "id": "d",
+        "text": "Report the workload's estimated emissions in the annual ESG report"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Carbon emissions depend on the energy used and on how carbon-intensive its source is, and the carbon-free share of electricity varies several-fold between locations. With the model fixed, moving it to the cleaner region cuts emissions without hurting the service. A smaller model is the strongest distractor and is often the best lever, since inference dominates at this volume, but tests ruled it out. Overnight batching would delay replies that customers wait for, and reporting emissions measures them without reducing them.",
+    "sources": [
+      "Patterson et al., Carbon Emissions and Large Neural Network Training (arXiv 2104.10350, 2021): geographic location changes the carbon-free share and CO2e roughly 5 to 10 times",
+      "NIST AI 600-1, Generative AI Profile (2024), Section 2.5 (environmental impacts)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MEASURE 2.12"
+    ],
+    "tags": [
+      "ai-carbon-location"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2012",
+    "subdomain": "2.2",
+    "stem": "Most lenders in one country now license the same third-party credit model. Regulators find that applicants rejected by one lender are almost always rejected by all the others, and that one data error at the vendor shifted approvals across the whole market within a week. Which systemic risk does this describe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Market power concentrated in one vendor"
+      },
+      {
+        "id": "b",
+        "text": "Drift as the applicant population changes"
+      },
+      {
+        "id": "c",
+        "text": "Algorithmic monoculture across the lenders",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Automation bias among loan officers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "When many decision makers rely on the same model, people meet the same outcome everywhere and a single failure spreads at once; NIST calls this an algorithmic monoculture, with increased susceptibility to correlated failures in settings such as lending. Market concentration is the strongest distractor and is related, but the harm described is the correlated rejections and the market-wide failure, not pricing power. Drift is a model degrading as data changes, and automation bias is human over-reliance on one system's output.",
+    "sources": [
+      "NIST AI 600-1, Generative AI Profile (2024), Section 2 (risk scope, note 3 on algorithmic monocultures) and Section 2.6 (harmful bias and homogenization)",
+      "Bommasani et al., Picking on the Same Person: Does Algorithmic Monoculture Lead to Outcome Homogenization? (NeurIPS 2022)"
+    ],
+    "tags": [
+      "algorithmic-monoculture"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2013",
+    "subdomain": "2.2",
+    "stem": "For a hiring screen, the governance committee set this rule: a model must be at least 88% accurate, and among the models that meet that floor, the one with the smallest gap in selection rates between groups is chosen. Data science reports four candidate models. Which should be selected?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Model 1: 92.5% accuracy, 7-point gap"
+      },
+      {
+        "id": "b",
+        "text": "Model 3: 88.5% accuracy, 1-point gap",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Model 2: 89% accuracy, 3-point gap"
+      },
+      {
+        "id": "d",
+        "text": "Model 4: 87% accuracy, 0.5-point gap"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The committee resolved the accuracy and fairness trade-off in advance: first the accuracy floor, then the smallest gap. Models 1, 2 and 3 meet the 88% floor, and Model 3 has the smallest gap of those. Model 4 is the strongest distractor because it has the smallest gap of all, but it falls below the accuracy floor. Models 1 and 2 are more accurate, but the rule does not reward accuracy above the floor.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Section 3 (trade-offs among trustworthiness characteristics) and MEASURE 2.11 (fairness and bias evaluated and documented)"
+    ],
+    "tags": [
+      "accuracy-fairness-tradeoff-rule"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2014",
+    "subdomain": "2.2",
+    "stem": "A city's team designing an AI phone line recruits residents who use speech-generating devices, residents with hearing loss and speakers of the region's minority languages to shape the requirements and test early prototypes. Which responsible AI principle does this activity MOST directly apply?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fairness"
+      },
+      {
+        "id": "b",
+        "text": "Transparency"
+      },
+      {
+        "id": "c",
+        "text": "Reliability and safety"
+      },
+      {
+        "id": "d",
+        "text": "Inclusiveness",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Inclusiveness asks that AI systems empower and engage everyone, including people of all abilities, and involving people who are most likely to be excluded in design and testing applies it directly. Fairness is the strongest distractor, since excluded groups could also be treated unfairly, but fairness concerns treating similar people alike and measuring disparities in outcomes, usually on a built system. Transparency concerns understanding what a system does, and reliability and safety concern consistent, safe operation.",
+    "sources": [
+      "Microsoft, Responsible AI principles and approach (inclusiveness: empower everyone and engage all people)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 3.1 and GOVERN 5.1 (diverse teams and external feedback)"
+    ],
+    "tags": [
+      "inclusiveness-principle"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2015",
+    "subdomain": "2.3",
+    "stem": "A refund agent makes erroneous refunds about 4 times a year, with an average loss of $25,000 each. A proposed human approval step for refunds over $500 would cost $60,000 a year in staff time and is expected to cut erroneous refunds to 1 a year at the same average loss. What is the control's net annual value?",
+    "options": [
+      {
+        "id": "a",
+        "text": "$15,000",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "$40,000"
+      },
+      {
+        "id": "c",
+        "text": "$75,000"
+      },
+      {
+        "id": "d",
+        "text": "-$35,000"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Expected annual loss falls from $100,000 (4 x $25,000) to $25,000 (1 x $25,000), a reduction of $75,000. Subtracting the control's $60,000 annual cost leaves a net value of $15,000. $75,000 is the strongest distractor: it is the loss reduction before the control's cost. $40,000 subtracts the cost from the original loss, and -$35,000 subtracts the cost from the remaining loss.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 5.1 (likelihood and magnitude of impacts) and MANAGE 1.2 (treatment prioritized by impact, likelihood and resources)"
+    ],
+    "tags": [
+      "ai-risk-quantification-ale"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2016",
+    "subdomain": "2.3",
+    "stem": "An AI risk register already maps each of a chatbot's risks to its components (model, prompts, retrieval data and tools) and to the controls that cover them. The red team lead now asks which known adversary techniques against AI systems those controls leave uncovered. Which addition to the mapping BEST answers this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Map risks and controls to the model, prompts, data and tools"
+      },
+      {
+        "id": "b",
+        "text": "Express each risk's rating as an annual loss range in dollars"
+      },
+      {
+        "id": "c",
+        "text": "Reassess the ratings every quarter"
+      },
+      {
+        "id": "d",
+        "text": "Map risks and controls to the ATLAS techniques they address",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "MITRE ATLAS catalogs adversary tactics and techniques against AI systems, so mapping risks and controls to its techniques shows which known techniques have no control. Mapping to components is the strongest distractor and is the right first step, but the register already has it, and it shows what each control protects rather than which attacks are covered. A loss range quantifies risk for budget decisions, and more frequent reviews do not change what is mapped.",
+    "sources": [
+      "MITRE ATLAS release 2026.10 (atlas-data, dist/v6/ATLAS-2026.10.yaml): tactics and techniques against AI systems",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 4.1 and MAP 4.2 (risks and controls mapped for all components)"
+    ],
+    "tags": [
+      "risk-mapping-atlas"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2017",
+    "subdomain": "2.3",
+    "stem": "An impact assessment covers four capabilities of a customer service agent. Account closure needs a human click and is soft-deleted for 30 days. Address changes run without approval and are logged and easily reversed. Order-status lookups are read-only. Refunds of up to $200 are issued without approval, and the money cannot be recovered once sent. Which capability should carry the highest impact rating for autonomous action?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Closing customer accounts"
+      },
+      {
+        "id": "b",
+        "text": "Changing shipping addresses"
+      },
+      {
+        "id": "c",
+        "text": "Issuing refunds to customers",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Looking up order status"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "For autonomous actions, impact turns on what the system can do without a human and whether the action can be undone. Refunds are both unapproved and irreversible. Account closure is the strongest distractor because it sounds the most severe, but it needs a human click and can be restored for 30 days. Address changes are autonomous but logged and easily reversed, and lookups change nothing.",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.3 impact assessments (autonomous actions)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 5.1 (likelihood and magnitude of impacts)",
+      "ISO/IEC 42005:2025, AI system impact assessment (iso.org/standard/44545.html)"
+    ],
+    "tags": [
+      "autonomous-action-impact"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2018",
+    "subdomain": "2.3",
+    "stem": "Under a company's tiering scheme, a use case's tier depends on both its human impact and its technical complexity, including autonomy and how many systems it can change. A meeting-notes summarizer sits in the lowest tier. The team now wants it to create tickets and send follow-up emails automatically in five internal systems. Its effect on people is unchanged. Which statement about its tier is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It should be reassessed for human impact, which the new actions raise"
+      },
+      {
+        "id": "b",
+        "text": "It should be reassessed for complexity, which the new autonomy raises",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "It should stay put, since tiers change only when human impact does"
+      },
+      {
+        "id": "d",
+        "text": "It should go to the top tier, since autonomous actions are high risk"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The scheme tiers on two axes, and the change raises technical complexity: the summarizer gains autonomy and write access to five systems. So its tier should be reassessed on that axis. Reassessing for human impact is the strongest distractor, but the stem says its effect on people is unchanged. A scheme with two axes does not wait for human impact alone, and moving straight to the top tier skips the assessment the scheme calls for.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.3 (level of risk management activity set by risk tolerance) and MAP 5.1",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.3 use-case risk tiers based on human impact and technical complexity"
+    ],
+    "tags": [
+      "tiering-technical-complexity"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2019",
+    "subdomain": "2.3",
+    "stem": "An AI sales assistant offers discounts on its own, and discounts drive a third of its sales, so the business must keep them. Red-team tests show prompt injection can make it grant discounts customers are not eligible for. Every guardrail tried so far has been a model-based filter, and none brought the rate within appetite. The pricing system can check any discount against the customer's eligibility rules. Which treatment is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove the assistant's ability to grant discounts on its own"
+      },
+      {
+        "id": "b",
+        "text": "Insure against discount losses"
+      },
+      {
+        "id": "c",
+        "text": "Check each discount against the pricing rules first",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Have the sales director sign off on accepting the remaining risk"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A deterministic check outside the model, against the pricing system's eligibility rules, stops any ineligible discount whatever the model was talked into, and it keeps a feature the business needs. Removing the capability is the strongest distractor and is the right treatment when the feature is dispensable, but here it would cut a third of sales. Insurance transfers part of the financial loss without reducing the risk, and accepting a risk above appetite is not the sales director's call.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MANAGE 1.3 (responses include mitigating, transferring, avoiding or accepting) and MANAGE 1.4",
+      "OWASP Top 10 for LLM Applications 2025, LLM06 Excessive Agency (enforce authorization in downstream systems rather than relying on the model)"
+    ],
+    "tags": [
+      "risk-treatment-deterministic-control"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2020",
+    "subdomain": "2.3",
+    "stem": "A company's AI policy lists the reassessment triggers for an approved use case: a model change, a new data source, a new user population, or drift past its alert threshold. Four changes were made this month to an internal HR policy assistant. Which one triggers a reassessment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Contractors can now use it as well as employees",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Its drift metric rose from 2% to 4%, against a 5% threshold"
+      },
+      {
+        "id": "c",
+        "text": "Its index was rebuilt from the same sources after an outage"
+      },
+      {
+        "id": "d",
+        "text": "Its server operating system received its monthly patches"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Opening the assistant to contractors adds a new user population, one of the policy's triggers, and changes who can see HR policy content and how it may be used. The drift increase is the strongest distractor because drift is a trigger, but it is still below the 5% threshold the policy uses. Rebuilding the index from the same sources adds no new data source, and routine operating system patching is normal change management.",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.3 reassessment triggers (model updates, behavioral drift, vulnerability disclosures)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.5 (ongoing monitoring and periodic review)"
+    ],
+    "tags": [
+      "reassessment-trigger-new-population"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2021",
+    "subdomain": "2.3",
+    "stem": "A private manufacturer in the EU will deploy a vendor's high-risk AI system to allocate shifts and monitor its employees' performance. The vendor has completed its conformity assessment. Once the EU AI Act's high-risk obligations apply, what must the manufacturer do before putting the system into use at the workplace?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Complete a fundamental rights impact assessment"
+      },
+      {
+        "id": "b",
+        "text": "Carry out its own conformity assessment of the system"
+      },
+      {
+        "id": "c",
+        "text": "Register the system in the EU database for AI systems"
+      },
+      {
+        "id": "d",
+        "text": "Inform workers' representatives and affected workers",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 26(7) requires deployers who are employers to inform workers' representatives and the affected workers before putting a high-risk system into service or using it at the workplace. A fundamental rights impact assessment is the strongest distractor, but Article 27 requires it of bodies governed by public law, private entities providing public services, and deployers of credit-scoring and life and health insurance systems; a private manufacturer allocating shifts is none of these. Conformity assessment is the provider's duty, and registration falls to providers and to public-authority deployers.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 26(7) and 26(8), Art. 27(1), Art. 43, Art. 49, Annex III point 4 and Art. 113(c)(i)"
+    ],
+    "tags": [
+      "deployer-worker-information"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2022",
+    "subdomain": "2.4",
+    "stem": "An engineer at a defense contractor wants to use a commercial LLM API to summarize unclassified, ITAR-controlled technical data. The provider encrypts traffic and stored data, but it runs inference in Ireland and Germany, where each request is decrypted for processing, and its support staff include foreign persons. What should the security manager require before any technical data is sent?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Confirm the provider's encryption uses FIPS 140-3 validated modules"
+      },
+      {
+        "id": "b",
+        "text": "Send it only to a U.S.-hosted deployment run by U.S. persons",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Strip personal data from the documents before each request"
+      },
+      {
+        "id": "d",
+        "text": "Add a contract clause that bars training on submitted data"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Inference needs the data in plain form, so the provider decrypts it in Ireland and Germany. That is not end-to-end encryption, because the provider holds the means of decryption, so the 22 CFR 120.54(a)(5) carve-out does not apply, and causing technical data to be unencrypted outside the United States, or open to foreign persons, is a release that needs authorization (120.56(a)). Keeping the work on a U.S.-hosted deployment that only U.S. persons operate avoids the export. Validated encryption is the strongest distractor: it is one condition of the carve-out for data that is only sent or stored encrypted, but it cannot help once the provider decrypts the data abroad to process it. Stripping personal data addresses privacy law, not export control, and a no-training clause limits reuse but not the export.",
+    "sources": [
+      "22 CFR 120.50 (export), 120.54(a)(5) and (b) (end-to-end encryption conditions and definition) and 120.56(a) (release), eCFR as of 2026-11-01"
+    ],
+    "tags": [
+      "export-controlled-foreign-ai-processing"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2023",
+    "subdomain": "2.4",
+    "stem": "A provider is training a general-purpose AI model that it will place on the EU market. Its crawler collects publicly available web pages, and some sites state in robots.txt and page metadata that their content is reserved from text and data mining. The provider's U.S. counsel believes the training is fair use. What does the EU AI Act require for those sites?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rely on the fair-use analysis, since the training takes place in the U.S."
+      },
+      {
+        "id": "b",
+        "text": "Keep the content, and list those sites in the public training summary"
+      },
+      {
+        "id": "c",
+        "text": "Honor the reservation and leave that content out unless licensed",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Keep the content, since anyone can read it without signing in"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Article 53(1)(c) requires GPAI providers to have a copyright policy that identifies and complies with rights reservations made under Article 4(3) of the DSM Directive, which may be machine-readable for online content. Recital 106 says this applies regardless of where training takes place, which defeats the fair-use argument. Listing the sites in the training summary is the strongest distractor because the summary is also required (Art. 53(1)(d)), but it does not satisfy the reservation. Public availability does not override an express reservation.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 53(1)(c) and (d)",
+      "Regulation (EU) 2024/1689, Recital 106",
+      "Directive (EU) 2019/790, Art. 4(3)"
+    ],
+    "tags": [
+      "gpai-tdm-opt-out"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2024",
+    "subdomain": "2.4",
+    "stem": "One shared fine-tuning pipeline will serve every business unit, including a health-insurance unit whose claims data is PHI and a defense unit whose test data is ITAR technical data. Other units' models will be used by staff and partners in environments with no HIPAA or export controls. Which design BEST keeps those obligations from spreading to every model the pipeline produces?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Classify at ingestion and send regulated data to separate pipelines",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Encrypt all of the training data at rest with customer-managed keys"
+      },
+      {
+        "id": "c",
+        "text": "Apply DLP to prompts that staff send to the deployed models"
+      },
+      {
+        "id": "d",
+        "text": "Filter identifiers out of model outputs before they are returned"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A model can memorize and reproduce its training data, so a model trained on PHI or ITAR technical data can carry those obligations wherever it is deployed. Classifying data at ingestion and keeping regulated data in separate pipelines and models stops that contamination at its source. Output filtering is the strongest distractor and is a reasonable layer for a model already trained on regulated data, but it leaves the obligations attached to every model and misses data it does not recognize. Encryption at rest protects stored data, not what models learn, and prompt DLP addresses what users send.",
+    "sources": [
+      "NIST AI 600-1, Generative AI Profile (2024), Section 2.4 (data privacy: training data memorization and leakage)",
+      "45 CFR 164.514(a) and (b) (when health information is de-identified)",
+      "22 CFR 120.56(a) (release of technical data)"
+    ],
+    "tags": [
+      "regulatory-contamination-segregation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2025",
+    "subdomain": "2.4",
+    "stem": "An EU employer deploys a vendor's high-risk AI system to rank job applicants. Once the AI Act's high-risk obligations apply, how long should it keep the system's automatically generated logs that are under its control? Its recruiters need them for 30 days, no other law sets a period, and its privacy policy keeps personal data no longer than necessary.",
+    "options": [
+      {
+        "id": "a",
+        "text": "30 days, the period its recruiters need, then delete on schedule"
+      },
+      {
+        "id": "b",
+        "text": "Delete each log once its ranking is done"
+      },
+      {
+        "id": "c",
+        "text": "Seven years, the period it already uses for payroll records"
+      },
+      {
+        "id": "d",
+        "text": "At least six months, then delete on a set schedule",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 26(6) requires deployers of high-risk systems to keep the logs under their control for a period appropriate to the intended purpose of at least six months, unless other Union or national law provides otherwise; here none does. Storage limitation then calls for deleting them on schedule once that period ends. Thirty days is the strongest distractor because it matches the business need and data minimization, but it falls below the legal minimum. Immediate deletion breaks the duty entirely, and seven years keeps personal data far longer than the purpose needs.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 26(6) and Art. 113(c)(i)",
+      "GDPR, Regulation (EU) 2016/679, Art. 5(1)(e) (storage limitation)"
+    ],
+    "tags": [
+      "high-risk-log-retention"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2026",
+    "subdomain": "2.4",
+    "stem": "A photo-editing app asks new users, in a separate optional step that does not affect access to the app, whether their photos may be used to train the company's AI models; agreeing takes one tap. To withdraw that consent later, users must email the support team and wait up to 30 days. Which change does GDPR require?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make training consent separate and optional for using the app"
+      },
+      {
+        "id": "b",
+        "text": "Make withdrawing consent as easy as giving it, such as one tap",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Explain the training purpose in a clearer, layered privacy notice"
+      },
+      {
+        "id": "d",
+        "text": "Ask users to re-confirm their training consent once every year"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 7(3) gives data subjects the right to withdraw consent at any time and requires that withdrawing be as easy as giving consent; one tap to agree and an email with a 30-day wait to withdraw fails that test. Separating consent from access is the strongest distractor, and it is the fix when a service is made conditional on consent, but the app already does it. A clearer notice and annual re-confirmation leave the withdrawal barrier in place.",
+    "sources": [
+      "GDPR, Regulation (EU) 2016/679, Art. 7(3) and 7(4) and Recital 43 (conditions for consent)"
+    ],
+    "tags": [
+      "consent-withdrawal"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2027",
+    "subdomain": "2.4",
+    "stem": "A marketing team generated a campaign image entirely from a series of detailed text prompts. A designer then hand-edited the lettering and arranged the image with the team's own photographs. The company wants U.S. copyright protection. What can it claim?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The whole image, since the detailed prompts were creative"
+      },
+      {
+        "id": "b",
+        "text": "Nothing, since any AI material makes the work unprotectable"
+      },
+      {
+        "id": "c",
+        "text": "The human edits and arrangement, but not the parts generated from prompts",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The whole image, since the AI provider's license assigns it"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The U.S. Copyright Office concluded that prompts alone do not give users enough control to be authors of the output, while human-authored modifications and the selection and arrangement of material can be protected. The whole-image claim based on detailed prompts is the strongest distractor, and it is the argument the Office rejected for current technology. AI material does not void protection for the human contributions, and a provider's license can assign whatever rights exist but cannot create authorship.",
+    "sources": [
+      "U.S. Copyright Office, Copyright and Artificial Intelligence, Part 2: Copyrightability (January 29, 2025), conclusions on prompts and on human modifications and arrangement"
+    ],
+    "tags": [
+      "ai-output-copyright-authorship"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2028",
+    "subdomain": "2.4",
+    "stem": "A hospital uses an LLM to turn clinical notes into short case summaries. Each summary gives only the patient's state, the year of admission, an age band under 90 and the diagnosis, with every other Safe Harbor identifier removed, and the hospital has no actual knowledge that a summary could identify anyone. How should the summaries be treated under HIPAA?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As de-identified, since they meet the Safe Harbor method",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "As PHI, since they are derived from patients' clinical notes"
+      },
+      {
+        "id": "c",
+        "text": "As a limited data set, which needs a data use agreement"
+      },
+      {
+        "id": "d",
+        "text": "As PHI, until an expert determination confirms the risk is low"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Under the Safe Harbor method, health information is de-identified when the listed identifiers are removed, which allows the state, the year and ages under 90 to remain, and the covered entity has no actual knowledge that the rest could identify someone. Derived data that meets the method is no longer PHI. That the summaries derive from PHI is the strongest distractor, and derived data often does remain PHI, but meeting Safe Harbor is what decides it, not where the data came from. A limited data set keeps more detail, such as dates and towns, and expert determination is an alternative method, not a further requirement.",
+    "sources": [
+      "45 CFR 164.514(a) and (b)(2)(i) and (ii) (Safe Harbor de-identification) and 164.514(e) (limited data set), eCFR as of 2026-11-01"
+    ],
+    "tags": [
+      "derived-data-safe-harbor"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2029",
+    "subdomain": "2.5",
+    "stem": "An AI writing tool passed vendor review largely on the strength of its ISO/IEC 42001 certificate. An incident later shows the writing tool lacked basic AI governance controls; the certificate covers only the vendor's separate HR chatbot product. Which due-diligence step was missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Reviewing its subprocessors and the terms flowed down to them"
+      },
+      {
+        "id": "b",
+        "text": "Requiring a current SOC 2 report together with a bridge letter"
+      },
+      {
+        "id": "c",
+        "text": "Reviewing its penetration test results"
+      },
+      {
+        "id": "d",
+        "text": "Checking the scope of its ISO/IEC 42001 certificate",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A certificate covers only the activities, products and sites in its scope, so due diligence must confirm that the scope includes the product being bought. Here it did not. Reviewing subprocessors is the strongest distractor and is essential due diligence, but it examines where the vendor sends data, not whether the certificate covers the product. A SOC 2 bridge letter covers the period since a report closed, and penetration tests check technical weaknesses rather than whether AI governance covers the product.",
+    "sources": [
+      "ISO/IEC 42001:2023, AI management systems (iso.org/standard/81230.html): requirements for an AI management system within the context of an organization",
+      "ISO/IEC 42006:2025, requirements for AI management system audit and certification bodies (iso.org/standard/44546.html)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 6.1 (third-party AI risks)"
+    ],
+    "tags": [
+      "vendor-certificate-scope"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2030",
+    "subdomain": "2.5",
+    "stem": "A company's claims app sends policyholders' claim files to an LLM API. The draft contract already has 180 days' notice of model changes, a 99.9% availability SLA, 24-hour breach notification and audit rights, and the provider's standard terms let it use customer inputs to improve its models. Which clause should procurement add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At least 90 days' notice before model changes or retirements"
+      },
+      {
+        "id": "b",
+        "text": "No use of submitted claims data to train the provider's models",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Service credits whenever monthly availability falls below 99.9%"
+      },
+      {
+        "id": "d",
+        "text": "Breach notification within 12 hours instead of 24 hours"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The open exposure is the provider's right to train on customer inputs, which would put policyholders' claim data into models other customers use. A clause barring training on submitted data closes it. Notice of model changes is the strongest distractor and is a key AI contract term, but the draft already gives 180 days. Service credits and a shorter breach deadline strengthen terms that are already present without addressing the training right.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 6.1 (third-party AI risks) and MANAGE 3.1",
+      "GDPR, Regulation (EU) 2016/679, Art. 28(3)(a) (processor acts only on documented instructions)"
+    ],
+    "tags": [
+      "no-training-on-customer-data"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2031",
+    "subdomain": "2.5",
+    "stem": "An AI vendor's contract requires notice within 24 hours of any personal data breach. Its hosted model was poisoned and gave some of the company's customers harmful advice for three weeks. No personal data was exposed, so the vendor sent no notice, and the company learned of the problem from complaints. The company logs every request it sends to the vendor, with the customer and the response. Which contract change BEST helps next time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Extend notice to incidents affecting the model's integrity or outputs",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A right to the vendor's records of the company's affected requests"
+      },
+      {
+        "id": "c",
+        "text": "Shorten the notice period for breaches from 24 hours to 12 hours"
+      },
+      {
+        "id": "d",
+        "text": "Require the vendor to hold cyber insurance that names the company as an insured"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The notice clause exists but covers only personal data breaches, so a poisoned model that harmed customers triggered no duty to tell the company. Extending notice to incidents affecting the model's integrity or outputs closes that gap. A right to the vendor's request records is the strongest distractor, and it is the fix when only the vendor can tell which customers were affected, but this company keeps its own logs. A shorter deadline still would not apply to this incident, and insurance compensates losses without warning the company.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 6.2 (contingency processes for failures or incidents in third-party data or AI systems) and MANAGE 3.1"
+    ],
+    "tags": [
+      "ai-incident-notification-scope"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2032",
+    "subdomain": "2.5",
+    "stem": "Every AI vendor delivers a machine-readable AI bill of materials with each release, so the company learned within an hour that 14 of its purchased AI products contain a flawed version of a tokenizer library. It then spent two weeks confirming that only 2 of them could actually be exploited. Which procurement requirement would BEST shorten this next time?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A machine-readable AIBOM listing models and datasets, per release"
+      },
+      {
+        "id": "b",
+        "text": "A right to audit each vendor's development environment"
+      },
+      {
+        "id": "c",
+        "text": "VEX statements from vendors on whether each product is affected",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Proof that each vendor holds ISO/IEC 42001 certification"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A bill of materials shows which products contain a component; a Vulnerability Exploitability eXchange (VEX) statement says whether a product is actually affected by a given vulnerability (not affected, affected, fixed or under investigation). The two weeks went to that second question. The AIBOM is the strongest distractor, and it is what made the first step fast, but vendors already supply it. An audit right still means investigating one vendor at a time, and a certification says nothing about a specific flaw.",
+    "sources": [
+      "CISA, Minimum Requirements for Vulnerability Exploitability eXchange (VEX) (April 2023), Section 2.7 (status values)",
+      "CycloneDX, Machine Learning Bill of Materials (ML-BOM) capability",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 4.1"
+    ],
+    "tags": [
+      "vex-procurement"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2033",
+    "subdomain": "2.5",
+    "stem": "A company buys a SaaS AI assistant that answers employees' questions from the company's own document stores. The vendor hosts and runs the model, the retrieval service and the multi-tenant index. After launch, employees find that some answers quote documents belonging to a different customer of the vendor. Which response fits the shared responsibility model?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The company corrects the document permissions the assistant inherits"
+      },
+      {
+        "id": "b",
+        "text": "The company blocks staff from the assistant until access is audited"
+      },
+      {
+        "id": "c",
+        "text": "The vendor retrains the model to refuse quoting"
+      },
+      {
+        "id": "d",
+        "text": "The vendor fixes tenant isolation in its retrieval service",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Under SaaS the vendor runs the platform, including how its multi-tenant index keeps one customer's data from another, so a cross-tenant leak is the vendor's to fix. Correcting document permissions is the strongest distractor, and it is the company's job when an assistant exposes the company's own overshared files, but no permission the company sets can expose another customer's data. Blocking staff is only a stopgap, and retraining the model would not fix a retrieval isolation failure.",
+    "sources": [
+      "Microsoft, AI shared responsibility model (learn.microsoft.com, Azure security fundamentals): division of responsibility by SaaS, PaaS and IaaS",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.5 shared responsibility models"
+    ],
+    "tags": [
+      "saas-shared-responsibility-tenant-isolation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2034",
+    "subdomain": "2.5",
+    "stem": "A company will send fine-tuning data to a cloud provider's confidential GPU virtual machines. It wants the data to be readable only by its approved training image running on genuine TEE hardware, and not by the provider's administrators. Which control BEST provides this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encrypt the data with a customer-managed key in the provider's KMS"
+      },
+      {
+        "id": "b",
+        "text": "Release the data key only after checking the VM's attestation",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Rely on the provider's SOC 2 Type II report covering its GPU fleet"
+      },
+      {
+        "id": "d",
+        "text": "Run the jobs on dedicated hosts that no other tenant can use"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Remote attestation lets the company verify that the expected code is running in a genuine TEE before it releases the key, so only that workload can decrypt the data. A customer-managed KMS key is the strongest distractor, but it protects data at rest and the provider's service releases it to the workload without proving what that workload is. A SOC 2 report describes the provider's controls without binding data to an attested workload, and dedicated hosts isolate tenants from each other, not from the provider.",
+    "sources": [
+      "Confidential Computing Consortium, A Technical Analysis of Confidential Computing v1.3 (2022), Section 5 (threat model) and Section 6 (attestation)"
+    ],
+    "tags": [
+      "attestation-before-key-release"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2035",
+    "subdomain": "2.5",
+    "stem": "A hospital's inference service runs in attested confidential VMs, so the cloud provider's administrators cannot read patient prompts or model weights in memory. The risk register must now record a threat this design does NOT address. Which one?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Malicious host firmware reading VM memory"
+      },
+      {
+        "id": "b",
+        "text": "The provider loading an altered inference image"
+      },
+      {
+        "id": "c",
+        "text": "The provider stopping or degrading the service",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A co-tenant reading data from shared host memory"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The Confidential Computing Consortium lists availability attacks, such as denial of service, as outside the threat model of current hardware TEEs: the operator still controls whether the VM runs. Reading by a co-tenant is the strongest distractor because side channels remain a concern, but attacks by software on the host, including other parties' workloads and host firmware, are within the TEE threat model. Attestation detects an altered inference image.",
+    "sources": [
+      "Confidential Computing Consortium, A Technical Analysis of Confidential Computing v1.3 (2022), Section 5.2.1 (in-scope threats: software attacks on the host), Section 5.2.2 (out-of-scope threats: availability attacks) and Section 6 (attestation)"
+    ],
+    "tags": [
+      "tee-availability-limit"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2036",
+    "subdomain": "2.6",
+    "stem": "A card network's fraud model must decide on about 5,000 transactions a second, within 100 milliseconds each. A wrongly blocked purchase is released when the customer taps 'this was me' in the bank's app, and analysts watch block rates and can adjust or pause the model. Which oversight model is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Human-on-the-loop",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Human-in-the-loop"
+      },
+      {
+        "id": "c",
+        "text": "Human-in-command"
+      },
+      {
+        "id": "d",
+        "text": "Fully automated operation"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Humans monitor the system's operation and can intervene, but no one approves each decision, which is human-on-the-loop; at this volume and speed, approving each decision is impossible. Human-in-the-loop is the strongest distractor, but it needs human intervention in every decision cycle. Human-in-command describes oversight of whether and how the system is used overall, and operation with analysts able to pause it is not fully automated.",
+    "sources": [
+      "High-Level Expert Group on AI, Ethics Guidelines for Trustworthy AI (European Commission, 2019), human agency and oversight (HITL, HOTL, HIC)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 3.5 (processes for human oversight defined)"
+    ],
+    "tags": [
+      "human-on-the-loop"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2037",
+    "subdomain": "2.6",
+    "stem": "Reviewers of a high-risk hiring system are trained on its limits and on the risk of over-relying on it, and they reject about a quarter of its recommendations in quality checks. The review screen, however, lets them only accept a recommendation or escalate it to the vendor; it has no way to change or set aside an output. Which human-oversight capability in EU AI Act Article 14 is MOST clearly missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Being aware of the tendency to over-rely on its output"
+      },
+      {
+        "id": "b",
+        "text": "Being able to override or disregard an output",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Being able to use a stop procedure"
+      },
+      {
+        "id": "d",
+        "text": "Being able to interpret outputs with given tools"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 14(4)(d) requires that overseers can decide not to use the system or to disregard, override or reverse its output in any particular situation, and an accept-or-escalate screen gives them no way to do that. Awareness of automation bias is the strongest distractor, since it is the most common oversight failure, but these reviewers are trained on it and do reject recommendations. Nothing suggests they lack a stop procedure or interpretation tools.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 14(4)(a) to (e) (human oversight) and Art. 26(2)"
+    ],
+    "tags": [
+      "override-capability-article-14"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2038",
+    "subdomain": "2.6",
+    "stem": "Claims adjusters can override an AI's fraud flag, and every override is logged with its reason and the adjuster. Analysis of a year of logs shows that overrides on one claim type, water damage, were later confirmed correct 92% of the time, while overrides on other claim types were usually wrong. Which change BEST addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Log each override with its reason and adjuster, then review patterns"
+      },
+      {
+        "id": "b",
+        "text": "Require a supervisor to approve every override before it takes effect"
+      },
+      {
+        "id": "c",
+        "text": "Raise the flag threshold so adjusters see fewer flags on all claims"
+      },
+      {
+        "id": "d",
+        "text": "Retrain or recalibrate the model on water-damage claims",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The override records have done their job: they show the model's flags on water-damage claims are mostly wrong, so the model needs correcting for that claim type. Logging and reviewing overrides is the strongest distractor, but it is already in place and produced this finding. Supervisor approval would slow overrides that are usually right, and a higher threshold on all claims would weaken detection where the flags are accurate.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MEASURE 3.1 and MANAGE 4.1 (post-deployment monitoring, including input from users)",
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 14(4)(d) (overriding outputs)"
+    ],
+    "tags": [
+      "override-log-analysis"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2039",
+    "subdomain": "2.6",
+    "stem": "After shadow image-generator use surfaced in expense reports, the company vetted an image tool through intake and gave marketing an approved one, and use of outside generators fell sharply. Twelve staff still upload client photos to one free generator whose terms grant it rights to reuse uploaded content. Policy and training are in place. What is the BEST next step?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Vet an image tool via intake and offer an approved one"
+      },
+      {
+        "id": "b",
+        "text": "Stop reimbursing personal AI subscriptions"
+      },
+      {
+        "id": "c",
+        "text": "Block that generator at the proxy and contact the 12 staff",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Remind staff of the policy and approved tools"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With an approved alternative in place and most use already moved to it, the remaining use of a tool whose terms let it reuse client photos is high risk and should be blocked, with direct follow-up to the people involved. Offering a vetted tool is the strongest distractor and was the right first step, but it has been done. The free tool has no subscription to stop reimbursing, and another general reminder repeats controls that are already in place.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.6 (AI system inventory) and GOVERN 6.1 (third-party AI risks)",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.6 shadow AI detection and management"
+    ],
+    "tags": [
+      "shadow-ai-residual-blocking"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2040",
+    "subdomain": "2.6",
+    "stem": "Policy requires human approval of credit-limit decisions, and one product line issues small limit increases automatically under an approved, documented exception. An auditor now asks how the system decided one customer's increase last March, including the inputs it used and which model version made the decision. Which artifact answers the request?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The decision log entry for that customer's increase",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The exception record, with approver, controls and expiry"
+      },
+      {
+        "id": "c",
+        "text": "The model card for the model version in use last March"
+      },
+      {
+        "id": "d",
+        "text": "The validation report for the model version in use then"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A decision log records each automated decision with its inputs, output and model version, which is exactly what the auditor asks for about one customer. The exception record is the strongest distractor and proves that automatic increases were authorized, but it says nothing about a single decision. A model card and a validation report describe the model version in general, not how it treated this customer.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 12 (record-keeping) and Art. 26(6) (deployers keep logs)",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.6 governance artifacts (model documentation, decision logs, exception records)"
+    ],
+    "tags": [
+      "decision-logs"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2041",
+    "subdomain": "2.6",
+    "stem": "An EU news site publishes AI-drafted articles on matters of public interest. Every article is reviewed and edited by a human editor before publication, and the publisher holds editorial responsibility for it. The drafting tool's provider already marks its outputs in a machine-readable format. Under EU AI Act Article 50, what must the news site itself do about these articles?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Disclose on each article that the text was artificially generated"
+      },
+      {
+        "id": "b",
+        "text": "No disclosure is needed, given the human editorial review",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Embed its own machine-readable mark showing the text is AI-made"
+      },
+      {
+        "id": "d",
+        "text": "Tell readers that they are interacting with an AI system"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 50(4) requires deployers to disclose AI-generated text published to inform the public on matters of public interest, but not where the content has undergone human review or editorial control and a person holds editorial responsibility. Both conditions are met. Disclosure on each article is the strongest distractor, and it is required for unreviewed AI text and for deep fakes. Machine-readable marking is the provider's duty under Article 50(2), already met, and the interaction notice applies to systems people interact with directly.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 50(1), 50(2) and 50(4), and Art. 113 (Art. 50 applies from 2 August 2026)"
+    ],
+    "tags": [
+      "ai-text-disclosure-editorial-exemption"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2042",
+    "subdomain": "2.6",
+    "stem": "An AI triage assistant for a support center has met its business case, cutting average handling time by 22%, and its compliance and bias audits found no issues. The risk committee now asks whether its accuracy in live use has held up against the level measured at validation a year ago. Which audit answers the committee?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A business-outcome audit against the approved business case"
+      },
+      {
+        "id": "b",
+        "text": "A compliance audit against policy"
+      },
+      {
+        "id": "c",
+        "text": "A bias audit of outcomes across customer groups"
+      },
+      {
+        "id": "d",
+        "text": "A drift audit against the validation baseline",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A drift audit compares live performance with the baseline measured at validation, which is the committee's question. A business-outcome audit is the strongest distractor because it also compares live results with an earlier target, but it measures business value, such as handling time, and that has been shown. Compliance and bias audits answer different questions and have already been done.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MEASURE 2.4 (functionality and behavior monitored in production) and MANAGE 2.2",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.6 internal and external audits for compliance, bias, drift and business outcomes"
+    ],
+    "tags": [
+      "drift-audit"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2043",
+    "subdomain": "2.7",
+    "stem": "A practical assessment tested 300 reviewers of an AI claims system against the reviewer role's required skills. Most reliably catch factual errors in the model's output but miss errors caused by out-of-date documents the system retrieved. What should the training plan do next?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Test each reviewer on realistic cases against role skills"
+      },
+      {
+        "id": "b",
+        "text": "Assign the standard AI awareness course to every reviewer"
+      },
+      {
+        "id": "c",
+        "text": "Train reviewers to spot answers built on stale retrieved sources",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Run a self-assessment survey of reviewers' confidence"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The gap analysis is done and has found a specific gap, so training should target that skill: recognizing outputs that rest on stale retrieved content. Practical testing against role skills is the strongest distractor and is the right way to find gaps, but it has already been done. A generic awareness course would not address this skill, and a confidence survey measures self-belief rather than ability.",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.7 skills assessments and gap analyses for AI operator competence",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.2"
+    ],
+    "tags": [
+      "targeted-training-from-gap"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2044",
+    "subdomain": "2.7",
+    "stem": "SOC analysts will start handling alerts from the company's new LLM gateway next month. Which training module should be required for them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Triage of LLM gateway telemetry with the AI incident playbook",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Writing application code that resists prompt injection attacks"
+      },
+      {
+        "id": "c",
+        "text": "Recognizing deepfake voice calls and AI-written phishing emails"
+      },
+      {
+        "id": "d",
+        "text": "Measuring model bias with group fairness metrics"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Role-based training matches content to what each role does, and SOC analysts need to read AI telemetry and follow AI incident procedures. Secure coding against prompt injection is the strongest distractor because it covers the same threats, but it belongs in developer training. Deepfake and phishing awareness belongs in training for all staff, and bias measurement in training for data scientists.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.2 (training to perform duties and responsibilities)",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.7 role-based AI security and ethics training programs"
+    ],
+    "tags": [
+      "role-based-training-soc"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2045",
+    "subdomain": "2.7",
+    "stem": "A company in the EU deploys only minimal-risk AI tools, such as a writing assistant and a meeting summarizer. Its counsel asks what the EU AI Act's AI literacy article, as amended in 2026, requires of it. Which answer is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing, because the article applies only to high-risk AI systems"
+      },
+      {
+        "id": "b",
+        "text": "Certify that each member of staff has reached a defined level of AI literacy"
+      },
+      {
+        "id": "c",
+        "text": "Nothing, because the duty now rests only with providers of AI systems"
+      },
+      {
+        "id": "d",
+        "text": "Take measures to support staff AI literacy suited to roles and context",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "As amended by Regulation (EU) 2026/1744, Article 4 requires providers and deployers of AI systems to take measures to support the AI literacy of their staff and others operating AI on their behalf, taking into account their knowledge, experience, training and the context of use. It applies to all AI systems, not only high-risk ones, so the high-risk-only reading is the strongest distractor. The amended text says the duty does not require guaranteeing any specific level of literacy, and it still applies to deployers as well as providers.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 4 (AI literacy, as amended) and Art. 113(a) (Chapter I applies from 2 February 2025)"
+    ],
+    "tags": [
+      "ai-literacy-article-4"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2046",
+    "subdomain": "2.7",
+    "stem": "An AI acceptable-use training program already reports participants' satisfaction ratings. The sponsor wants the evaluation plan to add a measure at the next Kirkpatrick level up. Which measure fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Monthly DLP alerts for data pasted into prompts"
+      },
+      {
+        "id": "b",
+        "text": "Pre- and post-training test scores on the policy's rules",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Share of staff rating the course as relevant"
+      },
+      {
+        "id": "d",
+        "text": "Lower yearly cost of AI-related data incidents"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Satisfaction is Level 1 (reaction), so the next level up is Level 2 (learning), traditionally measured with pre- and post-tests. DLP alerts are the strongest distractor and a strong measure, but they track on-the-job behavior, which is Level 3. Relevance ratings are another Level 1 measure, and incident cost reduction is a Level 4 result.",
+    "sources": [
+      "Kirkpatrick Partners, The Kirkpatrick Model (Levels 1 to 4: reaction, learning, behavior, results)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.2"
+    ],
+    "tags": [
+      "kirkpatrick-learning-level"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2047",
+    "subdomain": "2.7",
+    "stem": "Six months after role-based AI security training began, staff reports of suspected AI misuse rose 40%. Over the same period, with no change to the DLP rules, DLP blocks of confidential data in prompts rose by half, and independent audits confirmed that actual cases of confidential data entered into unapproved AI tools doubled. Which conclusion do these results support?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Staff recognize and report more, and risky behavior has fallen"
+      },
+      {
+        "id": "b",
+        "text": "The DLP rules were tightened, which inflates the misuse counts"
+      },
+      {
+        "id": "c",
+        "text": "Risky behavior has grown, so the training is not changing it",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The metrics conflict, so neither can be used to judge training"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Three independent measures moved the same way: more reports, more DLP blocks and more confirmed incidents. That points to more risky behavior, not just better detection, so the training is not changing behavior. Better recognition and reporting is the strongest distractor, and rising reports alone often mean that early in a program, but the audits confirm real incidents rose too. Nothing says the DLP rules changed, and the metrics agree rather than conflict.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 4.3 (practices to enable identification of incidents and information sharing)",
+      "Kirkpatrick Partners, The Kirkpatrick Model (Level 3 behavior and Level 4 results)"
+    ],
+    "tags": [
+      "training-metrics-interpretation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2048",
+    "subdomain": "2.7",
+    "stem": "A skills assessment for a new override console finds that 3 of the 40 operators who will oversee a high-risk AI system failed the practical test. All 3 work the night shift, and none of the 37 who passed can be moved to nights before go-live, so without the 3 no qualified operator is available at night. Go-live is in two weeks, and the system must run around the clock. What should happen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hold go-live until passed operators can staff every shift",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Go live with the 37; assign the 3 once they pass a retest"
+      },
+      {
+        "id": "c",
+        "text": "Go live with all 40, and retrain the 3 within the first 90 days"
+      },
+      {
+        "id": "d",
+        "text": "Go live by day only and run the system unattended at night"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Oversight must be assigned only to people with the necessary competence, and without the 3 the night shift has no qualified overseer, so go-live waits until every shift can be staffed by operators who passed. Going live with the 37 is the strongest distractor and would be right if they covered every shift, but here they cannot. Letting the 3 oversee before they are competent breaks the requirement, and running unattended at night removes oversight altogether.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 14(1) (effective oversight while in use) and Art. 26(2) (oversight by persons with competence, training and authority)",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.7 skills assessments and gap analyses for AI operator competence"
+    ],
+    "tags": [
+      "competence-before-oversight"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2049",
+    "subdomain": "2.7",
+    "stem": "A culture survey finds that staff know how to raise an ethical concern about an AI output and trust the process, but quality reviews show they rarely notice when a model's outputs treat customer groups differently, such as harsher wording for some names. Which training content BEST addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "How and to whom to raise ethical concerns about AI outputs"
+      },
+      {
+        "id": "b",
+        "text": "How to recognize signs of unfair treatment in AI outputs",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "How to compute group fairness metrics"
+      },
+      {
+        "id": "d",
+        "text": "Which data types the acceptable use policy bars from prompts"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The gap is recognition: staff do not notice unequal treatment in outputs, so training should teach them what it looks like. The escalation path is the strongest distractor and is what to teach when staff notice problems but do not act, but they already know and trust it. Computing fairness metrics is specialist content for data scientists, and the prompt data rules address a different risk.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.2 (training) and GOVERN 4.1 (critical thinking and safety-first mindset)",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.7 role-based AI security and ethics training programs"
+    ],
+    "tags": [
+      "unfairness-recognition-training"
+    ],
+    "status": "reviewed"
   }
 ]
