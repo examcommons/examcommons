@@ -13,54 +13,54 @@
     "audience": {
       "value": "People starting or growing a cybersecurity career who carry out core security work: protecting systems and data and responding to threats.",
       "source": "https://www.comptia.org/en-us/certifications/security/v8/",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     "level": {
       "value": "entry",
       "source": "https://www.comptia.org/en-us/blog/what-is-on-the-comptia-security-exam/",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     "validates": {
       "value": "Practical, hands-on security skills: layered controls, Zero Trust and cryptography; threats, vulnerabilities and AI-related risks; securing cloud, hybrid and on-premises environments; monitoring, identity and incident response; and governance, risk and compliance.",
       "source": "https://www.comptia.org/en-us/certifications/security/v8/",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     "eligibility": {
       "experience": {
         "value": "CompTIA lists two years of hands-on experience as a security administrator as recommended experience.",
         "source": "https://www.comptia.org/en-us/certifications/security/v8/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       }
     },
     "stats": {
       "format": {
         "value": "Up to 90 questions, a mix of multiple-choice and performance-based items",
         "source": "https://www.comptia.org/en-us/certifications/security/v8/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       },
       "passingScore": {
         "value": "750 on a scale of 100 to 900",
         "source": "https://www.comptia.org/en-us/certifications/security/v8/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       },
       "languages": {
         "value": [
           "English"
         ],
         "source": "https://www.comptia.org/en-us/certifications/security/v8/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       }
     },
     "keeping": {
       "validity": {
         "value": "Three years. Security+ is part of CompTIA's Continuing Education program, and each renewal runs for another three years.",
         "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       },
       "continuingEducation": {
         "value": "Earn 50 continuing education units (CEUs) in each three-year cycle, or renew with one qualifying activity, such as a CertMaster CE course or earning a qualifying higher-level certification.",
         "source": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       },
       "maintenanceFee": {
         "value": {
@@ -69,7 +69,7 @@
           "note": "per three-year cycle, only when renewing by uploading CEUs"
         },
         "source": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       }
     },
     "careers": {
@@ -77,17 +77,17 @@
         {
           "value": "Security analyst",
           "source": "https://www.comptia.org/en-us/certifications/security/",
-          "lastChecked": "2026-11-11"
+          "lastChecked": "2026-11-12"
         },
         {
           "value": "Security engineer",
           "source": "https://www.comptia.org/en-us/certifications/security/",
-          "lastChecked": "2026-11-11"
+          "lastChecked": "2026-11-12"
         },
         {
           "value": "Systems administrator",
           "source": "https://www.comptia.org/en-us/certifications/security/",
-          "lastChecked": "2026-11-11"
+          "lastChecked": "2026-11-12"
         }
       ]
     },
@@ -99,7 +99,7 @@
           "name": "CompTIA Network+"
         },
         "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       },
       {
         "value": {
@@ -108,7 +108,7 @@
           "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/"
         },
         "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       },
       {
         "value": {
@@ -117,7 +117,7 @@
           "url": "https://www.comptia.org/en-us/certifications/pentest/"
         },
         "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       },
       {
         "value": {
@@ -126,7 +126,7 @@
           "url": "https://www.comptia.org/en-us/certifications/securityx/"
         },
         "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       },
       {
         "value": {
@@ -135,7 +135,7 @@
           "name": "ISC2 CISSP"
         },
         "source": "https://www.comptia.org/en-us/resources/ce/renew-options/renewing-security-single/",
-        "lastChecked": "2026-11-11"
+        "lastChecked": "2026-11-12"
       }
     ]
   },
@@ -155,7 +155,7 @@
       "category": "official",
       "cost": "free",
       "note": "The source of truth for the five domains, their weights and every objective and bullet this pack is written to; it also lists acronyms and a sample hardware and software lab list.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Security+ V8 exam page",
@@ -163,7 +163,7 @@
       "category": "official",
       "cost": "free",
       "note": "CompTIA's page for SY0-801: launch date (November 17, 2026), question count, time limit, passing score, languages and the objectives summary.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Security+ certification overview (V7 and V8)",
@@ -171,7 +171,7 @@
       "category": "official",
       "cost": "free",
       "note": "CompTIA's Security+ landing page, which describes V7 and V8 during the changeover and links to each version's page.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Security+ V7 exam page (SY0-701)",
@@ -179,7 +179,7 @@
       "category": "official",
       "cost": "free",
       "note": "For candidates who still sit SY0-701: CompTIA lists its English retirement as June 11, 2027. This pack is written to SY0-801, not to this version.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Security+ (V7) practice questions",
@@ -187,7 +187,7 @@
       "category": "official",
       "cost": "free",
       "note": "CompTIA's own free sample questions with answers. They target V7, so use them for CompTIA's question style rather than as a V8 coverage check.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Performance-based questions explained (CompTIA)",
@@ -195,7 +195,7 @@
       "category": "official",
       "cost": "free",
       "note": "CompTIA's description of simulation and virtual PBQs, which exams use each type (it lists Security+ under simulation PBQs), and which ones you can skip and return to; the format this app approximates with single-answer items.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Performance-Based Questions FAQs (CompTIA)",
@@ -203,7 +203,7 @@
       "category": "official",
       "cost": "free",
       "note": "CompTIA's answers on PBQ navigation: Next and Previous buttons move between questions, and you can return to simulation PBQs.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA certification exam policies",
@@ -211,7 +211,7 @@
       "category": "official",
       "cost": "free",
       "note": "The candidate agreement, retake policy, ID requirements and exam delivery rules; the objectives PDF adds CompTIA's rule that using brain-dump material can cost you the certification.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-207: Zero Trust Architecture",
@@ -223,7 +223,7 @@
         "3.2"
       ],
       "note": "The reference definition of Zero Trust: policy engine, policy administrator and policy enforcement point, behind the Zero Trust bullets in 1.1 and 3.2.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA Zero Trust Maturity Model",
@@ -235,7 +235,7 @@
         "1.1"
       ],
       "note": "Breaks Zero Trust into identity, devices, networks, applications and data pillars, matching the user, device health and application access bullets in 3.2.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management",
@@ -246,7 +246,7 @@
         "1.3"
       ],
       "note": "Key types, key lengths, cryptoperiods and key management practices behind objective 1.3.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
@@ -258,7 +258,7 @@
         "3.2"
       ],
       "note": "The protocol behind most transport encryption; read the overview and handshake sections for key exchange and certificate use.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 5280: Internet X.509 PKI Certificate and CRL Profile",
@@ -269,7 +269,7 @@
         "1.3"
       ],
       "note": "Defines certificates, certificate paths and certificate revocation lists; OCSP, the online alternative to CRLs, is RFC 6960.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "FIRST CVSS v4.0 specification",
@@ -281,7 +281,7 @@
         "4.3"
       ],
       "note": "The scoring system named in 2.1; the specification and calculator show how base, threat and environmental metrics change a score.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST National Vulnerability Database",
@@ -293,7 +293,7 @@
         "4.3"
       ],
       "note": "CVE records (identifiers assigned through the CVE Program) enriched with CVSS scores and affected products, the usual starting point for vulnerability prioritization.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA Known Exploited Vulnerabilities Catalog",
@@ -305,7 +305,7 @@
         "2.1"
       ],
       "note": "Vulnerabilities with confirmed exploitation in the wild; a practical input for prioritizing remediation beyond the CVSS score.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-40 Rev. 4: Enterprise Patch Management Planning",
@@ -317,7 +317,7 @@
         "2.4"
       ],
       "note": "Treats patching as preventive maintenance with risk-based prioritization, the remediation and verification side of 4.3.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
@@ -329,7 +329,7 @@
         "4.5"
       ],
       "note": "The federal control catalog; CM-3 (Configuration Change Control) covers change approval, testing, documentation and review, the change management process in 1.2, and AC-2 covers account management.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA: Nation-State Threats",
@@ -341,7 +341,7 @@
         "2.3"
       ],
       "note": "CISA's overview of state-sponsored actors and their motives, such as espionage, intellectual property theft and disruption, for the threat actor and motivation bullets in 2.2.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MITRE ATT&CK",
@@ -355,7 +355,7 @@
         "2.3"
       ],
       "note": "The knowledge base of adversary tactics and techniques, named in 5.5 as a reference source and useful for reading indicators in 2.5.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Lockheed Martin Cyber Kill Chain",
@@ -367,7 +367,7 @@
         "4.7"
       ],
       "note": "The seven-phase intrusion model named in 5.5 as a reference source for assessments.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MITRE ATLAS",
@@ -378,7 +378,7 @@
         "2.6"
       ],
       "note": "ATT&CK-style tactics and techniques for attacks on AI systems, such as poisoning, evasion and prompt injection.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI 100-2 E2025: Adversarial Machine Learning taxonomy",
@@ -389,7 +389,7 @@
         "2.6"
       ],
       "note": "NIST's terminology for poisoning, evasion, privacy attacks and prompt injection, the threats listed in 2.6.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Top 10 for Large Language Model Applications",
@@ -402,7 +402,7 @@
         "4.6"
       ],
       "note": "The OWASP project page for LLM risks such as prompt injection, sensitive information disclosure and excessive agency, with links to the current list.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Top 10:2025",
@@ -415,7 +415,7 @@
         "4.1"
       ],
       "note": "The common web application risk categories, including injection and broken access control, behind the application attacks in 2.5 and application security in 4.1.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Cheat Sheet Series",
@@ -427,7 +427,7 @@
         "2.4"
       ],
       "note": "Short, practical guides on input validation, session cookies, secrets handling and more, for the application security bullets in 4.1.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA #StopRansomware Guide",
@@ -440,7 +440,7 @@
         "4.7"
       ],
       "note": "Prevention best practices and a response checklist for ransomware, linking indicators, backups and incident response.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
@@ -451,7 +451,7 @@
         "3.1"
       ],
       "note": "Three pages that define the cloud service and deployment models (public, private, community, hybrid) used in 3.1.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "AWS Shared Responsibility Model",
@@ -462,7 +462,7 @@
         "3.1"
       ],
       "note": "A cloud provider's own explanation of what the provider secures and what the customer secures, the responsibility consideration in 3.1.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Group Managed Service Accounts overview (Microsoft Learn)",
@@ -474,7 +474,7 @@
         "4.5"
       ],
       "note": "Vendor documentation for gMSAs, named in 3.2 under identity management: service accounts with automatically managed passwords.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
@@ -487,7 +487,7 @@
         "5.1"
       ],
       "note": "Business impact analysis, recovery strategies, alternate sites and plan testing, the core of 3.4 and the BIA bullet in 5.2.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization",
@@ -499,7 +499,7 @@
         "3.3"
       ],
       "note": "How to sanitize media before disposal or reuse, the disposal and decommissioning step of the asset life cycle in 4.2.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CIS Benchmarks",
@@ -512,7 +512,7 @@
         "5.1"
       ],
       "note": "Consensus hardening baselines for operating systems, cloud and applications; free PDFs on registration, with paid tooling around them.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CIS Critical Security Controls",
@@ -525,7 +525,7 @@
         "1.1"
       ],
       "note": "A prioritized control set that starts with asset and software inventory, tying asset management to the rest of a security program.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 9989: Domain-Based Message Authentication, Reporting, and Conformance (DMARC)",
@@ -536,7 +536,7 @@
         "4.1"
       ],
       "note": "The current DMARC standard (May 2026), which obsoletes RFC 7489: how DMARC builds on SPF (RFC 7208) and DKIM (RFC 6376) results through identifier alignment, with a published domain policy and reporting; BIMI in turn relies on DMARC enforcement.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-63B-4: Digital Identity Guidelines, Authentication and Authenticator Management",
@@ -547,7 +547,7 @@
         "4.5"
       ],
       "note": "The current guidance on authenticators, MFA, passwords (length over complexity, no forced expiration) and compromised-password checks in 4.5.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "FIDO Alliance: Passkeys",
@@ -558,7 +558,7 @@
         "4.5"
       ],
       "note": "What passkeys are and how phishing-resistant passwordless sign-in works, the passkey and passwordless bullets in 4.5.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
@@ -569,7 +569,7 @@
         "4.5"
       ],
       "note": "The authorization framework named in 4.5; know the roles (client, resource owner, authorization and resource servers) and that OAuth delegates authorization rather than proving identity.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OASIS Security Assertion Markup Language (SAML) 2.0 Technical Overview",
@@ -580,7 +580,7 @@
         "4.5"
       ],
       "note": "How identity providers, service providers and assertions work in SAML federation and single sign-on.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations",
@@ -591,7 +591,7 @@
         "4.7"
       ],
       "note": "NIST's current incident response guidance, organized around CSF 2.0; read it alongside CompTIA's own phase list in 4.7.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA Tabletop Exercise Packages",
@@ -603,7 +603,7 @@
         "3.4"
       ],
       "note": "Ready-made scenarios for running tabletop exercises, the preparation activities listed in 4.7.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
@@ -615,7 +615,7 @@
         "4.7"
       ],
       "note": "Collection, examination and analysis of data from files, memory, network traffic and applications, with order of volatility, for 4.8 and the forensics bullets in 4.7.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST Cybersecurity Framework (CSF) 2.0",
@@ -628,7 +628,7 @@
         "5.5"
       ],
       "note": "The Govern, Identify, Protect, Detect, Respond and Recover functions, a common frame for governance programs and gap analyses.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments",
@@ -640,7 +640,7 @@
         "2.1"
       ],
       "note": "Threat, vulnerability, likelihood and impact in a structured risk assessment, the core of 5.2.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management Practices",
@@ -652,7 +652,7 @@
         "2.3"
       ],
       "note": "Supplier assessment, contract requirements and ongoing monitoring, the vendor selection and monitoring bullets in 5.3.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "General Data Protection Regulation (EU) 2016/679, official text",
@@ -664,7 +664,7 @@
         "3.3"
       ],
       "note": "The primary source for controller and processor roles, the right to erasure and processing restrictions in 5.4 and the data roles in 3.3.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "PCI Security Standards Council document library",
@@ -677,7 +677,7 @@
         "5.4"
       ],
       "note": "The PCI DSS and its supporting documents, the best-known industry-based standard for financial data in 3.3 and 5.5.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
@@ -690,7 +690,7 @@
         "4.3"
       ],
       "note": "Planning and running reviews, scans and penetration tests, including rules of engagement, for 5.5 and the testing bullets in 5.3.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program",
@@ -701,7 +701,7 @@
         "5.6"
       ],
       "note": "How to plan, deliver and measure security awareness and training, the subject of 5.6.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST CSRC Glossary",
@@ -709,7 +709,7 @@
       "category": "free",
       "cost": "free",
       "note": "Authoritative definitions with sources for almost every acronym in the objectives' acronym list.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Security+ Study Guide: Exam SY0-801, 10th Edition (Chapple and Seidl, Wiley)",
@@ -717,7 +717,7 @@
       "category": "book",
       "cost": "paid",
       "note": "The Sybex study guide written to SY0-801; Wiley lists publication in January 2027.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Security+ Certification All-in-One Exam Guide (SY0-801) (Rogers and Heath, series editor Meyers)",
@@ -725,7 +725,7 @@
       "category": "book",
       "cost": "paid",
       "note": "The All-in-One guide written to SY0-801; the series editor's company lists the e-book for December 2026 and print for 2027.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA CertMaster Learn",
@@ -733,7 +733,7 @@
       "category": "course",
       "cost": "paid",
       "note": "CompTIA's own self-paced course, built to the exam objectives, with lessons, assessments and practice tests.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA CertMaster Labs",
@@ -741,7 +741,7 @@
       "category": "lab",
       "cost": "paid",
       "note": "CompTIA's hands-on virtual labs, the closest official practice for performance-based items, which this app cannot simulate.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Professor Messer's SY0-701 Security+ training course",
@@ -749,7 +749,7 @@
       "category": "course",
       "cost": "free",
       "note": "A widely used free video course. It is written to SY0-701; no SY0-801 course was posted when this entry was checked, so use it for overlapping topics only.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Wireshark",
@@ -762,7 +762,7 @@
         "2.5"
       ],
       "note": "The standard packet analyzer; capture and read traffic to practice the packet capture and protocol analysis in 4.4 and 4.8.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Nmap",
@@ -775,7 +775,7 @@
         "5.5"
       ],
       "note": "The standard network mapper and port scanner, for practicing discovery of ports and services and active reconnaissance.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Greenbone OpenVAS",
@@ -787,7 +787,7 @@
         "4.4"
       ],
       "note": "An open-source vulnerability scanner for practicing scans, reading findings and verifying remediation.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OpenSSL",
@@ -798,7 +798,7 @@
         "1.3"
       ],
       "note": "Generate keys and certificate signing requests, inspect certificates and compute hashes to make the PKI bullets in 1.3 concrete.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Security Onion",
@@ -811,7 +811,7 @@
         "4.7"
       ],
       "note": "A free platform for threat hunting, network security monitoring and log management, a hands-on stand-in for a SIEM.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Microsoft Sysinternals",
@@ -823,7 +823,7 @@
         "4.8"
       ],
       "note": "Windows utilities such as Process Explorer and Autoruns for examining processes, persistence and other host indicators.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CyberChef",
@@ -835,7 +835,7 @@
         "4.8"
       ],
       "note": "A browser tool for encoding, decoding, hashing and parsing data, useful for obfuscation, hashing and log-parsing practice.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     }
   ],
   "rating": {
