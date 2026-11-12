@@ -1,0 +1,406 @@
+[
+  {
+    "id": "ccsp-0001",
+    "subdomain": "1.1",
+    "stem": "A retailer hires a firm to compare payroll, expense and HR services from several cloud providers, negotiate terms, and set up contracts directly between the retailer and the three providers it chooses. Once the services go live, the retailer's staff use each provider's own portal, support desk and billing, and the firm has no further part. In ISO/IEC 17789 terms, which role did the firm play?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cloud service broker",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Inter-cloud provider"
+      },
+      {
+        "id": "c",
+        "text": "Cloud auditor"
+      },
+      {
+        "id": "d",
+        "text": "Cloud service integrator"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "ISO/IEC 17789 defines the cloud service broker as a cloud service partner that negotiates relationships between customers and providers, acquiring customers, assessing the marketplace and setting up legal agreements, and says the broker acts only during the contracting phase and is not involved while the service is consumed. That is exactly the firm's part here. The inter-cloud provider is the strongest distractor and would be the answer if the firm aggregated the three services and the retailer used only the firm's portal, support and billing for the life of the service, but here the retailer contracts with and uses the providers directly. A cloud auditor audits the service, and a cloud service integrator is a customer sub-role that connects cloud services to the customer's own systems.",
+    "sources": [
+      "ITU-T Y.3502 (08/2014), identical to ISO/IEC 17789:2014, clause 8.4.1.3 (cloud service broker: acts only during the contracting phase) and clause 8.3.1.6 (CSP:inter-cloud provider)",
+      "ITU-T Y.3502 (08/2014), identical to ISO/IEC 17789:2014, clause 8.4.1.2 (cloud auditor) and clause 8.2.1.4 (CSC:cloud service integrator)",
+      "CCSP Exam Outline (effective August 1, 2026), subdomain 1.1: cloud computing roles (cloud service partner, cloud service broker)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0002",
+    "subdomain": "1.1",
+    "stem": "An IT department calls its internal virtualization platform a private cloud. Business units reach it over the corporate network from any device, hardware is shared across all units, running workloads scale out automatically under load, and usage is metered and charged back monthly. To get a new virtual server, a unit files a ticket and an administrator builds it within three days. Which NIST essential characteristic does the platform MOST clearly lack?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rapid elasticity"
+      },
+      {
+        "id": "b",
+        "text": "Resource pooling"
+      },
+      {
+        "id": "c",
+        "text": "On-demand self-service",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Measured service"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST defines on-demand self-service as the consumer provisioning capabilities unilaterally, as needed, without human interaction with the provider. A ticket handled by an administrator is exactly that missing interaction. Rapid elasticity is the strongest distractor because a three-day build feels slow, but the stem says running workloads scale out and back automatically, which is elasticity. Shared hardware is resource pooling, and metering with chargeback is measured service.",
+    "sources": [
+      "NIST SP 800-145, The NIST Definition of Cloud Computing, Section 2 (Essential Characteristics)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0003",
+    "subdomain": "1.2",
+    "stem": "A company's contract with its SaaS provider is up for renewal. Legal wants a clause stating that, when the service ends, the company can retrieve all its data and application artifacts, after which the provider deletes every copy, including backups and contractually specified derived data, within an agreed period. Which cross-cutting aspect in ISO/IEC 17789 does this clause address?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Portability"
+      },
+      {
+        "id": "b",
+        "text": "Interoperability"
+      },
+      {
+        "id": "c",
+        "text": "Auditability"
+      },
+      {
+        "id": "d",
+        "text": "Reversibility",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "ISO/IEC 17789 defines reversibility as the process by which the customer retrieves its data and application artifacts and the provider then deletes all customer data, and contractually specified derived data, after an agreed period. Portability is the strongest distractor because it also concerns moving data out, but it is about moving data and applications between providers at low cost; it says nothing about the provider deleting its copies. Interoperability concerns services working together, and auditability concerns collecting evidence about the service.",
+    "sources": [
+      "ITU-T Y.3502 (08/2014), identical to ISO/IEC 17789:2014, clause 8.5.11 (Reversibility) and clause 8.5.8 (Portability)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0004",
+    "subdomain": "1.2",
+    "stem": "A national water utility has five regional divisions, each with its own budget and managers. It commissions a cloud environment that only the utility's divisions may use. A third-party firm owns and operates the environment in the firm's own facility, away from the utility's premises. Under NIST SP 800-145, which deployment model is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Community cloud"
+      },
+      {
+        "id": "b",
+        "text": "Private cloud",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Hybrid cloud"
+      },
+      {
+        "id": "d",
+        "text": "Public cloud"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST defines a private cloud as infrastructure provisioned for exclusive use by a single organization comprising multiple consumers, such as business units, and says it may be owned and operated by a third party and exist off premises. Community cloud is the strongest distractor because several separately managed groups share the environment, but a community cloud serves multiple organizations with shared concerns, and the divisions belong to one organization. Third-party ownership and an off-site facility do not make it public, which means open to the general public, or hybrid, which composes two or more distinct infrastructures.",
+    "sources": [
+      "NIST SP 800-145, The NIST Definition of Cloud Computing, Section 2 (Deployment Models: private cloud, community cloud)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0005",
+    "subdomain": "1.3",
+    "stem": "A company has exported its data and is closing its account with a SaaS file-sharing provider. The files held regulated data and were encrypted with the provider's own service-managed keys; the service offers no customer-managed key option, and the provider will not release or destroy specific drives. Which approach BEST gives the company assurance that its remaining data will be sanitized?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Overwrite each file with random data through the API before deleting it"
+      },
+      {
+        "id": "b",
+        "text": "Obtain the provider's independent audit report covering its deletion and media sanitization controls",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Delete the files, then schedule deletion of the keys that encrypted them"
+      },
+      {
+        "id": "d",
+        "text": "Delete everything, then request written confirmation of deletion from the provider"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The customer cannot reach the media or the keys, so it cannot sanitize anything itself; its assurance has to come from verified provider controls. NIST SP 800-88 Rev. 2 notes that for cloud storage the owner has no access to the physical media, so organizations should understand their sanitization options before storing sensitive data there. An independent audit report tests the provider's deletion and sanitization controls. A written confirmation is the strongest distractor because it is useful, but it is the provider's own statement. Deleting the keys is cryptographic erase, which is the right answer when the customer manages the keys, and the stem says it cannot. Overwriting through the API writes new versions without reaching earlier copies or replicas.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2 (September 2025), Section 3.1.2 (Purge Sanitization Method: logical storage such as cloud storage) and Section 3.2 (Cryptographic Erase)",
+      "Microsoft Learn, System and Organization Controls (SOC) 2 Type 2 offering page (independent examination of a cloud provider's controls)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0006",
+    "subdomain": "1.3",
+    "stem": "Attackers are actively exploiting a critical flaw in an open-source library used by a public web tier. The library's maintainers have confirmed the flaw but have not yet released a fixed version, and no configuration setting disables the vulnerable feature. The web tier runs in an autoscaling group launched from a hardened golden image. What should the security architect recommend now?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rebuild the golden image with the library's latest release and launch new instances from it"
+      },
+      {
+        "id": "b",
+        "text": "Compare running instances with the hardened baseline each week and report any drift"
+      },
+      {
+        "id": "c",
+        "text": "Install a configuration management agent that reapplies library updates at every boot"
+      },
+      {
+        "id": "d",
+        "text": "Add a web application firewall rule that blocks the exploit pattern until a fix ships",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With no fixed version available, neither patching nor rebuilding can remove the flaw, so the immediate step is a compensating control in front of the service: a firewall rule that blocks the exploit, a virtual patch, until the maintainers ship a fix. Rebuilding the image is the strongest distractor because it is the right way to patch an immutable fleet once a fix exists, and AWS Well-Architected describes immutable infrastructure as building every change into new infrastructure rather than patching in place; but the latest release is still vulnerable. An agent that reapplies updates has nothing to apply, and baseline drift checks do not detect a flaw that is in the baseline itself.",
+    "sources": [
+      "AWS Well-Architected Framework, Reliability Pillar, REL08-BP04 Deploy using immutable infrastructure",
+      "NIST SP 800-53 Rev. 5, SI-2 Flaw Remediation and SC-7 Boundary Protection"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0007",
+    "subdomain": "1.4",
+    "stem": "A business impact analysis for an order-processing service finds that an outage costs about $20,000 per hour and that the business can tolerate at most 2 hours of downtime. The architect has costed four cloud disaster recovery designs. Which design is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Active-active across two regions: recovery in under a minute, $600,000 a year"
+      },
+      {
+        "id": "b",
+        "text": "Pilot light with data replicated and servers off: recovery in about 3 hours, $60,000 a year"
+      },
+      {
+        "id": "c",
+        "text": "Warm standby at reduced capacity: recovery in about 1 hour, $180,000 a year",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Backup and restore from cross-region backup copies: recovery in about 24 hours, $15,000 a year"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The BIA sets a 2-hour tolerable downtime, so the design must recover within 2 hours; among those that do, the cheapest wins the cost-benefit comparison. Warm standby meets it at $180,000. The pilot light is the strongest distractor because it costs a third as much, but its 3-hour recovery exceeds the limit. Active-active costs $420,000 a year more for speed the business has said it does not need, and backup and restore misses the limit by nearly a day.",
+    "sources": [
+      "CCSP Exam Outline (effective August 1, 2026), subdomain 1.4: BIA, cost-benefit analysis and ROI",
+      "AWS Whitepaper, Disaster Recovery of Workloads on AWS: Recovery in the Cloud, Disaster recovery options in the cloud (backup and restore, pilot light, warm standby, multi-site active/active)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0008",
+    "subdomain": "1.4",
+    "stem": "A company plans to move its analytics onto a provider's proprietary serverless data warehouse. The CFO's main concern is being able to move to another provider within a year if prices rise sharply. Which requirement should the architect write into the design to address this concern MOST directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Export all warehouse data on a schedule in open, documented formats",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Sign in to the warehouse through the company's existing identity provider using federation"
+      },
+      {
+        "id": "c",
+        "text": "Encrypt all warehouse data with keys that the company generates and controls"
+      },
+      {
+        "id": "d",
+        "text": "Obtain a contractual availability commitment with service credits for missed targets"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The concern is vendor lock-in, which is a portability requirement: ISO/IEC 17789 describes portability as letting customers move their data or applications between providers at low cost and with minimal disruption, and notes that the switching cost depends on how well data formats line up. Regular export in open formats keeps that option real. Federated sign-in is the strongest distractor because it is an interoperability measure that eases moving users, but it does not move the data. Customer-controlled keys address provider access to data, and an availability commitment addresses downtime.",
+    "sources": [
+      "ITU-T Y.3502 (08/2014), identical to ISO/IEC 17789:2014, clause 8.5.8 (Portability) and clause 8.5.5 (Interoperability)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0009",
+    "subdomain": "1.5",
+    "stem": "A hospital must choose a SaaS scheduling provider this month. Its vendor policy says: for a service that has operated for less than a year, accept independent evidence that controls are suitably designed as of a specified date; for older services, require independent evidence that controls operated effectively over a period. The chosen provider launched its service five months ago. Which evidence should procurement require?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A SOC 2 Type 1 report as of a recent date",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A SOC 2 Type 2 report covering twelve months"
+      },
+      {
+        "id": "c",
+        "text": "A STAR Level 1 self-assessment entry"
+      },
+      {
+        "id": "d",
+        "text": "A signed controls attestation from the provider's CISO"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The service is five months old, so the policy's design-as-of-a-date rule applies, and a SOC 2 Type 1 report is the independent report on control design at a specified date. A Type 2 report is the strongest distractor because it is the stronger evidence for an established service, but it covers operating effectiveness over a period and could not span twelve months of a five-month-old service. A STAR Level 1 entry is a self-assessment and the CISO's letter is the provider's own statement; neither is independent.",
+    "sources": [
+      "Microsoft Learn, System and Organization Controls (SOC) 2 Type 2 offering page (Type 2 covers design and operating effectiveness over a period; Type 1 does not look back over a period)",
+      "Cloud Security Alliance, STAR program levels (Level 1 self-assessment, Level 2 third-party assurance)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0010",
+    "subdomain": "1.5",
+    "stem": "A US federal agency's production system, authorized in 2024, protects controlled unclassified information with hardware security modules whose FIPS 140-2 validation certificate moved to the CMVP Historical list after September 21, 2026. No change to the system is planned. What should the agency's security architect conclude?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace the modules at once, since FIPS 140-2 modules may no longer be used in any system"
+      },
+      {
+        "id": "b",
+        "text": "Keep the modules only if they also hold a Common Criteria certificate for a relevant profile"
+      },
+      {
+        "id": "c",
+        "text": "Keep using the modules in this existing system while planning a move to FIPS 140-3 modules",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Keep the modules only if the authorizing official signs a risk acceptance for the change"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST's CMVP says that after September 21, 2026 it places FIPS 140-2 modules on the Historical list, allowing agencies to continue using them for existing systems only, and that agencies should keep using them until replacement FIPS 140-3 modules are available. An unchanged production system is an existing system, so it may keep its modules while the agency plans replacement. Immediate replacement is the strongest distractor because it is what a new system would need, but the CMVP does not require it for existing systems. A Common Criteria certificate is not a substitute for FIPS 140 validation, and no risk acceptance is needed for a use the CMVP permits.",
+    "sources": [
+      "NIST CSRC, Cryptographic Module Validation Program project page (FIPS 140-2 sunset: Historical list after September 21, 2026; existing systems only)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0011",
+    "subdomain": "1.6",
+    "stem": "A cloud security team's SIEM raises well-tuned alerts, and a recent review found its detection coverage adequate. The problem is response: analysts spend most of each shift copying alert details into threat intelligence lookups, opening tickets and disabling the same kinds of compromised accounts by hand. Which capability should the security manager invest in FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "User and entity behavior analytics that profiles normal account activity"
+      },
+      {
+        "id": "b",
+        "text": "Security orchestration, automation and response playbooks",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A machine learning model that flags anomalies in the cloud audit logs"
+      },
+      {
+        "id": "d",
+        "text": "A threat intelligence platform that aggregates and scores external feeds"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The stem rules out detection as the gap and names repetitive enrichment, ticketing and containment as the bottleneck, which is what SOAR automates; Microsoft describes its SOAR capability as automating recurring, predictable enrichment, response and remediation tasks. A threat intelligence platform is the strongest distractor because enrichment is part of the toil, but it improves the intelligence, not the manual steps of using it. Behavior analytics and an anomaly model add detection, which the review found adequate.",
+    "sources": [
+      "Microsoft Learn, Automation in Microsoft Sentinel: Security orchestration, automation, and response (SOAR)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "ccsp-0012",
+    "subdomain": "1.6",
+    "stem": "A multinational plans to use a cloud AI service at its EU offices that analyzes employees' webcam video during meetings to infer their emotions, and feeds the results into performance reviews. The use has no medical or safety purpose. Under the EU AI Act, how is this use classified?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A high-risk AI system under Annex III"
+      },
+      {
+        "id": "b",
+        "text": "A system subject only to the transparency obligations of Article 50"
+      },
+      {
+        "id": "c",
+        "text": "A general-purpose AI model with systemic risk"
+      },
+      {
+        "id": "d",
+        "text": "A prohibited AI practice under Article 5",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Article 5(1)(f) prohibits the use of AI systems to infer the emotions of natural persons in the workplace and in education, except for medical or safety reasons, and the stem rules out both. Annex III is the strongest distractor because point 4(b) makes systems that monitor and evaluate workers' performance high-risk, which would be the answer if the system scored meeting behavior without inferring emotions; the prohibition takes the use out of the high-risk regime altogether. The Digital Omnibus on AI, Regulation (EU) 2026/1744, added new prohibitions to Article 5 but left point (f) unchanged. The Article 50 transparency duties and the general-purpose model category do not fit a prohibited use.",
+    "sources": [
+      "Regulation (EU) 2024/1689 (AI Act), Article 5(1)(f), EUR-Lex",
+      "Regulation (EU) 2024/1689, Annex III point 4(b) and Article 50",
+      "Regulation (EU) 2024/1689, EUR-Lex consolidated text of 27 July 2026 (includes Regulation (EU) 2026/1744, Digital Omnibus on AI), Article 5(1)(f)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

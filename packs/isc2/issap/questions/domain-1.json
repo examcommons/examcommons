@@ -1,0 +1,137 @@
+[
+  {
+    "id": "issap-0001",
+    "subdomain": "1.1",
+    "stem": "A retailer is designing an analytics platform for the purchase histories of its customers in the EU. Analysts must follow each customer's purchases over several years to model churn, and the privacy office requires that analysts cannot learn who any customer is. Which design BEST meets both requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Aggregate purchases into cohorts of at least 50 customers before loading, so that no record describes one person."
+      },
+      {
+        "id": "b",
+        "text": "Add calibrated noise to each query result under a per-analyst privacy budget, so no answer reveals one person."
+      },
+      {
+        "id": "c",
+        "text": "Swap customer identifiers for keyed tokens at ingestion, with the token key in a service analysts cannot reach.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Drop names and contact details and generalize ages and postcodes until each record matches at least 10 others."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Keyed tokens are pseudonymisation as GDPR Article 4(5) defines it: the data can no longer be attributed to a person without additional information (the token key), and that information is kept separately under its own controls. Article 25(1) names pseudonymisation as a data protection by design measure. The token stays the same for each customer, so analysts can still follow one customer's purchases for years. The other three are stronger privacy techniques for other jobs, and each one breaks the per-customer link the churn model needs. Cohorts remove individual records. Differential privacy adds random noise to analysis results (NIST SP 800-226), which suits published statistics, not per-customer modelling. A k-anonymous extract (NIST IR 8053, Section 3.4) with no customer key cannot connect one customer's purchases. Pseudonymised data is still personal data (Recital 26), so the rest of the GDPR applies.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 4(5) definition of pseudonymisation, Article 25(1) and Recital 26 (EUR-Lex, CELEX 32016R0679)",
+      "NIST SP 800-226, Guidelines for Evaluating Differential Privacy Guarantees (March 2025), Section 2",
+      "NIST IR 8053, De-Identification of Personal Information, Section 3.4 (k-anonymity)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0002",
+    "subdomain": "1.1",
+    "stem": "A software company signs a contract to run a case management service for a government agency. The contract requires that the agency be told within 24 hours of any incident affecting agency data, by any party that handles that data. The company's design uses a managed detection provider for monitoring and a hosted logging service that stores the agency's audit records. Which step BEST makes the notice requirement hold across the whole design?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Obtain each provider's latest independent assurance report and confirm it covers incident response."
+      },
+      {
+        "id": "b",
+        "text": "Add both providers to the third-party risk register, with a full reassessment each year."
+      },
+      {
+        "id": "c",
+        "text": "Tokenize the agency audit records before they reach the hosted service, so it holds no agency data."
+      },
+      {
+        "id": "d",
+        "text": "Write the agency's incident reporting deadline into the company's own contracts with each provider.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The agency contract binds the company, not its providers. The obligation reaches the providers only if the company flows it down into its own contracts with them, which is what NIST SP 800-53 SR-3(3) (sub-tier flow down) and SP 800-161r1 Section 3.1.2 describe. An assurance report shows that a provider can respond to incidents, but it creates no duty to notify the company within the agency's window. The risk register and annual reassessment are ongoing oversight, not an obligation. Tokenizing the logs might take the logging service out of scope, but the managed detection provider still handles agency data, and tokenized audit records may still be agency data.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SR-3(3) Sub-tier Flow Down",
+      "NIST SP 800-161r1-upd1, Section 3.1.2 The Role of C-SCRM in the Acquisition Process (flow-down control requirements to subcontractors)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0003",
+    "subdomain": "1.2",
+    "stem": "A risk assessment puts the risk from the anonymous upload feature of a legacy file-transfer server at medium, within the risk appetite the system owner has documented. The vendor will not fix the flaw. About 200 small suppliers submit invoices through anonymous upload, and all of them move to named accounts in three months. A filtering proxy for the flaw would cost more over those three months than the assessment's expected loss. Which risk treatment should the architect recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mitigate: put a filtering proxy in front of the upload path that blocks the exploit request."
+      },
+      {
+        "id": "b",
+        "text": "Avoid: disable anonymous upload now and require a named account for each transfer."
+      },
+      {
+        "id": "c",
+        "text": "Accept: record the risk with the owner's sign-off and a review date for when the suppliers move.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Transfer: extend the cyber insurance policy to cover a breach through this server."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-39 lists acceptance, avoidance, mitigation, sharing and transfer as risk responses, and explains that organizations accept a risk that is within tolerance when addressing it is not cost-effective. Here the risk is within the owner's documented appetite, it disappears in three months when the suppliers move, and the proxy costs more than the loss it would prevent, so recorded acceptance with a review date is the sound recommendation. The proxy would be the answer if the risk were above appetite. Avoidance would stop invoice intake from 200 suppliers now, and insurance for a three-month medium risk adds cost without reducing exposure. The architect advises; the system owner decides.",
+    "sources": [
+      "NIST SP 800-39, Section 3.3 Responding to Risk, Task 3-1 (types of risk response) and the supplemental guidance on risk acceptance"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0004",
+    "subdomain": "1.2",
+    "stem": "The business impact analysis for an order-processing platform, approved by the business owner this year, sets a maximum tolerable downtime of 4 hours for order intake. After the platform is restored, staff need about 90 minutes to re-enter the orders taken on paper during the outage before normal intake resumes. The IT disaster recovery plan, last updated three years ago, gives the platform a recovery time objective of 24 hours. Which recovery time objective should the new recovery design meet?",
+    "options": [
+      {
+        "id": "a",
+        "text": "1.5 hours"
+      },
+      {
+        "id": "b",
+        "text": "2.5 hours",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "4 hours"
+      },
+      {
+        "id": "d",
+        "text": "24 hours"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The business impact analysis is the current, owner-approved statement of what the business can tolerate, so it governs the design, and the outdated plan should be updated. NIST SP 800-34 Rev. 1 Section 3.2.1 says the RTO must ensure that the MTD is not exceeded, and that the time needed to reprocess data must be added to the RTO to stay within the MTD. Restoration plus 90 minutes of re-entry must fit inside 4 hours, so the RTO can be at most 2.5 hours. An RTO of 4 hours treats the MTD as the RTO and leaves no time for re-entry, and 1.5 hours mistakes the re-entry time for the recovery target.",
+    "sources": [
+      "NIST SP 800-34 Rev. 1, Section 3.2.1 Determine Business Processes and Recovery Criticality (MTD, RTO, RPO)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

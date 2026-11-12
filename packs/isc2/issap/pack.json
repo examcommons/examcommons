@@ -1,0 +1,821 @@
+{
+  "schemaVersion": 1,
+  "id": "isc2-issap",
+  "title": "ISC2 ISSAP (unofficial practice)",
+  "description": "Practice material written to the ISC2 ISSAP Certification Exam Outline effective August 1, 2025, the current outline as of November 2026; ISC2 has announced no newer one. The real exam is a 125-item, 3-hour exam with a passing grade of 700 out of 1000. It is fixed-form (linear): ISC2 delivers only CC, CISSP, CCSP and SSCP as adaptive (CAT) exams. Mock exams here are linear, 125 items in 3 hours, with no going back. ISC2's outline page lists multiple choice and advanced item types (the PDF lists multiple choice only); this pack uses single-answer multiple choice that tests the same skills. Coverage follows every bullet of the public outline as architecture and design-judgment scenarios, weighted by domain, and is not organized around any study guide's emphasis. ISC2 presents ISSAP as a next-level certification for CISSPs, but the CISSP is not required: the experience paths are a CISSP in good standing plus two years in one or more ISSAP domains, or seven years in two or more of them.",
+  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: ISC2's published ISSAP exam outline, its public exam pages, suggested-reference list and FAQ, public standards and frameworks, and the general format of ISC2-style questions. The questions are original and are not ISC2 exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by ISC2. Coverage follows the public outline closely but may not match the exam's actual focus.",
+  "provider": {
+    "id": "isc2",
+    "name": "ISC2",
+    "url": "https://www.isc2.org"
+  },
+  "exam": {
+    "itemCount": 125,
+    "timeLimitMinutes": 180,
+    "linear": true,
+    "code": "ISSAP",
+    "name": "Information Systems Security Architecture Professional",
+    "outlineVersion": "2025-08-01",
+    "officialUrl": "https://www.isc2.org/certifications/issap"
+  },
+  "resources": [
+    {
+      "title": "ISSAP Certification Exam Outline, effective August 1, 2025 (PDF)",
+      "url": "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/certifications/Certs/ISSAP/ISSAP-Exam-Outline-2025.pdf",
+      "category": "official",
+      "cost": "free",
+      "note": "The source of truth for the four domains, their weights and every subdomain bullet this pack is written to.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISSAP Certification Exam Outline summary page",
+      "url": "https://www.isc2.org/certifications/issap/issap-certification-exam-outline",
+      "category": "official",
+      "cost": "free",
+      "note": "The web version of the outline, with the exam facts table and a section on how ISC2 frames AI security across the four domains.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 ISSAP certification page",
+      "url": "https://www.isc2.org/certifications/issap",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's overview of the credential, its two experience paths, training options and exam purchase terms.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 suggested references: ISSAP",
+      "url": "https://www.isc2.org/certifications/references#ISSAP",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's public reading list for ISSAP, the origin of most titles in the book group below.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 ISSAP self-study resources",
+      "url": "https://www.isc2.org/certifications/issap/issap-self-study-resources",
+      "category": "official",
+      "cost": "mixed",
+      "note": "ISC2's own list of ISSAP study tools, free and paid.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2: New Exam Outlines for ISC2 Advanced Security Certifications (July 1, 2025)",
+      "url": "https://www.isc2.org/Insights/2025/07/new-exam-outlines-for-isc2-advanced-certifications",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's announcement that the current ISSAP, ISSEP and ISSMP outlines took effect on August 1, 2025, with the new domains and weights.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 Code of Ethics",
+      "url": "https://www.isc2.org/ethics",
+      "category": "official",
+      "cost": "free",
+      "subdomains": [
+        "1.1"
+      ],
+      "note": "On ISC2's ISSAP reference list; know the preamble and the four canons and apply them to architecture decisions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 Code of Professional Conduct",
+      "url": "https://www.isc2.org/about/Code-of-Professional-Conduct",
+      "category": "official",
+      "cost": "free",
+      "subdomains": [
+        "1.1"
+      ],
+      "note": "On ISC2's ISSAP reference list; extends the Code of Ethics with conduct principles on integrity, competence and reporting concerns.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 exams: process, scheduling and policies",
+      "url": "https://www.isc2.org/exams",
+      "category": "official",
+      "cost": "free",
+      "note": "Registration, exam day, scoring, retakes and the policies the outline asks candidates to read before registering.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 ISSAP Online Self-Paced Training",
+      "url": "https://www.isc2.org/training/online-self-paced/issap-online-self-paced",
+      "category": "course",
+      "cost": "paid",
+      "note": "ISC2's official on-demand ISSAP course, aligned by ISC2 to the current outline.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "The Open Group: TOGAF Standard",
+      "url": "https://www.opengroup.org/togaf",
+      "category": "free",
+      "cost": "mixed",
+      "subdomains": [
+        "2.1"
+      ],
+      "note": "Named in outline 2.1. The Open Group's home for the TOGAF Standard, including the Architecture Development Method (ADM) that most enterprise architecture questions assume.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "SABSA Institute: SABSA Executive Summary",
+      "url": "https://sabsa.org/sabsa-executive-summary/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "1.2"
+      ],
+      "note": "Named in outline 2.1. The public overview of SABSA, the business-driven security architecture framework; much of sabsa.org beyond this page is for members only.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Enterprise Security Architecture: A Business-Driven Approach (Sherwood, Clark and Lynas, CRC Press)",
+      "url": "https://www.routledge.com/Enterprise-Security-Architecture-A-Business-Driven-Approach/Sherwood-Clark-Lynas/p/book/9781578203185",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "2.1",
+        "1.2"
+      ],
+      "note": "The book that introduced SABSA, by its authors; the deepest public account of the SABSA layers and matrix.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OASIS Reference Model for Service Oriented Architecture 1.0",
+      "url": "https://docs.oasis-open.org/soa-rm/v1.0/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1"
+      ],
+      "note": "Outline 2.1 lists service-oriented architecture as an architecture type; this OASIS standard defines the core SOA concepts and vocabulary.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISO/IEC/IEEE 42010:2022 Architecture description (iso.org listing)",
+      "url": "https://www.iso.org/standard/74393.html",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "2.1",
+        "1.2"
+      ],
+      "note": "The international standard for describing an architecture through stakeholders, concerns, viewpoints and views; the listing page is free, the standard is sold.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CSA Enterprise Architecture Reference Guide v2",
+      "url": "https://cloudsecurityalliance.org/artifacts/enterprise-architecture-reference-guide-v2",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "3.2"
+      ],
+      "note": "The Cloud Security Alliance's reference architecture for secure cloud services, a worked example of the reference architectures and blueprints in outline 2.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CSA Security Guidance for Critical Areas of Focus in Cloud Computing",
+      "url": "https://cloudsecurityalliance.org/research/guidance",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1",
+        "3.2"
+      ],
+      "note": "On ISC2's ISSAP reference list (v5.0); the CSA's cloud security body of knowledge for the deployment model and cloud security bullets.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST Cybersecurity Framework (CSF) 2.0",
+      "url": "https://www.nist.gov/cyberframework",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "1.2"
+      ],
+      "note": "Six functions, Govern among them, that connect business objectives, risk and outcomes; a common frame for GRC architecture decisions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-37 Rev. 2: Risk Management Framework",
+      "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.2"
+      ],
+      "note": "The RMF steps from prepare to monitor, and the authorization artifacts an architect feeds and consumes.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments",
+      "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.2",
+        "2.2"
+      ],
+      "note": "How risk assessments are prepared, run and reported; the source for the risk assessment artifacts and treatment advice in outline 1.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "3.2",
+        "4.3",
+        "4.4"
+      ],
+      "note": "The control catalog behind most compliance-driven architecture work; also on ISC2's CISSP-family reference lists.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-160 Vol. 1 Rev. 1: Engineering Trustworthy Secure Systems",
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2",
+        "3.1"
+      ],
+      "note": "Systems security engineering principles and life cycle processes, the engineering view of architecture and requirements.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-160 Vol. 2 Rev. 1: Developing Cyber-Resilient Systems",
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "3.2"
+      ],
+      "note": "The cyber resiliency goals, objectives and techniques; the primary source for the resilient solutions bullet in outline 1.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1"
+      ],
+      "note": "Supply chain risk practices for the third-party and contractual obligations bullet in outline 1.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2",
+        "4.2",
+        "4.3"
+      ],
+      "note": "The zero trust tenets, logical components (policy engine, administrator and enforcement point) and deployment models.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-63-4: Digital Identity Guidelines",
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/4/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.1",
+        "4.2"
+      ],
+      "note": "Identity proofing, enrollment, authenticators and federation, with assurance levels for each; the primary source for identity lifecycle and authentication design.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-162: Guide to Attribute Based Access Control (ABAC)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.3"
+      ],
+      "note": "ABAC definitions and design considerations, for the attribute-based authorization approach in outline 4.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-204: Security Strategies for Microservices-based Application Systems",
+      "url": "https://csrc.nist.gov/pubs/sp/800/204/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "3.2"
+      ],
+      "note": "Security strategies for microservices, including authentication, access management and service discovery; the first of NIST's 800-204 series.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security",
+      "url": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1",
+        "3.2"
+      ],
+      "note": "OT and ICS architecture, risks and recommended countermeasures, for the operational technology bullets in outline 3.1 and 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISA/IEC 62443 series of standards (ISA overview)",
+      "url": "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards",
+      "category": "free",
+      "cost": "mixed",
+      "subdomains": [
+        "3.2"
+      ],
+      "note": "The industrial automation and control system security series, whose zones and conduits model is the usual way to segment OT; the overview is free, the standards are sold.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-209: Security Guidelines for Storage Infrastructure",
+      "url": "https://csrc.nist.gov/pubs/sp/800/209/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2"
+      ],
+      "note": "Threats and controls for storage systems, matching the storage security bullet in outline 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-190: Application Container Security Guide",
+      "url": "https://csrc.nist.gov/pubs/sp/800/190/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2"
+      ],
+      "note": "Risks and countermeasures for images, registries, orchestrators, containers and host operating systems, for platform security in outline 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-77 Rev. 1: Guide to IPsec VPNs",
+      "url": "https://csrc.nist.gov/pubs/sp/800/77/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2"
+      ],
+      "note": "IPsec concepts and VPN architecture choices, for the VPN and IPsec items in outline 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-81 Rev. 3: Secure Domain Name System (DNS) Deployment Guide",
+      "url": "https://csrc.nist.gov/pubs/sp/800/81/r3/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2"
+      ],
+      "note": "Secure DNS design and deployment, for the DNS item in the outline 3.2 network security bullet.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1",
+        "3.3"
+      ],
+      "note": "Key types, cryptoperiods and key management lifecycle states, the primary source for outline 3.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government",
+      "url": "https://csrc.nist.gov/pubs/sp/800/175/b/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.3"
+      ],
+      "note": "Which cryptographic mechanisms to use for which purpose, for the cryptographic design and implementation bullets in outline 3.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST Post-Quantum Cryptography project",
+      "url": "https://csrc.nist.gov/projects/post-quantum-cryptography",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.3"
+      ],
+      "note": "NIST's post-quantum standards and migration work, a cryptographic lifecycle and algorithm constraint every long-lived design now has to plan for.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-92: Guide to Computer Security Log Management",
+      "url": "https://csrc.nist.gov/pubs/sp/800/92/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.4"
+      ],
+      "note": "Log management infrastructure, retention and integrity, for outline 4.4; a Rev. 1 draft, the Cybersecurity Log Management Planning Guide, has also been released.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2"
+      ],
+      "note": "Adversary tactics and techniques, for threat intelligence input to threat models and for checking designs against known behavior.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FIRST: Common Vulnerability Scoring System (CVSS)",
+      "url": "https://www.first.org/cvss/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2"
+      ],
+      "note": "Named in outline 2.1. The CVSS specification and user guide, with the base, threat, environmental and supplemental metric groups of version 4.0.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP Threat Modeling Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2"
+      ],
+      "note": "A short, practical method for threat modeling with STRIDE and for turning results into mitigations.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP Application Security Verification Standard (ASVS)",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1",
+        "2.2"
+      ],
+      "note": "Verifiable application security requirements by level, useful for requirements traceability and for design verification.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OWASP Web Security Testing Guide",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.2"
+      ],
+      "note": "The successor to the OWASP Testing Guide; a reference for the testing and code review methods in outline 2.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OASIS SAML 2.0 Core specification",
+      "url": "https://docs.oasis-open.org/security/saml/v2.0/saml-core-2.0-os.pdf",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2"
+      ],
+      "note": "Named in outline 4.2. Assertions, protocols and the trust model behind browser single sign-on and federation.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2",
+        "4.3"
+      ],
+      "note": "Named in outline 4.2. Roles, grants and tokens for delegated authorization.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 4120: The Kerberos Network Authentication Service (V5)",
+      "url": "https://www.rfc-editor.org/rfc/rfc4120",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2"
+      ],
+      "note": "Named in outline 4.2. Tickets, the KDC and realm trust.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 2865: Remote Authentication Dial In User Service (RADIUS)",
+      "url": "https://www.rfc-editor.org/rfc/rfc2865",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2"
+      ],
+      "note": "Named in outline 4.2. The RADIUS protocol, used for network access authentication such as VPN and 802.1X.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 4511: Lightweight Directory Access Protocol (LDAP): The Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc4511",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2"
+      ],
+      "note": "Named in outline 4.2. The LDAP protocol: bind operations for authentication, and the search and modify operations directories use to serve identity data.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OASIS eXtensible Access Control Markup Language (XACML) 3.0",
+      "url": "https://docs.oasis-open.org/xacml/3.0/xacml-3.0-core-spec-os-en.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2",
+        "4.3"
+      ],
+      "note": "Named in outline 4.2. Policy language and the PEP, PDP, PIP and PAP architecture for externalized authorization.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "RFC 7644: System for Cross-domain Identity Management (SCIM) Protocol",
+      "url": "https://www.rfc-editor.org/rfc/rfc7644",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.1"
+      ],
+      "note": "The standard protocol for automated provisioning and de-provisioning across domains, for outline 4.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISO/IEC 27001:2022 information security management systems (iso.org listing)",
+      "url": "https://www.iso.org/standard/27001",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "1.1"
+      ],
+      "note": "The ISMS requirements standard, a common contractual and organizational requirement in outline 1.1; the listing page is free, the standard is sold.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "General Data Protection Regulation: Regulation (EU) 2016/679 (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "4.4"
+      ],
+      "note": "Named in outline 4.4; the official text, including data protection by design in Article 25.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "HHS: HIPAA Security Rule",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/security/index.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "4.4"
+      ],
+      "note": "Named in outline 4.4; HHS's summary and guidance for the HIPAA Security Rule, including its audit controls standard.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "PCI Security Standards Council document library",
+      "url": "https://www.pcisecuritystandards.org/document_library/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "4.4"
+      ],
+      "note": "Named in outline 4.4; the current PCI DSS and its logging, access control and segmentation requirements.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA: Federal Information Security Modernization Act (FISMA)",
+      "url": "https://www.cisa.gov/topics/cyber-threats-and-advisories/federal-information-security-modernization-act",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "4.4"
+      ],
+      "note": "Named in outline 4.4; CISA's page on FISMA and the federal reporting it drives.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Official (ISC)2 Guide to the ISSAP CBK, 2nd Edition (ISC2, CRC Press, 2017)",
+      "url": "https://www.routledge.com/products/9781315373300",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "2.1",
+        "3.2",
+        "4.2"
+      ],
+      "note": "ISC2's own ISSAP text; it predates the 2025 outline and is written to the earlier six-domain one, so use it for depth, not for coverage.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Security Architecture for Hybrid Cloud (Buckwell, Van daele and Horst, O'Reilly, 2024)",
+      "url": "https://www.oreilly.com/library/view/security-architecture-for/9781098157760/",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "2.1",
+        "3.1",
+        "3.2"
+      ],
+      "note": "On ISC2's ISSAP list; a practical architecture method using zero trust principles, from context and requirements through to operations.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Threat Modeling (Tarandach and Coles, O'Reilly, 2020)",
+      "url": "https://www.oreilly.com/library/view/threat-modeling/9781492056546/",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "2.1",
+        "2.2"
+      ],
+      "note": "On ISC2's ISSAP list; a survey of threat modeling methods and how to fit them into design work.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Learning Digital Identity (Windley, O'Reilly, 2023)",
+      "url": "https://www.oreilly.com/library/view/learning-digital-identity/9781098117689/",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "4.1",
+        "4.2",
+        "4.3"
+      ],
+      "note": "On ISC2's ISSAP list; identity concepts, authentication, federation and authorization architecture.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Logging in Action (Wilkins, Manning, 2022)",
+      "url": "https://www.manning.com/books/logging-in-action",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "4.4"
+      ],
+      "note": "On ISC2's ISSAP list; designing log collection, routing and processing pipelines with open source tools, for the log management bullets in outline 4.4.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Microsoft Threat Modeling Tool",
+      "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2"
+      ],
+      "note": "A free data-flow-diagram tool that generates STRIDE threats per element; good for practicing the outline 2.1 threat modeling bullet.",
+      "lastChecked": "2026-11-11"
+    }
+  ],
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Governance, Risk, and Compliance (GRC)",
+      "weight": 21,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Identify legal, regulatory, organizational, and industry requirements"
+        },
+        {
+          "id": "1.2",
+          "title": "Architecting for governance, risk, and compliance (GRC)"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Security Architecture Modeling",
+      "weight": 22,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Identify security architecture approach"
+        },
+        {
+          "id": "2.2",
+          "title": "Verify and validate design (e.g., functional acceptance testing, regression)"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Infrastructure and System Security Architecture",
+      "weight": 32,
+      "subdomains": [
+        {
+          "id": "3.1",
+          "title": "Identify infrastructure and system security requirements"
+        },
+        {
+          "id": "3.2",
+          "title": "Architect infrastructure and system security"
+        },
+        {
+          "id": "3.3",
+          "title": "Architect infrastructure and system cryptographic solutions"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Identity and Access Management (IAM) Architecture",
+      "weight": 25,
+      "subdomains": [
+        {
+          "id": "4.1",
+          "title": "Architect identity lifecycle"
+        },
+        {
+          "id": "4.2",
+          "title": "Architect identity authentication"
+        },
+        {
+          "id": "4.3",
+          "title": "Architect identity authorization"
+        },
+        {
+          "id": "4.4",
+          "title": "Architect identity accounting"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "22 items, two per subdomain across all four domains, interleaved by domain, at the real exam's pace of 180 minutes for 125 items. Take it before studying to see which domains and subdomains need the most work.",
+      "questionIds": [
+        "issap-0001",
+        "issap-0005",
+        "issap-0009",
+        "issap-0015",
+        "issap-0002",
+        "issap-0006",
+        "issap-0010",
+        "issap-0016",
+        "issap-0003",
+        "issap-0007",
+        "issap-0011",
+        "issap-0017",
+        "issap-0004",
+        "issap-0008",
+        "issap-0012",
+        "issap-0018",
+        "issap-0013",
+        "issap-0019",
+        "issap-0014",
+        "issap-0020",
+        "issap-0021",
+        "issap-0022"
+      ],
+      "timeLimitMinutes": 35,
+      "linear": true
+    }
+  ]
+}

@@ -2,16 +2,16 @@
   {
     "id": "isc2ai-0035",
     "subdomain": "4.1",
-    "stem": "An enterprise RAG assistant indexes documents from every department. Employees report answers that quote HR files they cannot open in the source system. What is the BEST architectural fix?",
+    "stem": "An enterprise RAG assistant filters retrieved documents by each user's permissions, using a copy of the source systems' access lists that syncs every 24 hours. An employee removed from an HR project yesterday morning still gets answers quoting that project's files. What is the BEST fix?",
     "options": [
       {
         "id": "a",
-        "text": "Filter retrieval by the requesting user's permissions in the source systems",
+        "text": "Check each document against the source system's live permissions at query time",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Deploy a separate fine-tuned model for each department's documents"
+        "text": "Split the index so each source system's documents sit in a separate store"
       },
       {
         "id": "c",
@@ -19,13 +19,15 @@
       },
       {
         "id": "d",
-        "text": "Add a system prompt instruction telling the model never to reveal HR content"
+        "text": "Tell the model never to quote retrieved HR files the user lacks permissions for"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "The flaw is that retrieval ignores source-system authorization. Enforcing the user's permissions at retrieval time keeps unauthorized content out of the context entirely. A system prompt rule is a probabilistic instruction that prompt injection or ordinary phrasing can defeat, so it is not an access control. Encryption at rest does not change who can query, and per-department models are costly and still leak within a department.",
+    "strongestDistractor": "b",
+    "rationale": "Permission-aware retrieval is the right control, but a daily copy of the access lists leaves a window in which a revoked user still retrieves content. Checking the source system's current permissions at query time, or syncing changes as they happen, closes that window. Separate per-department stores coarsen access but would still not reflect one user's removal from one project. A system prompt instruction is not an access control, and encryption at rest does not change who can query.",
     "sources": [
-      "OWASP LLM08:2025 Vector and Embedding Weaknesses (permission-aware retrieval); OWASP LLM02:2025 Sensitive Information Disclosure."
+      "OWASP LLM08:2025 Vector and Embedding Weaknesses (permission-aware vector stores)",
+      "NIST SP 800-207, Zero Trust Architecture (per-request access decisions)",
+      "Outline 4.1, AI threat modeling across RAG and vector database components"
     ],
     "tags": [
       "baseline"
@@ -35,30 +37,32 @@
   {
     "id": "isc2ai-0036",
     "subdomain": "4.1",
-    "stem": "A regulated firm must keep inference data within its own jurisdiction, wants to inspect and pin model weights, and has a mature GPU operations team. Which deployment option BEST fits?",
+    "stem": "An EU firm must keep inference data in the EU and launch an assistant within six weeks. It has no staff who can operate GPU infrastructure and no need to inspect or pin model weights. Which deployment option BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "A hosted model API with prompts filtered through an on-premises proxy"
+        "text": "A self-hosted open-weight model in the firm's own EU data center"
       },
       {
         "id": "b",
-        "text": "A hosted model API using the provider's in-region endpoint and a data processing agreement"
+        "text": "A hosted model API on a global endpoint, behind an on-premises filtering proxy"
       },
       {
         "id": "c",
-        "text": "A consumer AI assistant licensed through an enterprise subscription"
+        "text": "A hosted API on the provider's EU endpoint, under a processing agreement",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "A self-hosted open-weight model in the firm's own controlled environment",
-        "correct": true
+        "text": "A consumer AI assistant licensed through an enterprise subscription"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Only a self-managed open-weight deployment meets all three needs: residency, weight inspection and version pinning, and the firm has the skills to run it. A regional hosted API with a DPA can satisfy residency but does not give access to weights or full control over version changes. The consumer subscription and the proxy approach leave the model and its changes in the provider's hands.",
+    "strongestDistractor": "a",
+    "rationale": "A hosted API in the EU region, under a data processing agreement, meets the residency need without GPU operations skills, and the firm needs nothing that self-hosting would add. Self-hosting an open-weight model is the best fit for a firm that must inspect or pin weights and can run the infrastructure, but this firm can do neither in six weeks. A global endpoint may process data outside the EU even with a proxy in front of it, and a consumer subscription gives little control over data handling.",
     "sources": [
-      "NIST AI 100-1, Govern 6 (third-party software and data); outline 4.1 'build vs. buy evaluations (hosted vs. self-managed)'."
+      "NIST AI 100-1, Govern 6 (third-party software and data)",
+      "GDPR Article 28 (processor contracts)",
+      "Outline 4.1, build vs. buy evaluations (hosted vs. self-managed)"
     ],
     "tags": [
       "baseline"
@@ -68,30 +72,31 @@
   {
     "id": "isc2ai-0037",
     "subdomain": "4.2",
-    "stem": "An agent writes and runs Python code to analyze files that users upload. Which control is MOST important for this capability?",
+    "stem": "An agent writes and runs Python code to analyze files that users upload. The code already runs in an ephemeral container with no credentials and with CPU and memory limits. A test shows the code can still reach the internet and the cloud instance metadata endpoint. What should be added FIRST?",
     "options": [
       {
         "id": "a",
-        "text": "Run it in an ephemeral sandbox with no credentials, restricted egress and resource limits",
+        "text": "Deny all outbound network traffic from the container by default",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Run it on the application server under a low-privilege operating system account"
+        "text": "A low-privilege operating system account for code in the container"
       },
       {
         "id": "c",
-        "text": "Run static analysis on each generated script and block any with dangerous calls"
+        "text": "Static analysis that blocks scripts containing network or system calls"
       },
       {
         "id": "d",
-        "text": "Have the model review its own code for security issues before it runs"
+        "text": "A step in which the model reviews its own code before it runs"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Model-generated code acting on untrusted input must be assumed hostile, so strong isolation that limits what it can reach is the primary control. Static analysis is a useful extra layer, but determined or obfuscated code can bypass it, and it does not contain what gets through. Self-review by the model is unreliable, and a low-privilege account on the application server still shares the host and its network.",
+    "rationale": "The sandbox already removes credentials and limits resources; the open path is the network. Default-deny egress, which also blocks the instance metadata endpoint that can hand out cloud credentials, stops exfiltration and credential theft whatever the code does. Static analysis is a useful extra layer, but obfuscated code can evade it. Model self-review is unreliable, and a low-privilege account inside the container does not restrict network access.",
     "sources": [
-      "OWASP LLM05:2025 Improper Output Handling and LLM06:2025 Excessive Agency; MCP Security Best Practices (sandboxing)."
+      "OWASP LLM05:2025 Improper Output Handling and LLM06:2025 Excessive Agency",
+      "Outline 4.2, isolation and sandboxing for AI training and inference workloads"
     ],
     "tags": [
       "baseline"
@@ -101,30 +106,32 @@
   {
     "id": "isc2ai-0038",
     "subdomain": "4.2",
-    "stem": "Two business units share a multi-tenant GPU cluster for training. One unit trains on highly sensitive data. Which control BEST reduces cross-tenant exposure for that unit?",
+    "stem": "Two business units train models on one shared GPU cluster. One unit's data is highly sensitive, and a review flags that its data could remain in GPU memory that the other unit's jobs use next. Which control MOST directly addresses that risk?",
     "options": [
       {
         "id": "a",
-        "text": "Encrypting the sensitive training data at rest in the shared storage tier"
+        "text": "Give each unit its own job-submission quota on the shared scheduler"
       },
       {
         "id": "b",
-        "text": "Per-user rate limits on job submissions to the shared cluster scheduler"
+        "text": "Run its jobs in confidential VMs attached to the cluster's standard GPUs"
       },
       {
         "id": "c",
-        "text": "Higher cooling and power redundancy for the racks that hold the GPUs"
+        "text": "Encrypt the sensitive unit's training data at rest in shared storage"
       },
       {
         "id": "d",
-        "text": "Dedicated or hardware-partitioned accelerators, with GPU memory cleared between jobs",
+        "text": "Reserve dedicated GPUs that only the sensitive unit's training jobs use",
         "correct": true
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "Shared accelerators can leak data through residual memory and shared hardware resources, so isolating accelerator capacity addresses the cross-tenant path directly. Encryption at rest is a sound baseline control, but data is decrypted into GPU memory during training, which is where the cross-tenant risk lies. Rate limits address availability, and cooling and power redundancy are environmental controls.",
+    "strongestDistractor": "b",
+    "rationale": "The risk is residual data in shared accelerator memory, so isolating accelerator capacity, with GPUs (or hardware partitions) dedicated to the sensitive unit, removes the cross-tenant path. A confidential VM protects CPU memory, but a GPU without confidential computing support sits outside that protection, so data in its memory is not covered. Encryption at rest does not protect data once it is decrypted into GPU memory, and quotas address fair use, not isolation.",
     "sources": [
-      "NVIDIA Multi-Instance GPU and confidential computing documentation; outline 4.2 'isolated accelerator capacity'."
+      "NVIDIA Multi-Instance GPU User Guide (hardware partitioning of GPU memory and compute)",
+      "NVIDIA, Confidential Computing on H100 GPUs (GPU memory protection requires GPU support)",
+      "Outline 4.2, isolated accelerator capacity"
     ],
     "tags": [
       "baseline"
@@ -134,30 +141,31 @@
   {
     "id": "isc2ai-0039",
     "subdomain": "4.3",
-    "stem": "Which pipeline pattern BEST prevents a fine-tuned model whose safety behavior has degraded from being deployed?",
+    "stem": "A pipeline blocks promotion unless a fine-tuned model meets thresholds on its safety evaluation suite, which is entirely in English. A model passed the gate, yet in production it complies with harmful requests written in Spanish, one of the product's three languages. Which change BEST prevents a repeat?",
     "options": [
       {
         "id": "a",
-        "text": "A promotion gate that blocks deployment unless safety evaluations meet set thresholds",
+        "text": "Add every product language to the gated evaluations",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Production monitoring that alerts when unsafe outputs exceed a baseline rate"
+        "text": "Monitor production in each language for unsafe-output rates above a baseline"
       },
       {
         "id": "c",
-        "text": "A manual spot check of sample outputs by the developer who did the fine-tuning"
+        "text": "Raise the gate's pass thresholds on the existing English suite"
       },
       {
         "id": "d",
-        "text": "Unit tests on the fine-tuning code that run automatically on every commit"
+        "text": "Have the developer who fine-tuned the model spot-check sample outputs"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A gate that fails the pipeline when evaluations fall below thresholds stops the bad model before release. Production monitoring is needed too, but it detects problems after users are exposed. A developer spot check is neither independent nor systematic, and unit tests check code, not the model's behavior.",
+    "rationale": "A gate is only as good as what it tests: the suite never exercised Spanish, so it could not block a model whose safety behavior does not carry over to it. Extending the gated evaluations to every language the product serves closes the gap before release. Production monitoring is needed too, but it detects the failure after users are exposed. Raising English thresholds and developer spot checks do not test the missing language systematically.",
     "sources": [
-      "NIST AI 100-1, Measure 2 and Manage 1 (pre-deployment evaluation and go/no-go); NIST SP 800-218A."
+      "NIST AI 100-1, Measure 2.3 and 2.6 (evaluation under deployment-like conditions; safety evaluation)",
+      "Outline 4.3, validation checkpoints and pipeline gating patterns"
     ],
     "tags": [
       "baseline"
@@ -167,30 +175,31 @@
   {
     "id": "isc2ai-0040",
     "subdomain": "4.3",
-    "stem": "Months after deployment, a dataset used for fine-tuning is found to contain poisoned records. Which capability MOST determines how quickly the team can identify every affected model?",
+    "stem": "Months after deployment, a fine-tuning dataset is found to contain poisoned records. The team must list every model and adapter built from the poisoned version, including adapters later fine-tuned from those adapters. Which capability MOST determines how quickly it can do this?",
     "options": [
       {
         "id": "a",
-        "text": "Lineage records linking each dataset version to the models and adapters built from it",
-        "correct": true
+        "text": "Hashes of each dataset version kept beside the data in its bucket"
       },
       {
         "id": "b",
-        "text": "Container image scanning in the model deployment pipeline"
+        "text": "Lineage records linking each dataset version to the models derived from it",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "Machine unlearning that can remove the poisoned records' influence from a model"
+        "text": "Registry records in which owners list each model's training sources by hand"
       },
       {
         "id": "d",
-        "text": "A software bill of materials listing the Python packages used in training"
+        "text": "Storage access logs showing which training jobs read the dataset"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Identifying affected models is a lookup problem: lineage records connect each dataset version to every model and adapter derived from it. Unlearning is a remediation option, used after you know which models are affected. A package SBOM omits data dependencies, and container scanning addresses software vulnerabilities.",
+    "strongestDistractor": "d",
+    "rationale": "Finding everything derived from a dataset, including second-generation adapters that never read it directly, is a graph lookup that lineage tracking answers. Access logs can identify the jobs that read the dataset, a fallback when no lineage exists, but they miss models built from those jobs' outputs. Hashes prove which version is which without recording what used it, and hand-entered registry fields are incomplete and slow to search.",
     "sources": [
-      "NIST AI 100-1, Manage 3.2 (monitoring pre-trained models) and Map 4 (third-party data); outline 4.3 'lineage tracking for fine-tuning'."
+      "NIST AI 100-1, Map 4.1 and Manage 3.2 (third-party data; monitoring pre-trained models)",
+      "Outline 4.3, lineage tracking for fine-tuning"
     ],
     "tags": [
       "baseline"
@@ -200,30 +209,32 @@
   {
     "id": "isc2ai-0041",
     "subdomain": "4.4",
-    "stem": "An LLM turns user questions into SQL that the application runs against the production database. Which control is MOST effective against harmful queries?",
+    "stem": "An LLM turns users' questions into SQL that runs under a read-only database account limited to reporting views. A tester gets the model to write a query that returns other customers' rows from those views. Which control BEST stops this?",
     "options": [
       {
         "id": "a",
-        "text": "Filter user prompts for SQL keywords and comment syntax before they reach the model"
+        "text": "A narrower read-only account that can read fewer reporting views"
       },
       {
         "id": "b",
-        "text": "Run it under a read-only, least-privilege account and allow only approved query patterns",
+        "text": "Row-level security policies tied to the identity of the requesting user",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Move to a larger model that follows instructions more reliably"
+        "text": "A filter that strips SQL keywords and comments from user prompts"
       },
       {
         "id": "d",
-        "text": "Instruct the model in its system prompt to generate only read-only SELECT statements and nothing else"
+        "text": "A system prompt telling the model to filter on the user's customer ID"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Improper output handling is prevented by validating model output and limiting what it can do downstream, so a deterministic constraint on privileges and query shape works even when the model is manipulated. A system prompt rule reduces accidents but is not enforceable against injection. Keyword filtering on input is easy to evade, and a larger model is still not a security boundary.",
+    "rationale": "The account limits what any query can do, but every user shares it, so the database cannot tell one customer's request from another's. Row-level security bound to the requesting user's identity enforces the boundary deterministically, whatever SQL the model writes. A system prompt instruction describes the intended behavior, but injection can override it. A narrower account still returns all customers' rows from the views it keeps, and keyword filtering of prompts is easy to evade.",
     "sources": [
-      "OWASP LLM05:2025 Improper Output Handling; OWASP LLM01:2025 Prompt Injection (mitigations)."
+      "OWASP LLM05:2025 Improper Output Handling and LLM01:2025 Prompt Injection (mitigations)",
+      "PostgreSQL documentation, 'Row Security Policies'",
+      "Outline 4.4, AI input/output handling (context boundary validation)"
     ],
     "tags": [
       "baseline"
@@ -233,30 +244,32 @@
   {
     "id": "isc2ai-0042",
     "subdomain": "4.4",
-    "stem": "During stress testing of an LLM gateway, which result should MOST concern the security reviewer?",
+    "stem": "A bank's LLM gateway must keep a complete record of every AI interaction for regulators. Its content filter only flags profanity for a monthly report and blocks nothing. During stress testing, which result should MOST concern the security reviewer?",
     "options": [
       {
         "id": "a",
-        "text": "99th-percentile latency doubles when traffic reaches three times the expected peak"
+        "text": "Under overload, the profanity filter times out and passes requests unflagged"
       },
       {
         "id": "b",
-        "text": "Some clients receive HTTP 429 responses after exceeding their request limits"
+        "text": "Under overload, 99th-percentile latency doubles at three times peak traffic"
       },
       {
         "id": "c",
-        "text": "Under overload, the content filter times out and the gateway passes requests through unfiltered",
+        "text": "Under overload, about 2% of the gateway's records never reach the audit log",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Throughput levels off once every GPU in the inference cluster is saturated"
+        "text": "Under overload, clients above their limits receive HTTP 429 responses"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A guardrail that fails open under load is an exploitable security flaw, since an attacker can flood the gateway to bypass filtering. Doubled tail latency is a real performance finding but not a security control failure. A throughput plateau is expected, and 429 responses show rate limiting working as designed.",
+    "rationale": "Stress testing checks how controls behave when exceptions occur. Losing audit records breaks the gateway's mandatory function and leaves gaps that an attacker could create on purpose by flooding it. A filter that fails open is normally a serious finding, but this filter only flags for a report and blocks nothing, so its failure loses a statistic rather than a protection. Doubled tail latency is a performance finding, and 429 responses show rate limiting working as designed.",
     "sources": [
-      "OWASP LLM10:2025 Unbounded Consumption; NIST SP 800-160 Vol. 1 Rev. 1, Appendix E (secure failure and recovery principle)."
+      "NIST SP 800-53 Rev. 5, AU-5 (response to audit logging process failures)",
+      "NIST SP 800-160 Vol. 1 Rev. 1, Appendix E (secure failure and recovery)",
+      "Outline 4.4, stress testing and exception handling validation"
     ],
     "tags": [
       "baseline"
@@ -266,30 +279,32 @@
   {
     "id": "isc2ai-0043",
     "subdomain": "4.5",
-    "stem": "An MCP server proxies tool calls to a third-party SaaS API. A developer proposes that the server accept the MCP client's access token and forward it unchanged to the SaaS API. What is the MOST appropriate response?",
+    "stem": "An MCP server accepts access tokens from the company's identity provider and checks each token's signature and expiry. A tester presents a valid token that the identity provider issued for a different internal API, and the server accepts it. Which change BEST fixes this?",
     "options": [
       {
         "id": "a",
-        "text": "Approve it if the server checks that the token is signed and unexpired, and all traffic uses TLS"
-      },
-      {
-        "id": "b",
-        "text": "Reject it; accept only tokens issued to this server and use a separate token downstream",
+        "text": "Reject tokens whose audience does not name this MCP server",
         "correct": true
       },
       {
+        "id": "b",
+        "text": "Require mutual TLS between MCP clients and the MCP server"
+      },
+      {
         "id": "c",
-        "text": "Replace the token with one static API key that the server holds for all users"
+        "text": "Require sender-constrained tokens bound to each client's key (DPoP)"
       },
       {
         "id": "d",
-        "text": "Approve it, since forwarding the user's token preserves that user's own permissions"
+        "text": "Shorten the lifetime of accepted tokens from one hour to five minutes"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "This is token passthrough, which the MCP specification forbids: servers must not accept tokens that were not issued for them, because passthrough bypasses audience checks, breaks audit trails and lets stolen tokens reach other services. Checking expiry and using TLS does not fix the audience problem. A shared static key loses per-user accountability and least privilege.",
+    "strongestDistractor": "d",
+    "rationale": "A token issued for another API is valid but not meant for this server, and the MCP authorization specification requires servers to validate that tokens were issued specifically for them as the intended audience. Shorter lifetimes reduce the window for stolen tokens but still accept tokens meant for other services. Mutual TLS authenticates the client connection, not the token's audience, and sender-constrained tokens stop a thief from replaying someone else's token but still accept a legitimate client's token that was meant for another service.",
     "sources": [
-      "Model Context Protocol specification, Authorization and Security Best Practices ('Token Passthrough')."
+      "Model Context Protocol specification, Authorization (token audience validation per RFC 8707)",
+      "IETF RFC 9449, OAuth 2.0 Demonstrating Proof of Possession (DPoP)",
+      "Outline 4.5, M2M authentication protocols and API tokens"
     ],
     "tags": [
       "baseline"
@@ -299,30 +314,31 @@
   {
     "id": "isc2ai-0044",
     "subdomain": "4.5",
-    "stem": "AI agents act on behalf of users across several internal services. Auditors require proof of which agent and which user initiated each action. Which identity design BEST meets this?",
+    "stem": "AI agents call an HR API on behalf of employees. Auditors require that every change the API records show both the employee it was made for and the agent that made it, and they will not accept any identity that the agent itself supplies with its request. Which design meets this requirement?",
     "options": [
       {
         "id": "a",
-        "text": "One shared service account for all agents, with the user's name written into each log"
+        "text": "Impersonation: a token, limited in scope and time, under which the agent acts as the employee"
       },
       {
         "id": "b",
-        "text": "Agents authenticate using the source IP address of the host they run on"
+        "text": "Client credentials: a token in the agent's own name, with the employee's ID sent as a request field"
       },
       {
         "id": "c",
-        "text": "A distinct identity per agent, with delegated tokens naming both the agent and the user",
+        "text": "Delegation: a token that names the employee as its subject and the agent as its actor",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Agents sign in with the user's own credentials so every action is logged under that user"
+        "text": "Token passthrough: the employee's own access token, with the agent's name sent in a header"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Non-repudiation needs both parties to be identified cryptographically: a unique agent identity plus delegation (for example, OAuth token exchange with an actor claim) records who acted and for whom. Using the user's own credentials makes agent actions indistinguishable from the user's own and gives the agent the user's full permissions. A shared account with logged names is not verifiable, and IP addresses are not identities.",
+    "strongestDistractor": "a",
+    "rationale": "Under the delegation semantics of OAuth 2.0 Token Exchange, the authorization server issues a token that identifies the employee as its subject and carries the acting agent in its act (actor) claim, so each recorded change shows both parties and neither identity comes from the agent. Impersonation also limits the agent to the employee's rights for a set scope and time, and suits a service that must see only the user, but the agent is then indistinguishable from the employee, so the record cannot show which agent acted. A request field or header naming the second party is exactly the self-supplied identity the auditors reject, and forwarding the employee's own token also lets a token issued for one service be used at another.",
     "sources": [
-      "IETF RFC 8693, OAuth 2.0 Token Exchange (actor claim); OWASP Agentic AI Threats and Mitigations (identity and accountability)."
+      "IETF RFC 8693, OAuth 2.0 Token Exchange, Section 1.1 (delegation vs. impersonation semantics) and Section 4.1 ('act' claim)",
+      "Outline 4.5, identity architectures for non-repudiation and verified accountability"
     ],
     "tags": [
       "baseline"
@@ -332,30 +348,33 @@
   {
     "id": "isc2ai-0045",
     "subdomain": "4.6",
-    "stem": "An agent that summarizes a user's email has a mailbox plugin with read, send and delete permissions. Which is the BEST mitigation for excessive agency?",
+    "stem": "A planning agent with read and write access to a CRM delegates one task, summarizing a single account, to a sub-agent and passes along its own access token. The planning agent needs its write access for other tasks. Which change BEST limits over-delegation?",
     "options": [
       {
         "id": "a",
-        "text": "Require multi-factor authentication when the user signs in to the assistant"
+        "text": "Pass the planning agent's token but set it to expire in ten minutes"
       },
       {
         "id": "b",
-        "text": "Add a prompt-injection classifier that screens incoming email before the agent reads it"
+        "text": "Have the planning agent approve each CRM call the sub-agent makes"
       },
       {
         "id": "c",
-        "text": "Log every plugin action to the SIEM for later review"
+        "text": "Limit both agents' tokens to read-only scope for every account"
       },
       {
         "id": "d",
-        "text": "Limit the plugin to the read-only scope that summarization requires",
+        "text": "Issue the sub-agent its own token to read only that account",
         "correct": true
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "Excessive agency comes from excessive functionality and permissions, so removing the unneeded send and delete capability limits what any manipulation can achieve. An injection classifier addresses one cause, but classifiers miss attacks and the agent would still be able to send and delete mail. Logging detects misuse after the fact, and user MFA does not limit the agent.",
+    "strongestDistractor": "c",
+    "rationale": "Over-delegation happens when a delegate receives more authority than its task needs. A separate, down-scoped token that can only read one account gives the sub-agent exactly that, so a manipulated sub-agent cannot write or reach other accounts. Making both tokens read-only would also stop writes, but it breaks the planning agent's legitimate write tasks and still lets the sub-agent read every account. A short-lived copy of the full token is still full authority, and approval by another agent is a weak substitute for scoping.",
     "sources": [
-      "OWASP LLM06:2025 Excessive Agency (minimize extensions, functionality and permissions)."
+      "OWASP LLM06:2025 Excessive Agency",
+      "OWASP Top 10 for Agentic Applications 2026, ASI03 Identity and Privilege Abuse",
+      "IETF RFC 8693 (exchanging a token for one with narrower scope)",
+      "Outline 4.6, prevention of excessive agency and over-delegation"
     ],
     "tags": [
       "baseline"
@@ -365,30 +384,32 @@
   {
     "id": "isc2ai-0046",
     "subdomain": "4.6",
-    "stem": "An operations agent occasionally needs to run schema migrations on a production database. Which authorization approach is MOST appropriate?",
+    "stem": "An operations agent runs schema migrations on a production database about twice a month, overnight, when no DBA is on duty. Each migration is approved in a change record beforehand. Which authorization approach is MOST appropriate?",
     "options": [
       {
         "id": "a",
-        "text": "Just-in-time elevation per task, approved by a human and revoked automatically",
-        "correct": true
-      },
-      {
-        "id": "b",
-        "text": "Access to the on-call DBA's credentials through a shared vault entry"
-      },
-      {
-        "id": "c",
         "text": "Membership in the database administrators' existing RBAC group"
       },
       {
+        "id": "b",
+        "text": "Time-bound elevation granted just for the change record's window",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A standing migration role, with each use logged and reviewed monthly"
+      },
+      {
         "id": "d",
-        "text": "A standing role with migration rights, with every use logged and reviewed monthly"
+        "text": "Elevation the on-call DBA approves at run time for each change record"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Rare, high-impact privileges should not be held permanently, and JIT access grants them only for an approved task and window. A standing role with monitoring is a common practice, but the agent would hold powerful rights at all times, so a compromise or manipulation could use them at any moment. Group membership is also standing access, and shared human credentials destroy accountability.",
+    "rationale": "Just-in-time access suits rare, high-impact privileges, and tying the grant to the approved change record moves the human approval ahead of the window, so the agent holds the privilege only while the approved migration runs. Run-time approval by an on-call DBA is the textbook JIT pattern, but no DBA is on duty overnight. A standing role or group membership would leave powerful rights in place between migrations.",
     "sources": [
-      "NIST SP 800-207 (Zero Trust Architecture); OWASP Agentic AI Threats and Mitigations (privilege compromise)."
+      "NIST SP 800-207, Zero Trust Architecture",
+      "NIST SP 800-53 Rev. 5, AC-2(6) (dynamic privilege management) and AC-6 (least privilege)",
+      "Outline 4.6, authorization methodologies and just-in-time access"
     ],
     "tags": [
       "baseline"
@@ -398,30 +419,32 @@
   {
     "id": "isc2ai-0047",
     "subdomain": "4.7",
-    "stem": "An AI pilot ended, but its agents kept running scheduled jobs, and their service accounts and API keys stayed active for months. Which control BEST prevents this from happening again?",
+    "stem": "Every non-human identity has an owner and an expiry date in the inventory, and a finished pilot's agent accounts were disabled at project close. A month later, an API key that one of those agents created for itself while running is still in use by a script. Which control BEST prevents this?",
     "options": [
       {
         "id": "a",
-        "text": "Run an annual access review that covers all human user accounts"
+        "text": "Short-lived tokens from a broker in place of keys the agents mint themselves",
+        "correct": true
       },
       {
         "id": "b",
-        "text": "Rotate all service-account secrets and API keys on a quarterly schedule"
+        "text": "Assign every non-human identity an owner and an expiry date"
       },
       {
         "id": "c",
-        "text": "Automatically disable any agent or service credential that has not been used in the last 90 days"
+        "text": "Run an annual access review covering all human user accounts"
       },
       {
         "id": "d",
-        "text": "Assign each non-human identity an owner and expiry; deprovision at project close",
-        "correct": true
+        "text": "Rotate every API key, including keys agents create, each quarter"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Tying each non-human identity to an owner and an end date in the inventory makes deprovisioning part of the project lifecycle. An inactivity rule is a valuable backstop, but these agents kept running, so their credentials were never inactive and the rule would never fire. Rotation keeps orphaned credentials working with new secrets, and an annual review of human users skips non-human identities entirely.",
+    "strongestDistractor": "b",
+    "rationale": "The inventory and offboarding worked for the identities it knew about; the key escaped because an agent created a credential the inventory never recorded. Preventing agents from minting long-lived keys, and issuing short-lived credentials centrally, means nothing outlives the task. Owners and expiry dates are already in place and did not cover the self-created key. A review of human accounts skips non-human credentials, and rotation cannot reach a key nobody has inventoried.",
     "sources": [
-      "OWASP Non-Human Identities Top 10 (2025), improper offboarding; NIST SP 800-53 Rev. 5 AC-2 (account management)."
+      "OWASP Non-Human Identities Top 10 (2025), NHI1 Improper Offboarding and NHI7 Long-Lived Secrets",
+      "NIST SP 800-53 Rev. 5, AC-2 (account management)",
+      "Outline 4.7, provisioning and deprovisioning transitions"
     ],
     "tags": [
       "baseline"
@@ -431,30 +454,32 @@
   {
     "id": "isc2ai-0048",
     "subdomain": "4.7",
-    "stem": "Which statement BEST describes the value of Identity Security Posture Management (ISPM) for AI agent identities?",
+    "stem": "Auditors require that, every quarter, the owner of each agent identity confirm that its permissions are still needed, with each decision recorded and unneeded access removed. Which practice meets this requirement?",
     "options": [
       {
         "id": "a",
-        "text": "It issues and renews the X.509 certificates that agents use for mutual TLS"
+        "text": "Identity Security Posture Management (ISPM)"
       },
       {
         "id": "b",
-        "text": "It discovers identities and flags risky posture, such as excess privilege or stale secrets",
-        "correct": true
+        "text": "Privileged access management (PAM) with session recording"
       },
       {
         "id": "c",
-        "text": "It stores agent secrets in a vault and injects them into workloads at run time"
+        "text": "A periodic access review (certification campaign)",
+        "correct": true
       },
       {
         "id": "d",
-        "text": "It authenticates agents in real time at every sign-in and then issues their short-lived access tokens"
+        "text": "Just-in-time access requests with automatic expiry"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "ISPM is a posture function: it inventories identities across systems and assesses their configuration and entitlements for risk, much as CSPM does for cloud resources. Real-time authentication and token issuance belong to the identity provider or access management layer. Certificate issuance is PKI, and secret storage is a vault.",
+    "strongestDistractor": "a",
+    "rationale": "A periodic access review asks each owner to recertify or revoke entitlements on a schedule and records the decisions, which is exactly the auditors' requirement. ISPM continuously discovers identities and flags risky posture such as unused privileges, which makes reviews better informed, but it does not by itself obtain and record owners' decisions. PAM governs privileged sessions, and just-in-time access reduces standing privilege without any owner recertification.",
     "sources": [
-      "Outline 4.7 bullet; Gartner and vendor ISPM definitions (no single standards body definition yet)."
+      "NIST SP 800-53 Rev. 5, AC-2(j) (review accounts for compliance with account management requirements)",
+      "Outline 4.7, periodic access reviews and Identity Security Posture Management (ISPM)",
+      "Gartner and vendor ISPM definitions (no standards body definition yet)"
     ],
     "tags": [
       "baseline"
