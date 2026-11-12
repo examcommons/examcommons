@@ -706,5 +706,56 @@
       "note": "A shared vocabulary for attacker tactics and techniques, useful for naming what each finding demonstrates.",
       "lastChecked": "2026-11-11"
     }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "Two questions per subdomain, a quick read of where you stand.",
+      "questionIds": [
+        "oscp-0001",
+        "oscp-0009",
+        "oscp-0017",
+        "oscp-0027",
+        "oscp-0037",
+        "oscp-0002",
+        "oscp-0010",
+        "oscp-0018",
+        "oscp-0028",
+        "oscp-0038",
+        "oscp-0003",
+        "oscp-0011",
+        "oscp-0019",
+        "oscp-0029",
+        "oscp-0039",
+        "oscp-0004",
+        "oscp-0012",
+        "oscp-0020",
+        "oscp-0030",
+        "oscp-0040",
+        "oscp-0005",
+        "oscp-0013",
+        "oscp-0021",
+        "oscp-0031",
+        "oscp-0006",
+        "oscp-0014",
+        "oscp-0022",
+        "oscp-0032",
+        "oscp-0007",
+        "oscp-0015",
+        "oscp-0023",
+        "oscp-0033",
+        "oscp-0008",
+        "oscp-0016",
+        "oscp-0024",
+        "oscp-0034",
+        "oscp-0025",
+        "oscp-0035",
+        "oscp-0026",
+        "oscp-0036"
+      ],
+      "timeLimitMinutes": 60,
+      "linear": true
+    }
   ]
 }
