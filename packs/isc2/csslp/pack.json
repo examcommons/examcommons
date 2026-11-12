@@ -322,7 +322,7 @@
       "category": "official",
       "cost": "free",
       "note": "The source of truth this pack follows: the eight domains, their weights and every subdomain bullet. The copy ISC2 links today is reissued as v8/2025 with the same effective date.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CSSLP Certification Exam Outline summary page",
@@ -330,7 +330,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's web version of the outline, with the exam format, the weights, the PDF link and a domain-by-domain note on how AI security is folded into the existing outline.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 CSSLP certification page",
@@ -338,7 +338,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's overview of the credential, its eight domains and the official training and self-study options.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CSSLP experience requirements",
@@ -346,7 +346,7 @@
       "category": "official",
       "cost": "free",
       "note": "How the four-year experience rule, the one-year degree waiver, part-time work and the Associate of ISC2 path work for CSSLP.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CSSLP Domain Refresh FAQ",
@@ -354,7 +354,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's notes on the September 15, 2023 refresh: domains were renamed and reordered and weights changed. Use it to map older study material, which follows the previous domain order, onto the current one.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 suggested references: CSSLP",
@@ -362,7 +362,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's public reading list for CSSLP, the origin of the book entries below and of NIST SP 800-53 and the OWASP Testing Guide.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 Exam Guidance for Artificial Intelligence (PDF)",
@@ -380,7 +380,7 @@
         "8.1"
       ],
       "note": "ISC2's September 2026 map of where AI topics sit in each exam. Its CSSLP section is written against the September 15, 2023 outline and covers all eight domains.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Computerized Adaptive Testing (CAT) FAQ",
@@ -388,7 +388,7 @@
       "category": "official",
       "cost": "free",
       "note": "Names the ISC2 exams delivered as CAT (CC, CISSP, CCSP and SSCP). CSSLP is not among them, so it is a fixed-form linear exam. The page's retake and compensatory-scoring answers apply to CSSLP too.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 exams: process, scheduling and policies",
@@ -396,7 +396,7 @@
       "category": "official",
       "cost": "free",
       "note": "Registration, exam day, scoring, accommodations and the policies the outline's last page points to.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 Code of Ethics",
@@ -408,7 +408,7 @@
         "2.8"
       ],
       "note": "On ISC2's CSSLP reference list; know the preamble and the four canons and apply them to software scenarios.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 Code of Professional Conduct",
@@ -420,7 +420,7 @@
         "2.8"
       ],
       "note": "On ISC2's CSSLP reference list; extends the Code of Ethics with conduct principles on integrity, competence and reporting concerns.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Official ISC2 CSSLP flash cards",
@@ -428,7 +428,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's free interactive flash cards for CSSLP terminology, linked from its self-study page.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Official ISC2 CSSLP Online Self-Paced Training",
@@ -436,7 +436,7 @@
       "category": "course",
       "cost": "paid",
       "note": "ISC2's own self-paced course for the current outline.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Official ISC2 CSSLP Online Instructor-Led Training",
@@ -444,7 +444,7 @@
       "category": "course",
       "cost": "paid",
       "note": "ISC2's live online course with an authorized instructor, for candidates who want a scheduled class.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-218: Secure Software Development Framework (SSDF) Version 1.1",
@@ -462,7 +462,7 @@
         "8.4"
       ],
       "note": "The SSDF's four practice groups (prepare the organization, protect the software, produce well-secured software, respond to vulnerabilities) give a vendor-neutral spine for the whole lifecycle. NIST published a draft version 1.2 (SP 800-218 Rev. 1) on December 17, 2025; 1.1 is still the final version.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-218A: Secure Software Development Practices for Generative AI and Dual-Use Foundation Models (an SSDF Community Profile)",
@@ -476,7 +476,7 @@
         "8.1"
       ],
       "note": "Adds AI-model practices to the SSDF, which matches ISC2's note that AI security now runs through the CSSLP domains.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-160 Vol. 1 Rev. 1: Engineering Trustworthy Secure Systems",
@@ -491,7 +491,7 @@
         "4.6"
       ],
       "note": "Systems security engineering across the life cycle, including design principles and the engineering of security requirements and properties.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
@@ -506,7 +506,7 @@
         "8.4"
       ],
       "note": "On ISC2's CSSLP reference list. The control catalog behind control selection, including the SA (system and services acquisition) and SR (supply chain) families.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management Practices",
@@ -521,7 +521,7 @@
         "8.5"
       ],
       "note": "NIST's C-SCRM guidance, the 'NIST' the outline names in 8.1, covering supplier assessment and acquisition requirements.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-204D: Software Supply Chain Security in DevSecOps CI/CD Pipelines",
@@ -535,7 +535,7 @@
         "8.3"
       ],
       "note": "How to build supply chain controls (artifact integrity, attestations, build security) into CI/CD pipelines.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-37 Rev. 2: Risk Management Framework",
@@ -548,7 +548,7 @@
         "7.6"
       ],
       "note": "The RMF steps behind the outline's assessment and authorization process and the authorization to operate.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-137: Information Security Continuous Monitoring (ISCM)",
@@ -559,7 +559,7 @@
         "7.7"
       ],
       "note": "How to define, run and review a continuous monitoring program.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations",
@@ -571,7 +571,7 @@
         "7.8"
       ],
       "note": "NIST's current incident response guidance, organized around the Cybersecurity Framework 2.0 functions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning",
@@ -583,7 +583,7 @@
         "7.10"
       ],
       "note": "Treats patching as preventive maintenance and covers planning, testing and deployment of updates.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization",
@@ -595,7 +595,7 @@
         "4.3"
       ],
       "note": "The reference for data destruction at decommissioning and retention end.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST IR 8397: Guidelines on Minimum Standards for Developer Verification of Software",
@@ -609,7 +609,7 @@
         "6.8"
       ],
       "note": "A short list of verification techniques (threat modeling, automated testing, static and dynamic analysis, fuzzing, checking included code) that maps well onto the testing domain.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI Risk Management Framework 1.0 (NIST AI 100-1)",
@@ -622,7 +622,7 @@
         "6.1"
       ],
       "note": "ISC2's AI guidance for CSSLP cites the AI RMF for evaluating AI components; its GOVERN, MAP, MEASURE and MANAGE functions frame AI risk in software.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Software Assurance Maturity Model (SAMM)",
@@ -636,7 +636,7 @@
         "2.8"
       ],
       "note": "Named in outline 2.8. An open model for measuring and improving a software security program across business functions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Application Security Verification Standard (ASVS)",
@@ -649,7 +649,7 @@
         "6.2"
       ],
       "note": "A catalog of testable application security requirements (version 5.0.0 is current), useful for writing requirements and test criteria.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Top 10:2025",
@@ -661,7 +661,7 @@
         "6.2"
       ],
       "note": "Named in outline 5.2 as a vulnerability list. The 2025 edition is the current one.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Cheat Sheet Series",
@@ -674,7 +674,7 @@
         "7.4"
       ],
       "note": "Concise implementation guidance for input validation, output encoding, session management, cryptographic storage, logging and more.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Threat Modeling Project",
@@ -685,7 +685,7 @@
         "4.4"
       ],
       "note": "OWASP's threat modeling hub, with guidance on methods such as STRIDE and on running threat modeling in a team.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Web Security Testing Guide",
@@ -698,7 +698,7 @@
         "6.4"
       ],
       "note": "The current form of the OWASP Testing Guide on ISC2's CSSLP reference list: a methodology and test catalog for web applications.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP API Security Top 10",
@@ -710,7 +710,7 @@
         "5.1"
       ],
       "note": "The common API weaknesses, such as broken object-level authorization, for secure interface and protocol design.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Top 10 for LLM Applications 2026",
@@ -724,7 +724,7 @@
         "6.2"
       ],
       "note": "ISC2's AI guidance for CSSLP names the OWASP Top 10 for LLMs; use it for prompt injection, output handling and excessive agency in AI-integrated software.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CycloneDX Bill of Materials standard",
@@ -736,7 +736,7 @@
         "8.3"
       ],
       "note": "An OWASP and Ecma (TC54) bill of materials standard that covers software, SaaS and AI/ML models (AI/ML-BOM) as well as components.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA Secure by Design",
@@ -749,7 +749,7 @@
         "4.1"
       ],
       "note": "CISA's principles for manufacturers, which put the security burden on the producer and favor secure defaults.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA Software Bill of Materials (SBOM)",
@@ -761,7 +761,7 @@
         "8.3"
       ],
       "note": "CISA's SBOM hub, with guidance on producing, sharing and using SBOMs.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA Secure Software Development Attestation Form",
@@ -773,7 +773,7 @@
         "8.4"
       ],
       "note": "The attestation US federal agencies ask software producers for, an example of supplier security requirements in acquisition.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "SLSA: Supply-chain Levels for Software Artifacts",
@@ -786,7 +786,7 @@
         "8.3"
       ],
       "note": "An OpenSSF framework of levels for build integrity and provenance.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MITRE CWE (Common Weakness Enumeration) and the CWE Top 25",
@@ -798,7 +798,7 @@
         "6.6"
       ],
       "note": "The weakness taxonomy the outline names in 5.2. The CWE Top 25 is the successor to the 'SANS Top 25' the outline also names.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MITRE CAPEC (Common Attack Pattern Enumeration and Classification)",
@@ -811,7 +811,7 @@
         "6.2"
       ],
       "note": "A catalog of attack patterns for building misuse and abuse cases and threat models.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CVE Program",
@@ -823,7 +823,7 @@
         "8.1"
       ],
       "note": "The CVE identifiers the outline names in 7.10 for tracking and triaging vulnerabilities.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "FIRST Common Vulnerability Scoring System (CVSS)",
@@ -836,7 +836,7 @@
         "7.10"
       ],
       "note": "The CVSS specification, named in outline 4.4 and 6.6. Version 4.0 is the current one.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "SEI CERT Coding Standards",
@@ -848,7 +848,7 @@
         "5.2"
       ],
       "note": "Language-specific secure coding rules from the Software Engineering Institute, which the outline names in 6.1.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CSA Cloud Controls Matrix (CCM)",
@@ -859,7 +859,7 @@
         "8.2"
       ],
       "note": "Named in outline 8.2 under assessment reports. Know what a CCM-based assessment of a supplier tells you and what it leaves out.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "SAFECode",
@@ -871,7 +871,7 @@
         "2.8"
       ],
       "note": "Named in outline 2.8. An industry forum's published papers on secure software development practices.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "BSIMM (Building Security In Maturity Model)",
@@ -884,7 +884,7 @@
         "2.8"
       ],
       "note": "Named in outline 2.8. A descriptive model built from the software security activities observed in real programs, now run by Black Duck; the published report is the study material, and assessments are a paid service.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "SABSA Executive Summary (The SABSA Institute)",
@@ -895,7 +895,7 @@
         "4.1"
       ],
       "note": "The public overview of SABSA, the business-driven, risk-focused security architecture method named in outline 4.1, and its component frameworks (attributes profiling, risk, policy, services, governance, domains). Much of sabsa.org is for members only; the executive summary is public.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISECOM OSSTMM 3 (Open Source Security Testing Methodology Manual) (PDF)",
@@ -906,7 +906,7 @@
         "6.1"
       ],
       "note": "The testing methodology the outline names in 6.1. Version 3 dates from 2010.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISO/IEC 27034-1:2011, Application security, Part 1: Overview and concepts",
@@ -919,7 +919,7 @@
         "8.1"
       ],
       "note": "The ISO application security standard (organization normative framework, application security controls). The catalog page is free; the standard is paid.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "General Data Protection Regulation (EU) 2016/679",
@@ -931,7 +931,7 @@
         "3.4"
       ],
       "note": "The official text, for privacy requirements such as data minimization, erasure and cross-border transfer rules.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ZAP (Zed Attack Proxy)",
@@ -942,7 +942,7 @@
         "6.2"
       ],
       "note": "A free dynamic application security testing (DAST) proxy and scanner for hands-on testing practice.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Semgrep",
@@ -953,7 +953,7 @@
         "5.2"
       ],
       "note": "A static analysis (SAST) tool with an open-source engine and community rules, plus paid tiers.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Dependency-Check",
@@ -965,7 +965,7 @@
         "8.1"
       ],
       "note": "Software composition analysis: finds known-vulnerable components in a project's dependencies.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Sigstore",
@@ -978,7 +978,7 @@
         "8.3"
       ],
       "note": "Open tooling for signing and verifying software artifacts, for code signing and provenance practice.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Designing Secure Software (Loren Kohnfelder, No Starch Press, 2021)",
@@ -991,7 +991,7 @@
         "4.5"
       ],
       "note": "On ISC2's CSSLP reference list. Design-level security: threat modeling, mitigations, patterns and design reviews.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Threat Modeling: Designing for Security (Adam Shostack, Wiley, 2014)",
@@ -1002,7 +1002,7 @@
         "4.4"
       ],
       "note": "On ISC2's CSSLP reference list (1st edition). The standard text on STRIDE and practical threat modeling.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Building Secure and Reliable Systems (Google, O'Reilly, 2020)",
@@ -1017,7 +1017,7 @@
         "7.12"
       ],
       "note": "On ISC2's CSSLP reference list, and free to read online. Design, implementation, deployment and incident response at scale.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Application Security Program Handbook (Derek Fisher, Manning, 2023)",
@@ -1031,7 +1031,7 @@
         "2.7"
       ],
       "note": "On ISC2's CSSLP reference list. How to build and measure an application security program.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Cybersecurity and Third-Party Risk (Gregory C. Rasner, Wiley, 2021)",
@@ -1045,7 +1045,7 @@
         "8.5"
       ],
       "note": "On ISC2's CSSLP reference list. Vendor risk assessment, contracts and ongoing oversight.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     }
   ],
   "forms": [
