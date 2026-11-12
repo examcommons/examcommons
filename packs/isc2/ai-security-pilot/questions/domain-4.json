@@ -701,32 +701,32 @@
   {
     "id": "isc2ai-4007",
     "subdomain": "4.1",
-    "stem": "An email assistant reads incoming customer mail and can send replies from the support mailbox. A prompt-injection classifier screens each incoming message, yet red teamers still get about one novel injection in fifty past it. Their worst outcome is the assistant mailing customer names and order histories, which match no fixed pattern, to an outside address. Which added layer BEST limits that outcome?",
+    "stem": "An email assistant reads incoming customer mail, looks up customer records and sends replies, including to new outside addresses, which the business needs answered without human delay. Replies never need more than the last four digits of a card. A prompt-injection classifier screens incoming mail, yet red teamers get about one novel injection in fifty past it, and their worst outcome is the assistant mailing full card numbers to an outside address. Which added layer BEST limits that outcome?",
     "options": [
       {
         "id": "a",
-        "text": "Scan the assistant's outgoing replies for card numbers and other regulated data"
+        "text": "Scan outgoing mail for card numbers and block any message that contains one"
       },
       {
         "id": "b",
-        "text": "Hold outgoing mail to addresses outside the thread for an employee's approval",
+        "text": "Have the record lookup return card numbers masked to the last four digits",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Add a second injection classifier from a different vendor in series with the first"
+        "text": "Hold outgoing mail to addresses outside the thread for an employee's approval"
       },
       {
         "id": "d",
-        "text": "Wrap each incoming message in delimiters that mark it as untrusted data"
+        "text": "Add a second injection classifier from a different vendor in series with the first"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Defense in depth assumes some injections will get through, so the next layer should cap the damage at the point of action: an approval step on mail to new outside addresses stops the exfiltration however the model was manipulated. Pattern-based scanning of outgoing mail is the right layer when the data has a fixed format, but names and order histories do not. A second classifier and delimiters both lower the injection rate, which helps, but neither stops the one that still succeeds.",
+    "rationale": "Defense in depth assumes some injections will get through, so the next layer should make the damaging outcome impossible. If the lookup tool never gives the model full card numbers, a manipulated assistant has nothing to send, and replies lose nothing they need. Scanning outgoing mail is a sound layer, but a manipulated model can be told to spell out or reformat the digits so they no longer match the pattern. Holding mail for approval suits a business that can accept delay, which this one cannot, and a second classifier lowers the injection rate without stopping the injection that still succeeds.",
     "sources": [
-      "OWASP LLM06:2025 Excessive Agency (example scenario: mailbox extension; require user approval before sending)",
-      "OWASP LLM01:2025 Prompt Injection (mitigations: segregate external content, human approval for high-risk actions)",
-      "Outline 4.1, AI-specific security strategies (Defense-in-Depth)"
+      "OWASP LLM02:2025 Sensitive Information Disclosure (data sanitization and least privilege on the data a model can reach)",
+      "OWASP LLM01:2025 Prompt Injection (mitigations: least privilege, segregate external content, human approval for high-risk actions)",
+      "Outline 4.1, AI-specific security strategies (Defense-in-Depth, Privacy-by-Design)"
     ],
     "tags": [
       "defense-in-depth",
@@ -809,65 +809,65 @@
   {
     "id": "isc2ai-4010",
     "subdomain": "4.2",
-    "stem": "A public chatbot enforces 30 requests per minute per API key, and the abusive traffic stays within that limit. Costs still spiked, because a few keys send documents of about 100,000 tokens and ask for the longest possible answer every time. Which control MOST directly addresses this?",
+    "stem": "A shared inference service gives each customer key a cap on tokens per request and a daily token budget, and both are enforced. Just after midnight, a few keys spend their whole daily budget within the first two minutes, saturating the GPUs and slowing every other customer, then stop. Which control MOST directly addresses this?",
     "options": [
       {
         "id": "a",
-        "text": "A lower request limit per key, such as 10 requests per minute instead of 30"
+        "text": "A smaller cap on tokens per request, with a lower daily budget for every key"
       },
       {
         "id": "b",
-        "text": "GPU autoscaling with a monthly spending ceiling for the service"
+        "text": "GPU autoscaling with a monthly spending ceiling for the whole service"
       },
       {
         "id": "c",
-        "text": "A CAPTCHA at sign-up to slow the creation of new API keys"
+        "text": "A CAPTCHA at sign-up that slows the creation of new customer keys"
       },
       {
         "id": "d",
-        "text": "Per-request caps on input and output tokens, plus a token budget per key",
+        "text": "A per-key limit on tokens per minute that throttles bursts above a set rate",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The cost comes from the size of each request, not the number of requests, so the control has to limit tokens: caps on input and output per request, and a token budget per key. A lower request limit is the answer when many small requests drive the load, but these keys are already within the limit and would still send huge requests. Autoscaling with a ceiling pays for the abuse until the ceiling cuts off everyone, and a sign-up CAPTCHA targets account farming, which is not the pattern here.",
+    "rationale": "The keys stay within their per-request caps and daily budgets; the harm comes from spending the budget all at once, so the control has to limit the rate of consumption, which per-minute token limits do by throttling bursts. Smaller caps and budgets are the right fix when total spend or request size is the problem, but these keys would still spend the smaller budget in a burst. Autoscaling may absorb some bursts at a cost but lets one customer drive capacity, and a sign-up CAPTCHA targets account farming.",
     "sources": [
-      "OWASP LLM10:2025 Unbounded Consumption (input validation and size limits; rate limiting and user quotas)",
+      "OWASP LLM10:2025 Unbounded Consumption (rate limiting and user quotas; timeouts and throttling)",
       "Outline 4.2, availability controls against resource exhaustion (rate limiting, compute throttling)"
     ],
     "tags": [
       "resource-exhaustion",
-      "denial-of-wallet"
+      "compute-throttling"
     ],
     "status": "draft"
   },
   {
     "id": "isc2ai-4011",
     "subdomain": "4.2",
-    "stem": "Customer-facing fraud scoring and research fine-tuning share an on-premises GPU pool, and new hardware takes six months to arrive. Fraud data may not leave the data center. Each team has a GPU quota, and last night research's jobs, all within quota, filled the pool while fraud scoring waited 40 minutes. Which change BEST prevents a repeat?",
+    "stem": "Customer-facing fraud scoring has its own reserved GPUs in an on-premises pool, and new hardware takes six months to arrive. Fraud volume has grown, and its peak now needs more GPUs than the whole pool holds. Fraud data may be processed in the company's own cloud account. Which change BEST keeps fraud scoring available until new hardware arrives?",
     "options": [
       {
         "id": "a",
-        "text": "Burst fraud scoring to cloud GPUs whenever the on-premises pool is full"
+        "text": "Reserve a larger share of the on-premises pool for fraud scoring alone"
       },
       {
         "id": "b",
-        "text": "Split each GPU into Multi-Instance GPU slices so more jobs run at once"
+        "text": "Split each GPU into Multi-Instance GPU slices to run more jobs"
       },
       {
         "id": "c",
-        "text": "Rate-limit the number of jobs the research team can submit each hour"
+        "text": "Rate-limit the number of jobs other teams submit each hour"
       },
       {
         "id": "d",
-        "text": "Reserve GPU capacity in the pool that only fraud scoring can use",
+        "text": "Burst fraud scoring to GPUs in the company's cloud account at peak",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Quotas did their job and still left fraud scoring without capacity, so the critical workload needs capacity set aside that other jobs cannot take. Bursting to the cloud is the right answer when the data may leave the site and spare cloud capacity is acceptable, but fraud data must stay in the data center. MIG slicing improves sharing of underused GPUs, not priority, and limiting job submissions does nothing about a few large jobs within quota.",
+    "rationale": "Reserved capacity protects fraud scoring from other workloads, but no reservation can exceed the pool, and fraud's own peak now does. Extra capacity has to come from outside the pool, and the cloud account is allowed. A larger reservation is the right answer when other jobs are crowding fraud scoring out, which is not the problem here. MIG slicing helps share underused GPUs, not add capacity to a saturated workload, and limiting other teams frees nothing that fraud's reservation does not already hold.",
     "sources": [
-      "Outline 4.2, isolated accelerator capacity",
+      "Outline 4.2, isolated accelerator capacity; availability controls against resource exhaustion",
       "NVIDIA Multi-Instance GPU User Guide (partitioning a GPU into isolated instances)"
     ],
     "tags": [
@@ -883,7 +883,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A double-interlock pre-action sprinkler system"
+        "text": "A double-interlock pre-action sprinkler system throughout the hall"
       },
       {
         "id": "b",
@@ -1196,35 +1196,35 @@
   {
     "id": "isc2ai-4021",
     "subdomain": "4.3",
-    "stem": "A company trains a recommendation model on customer data and expects hundreds of erasure requests a month. It must be able to show that an erased customer's data has no influence at all on the model it serves afterward. Full retraining takes three weeks. Which approach BEST fits?",
+    "stem": "A company retrains its recommendation model from scratch every month on the current customer data, and each retrain takes three days. It gets a few erasure requests a year, and its regulator accepts removal of a customer's influence within 45 days, provided the removal is exact. Which approach BEST fits?",
     "options": [
       {
         "id": "a",
-        "text": "Sharded training, such as SISA, so that only the affected shard is retrained",
+        "text": "Delete the records now, and let the next scheduled retrain drop their influence",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Approximate unlearning that adjusts the weights to reduce the data's influence"
+        "text": "Re-architect training with SISA sharding so only the affected shard is retrained"
       },
       {
         "id": "c",
-        "text": "An output filter that suppresses recommendations tied to erased customers"
+        "text": "Apply approximate unlearning to the current model as soon as each request arrives"
       },
       {
         "id": "d",
-        "text": "Differentially private training that bounds each record's influence in advance"
+        "text": "Add an output filter that suppresses recommendations tied to erased customers"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "SISA training splits the data into shards with separate constituent models, so removing a record means retraining only its shard without that record, which is exact unlearning at a fraction of full retraining. Approximate unlearning is cheaper and fits when reduced influence is acceptable, but it cannot show zero influence. An output filter hides results while leaving the data's influence in the model, and differential privacy limits each record's influence without removing it.",
+    "rationale": "Retraining from data that no longer holds the records is exact unlearning, and the monthly schedule already completes it well inside the 45 days, at no extra cost. SISA sharding is the right investment when requests are frequent and full retraining is too slow to meet the deadline, which is not the case here. Approximate unlearning cannot show exact removal, and an output filter hides results while the data's influence stays in the model.",
     "sources": [
-      "Bourtoule et al., 'Machine Unlearning', IEEE Symposium on Security and Privacy 2021 (SISA training)",
+      "Bourtoule et al., 'Machine Unlearning', IEEE Symposium on Security and Privacy 2021 (retraining from scratch as exact unlearning; SISA to reduce its cost)",
       "Outline 4.3, data unlearning capabilities for trained artifacts"
     ],
     "tags": [
       "unlearning",
-      "sisa"
+      "retraining"
     ],
     "status": "draft"
   },
@@ -1407,11 +1407,11 @@
   {
     "id": "isc2ai-4027",
     "subdomain": "4.4",
-    "stem": "A load test at expected peak passed every latency target. It used a mock of the LLM provider that answers instantly. At the real peak, a third of requests failed because the account's tokens-per-minute quota at the provider ran out. What should the load test have included?",
+    "stem": "A chat service's load test ran against the real LLM provider, with the account's real quotas, and met every target at expected peak. During a flash sale, traffic reached four times that peak. Instead of turning excess users away with a clear message, the service ran out of memory, crashed and dropped every session. Which test would have found this before the sale?",
     "options": [
       {
         "id": "a",
-        "text": "A stress test at three times the expected peak to find the breaking point"
+        "text": "A load test at expected peak that uses the provider's real quotas"
       },
       {
         "id": "b",
@@ -1419,23 +1419,23 @@
       },
       {
         "id": "c",
-        "text": "The provider's real quotas, via the provider or a mock that enforces them",
+        "text": "A stress test beyond peak that checks the service sheds load and fails safely",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Chaos tests that kill application pods while test traffic is running"
+        "text": "A functional test suite that checks each answer against an expected answer"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A load test is only as good as its model of the dependencies, and an instant, unlimited mock hid the binding constraint: the provider's token quota. Testing against the provider, or a mock that enforces the account's real limits, would have shown failures at expected peak. A stress test beyond peak is the right way to find a breaking point, but against the same unlimited mock it would also miss the quota. Soak and chaos tests target leaks and node failures.",
+    "rationale": "Stress testing pushes past the expected peak to show how the system behaves at and beyond its limits, including whether it rejects excess work cleanly instead of crashing. The load test with real quotas was the right test for expected peak, and it passed; it says nothing about four times that load. A soak test finds slow leaks at sustained normal load, not a sudden overload, and functional tests check correctness, not capacity.",
     "sources": [
-      "OpenAI API documentation, rate limits (requests per minute and tokens per minute per organization)",
-      "Outline 4.4, functional, performance and load testing"
+      "Outline 4.4, stress testing and exception handling validation; functional, performance and load testing",
+      "OWASP LLM10:2025 Unbounded Consumption (graceful degradation under heavy load)"
     ],
     "tags": [
-      "load-testing",
-      "provider-quotas"
+      "stress-testing",
+      "graceful-degradation"
     ],
     "status": "draft"
   },
@@ -1724,7 +1724,7 @@
   {
     "id": "isc2ai-4036",
     "subdomain": "4.6",
-    "stem": "An accounts-payable agent reads invoice emails, schedules payments and can update vendor records. Procurement already approves each new vendor before the agent can pay it. An injected invoice email led the agent to change an approved vendor's bank account to the attacker's, and the next payments went there. Which change BEST addresses the root weakness?",
+    "stem": "An accounts-payable agent reads invoice emails, schedules payments and can update vendor records. Procurement already approves each new vendor before the agent can pay it. An injected invoice email led the agent to change an approved vendor's bank account to the attacker's, and the next payments, each under $2,000, went there. Which change BEST addresses the root weakness?",
     "options": [
       {
         "id": "a",
@@ -1732,7 +1732,7 @@
       },
       {
         "id": "b",
-        "text": "Add a daily limit on the combined total of all payments the agent makes"
+        "text": "Have someone other than the agent approve each payment above $2,000 first"
       },
       {
         "id": "c",
@@ -1741,11 +1741,11 @@
       },
       {
         "id": "d",
-        "text": "Screen every incoming invoice email with a prompt-injection classifier first"
+        "text": "Add a daily limit on the combined total of all payments the agent makes"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "The agent could both change where money goes and send it, so one manipulation completed the fraud. Separating those duties, with bank-detail changes approved by a person or control other than the paying agent, breaks the chain. New-vendor approval is the right control for fake vendors, and it is in place, but it does not cover edits to an approved vendor. A daily limit caps losses without stopping payments to the attacker, and a classifier reduces injections without fixing the missing separation.",
+    "strongestDistractor": "b",
+    "rationale": "The agent could both change where money goes and send it, so one manipulation completed the fraud. Separating those duties, with bank-detail changes approved by a person or control other than the paying agent, breaks the chain. Approval of large payments is a sound control against a single large fraudulent transfer, but these payments were all below the threshold. New-vendor approval is in place and does not cover edits to an approved vendor, and a daily limit caps losses without stopping payments to the attacker.",
     "sources": [
       "NIST SP 800-53 Rev. 5, AC-5 (Separation of Duties)",
       "OWASP LLM06:2025 Excessive Agency (excessive autonomy; require approval for high-impact actions)",
@@ -2076,53 +2076,54 @@
   {
     "id": "isc2ai-4046",
     "subdomain": "4.7",
-    "stem": "In quarterly access reviews of agent identities, business managers approve 99% of entitlements in a few seconds each. Interviews show they cannot tell what scopes such as 'files.readwrite.all' mean, or whether the agent still uses them. Which change BEST improves the reviews?",
+    "stem": "Each quarter, every agent identity's entitlements are reviewed by the developer who built that agent and requested its access. Reviewers see last-use data and plain descriptions of each scope. Auditors object that the reviews cannot catch access that a developer wanted but the business never needed. Which change BEST answers the objection?",
     "options": [
       {
         "id": "a",
-        "text": "Run the reviews monthly instead of quarterly, for every agent identity"
+        "text": "Show each entitlement's last use and plain meaning, flagging unused ones"
       },
       {
         "id": "b",
-        "text": "Add a second business manager to approve each agent's entitlements"
+        "text": "Run the reviews monthly instead of quarterly, for every agent identity"
       },
       {
         "id": "c",
-        "text": "Train managers once a year on the company's access review policy"
+        "text": "Train developers once a year on the company's access review policy"
       },
       {
         "id": "d",
-        "text": "Show each entitlement's last use and plain meaning, flagging unused ones",
+        "text": "Assign each review to a reviewer independent of the person who requested the access",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Reviewers are rubber-stamping because they lack the information to decide; plain descriptions and last-use data, with unused access flagged for removal, let them make real decisions. More frequent reviews are right for high-risk access when reviews work, but more of the same uninformed approvals would not help. A second uninformed reviewer adds cost, not insight, and policy training does not explain what a given scope does.",
+    "rationale": "A review only tests a request if someone other than the requester makes the decision, typically the business owner of the agent or a manager accountable for the data. Last-use data and plain descriptions are the right fix when reviewers cannot interpret what they approve, and these reviewers already have them. Monthly reviews by the same requester repeat the same conflict more often, and training does not remove it.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, AC-2(j) (review accounts for compliance with account management requirements) and AC-6(7) (review of user privileges)",
+      "NIST SP 800-53 Rev. 5, AC-5 (Separation of Duties) and AC-2(j) (review accounts for compliance with account management requirements)",
       "Outline 4.7, periodic access reviews"
     ],
     "tags": [
-      "access-reviews"
+      "access-reviews",
+      "separation-of-duties"
     ],
     "status": "draft"
   },
   {
     "id": "isc2ai-4047",
     "subdomain": "4.7",
-    "stem": "Monthly LLM spend doubled. Every internal application calls the provider through one shared API key, and the provider's dashboard shows only the total. Finance must find which application, agent or user drove the rise. Which change BEST enables this?",
+    "stem": "Monthly LLM spend doubled. Every internal application calls the provider through one shared API key, and the provider's usage reports can break spend down by key. Finance needs only per-application totals. There is no AI gateway, and no budget to build or buy one this year. Which change BEST enables the attribution?",
     "options": [
       {
         "id": "a",
-        "text": "Set an organization-wide monthly spending cap in the provider's admin console"
+        "text": "Route calls through a gateway that counts tokens per app, agent and user"
       },
       {
         "id": "b",
-        "text": "Rotate the shared key and issue a fresh copy to every application"
+        "text": "Set an organization-wide monthly spending cap in the provider's admin console"
       },
       {
         "id": "c",
-        "text": "Route calls through a gateway that counts tokens per app, agent and user",
+        "text": "Issue each application its own provider API key and attribute spend by key",
         "correct": true
       },
       {
@@ -2131,10 +2132,10 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Attribution needs token accounting tied to identities, which a shared key cannot give; a gateway that tags each call with the application, agent and user, and records its tokens, answers the question and supports anomaly detection. A spending cap is the right control to limit spend, but it does not say who drove it. Rotating a shared key keeps it shared, and output caps limit cost per request without attributing it.",
+    "rationale": "Because the provider already reports usage per key, separate keys per application give finance the per-application totals it needs with no new infrastructure, and they also make each key revocable on its own. A gateway that records tokens per application, agent and user is the stronger design when finer attribution is needed and it can be built, but this stem rules it out and asks only for application totals. A spending cap limits spend without attributing it, and output caps lower cost per request without saying who drove it.",
     "sources": [
-      "OWASP LLM10:2025 Unbounded Consumption (monitoring resource usage and quotas)",
-      "Outline 4.7, audit of AI resource utilization (token accounting)"
+      "Outline 4.7, audit of AI resource utilization (token accounting)",
+      "OWASP LLM10:2025 Unbounded Consumption (monitoring resource usage)"
     ],
     "tags": [
       "token-accounting",
@@ -2145,35 +2146,35 @@
   {
     "id": "isc2ai-4048",
     "subdomain": "4.7",
-    "stem": "After a change to an agent's tool-retry logic, its token use per task rose tenfold. Requests come from the usual host, at the usual hours, under the agent's own identity. Tokens per request are unchanged, but requests per task jumped from about 5 to about 50. What is the MOST likely cause?",
+    "stem": "An agent's token use rose tenfold over a week, with no change to its code or prompts. Requests per task and tokens per request are both normal. The extra requests carry the agent's API key but come from an address range the company does not use, mostly between 01:00 and 05:00, and none of them map to a task in the agent's job log. What is the MOST likely cause?",
     "options": [
       {
         "id": "a",
-        "text": "The agent is looping through repeated tool calls in each task",
+        "text": "Someone outside the company is using a stolen copy of the agent's key",
         "correct": true
       },
       {
         "id": "b",
-        "text": "An attacker stole the agent's credential and is now using it elsewhere"
+        "text": "The agent is looping through repeated tool calls within each of its tasks"
       },
       {
         "id": "c",
-        "text": "Someone is extracting the model through systematic queries"
+        "text": "Someone is extracting the model through systematic, varied queries"
       },
       {
         "id": "d",
-        "text": "Users are submitting much longer documents to the agent"
+        "text": "Users are submitting much longer documents to the agent than before"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The rise started with the retry change and shows up as many more requests per task from the agent's normal origin and hours, which is the signature of a loop. A stolen credential is the first suspect when use comes from a new origin or at odd hours, and neither changed here. Extraction would show large numbers of systematic queries rather than more steps per task, and longer documents would raise tokens per request, which stayed flat.",
+    "rationale": "Requests under the agent's key from an unknown address range, at night, with no matching tasks in the job log, are what the use of a stolen key looks like: someone else is spending the company's quota. A runaway loop is the first suspect after a logic change, and it shows up as more requests per task from the agent's own host, neither of which is the case. Extraction needs systematic probing that nothing here indicates, and longer documents would raise tokens per request, which stayed normal.",
     "sources": [
       "Outline 4.7, audit of AI resource utilization (token accounting, rate limits)",
       "OWASP LLM10:2025 Unbounded Consumption"
     ],
     "tags": [
       "token-accounting",
-      "runaway-agents"
+      "credential-compromise"
     ],
     "status": "draft"
   },
