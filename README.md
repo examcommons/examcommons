@@ -254,7 +254,11 @@ Exam Commons is a study tool, and every page of the app shows this notice:
 
 > Built only from publicly available information: published exam outlines, public reference lists and FAQs, public standards and documentation, and the general, publicly known format of certification exam questions. All questions are original. Nothing here comes from confidential exam content or represents knowledge contributors should not have. Not affiliated with or endorsed by any certification body. Best effort: coverage follows the public outlines closely but is not guaranteed to match any exam's actual focus or weighting.
 
-A pack can add its own disclaimer, but it cannot replace this one. Certification names are trademarks of their owners and are used only to say which exam a pack covers.
+A pack can add its own disclaimer, but it cannot replace this one.
+
+## Trademarks and affiliation
+
+Exam Commons is an independent project. It is not affiliated with, sponsored by or endorsed by any certifying body. Certification names appear only to identify the exam a pack prepares for, and the marks belong to their owners. The questions are original, written from the public outlines and sources that each pack links.
 
 ## License
 

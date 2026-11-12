@@ -122,7 +122,7 @@ Do not open a public issue or pull request for a vulnerability, including an ans
 
 ## Trademarks and disclaimer
 
-Certification names are trademarks of their owners and are used only to identify which exam a pack covers. Do not use providers' logos or branding. The app shows an app-wide notice on every page that the material is unofficial, built from public information, and best effort.
+Certification names are trademarks of their owners and are used only to identify which exam a pack covers; see [Trademarks and affiliation](README.md#trademarks-and-affiliation) in the README. Do not use providers' logos or branding. Write each mark the way its owner does, and say in the pack's description and how-to-use page that the pack is unofficial and not affiliated with the certifying body, with a link to the outline it follows. The app shows an app-wide notice on every page that the material is unofficial, built from public information, and best effort.
 
 ## License
 
