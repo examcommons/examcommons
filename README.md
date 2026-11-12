@@ -38,6 +38,38 @@ This is best-effort study material. Coverage follows each public outline closely
 - **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter submits and then moves on, and the layout works at phone width.
 - **Light and dark:** the app follows your system's color scheme. During an exam the header shrinks to the exam's title and a "Leave exam" button that asks first, so the question has the screen.
 
+## Screenshots
+
+These use the ISC2 AI Security pilot pack and practice data.
+
+**The catalog** lists every pack by provider, with its level, format and fee.
+
+<img src="docs/assets/screenshots/catalog.png" alt="The catalog page, with CompTIA, example and ISC2 packs shown as cards grouped by provider" width="800">
+
+**A pack's Home page** opens with its certification profile: who the exam is for, eligibility and vital stats, each fact with its source and the date it was checked.
+
+<img src="docs/assets/screenshots/pack-profile.png" alt="The ISC2 AI Security pilot pack's Home page with its certification profile open" width="800">
+
+**A practice exam** shows one question at a time with a countdown, and a box to mark a guess.
+
+<img src="docs/assets/screenshots/exam-question.png" alt="Question 12 of 74 in a baseline exam, with one option selected and the I am guessing box checked" width="800">
+
+**A focus quiz** shows the key, the rationale, the sources and a link to the study page after each answer.
+
+<img src="docs/assets/screenshots/quiz-feedback.png" alt="Quiz feedback after a wrong answer, with the correct option marked, the rationale, sources and a guide link" width="800">
+
+**Results** give the overall score, readiness, a bar for each domain and a rating for each subdomain.
+
+<img src="docs/assets/screenshots/results.png" alt="Results of a baseline exam, with the score for each domain and the subdomain rating grid" width="800">
+
+**History** keeps every attempt, with a trend chart for each domain.
+
+<img src="docs/assets/screenshots/history.png" alt="The History page with three attempts and a trend chart for each of six domains" width="800">
+
+The app follows the system's dark mode and works at phone width.
+
+<img src="docs/assets/screenshots/results-dark.png" alt="The Results page in dark mode" width="560"> <img src="docs/assets/screenshots/exam-question-phone.png" alt="An exam question at phone width" width="220">
+
 ## Quick start
 
 Requires Node 22 or newer.
