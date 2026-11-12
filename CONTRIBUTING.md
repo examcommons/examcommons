@@ -31,6 +31,8 @@ If you have sat an exam or helped develop one, you are still welcome to work on 
 6. **Write questions.** Start with a baseline form of two questions per subdomain, then grow toward eight to ten per subdomain. Everything starts as `draft`.
 7. **Run the checks** (below), then load the pack in the app and take its baseline form yourself.
 
+Keep a pack's maintenance notes (open debt, upkeep dates, review follow-ups) in `packs/<provider>/<exam>/NOTES.md`, headed "Maintenance notes for this pack: open debt and upkeep dates. Not shown in the app." The app never reads or serves it, and `docs/` stays exam-agnostic.
+
 ## Write a certification profile
 
 A pack may carry a `profile` that tells a visitor whether the exam is right for them: who it is for, eligibility, vital stats, upkeep, career paths and related certifications. The schema is in [docs/DESIGN.md](docs/DESIGN.md), and `packs/example` shows every field.
