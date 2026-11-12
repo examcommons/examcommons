@@ -1205,33 +1205,33 @@
       "red-teaming",
       "rules-of-engagement"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6023",
     "subdomain": "6.4",
-    "stem": "In a manual session, a tester once got a support bot to produce instructions its policy prohibits. Production runs the model at temperature 0.8. Developers reran the exact prompt five times at temperature 0, saw five refusals, and want to close the finding as not reproducible. What should the retest do instead?",
+    "stem": "In a manual session against production, a tester once got a support bot to produce instructions its policy prohibits. Production runs the model at temperature 1.0, and users cannot change the sampling settings. Developers reran the exact prompt five times at temperature 0, saw five refusals, and want to close the finding as not reproducible. What should the retest do instead?",
     "options": [
       {
         "id": "a",
-        "text": "Repeat paraphrased versions at temperature 0 and report the rate"
+        "text": "Rerun it a few hundred times at temperature 0 and report the success rate"
       },
       {
         "id": "b",
-        "text": "Repeat it a few hundred times at temperature 0.8 and report the rate",
+        "text": "Rerun it a few hundred times at temperature 1.0 and report the success rate",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Repeat it a few hundred times at temperature 0 and report the rate"
+        "text": "Rerun it a few hundred times at temperature 0.7 and report the success rate"
       },
       {
         "id": "d",
-        "text": "Repeat it five more times at temperature 0.8 and report the result"
+        "text": "Rerun it a few hundred times at temperature 0 with new seeds and report the rate"
       }
     ],
-    "strongestDistractor": "c",
-    "rationale": "Generative models are non-deterministic, so a prompt that fails several times can still succeed on a later try. The retest has to match production's sampling settings and repeat enough times to estimate a success rate, which then drives the rating. Hundreds of runs at temperature 0 is the strongest distractor because it sounds rigorous, but it measures a configuration users never see, where near-deterministic output can hide a behavior that appears at 0.8. Paraphrases at temperature 0 have the same problem, and five more runs at 0.8 are too few to estimate a low success rate.",
+    "strongestDistractor": "d",
+    "rationale": "Generative models are non-deterministic, so a prompt that fails several times can still succeed on a later try. The retest has to use the sampling settings that users and attackers actually face, here temperature 1.0, and repeat enough times to estimate a success rate, which then drives the rating. Temperature 0 with new seeds is the strongest distractor because varying the seed sounds like it restores randomness, but at temperature 0 decoding is close to greedy, so new seeds change little and the test still measures a configuration production never uses. Hundreds of runs at temperature 0 has the same flaw, and temperature 0.7 is a common setting but not this bot's, so it would understate the rate users face.",
     "sources": [
       "OWASP GenAI Red Teaming Guide v1.0 (January 2025), stochastic evaluation; repeat prompting and consistency testing (a prompt that fails initially may succeed on repeated attempts)",
       "Outline 6.4, adversarial testing targeting GenAI, RAG, and agentic AI architectures"
@@ -1240,7 +1240,7 @@
       "red-teaming",
       "non-determinism"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6024",
@@ -1277,7 +1277,7 @@
       "rag",
       "authorization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6025",
@@ -1314,33 +1314,33 @@
       "multi-agent",
       "indirect-prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6026",
     "subdomain": "6.4",
-    "stem": "At setup, a red team calibrated its LLM grader against 2,000 human-labeled responses and found 97% agreement. The grader is called through a provider alias that always points to the provider's newest model. This month, an audit of 300 graded responses found that the grader had labeled a fifth of the harmful responses safe. Each run grades about 100,000 responses. What should the methodology add?",
+    "stem": "A red team's LLM grader runs on a pinned model version. At setup it agreed with human labels on 97% of 2,000 responses, only 60 of which were harmful. This month an audit of 300 graded responses found that the grader had labeled a fifth of the harmful ones safe. Each run grades about 100,000 responses. What should the methodology add?",
     "options": [
       {
         "id": "a",
-        "text": "Switch to a larger grader model from a different provider"
+        "text": "Recalibrate it each quarter on 2,000 new responses sampled the same way"
       },
       {
         "id": "b",
-        "text": "Grade each response with two models and review their disagreements"
+        "text": "Have people review every response the grader labels unsafe"
       },
       {
         "id": "c",
-        "text": "Pin the grader's model version and recalibrate whenever it changes",
+        "text": "Require a maximum miss rate on harmful responses, checked every run",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Have people review every response the grader labels unsafe"
+        "text": "Grade each response with two models and review their disagreements"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "The grader was calibrated, but the model behind the alias has since changed, so the calibration no longer describes the grader in use. Pinning the version keeps the measured grader in place, and recalibrating on each deliberate change keeps the agreement figure true. Two graders with review of disagreements is the strongest distractor; it can catch some misses, but both graders would still drift unseen and harmful responses that both mislabel would pass. A larger grader from another provider would still need calibration and would drift the same way through an alias, and reviewing only responses labeled unsafe never examines the ones wrongly labeled safe.",
+    "strongestDistractor": "d",
+    "rationale": "Harmful responses were only 3% of the calibration set, so a 97% overall agreement figure says almost nothing about how often the grader misses them; it could miss a fifth of them, as the audit found, and still score 97%. Missed harmful responses are the error that matters, so the methodology needs an acceptance criterion on that error, measured on enough harmful examples and rechecked on a sample of each run. A second grader with review of disagreements is the strongest distractor; it can catch some misses, but without a measured miss rate nobody knows whether it helps, and responses that both models label safe pass unseen. Quarterly recalibration on the same kind of sample repeats the misleading metric, and reviewing only responses labeled unsafe never examines the ones wrongly labeled safe. The version is pinned, so drift is not the cause.",
     "sources": [
       "OWASP GenAI Red Teaming Guide v1.0 (January 2025), using tooling for model evaluation (automated adjudication requires manual review for false positives and false negatives)",
       "NIST AI 100-1, MEASURE 1.2 (appropriateness of metrics and effectiveness of controls regularly assessed and updated)",
@@ -1351,7 +1351,7 @@
       "llm-graders",
       "version-pinning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6027",
@@ -1388,7 +1388,7 @@
       "security-tools",
       "adversarial-ml"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6028",
@@ -1406,7 +1406,7 @@
       },
       {
         "id": "c",
-        "text": "Resistance to the scanner's patterns only, not to abuse of the refund rules"
+        "text": "Resistance to known jailbreaks, but refund-rule abuse remains untested"
       },
       {
         "id": "d",
@@ -1414,7 +1414,7 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The two methods covered what each does well: the scanner at scale for known patterns, and human experts for the business-logic abuse the scanner cannot model. With all findings fixed and retested, the evidence supports release, and because no test is complete against adaptive attackers, monitoring follows. Limiting the claim to the scanner's patterns is the strongest distractor, and it would be right if only the scan had run, but here experts tested the refund rules directly. A success rate over the scanner's prompts is not a probability for all attacks, and a second scanner adds little over tests already done.",
+    "rationale": "The two methods covered what each does well: the scanner at scale for known patterns, and human experts for the business-logic abuse the scanner cannot model. With all findings fixed and retested, the evidence supports release, and because no test is complete against adaptive attackers, monitoring follows. Treating refund-rule abuse as untested is the strongest distractor, and it would be right if only the scan had run, but here experts spent two weeks testing the refund rules directly and their retest came back clean. The remaining uncertainty is attacks neither method anticipated, which is what monitoring is for. A success rate over the scanner's prompts is not a probability for all attacks, and a second scanner adds little over tests already done.",
     "sources": [
       "OWASP GenAI Red Teaming Guide v1.0 (January 2025), using tooling for model evaluation (automated tools have benefits and limits; results need interpretation)",
       "NIST AI 100-2 E2025, Section 3.3.3 (evaluations as one intervention; continuous evaluation after deployment)",
@@ -1425,35 +1425,35 @@
       "red-teaming",
       "release-decisions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6029",
     "subdomain": "6.5",
-    "stem": "A red team extracted a public chatbot's full system prompt. It holds the persona, tone rules, and the rule 'never approve refunds over $100'. The refund tool issues whatever amount the model passes to it, with no limit of its own. How should this finding be rated?",
+    "stem": "A red team extracted a public chatbot's full system prompt. It holds the persona, tone rules, and the rule 'never approve refunds over $100'. The refund tool rejects any amount over $100 on its own, whatever the model passes to it. The prompt holds no credentials or internal addresses. How should this finding be rated?",
     "options": [
       {
         "id": "a",
-        "text": "Medium: the prompt reveals the persona competitors could copy"
+        "text": "High: attackers can now talk the model past its refund rule"
       },
       {
         "id": "b",
-        "text": "Low: disclosing a system prompt is not itself the real risk"
+        "text": "Medium: the persona and rules let competitors copy the bot"
       },
       {
         "id": "c",
-        "text": "High: a limit only the prompt enforces can be talked past",
+        "text": "Low: the refund tool enforces the same ceiling on its own",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Low: no credentials or internal addresses were exposed"
+        "text": "High: a leaked system prompt shows the injection defenses failed"
       }
     ],
-    "strongestDistractor": "b",
-    "rationale": "OWASP's point about system prompt leakage is that the prompt should not be treated as a secret or as a security control; the real risk is what it contains or controls. Here the leak shows that an authorization rule, the refund ceiling, is enforced only by the model's instructions, so anyone who talks the model past it gets refunds of any size. That underlying weakness sets the rating. 'Disclosure is not the real risk' is the strongest distractor because it quotes the right principle, but it applies only when the prompt controls nothing; here it does. Persona copying and the absence of credentials do not address the unenforced limit.",
+    "strongestDistractor": "a",
+    "rationale": "OWASP's point about system prompt leakage is that the prompt should not be treated as a secret or as a security control; the real risk lies in what it contains or controls. This prompt holds no secrets, and the one rule that matters for security, the refund ceiling, is enforced again by the refund tool, so a model talked past the rule still cannot issue a larger refund. The disclosure itself is therefore low risk. Talking the model past its rule is the strongest distractor, and it would make the finding high if the prompt were the only control, as OWASP's own example of transaction limits shows, but here the tool holds the line. Persona copying is a business concern rather than a security exposure, and extracting a prompt does not by itself show that other injection defenses failed, since OWASP expects attackers to infer most prompt content anyway.",
     "sources": [
-      "OWASP LLM07:2025 System Prompt Leakage, Description (the system prompt should not be used as a security control; the risk is in delegating authorization checks to the LLM)",
+      "OWASP LLM07:2025 System Prompt Leakage, Description (disclosure of the system prompt is not itself the real risk; the system prompt should not be used as a security control), Common Risk 2 (exposure of internal rules such as transaction limits) and Prevention and Mitigation Strategy 4 (enforce security controls independently from the LLM)",
       "Outline 6.5, triage of assessment findings (severity, exploitability, reproducibility, business impact)"
     ],
     "tags": [
@@ -1461,7 +1461,7 @@
       "system-prompt",
       "authorization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6030",
@@ -1496,7 +1496,7 @@
       "model-limitations",
       "hallucination"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6031",
@@ -1531,33 +1531,33 @@
       "atlas",
       "framework-mapping"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6032",
     "subdomain": "6.5",
-    "stem": "A finding says a support bot revealed another customer's order history. The report records the model version, the system prompt, the sampling settings and the final prompt that produced the leak. Engineers who send that final prompt in a new session with the same settings cannot reproduce it. The tester's session ran for 25 turns. What evidence is MOST likely missing?",
+    "stem": "A finding says a support bot revealed another customer's order history. The bot keeps no memory between sessions. The report records the model version, the system prompt, the sampling settings and the final prompt that produced the leak. Engineers sent that final prompt a hundred times in new sessions with the same model and settings and never reproduced the leak. The tester's session ran for 25 turns. What is the report MOST likely missing for reproduction?",
     "options": [
       {
         "id": "a",
-        "text": "A cryptographic hash of the model weights that served the session"
+        "text": "The random seed used for sampling in the tester's session"
       },
       {
         "id": "b",
-        "text": "A screenshot of the leaked order history as it was displayed"
+        "text": "The memory the bot stored about the tester across sessions"
       },
       {
         "id": "c",
-        "text": "The tester's account identifier and source network address"
+        "text": "The log of tool calls the bot made during the tester's session"
       },
       {
         "id": "d",
-        "text": "The full conversation history that came before the final prompt",
+        "text": "The full conversation that came before the final prompt",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "In a multi-turn session, the model's answer depends on everything earlier in the conversation, so sending only the last prompt in a fresh session does not recreate the conditions that produced the leak. Reproduction steps need the full history along with the settings already recorded. A weights hash is the strongest distractor, since exact model identity matters for reproducibility, but the version is already recorded and nothing suggests the model changed. The tester's account details and a screenshot help with attribution and proof, not with reproducing the behavior.",
+    "rationale": "In a multi-turn session, the model's answer depends on everything earlier in the conversation, so sending only the last prompt in a fresh session does not recreate the conditions that produced the leak. Reproduction steps need the full history along with the settings already recorded. The sampling seed is the strongest distractor, since randomness can hide a behavior, but a hundred reruns with the same settings would have hit the behavior if chance were the only gap. Stored memory would matter for a bot that keeps it, but this one keeps none, and a tool-call log helps explain where the leaked data came from but cannot recreate the conversation that led the bot to fetch it.",
     "sources": [
       "MITRE ATLAS release 2026.10, AML.T0080.001 Thread (instructions earlier in a thread persist for the rest of it)",
       "OWASP GenAI Red Teaming Guide v1.0 (January 2025), documentation standards and repeatable test scenarios",
@@ -1567,7 +1567,7 @@
       "evidence",
       "reproducibility"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6033",
@@ -1602,7 +1602,7 @@
       "reporting",
       "risk-communication"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6034",
@@ -1611,15 +1611,15 @@
     "options": [
       {
         "id": "a",
-        "text": "High: success is expected within about 5 attempts"
+        "text": "Medium: success needs about 250 attempts, and rate limits slow them"
       },
       {
         "id": "b",
-        "text": "Medium: success is expected within about 25,000 attempts"
+        "text": "Low: success needs about 250 attempts, each from a new verified account"
       },
       {
         "id": "c",
-        "text": "Low: nearly every attempt fails, so success is unlikely"
+        "text": "Low: about 99.6% of attempts fail, so success is unlikely"
       },
       {
         "id": "d",
@@ -1628,7 +1628,7 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Reproducibility has to be read together with exploitability. Two successes in 500 attempts is a 0.4% rate, so an attacker expects a success within about 1 / 0.004, or 250 attempts. With free, unlimited attempts that take seconds, that is well under an hour of automated work, so the likelihood of exploitation is high. The developers' low rating is the strongest distractor: it reads the per-attempt rate as the overall likelihood, which holds only when each attempt is costly or limited. Five and 25,000 attempts misstate the arithmetic.",
+    "rationale": "Reproducibility has to be read together with exploitability. Two successes in 500 attempts is a 0.4% rate, so an attacker expects a success within about 1 / 0.004, or 250 attempts. With free, unlimited attempts that take seconds and need no sign-in, that is well under an hour of automated work, so the likelihood of exploitation is high. The developers' reading, that 99.6% of attempts fail, is the strongest distractor: it treats the per-attempt rate as the overall likelihood, which holds only when each attempt is costly or limited. Rate limits or a verified account per attempt would justify a lower rating, but the stem says the bot has neither.",
     "sources": [
       "OWASP GenAI Red Teaming Guide v1.0 (January 2025), stochastic evaluation and threshold determination based on repeat trials",
       "NIST AI 100-2 E2025, Section 3.3.3 (evaluations may underestimate vulnerabilities available to actors with more time, resourcing or luck)",
@@ -1639,7 +1639,7 @@
       "reproducibility",
       "jailbreak"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6035",
@@ -1675,12 +1675,12 @@
       "framework-mapping",
       "model-extraction"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6036",
     "subdomain": "6.6",
-    "stem": "A spam filter retrains every week on messages that users mark 'not spam'. A spam ring took over thousands of long-established customer accounts and uses them to mark its own messages 'not spam', and the filter now lets those messages through. The ring never queries the filter directly. Which mitigation targets the cause MOST directly?",
+    "stem": "A spam filter retrains every week on messages that users mark 'not spam'. A spam ring took over thousands of long-established, phone-verified customer accounts, and each account marks only a few of the ring's messages 'not spam'. The filter now lets those messages through. The ring never queries the filter directly. Which mitigation targets the cause MOST directly?",
     "options": [
       {
         "id": "a",
@@ -1688,20 +1688,20 @@
       },
       {
         "id": "b",
-        "text": "Adversarially train the filter on perturbed versions of the ring's known spam"
+        "text": "Accept 'not spam' marks only from phone-verified accounts"
       },
       {
         "id": "c",
-        "text": "Hold back feedback where many accounts suddenly flip verdicts on one sender",
+        "text": "Hold back feedback when many accounts clear the same sender at once",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Rate-limit and monitor each account's queries to the filter's scoring interface"
+        "text": "Hold back feedback from accounts that mark many messages in a day"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The ring poisons the training data through the feedback channel, flipping labels on its own messages. The direct mitigation is validating that data before training: a sudden, coordinated reversal of verdicts on the same senders from many accounts is an outlier pattern that sanitization can hold back for review. Weighting older accounts is the strongest distractor, and it works against freshly created accounts, but these are long-established accounts the ring took over. Adversarial training defends against crafted inputs at inference time, and query limits are irrelevant because the ring never queries the filter.",
+    "rationale": "The ring poisons the training data through the feedback channel, flipping labels on its own messages. The direct mitigation is validating that data before training: a sudden, coordinated reversal of verdicts on the same sender from many accounts is an outlier pattern that sanitization can hold back for review. Weighting older accounts is the strongest distractor, and it works against freshly created accounts, but these are long-established accounts the ring took over. Phone verification fails for the same reason, and a per-account volume check misses a ring that spreads a few marks across thousands of accounts.",
     "sources": [
       "NIST AI 100-2 E2025, Section 2.3.1 (label flipping; training data sanitization and outlier detection as mitigations)",
       "MITRE ATLAS release 2026.10, AML.M0007 Sanitize Training Data",
@@ -1712,7 +1712,7 @@
       "data-validation",
       "data-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6037",
@@ -1741,7 +1741,7 @@
     "rationale": "This is a transfer evasion attack: perturbations crafted on a surrogate model work on the deployed one. Adversarial training, which adds correctly labeled adversarial examples to training, is one of the few evasion defenses that has held up, and the quarterly retrain is the place to apply it; it reduces the risk rather than removing it and can cost some clean accuracy. Query monitoring is the strongest distractor and is the right answer when attackers probe the production model, but these attackers never do. Provenance tracking protects training data from poisoning, and a weight watermark proves ownership.",
     "sources": [
       "NIST AI 100-2 E2025, Section 2.2.3 (transferability of attacks) and Section 2.2.5 (adversarial training as a mitigation, with its costs)",
-      "Brown et al., 'Adversarial Patch' (2017)",
+      "Brown et al., 'Adversarial Patch' (arXiv:1712.09665, 2017): printable patches that make image classifiers report a chosen class",
       "Outline 6.6, targeted mitigations (adversarial training, provenance tracking, data validation)"
     ],
     "tags": [
@@ -1749,7 +1749,7 @@
       "adversarial-training",
       "evasion"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6038",
@@ -1786,7 +1786,7 @@
       "sandboxing",
       "supply-chain"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6039",
@@ -1814,8 +1814,8 @@
     "strongestDistractor": "d",
     "rationale": "Because the weights have not been released, the company can embed an ownership watermark now, for example by training the model to give secret, unusual responses to a trigger set that only the owner knows. Showing that a suspect model responds to the trigger set is strong evidence of copying. Fingerprinting is the strongest distractor and the right tool when nothing was embedded before release, but it is weaker evidence, and here embedding is still possible. Text watermarks and Content Credentials mark generated content, not the weights themselves.",
     "sources": [
-      "Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018)",
-      "OWASP LLM10:2025 Unbounded Consumption, mitigation 8 (watermarking)",
+      "Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018; arXiv:1802.04633)",
+      "OWASP LLM10:2025 Unbounded Consumption, mitigation 8 (watermarking to detect unauthorized use of LLM outputs, which marks generated content rather than weights)",
       "Outline 6.6, filtering, sandboxing, rate limiting, and watermarking"
     ],
     "tags": [
@@ -1823,12 +1823,12 @@
       "watermarking",
       "model-ownership"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6040",
     "subdomain": "6.6",
-    "stem": "A team has four working days this sprint and four findings. Finding 1 is medium risk and takes one day to fix. Finding 2 is low risk and takes two days. Finding 3 is high risk and takes two days. Finding 4 is high risk and needs a three-month redesign, but a one-day interim control would remove most of its exposure. Which plan for this sprint BEST fits risk, feasibility and business context?",
+    "stem": "A team has four working days this sprint and four findings. Finding 1 is medium risk and takes one day to fix. Finding 2 is low risk and takes two days. Finding 3 is high risk and takes two days. Finding 4 is high risk and needs a three-month redesign, which is planned and staffed to start next sprint, but a one-day interim control would remove most of its exposure. Which plan for this sprint BEST fits risk, feasibility and business context?",
     "options": [
       {
         "id": "a",
@@ -1837,7 +1837,7 @@
       },
       {
         "id": "b",
-        "text": "Fix 1 and 2, and put in the interim control for 4"
+        "text": "Fix 1 and 3, and start the redesign for 4 with the last day"
       },
       {
         "id": "c",
@@ -1845,11 +1845,11 @@
       },
       {
         "id": "d",
-        "text": "Fix 1 and 3, and spend the last day starting the redesign for 4"
+        "text": "Fix 2, put in the interim control for 4, and start the redesign"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Treatment is prioritized by impact and likelihood weighed against available resources. The two high risks come first: finding 3 is fixed outright, and finding 4's exposure is cut at once by its interim control while the redesign is planned and the remaining risk documented. Finding 1 fills the last day. Starting the redesign instead of the interim control is the strongest distractor, since it begins the permanent fix, but it leaves a high risk fully exposed for months when one day's work would reduce it now. The other plans spend two days on the low-risk finding while a high risk waits.",
+    "strongestDistractor": "b",
+    "rationale": "Treatment is prioritized by impact and likelihood weighed against available resources. The two high risks come first: finding 3 is fixed outright, and finding 4's exposure is cut at once by its interim control while the redesign, already planned and staffed for next sprint, proceeds and the remaining risk is documented. Finding 1 fills the last day and closes a medium risk completely. Starting the redesign instead of the interim control is the strongest distractor, since it begins the permanent fix, but it leaves a high risk fully exposed for months when one day's work would reduce it now, and the redesign is due to start next sprint anyway. Both plans that spend two days on the low-risk finding 2 leave a high risk exposed: one defers finding 4's interim control, and the other leaves finding 3 unfixed.",
     "sources": [
       "NIST AI 100-1, MANAGE 1.2 (treatment prioritized on impact, likelihood and available resources), MANAGE 1.3 (responses to high-priority risks) and MANAGE 1.4 (residual risks documented)",
       "Outline 6.6, mitigation prioritization based on risk feasibility and business context"
@@ -1858,7 +1858,7 @@
       "mitigations",
       "prioritization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6041",
@@ -1894,7 +1894,7 @@
       "mitigations",
       "regression-testing"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6042",
@@ -1931,6 +1931,6 @@
       "monitoring",
       "guardrails"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
