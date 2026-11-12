@@ -18,6 +18,199 @@
     "outlineVersion": "2023-09-15",
     "officialUrl": "https://www.isc2.org/certifications/csslp"
   },
+  "profile": {
+    "audience": {
+      "value": "Software development and security professionals who apply best practice in every phase of the software development lifecycle, in roles such as software architect, developer, application security specialist, QA tester, penetration tester and software program manager.",
+      "source": "https://www.isc2.org/certifications/csslp",
+      "lastChecked": "2026-11-12"
+    },
+    "level": {
+      "value": "advanced",
+      "source": "https://www.isc2.org/certifications/csslp",
+      "lastChecked": "2026-11-12"
+    },
+    "validates": {
+      "value": "Expertise in building security practices, including authentication, authorization and auditing, into each phase of the software development lifecycle, from design and implementation to testing and deployment.",
+      "source": "https://www.isc2.org/certifications/csslp/csslp-certification-exam-outline",
+      "lastChecked": "2026-11-12"
+    },
+    "eligibility": {
+      "experience": {
+        "value": "Four years of cumulative, full-time experience in one or more of the eight CSSLP domains: security work within the SDLC, or work that applies application security knowledge directly.",
+        "source": "https://www.isc2.org/certifications/csslp/csslp-experience-requirements",
+        "lastChecked": "2026-11-12"
+      },
+      "paths": [
+        {
+          "value": "Experience path: pass the exam and show four years of cumulative, full-time experience in at least one CSSLP domain.",
+          "source": "https://www.isc2.org/certifications/csslp/csslp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Waiver path: pass the exam and show three years of that experience, with a qualifying degree covering one year.",
+          "source": "https://www.isc2.org/certifications/csslp/csslp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Associate path: pass the exam without the experience, become an Associate of ISC2, and earn the four years within five years.",
+          "source": "https://www.isc2.org/certifications/csslp/csslp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        }
+      ],
+      "waivers": [
+        {
+          "value": "A bachelor's or master's degree in computer science, information technology or a related field can satisfy up to one year.",
+          "source": "https://www.isc2.org/certifications/csslp/csslp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Part-time work (20 to 34 hours a week, where 2,080 hours count as 12 months) and paid or unpaid internships also count toward the experience.",
+          "source": "https://www.isc2.org/certifications/csslp/csslp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        }
+      ],
+      "entryRoute": {
+        "value": "Associate of ISC2: pass the CSSLP exam without the experience and hold the Associate designation for up to five years while you earn it, at an annual fee of U.S. $50.",
+        "source": "https://www.isc2.org/certifications/associate",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "stats": {
+      "format": {
+        "value": "Linear, fixed form. ISC2 delivers only the CC, CISSP, CCSP and SSCP exams in its adaptive (CAT) format.",
+        "source": "https://www.isc2.org/certifications/computerized-adaptive-testing",
+        "lastChecked": "2026-11-12"
+      },
+      "passingScore": {
+        "value": "700 out of 1000 points.",
+        "source": "https://www.isc2.org/certifications/csslp/csslp-certification-exam-outline",
+        "lastChecked": "2026-11-12"
+      },
+      "languages": {
+        "value": [
+          "English"
+        ],
+        "source": "https://www.isc2.org/exams/exam-language-availability",
+        "lastChecked": "2026-11-12"
+      },
+      "delivery": {
+        "value": [
+          "In person only, at Pearson Professional Centers and ISC2-authorized Pearson Select test centers"
+        ],
+        "source": "https://www.isc2.org/certifications/computerized-adaptive-testing",
+        "lastChecked": "2026-11-12"
+      },
+      "fee": {
+        "value": {
+          "amount": 599,
+          "currency": "USD",
+          "note": "standard registration in the Americas, Asia Pacific, Middle East and Africa; EUR 575.04 in EMEA and GBP 485.19 in the UK"
+        },
+        "source": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "keeping": {
+      "validity": {
+        "value": "A three-year certification cycle, kept in good standing by earning CPE credits each cycle and paying the annual maintenance fee.",
+        "source": "https://www.isc2.org/policies-procedures/member-policies",
+        "lastChecked": "2026-11-12"
+      },
+      "continuingEducation": {
+        "value": "90 CPE credits in each three-year cycle, at least 60 of them Group A; ISC2 suggests 30 a year.",
+        "source": "https://www.isc2.org/policies-procedures/member-policies",
+        "lastChecked": "2026-11-12"
+      },
+      "maintenanceFee": {
+        "value": {
+          "amount": 135,
+          "currency": "USD",
+          "note": "per year, one fee however many ISC2 certifications a member holds; an Associate of ISC2 pays U.S. $50"
+        },
+        "source": "https://www.isc2.org/Policies-Procedures/AMFs-Overview",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "careers": {
+      "roles": [
+        {
+          "value": "Software Architect",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Software Engineer",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Software Developer",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Application Security Specialist",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Software Program Manager",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Quality Assurance Tester",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Penetration Tester",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Software Procurement Analyst",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Project Manager",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Security Manager",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "IT Director/Manager",
+          "source": "https://www.isc2.org/certifications/csslp",
+          "lastChecked": "2026-11-12"
+        }
+      ]
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "isc2-cissp",
+          "name": "CISSP"
+        },
+        "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "isc2-ai-security-pilot",
+          "name": "ISC2 AI Security Certification (pilot)"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      }
+    ]
+  },
   "rating": {
     "thresholds": [
       0.5,
