@@ -15,13 +15,14 @@ permissions:
 
 jobs:
   claude:
-    # Write access is the bar for both parties: the commenter and the author
-    # of the thread (issue or pull request). Otherwise a trusted person typing
-    # @claude on an outsider's thread would feed attacker-written text to the
-    # bot. This `if:` is only a first filter on author_association: MEMBER is
-    # any member of the owning organization and COLLABORATOR includes read and
-    # triage collaborators, so neither proves write access. The first step
-    # checks each login's actual repository permission. A past contributor
+    # Write access is the bar for everyone involved: the commenter, the author
+    # of the thread (issue or pull request) and the account that triggered the
+    # event. Otherwise a trusted person typing @claude on an outsider's thread
+    # would feed attacker-written text to the bot. This `if:` is only a first
+    # filter on author_association: MEMBER is any member of the owning
+    # organization and COLLABORATOR includes read and triage collaborators, so
+    # neither proves write access. The first step checks each login's actual
+    # repository permission, the sender's included. A past contributor
     # (CONTRIBUTOR) passes neither check. On an issue_comment event
     # github.event.issue is the pull request too, so one field covers both.
     if: |
