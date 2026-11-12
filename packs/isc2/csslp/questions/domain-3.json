@@ -1,0 +1,542 @@
+[
+  {
+    "id": "csslp-0023",
+    "subdomain": "3.1",
+    "stem": "A new export feature will be the only part of a product that sends data to an outside partner, and the partner requires mutual TLS on that connection. No other service talks to the partner. How should the team BEST record this requirement in its Agile requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As one user story in the backlog for all services that call outside parties"
+      },
+      {
+        "id": "b",
+        "text": "As an abuse case about an attacker posing as the partner"
+      },
+      {
+        "id": "c",
+        "text": "As an acceptance criterion on the story for the export feature",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "As a non-functional requirement in every story's Definition of Done"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The requirement belongs to one feature, so it is best stated as an acceptance criterion on that feature's story, where it is built and tested with the feature. A non-functional requirement in the Definition of Done is the strongest distractor and is the right home for a constraint that every story must meet, such as encryption for all service-to-service traffic, but applying this partner's rule to every story adds work and checks that do not apply. A separate story for all outside callers widens the scope beyond the one connection, and an abuse case explains the threat but is not the requirement.",
+    "sources": [
+      "CSSLP Exam Outline (effective September 15, 2023), 3.1 (functional: use cases, stories; non-functional)",
+      "NIST SP 800-218 (SSDF 1.1), PO.4.1, Example 3 (security criteria in the Definition of Done)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0024",
+    "subdomain": "3.1",
+    "stem": "A bank's business rule says that for every wire transfer over $10,000, the bank must be able to show afterward who created it, who released it and when each step happened. Which functional security requirement BEST implements this rule?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The system shall log the creator, the releaser and the time of every wire over $10,000",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The system shall encrypt the details of every wire over $10,000 at rest"
+      },
+      {
+        "id": "c",
+        "text": "The system shall require a releaser other than the creator for wires over $10,000"
+      },
+      {
+        "id": "d",
+        "text": "The system shall require MFA from anyone releasing a wire over $10,000"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The rule is about accountability after the fact, so the requirement must record who did each step and when, the content SP 800-53 AU-3 asks audit records to carry. Requiring a different releaser is the strongest distractor and is the right requirement for a separation of duties rule, but it does not leave the record the business rule asks for. MFA strengthens the proof of who signed in, which helps the log's value but is not the record itself, and encryption at rest protects confidentiality.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AU-3 (Content of Audit Records) and AC-5 (Separation of Duties)",
+      "CSSLP Exam Outline (effective September 15, 2023), 3.1 (functional: business requirements)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0025",
+    "subdomain": "3.2",
+    "stem": "A SaaS vendor will create and store electronic protected health information for a hospital under a business associate agreement. The vendor's product manager believes the HIPAA Security Rule binds only the hospital, and that the vendor's security duties come from the contract alone. Which statement is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Only the hospital is regulated; the vendor's duties come from the agreement"
+      },
+      {
+        "id": "b",
+        "text": "The Security Rule applies to the vendor only if HHS has certified its product"
+      },
+      {
+        "id": "c",
+        "text": "The Security Rule applies to the vendor directly, as a business associate",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The vendor is regulated only for data it stores, not data it sends"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "45 CFR 164.302 states that a covered entity or business associate must comply with the Security Rule's standards and implementation specifications for electronic protected health information, so the vendor has its own regulatory duty in addition to the agreement. The contract-only view is the strongest distractor; it describes how vendors were treated before the 2013 rule change that made business associates directly subject to the Security Rule. HHS does not certify products for HIPAA compliance, and the definition of a business associate covers creating, receiving, maintaining or transmitting the information.",
+    "sources": [
+      "45 CFR 164.302 (Applicability), read through the eCFR API, current text",
+      "45 CFR 160.103, definition of business associate (creates, receives, maintains or transmits PHI)",
+      "45 CFR 164.314(a) (business associate contracts)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0026",
+    "subdomain": "3.2",
+    "stem": "A software company wins a Department of Defense subcontract. An information system that the company runs for its own work will store covered defense information, and the subcontract includes DFARS clause 252.204-7012. Which security requirements must that system meet?",
+    "options": [
+      {
+        "id": "a",
+        "text": "NIST SP 800-171",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "ISO/IEC 27001 certification"
+      },
+      {
+        "id": "c",
+        "text": "The CIS Critical Security Controls"
+      },
+      {
+        "id": "d",
+        "text": "The NIST SP 800-53 moderate baseline"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "DFARS 252.204-7012(b)(2) says the covered contractor information system shall be subject to the security requirements of NIST SP 800-171, which is written for controlled unclassified information in nonfederal systems. The SP 800-53 moderate baseline is the strongest distractor and is the right answer for a system operated by or on behalf of a federal agency, but this is the contractor's own system. ISO/IEC 27001 and the CIS Controls are widely used frameworks, but neither is what the clause requires.",
+    "sources": [
+      "DFARS 252.204-7012, Safeguarding Covered Defense Information and Cyber Incident Reporting, paragraph (b)(2) (https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting.)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0027",
+    "subdomain": "3.3",
+    "stem": "A new CRM will hold customer contact and contract data. The database team will run backups, apply encryption and maintain access lists. Someone must decide how sensitive the data is and who should be allowed to see it. Which role holds that decision?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The data processor"
+      },
+      {
+        "id": "b",
+        "text": "The data owner",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The data custodian"
+      },
+      {
+        "id": "d",
+        "text": "The system administrator"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The data (information) owner is the official with authority over the information and responsibility for establishing the controls for its collection, processing, dissemination and disposal, which includes deciding its classification and who may access it. The custodian is the strongest distractor: the database team is acting as custodian, implementing the backups, encryption and access lists the owner decides on. A system administrator runs the platform, and a data processor, in privacy law, processes data on a controller's behalf.",
+    "sources": [
+      "NIST CSRC Glossary, information owner (from FIPS 200)",
+      "CSSLP Exam Outline (effective September 15, 2023), 3.3 (data owner, data custodian)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0028",
+    "subdomain": "3.3",
+    "stem": "A system holds a single information type, categorized under FIPS 199 as confidentiality moderate, integrity high and availability low. Under FIPS 200, what overall impact level applies to the system for selecting its baseline security controls?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Moderate, high and low, one value for each security objective"
+      },
+      {
+        "id": "b",
+        "text": "Moderate"
+      },
+      {
+        "id": "c",
+        "text": "Low"
+      },
+      {
+        "id": "d",
+        "text": "High",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "FIPS 200 uses the high water mark: the system's impact level is the highest value among its security objectives, so one high objective makes the system high-impact for control selection. Keeping moderate, high and low, one value for each objective, is the strongest distractor; that is the FIPS 199 security category, which keeps the three values separately, but FIPS 200 reduces them to one level for choosing a baseline. Moderate looks like an average, and FIPS 200 does not average. Low ignores both higher values.",
+    "sources": [
+      "NIST FIPS 199, Section 3 (security categories)",
+      "NIST FIPS 200, Section 2 (information system impact levels, high water mark)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0029",
+    "subdomain": "3.4",
+    "stem": "An EU company's analytics team replaces customer names and email addresses with random tokens. The table that maps tokens back to customers is kept in a separate vault, and the support team can use it to re-identify a customer when needed. How does the GDPR treat the tokenized analytics data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As anonymous data, once the mapping table is destroyed and cannot be rebuilt"
+      },
+      {
+        "id": "b",
+        "text": "As special category data, because each token is a unique identifier"
+      },
+      {
+        "id": "c",
+        "text": "As anonymous data, because the mapping table is held separately"
+      },
+      {
+        "id": "d",
+        "text": "As personal data, because the mapping can attribute it to a person",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "This is pseudonymisation as Article 4(5) defines it: the data cannot be attributed to a person without additional information that is kept separately. Recital 26 says pseudonymised data that could be attributed to a person by the use of additional information should be considered information on an identifiable person, so the GDPR still applies. Holding the mapping separately is the strongest distractor; separation is part of the definition of pseudonymisation and reduces risk, but it does not make the data anonymous. Destroying the mapping beyond rebuilding is the variant where anonymity becomes arguable, which is not this case, and tokens are not special category data.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 4(5) (pseudonymisation) and Recital 26"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0030",
+    "subdomain": "3.4",
+    "stem": "A retailer analyzes purchase histories for fraud detection on the basis of its legitimate interests. A customer objects to this processing on grounds relating to their particular situation. What must the retailer's system support under GDPR Article 21?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stopping the processing unless the retailer shows compelling grounds that override",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Asking the customer for consent before the processing continues"
+      },
+      {
+        "id": "c",
+        "text": "Stopping the processing at once, with no balancing test of the retailer's grounds"
+      },
+      {
+        "id": "d",
+        "text": "Erasing all of the customer's personal data without undue delay"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Article 21(1) covers objections to processing based on legitimate interests: the controller must stop unless it demonstrates compelling legitimate grounds that override the data subject's interests, rights and freedoms, or the processing is needed for legal claims. Stopping at once with no balancing test is the strongest distractor; that is the rule in Article 21(3), but only for direct marketing. Erasure is a separate right under Article 17, and switching to consent is not what an objection requires.",
+    "sources": [
+      "Regulation (EU) 2016/679 (GDPR), Article 21(1) and 21(3); Article 17"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0031",
+    "subdomain": "3.5",
+    "stem": "An application on an older platform reaches its database through a service account whose static password sits in configuration files. The platform cannot issue workload identities or short-lived credentials, and the database accepts only passwords. Which requirement BEST reduces the service account risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Give each workload its own short-lived credential, issued by the platform"
+      },
+      {
+        "id": "b",
+        "text": "Deny the service account interactive sign-in and limit it to the app subnet"
+      },
+      {
+        "id": "c",
+        "text": "Store the password in a secrets vault and rotate it automatically every 90 days",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Move the password out of configuration files and into environment variables"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With only static passwords available, the best step is to take the secret out of files into a vault the application reads from, and rotate it automatically so a stolen copy works only for a limited time, as the OWASP Secrets Management Cheat Sheet advises. Short-lived platform credentials are the strongest distractor and are the better answer where dynamic credentials or workload identity federation exist, but the stem says this platform cannot issue them. Blocking interactive sign-in narrows misuse but leaves the secret in files, and environment variables are not a secrets store.",
+    "sources": [
+      "OWASP Secrets Management Cheat Sheet, Section 2.7.2 (Rotation) and dynamic secrets guidance",
+      "CSSLP Exam Outline (effective September 15, 2023), 3.5 (service accounts)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0032",
+    "subdomain": "3.5",
+    "stem": "Managers already recertify their staff's application entitlements every quarter. An auditor finds that they approve 99.8 percent of items, spend a few seconds on each, and have revoked nothing in two years, though many entitlements have not been used in months. What should the access governance lead do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace manager recertification with an annual review by the security team"
+      },
+      {
+        "id": "b",
+        "text": "Show last-use data in reviews and revoke unconfirmed access by default",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add a SIEM alert for any entitlement that is used outside business hours"
+      },
+      {
+        "id": "d",
+        "text": "Move the recertification from quarterly to monthly for every application"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The reapproval process exists but does not work: reviewers lack the information to judge and approval is the default. Giving them last-use data and making unconfirmed access lapse fixes the control that is already in place, in line with SP 800-53's account reviews (AC-2(j)) and disabling of accounts that are no longer used (AC-2(3)). Monthly reviews are the strongest distractor and would fit if access changed faster than the review cycle, but tripling the volume of rubber-stamping makes it worse. An annual security team review removes the managers who know what their staff need, and an after-hours alert detects misuse without removing unneeded access.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-2(j) (review accounts) and AC-2(3) (disable accounts)",
+      "CSSLP Exam Outline (effective September 15, 2023), 3.5 (reapproval process)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0033",
+    "subdomain": "3.6",
+    "stem": "A team wants to write abuse cases for a new file upload feature that describe, step by step, how real attackers go about exploiting such features, along with known mitigations. Which public catalog is the BEST starting point?",
+    "options": [
+      {
+        "id": "a",
+        "text": "MITRE CAPEC",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "FIRST CVSS"
+      },
+      {
+        "id": "c",
+        "text": "MITRE CWE"
+      },
+      {
+        "id": "d",
+        "text": "The CVE list"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "CAPEC is a catalog of attack patterns: descriptions of how adversaries exploit known weaknesses, including how the parts of an attack are carried out and how to mitigate them, which is what an abuse case needs. CWE is the strongest distractor; it catalogs the weaknesses themselves and is the right source when the team wants to know which flaws to avoid in the code. The CVE list records specific vulnerabilities in specific products, and CVSS scores their severity.",
+    "sources": [
+      "MITRE CAPEC, About CAPEC (https://capec.mitre.org/about/index.html)",
+      "CSSLP Exam Outline (effective September 15, 2023), 3.6"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0034",
+    "subdomain": "3.6",
+    "stem": "An abuse case for a password reset feature reads: an attacker who gets into a user's mailbox finds a reset email sent months earlier and uses its link to set a new password. Which mitigating control BEST addresses this abuse case?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Limit how many reset emails a single account can request per hour"
+      },
+      {
+        "id": "b",
+        "text": "Make reset tokens single use and expire them after a short period",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add a CAPTCHA to the form on which users request a reset email"
+      },
+      {
+        "id": "d",
+        "text": "Return the same message whether or not the account exists"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The abuse case depends on an old link still working. The OWASP Forgot Password Cheat Sheet says reset tokens should be single use and expire after an appropriate period, which makes the months-old link useless. Rate limiting reset requests is the strongest distractor and is the right control for an abuse case about flooding a user with reset emails or guessing tokens, but it does nothing about a link already issued. A CAPTCHA slows automated requests, and a uniform message stops account enumeration.",
+    "sources": [
+      "OWASP Forgot Password Cheat Sheet, URL tokens (single use and expire after an appropriate period) and general guidance (consistent messages, rate limiting)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0035",
+    "subdomain": "3.7",
+    "stem": "An auditor asks the team to show, for each security requirement, the design element that addresses it, the code that implements it, and the test that verified it with its result. Which artifact provides this MOST directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The threat model and its data flow diagrams"
+      },
+      {
+        "id": "b",
+        "text": "The test summary report"
+      },
+      {
+        "id": "c",
+        "text": "The system security plan"
+      },
+      {
+        "id": "d",
+        "text": "The requirements traceability matrix",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A traceability matrix records the relationships between products of the development process, such as requirements, design, implementation and verification, so it answers the auditor's question for each requirement in one place. The system security plan is the strongest distractor; it describes the controls in place or planned for meeting the system's requirements, which suits an assessor wanting an overview, but it does not link each requirement to code and test results. A threat model and a test summary each cover only one part of the chain.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, Glossary (traceability matrix) and VE-3.3 (bidirectional traceability of verification results to requirements)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0036",
+    "subdomain": "3.7",
+    "stem": "During a release review, the team's traceability matrix shows that a diagnostic endpoint in the build traces back to no approved requirement. The developer who added it says it helps with support calls. What should the release manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "List the endpoint in the release notes so customers know it exists"
+      },
+      {
+        "id": "b",
+        "text": "Restrict the endpoint to the support team's network range and release it"
+      },
+      {
+        "id": "c",
+        "text": "Pull it from the release until it is approved and reviewed",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Add a test case for the endpoint so the matrix shows it as verified"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Tracing backward from the build to requirements is how a matrix finds functionality that nobody asked for or reviewed. Such code has had no security requirements or design review, so it should not ship until it goes through that process. Restricting it by network range is the strongest distractor and could be the right compensating control after a review approves it, but it puts unreviewed code in production. A test case makes the gap look closed without a requirement behind it, and release notes only disclose it.",
+    "sources": [
+      "NIST SP 800-160 Vol. 1 Rev. 1, traceability notes in the technical processes (bidirectional traceability between requirements and implemented system elements)",
+      "CSSLP Exam Outline (effective September 15, 2023), 3.7"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0037",
+    "subdomain": "3.8",
+    "stem": "A US federal agency plans to run a commercial software product on its systems. Under the OMB memoranda that implement Executive Order 14028, the agency must collect from the software producer a confirmation that it follows specified secure development practices. What should the agency require from the producer?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A software bill of materials for each release of the product"
+      },
+      {
+        "id": "b",
+        "text": "The CISA Secure Software Development Attestation Form",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A SOC 2 Type II report on the producer"
+      },
+      {
+        "id": "d",
+        "text": "A penetration test report on the current version from an independent firm"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "OMB M-22-18 and M-23-16 require producers of software used by the federal government to attest to secure development practices, and CISA released the common attestation form, based on the SSDF, on March 11, 2024. An SBOM is the strongest distractor and is the right request when the agency needs a component inventory to match against new vulnerabilities, but it does not confirm development practices. A SOC 2 report covers service operations, and a penetration test report covers one version's flaws.",
+    "sources": [
+      "CISA, Secure Software Development Attestation Form (https://www.cisa.gov/secure-software-attestation-form)",
+      "OMB M-22-18 and M-23-16, as cited on the CISA page"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0038",
+    "subdomain": "3.8",
+    "stem": "An acquirer's main concern with a key supplier is learning quickly if the supplier's build environment or source code is compromised, so it can respond before attackers reach its own systems. Which contract requirement BEST addresses this concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A software bill of materials delivered with each release of the product"
+      },
+      {
+        "id": "b",
+        "text": "A self-attestation that the supplier follows the NIST SSDF practices"
+      },
+      {
+        "id": "c",
+        "text": "An agreement to notify the acquirer of supply chain compromises promptly",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A right for the acquirer to audit the supplier's development site each year"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SP 800-53 SR-8 calls for agreements with supply chain entities for notification of supply chain compromises, and its discussion says early notification is essential for the acquirer to respond. A right to audit is the strongest distractor and is the right clause when the acquirer wants to check the supplier's practices itself, but a yearly audit can miss a compromise for months. An SBOM lists components, and an SSDF attestation describes practices; neither tells the acquirer that a compromise has happened.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SR-8 (Notification Agreements) and its discussion",
+      "NIST SP 800-161 Rev. 1 (update 1), SR-8 supplemental C-SCRM guidance"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
