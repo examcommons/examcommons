@@ -1,0 +1,126 @@
+[
+  {
+    "id": "sk-01",
+    "subdomain": "1.1",
+    "stem": "Fictional question 1: when should moon beans be tended?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At noon, by fictional rule 1 for moon beans",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "At dusk, by fictional rule 1 for moon beans"
+      },
+      {
+        "id": "c",
+        "text": "At midnight, by fictional rule 1 for moon beans"
+      },
+      {
+        "id": "d",
+        "text": "At sunrise, by fictional rule 1 for moon beans"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fictional rationale 1: by the invented rule, at noon is best, and at dusk is the strongest distractor because it is close but too early or late.",
+    "sources": [
+      "Fictional source"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "sk-02",
+    "subdomain": "1.1",
+    "stem": "Fictional question 2: when should moon beans be tended?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At dusk, by fictional rule 2 for moon beans",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "At midnight, by fictional rule 2 for moon beans"
+      },
+      {
+        "id": "c",
+        "text": "At sunrise, by fictional rule 2 for moon beans"
+      },
+      {
+        "id": "d",
+        "text": "At noon, by fictional rule 2 for moon beans"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fictional rationale 2: by the invented rule, at dusk is best, and at midnight is the strongest distractor because it is close but too early or late.",
+    "sources": [
+      "Fictional source"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "sk-03",
+    "subdomain": "1.2",
+    "stem": "Fictional question 3: when should cloud soil be tended?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At midnight, by fictional rule 3 for cloud soil",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "At sunrise, by fictional rule 3 for cloud soil"
+      },
+      {
+        "id": "c",
+        "text": "At noon, by fictional rule 3 for cloud soil"
+      },
+      {
+        "id": "d",
+        "text": "At dusk, by fictional rule 3 for cloud soil"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fictional rationale 3: by the invented rule, at midnight is best, and at sunrise is the strongest distractor because it is close but too early or late.",
+    "sources": [
+      "Fictional source"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "sk-04",
+    "subdomain": "1.2",
+    "stem": "Fictional question 4: when should cloud soil be tended?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At sunrise, by fictional rule 4 for cloud soil",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "At noon, by fictional rule 4 for cloud soil"
+      },
+      {
+        "id": "c",
+        "text": "At dusk, by fictional rule 4 for cloud soil"
+      },
+      {
+        "id": "d",
+        "text": "At midnight, by fictional rule 4 for cloud soil"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fictional rationale 4: by the invented rule, at sunrise is best, and at noon is the strongest distractor because it is close but too early or late.",
+    "sources": [
+      "Fictional source"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  }
+]

@@ -9,7 +9,7 @@ import { summarize } from "./scoring";
 import type { Attempt, AttemptItem } from "./schema";
 import { APP_NOTICE } from "../shared/notice";
 import type {
-  AboutResponse, AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, PackListResponse, PackMeta,
+  AboutResponse, AnswerResponse, CardFacts, AttemptListItem, AttemptProgress, CurrentResponse, PackListResponse, PackMeta,
   ResultsResponse, ReviewItem, StartRequest,
 } from "../shared/types";
 
@@ -91,6 +91,17 @@ export function createApp(opts: AppOptions) {
     deadline: deadlineOf(a)?.toISOString() ?? null, serverNow: now().toISOString(), note: a.note,
   });
 
+  /** Level, format and fee for a catalog card; null when the pack has no profile. */
+  const cardFacts = (def: Pack["def"]): CardFacts | null => {
+    const pr = def.profile;
+    if (!pr) return null;
+    const out: CardFacts = {};
+    if (pr.level) out.level = pr.level.value;
+    out.format = pr.stats?.format?.value ?? `${def.exam.itemCount} items, ${def.exam.timeLimitMinutes} min`;
+    if (pr.stats?.fee) out.fee = { amount: pr.stats.fee.value.amount, currency: pr.stats.fee.value.currency };
+    return out;
+  };
+
   const app = express();
   app.use(express.json({ limit: "100kb" }));
   const api = express.Router();
@@ -108,6 +119,7 @@ export function createApp(opts: AppOptions) {
         id: p.def.id, title: p.def.title, description: p.def.description,
         disclaimer: p.def.disclaimer, questionCount: p.questions.length,
         provider: p.def.provider ?? null, examCode: p.def.exam.code ?? null, examName: p.def.exam.name ?? null,
+        card: cardFacts(p.def),
       })),
       invalid: registry.invalid,
     };
@@ -120,6 +132,7 @@ export function createApp(opts: AppOptions) {
     const body: PackMeta = {
       id: p.def.id, title: p.def.title, description: p.def.description, disclaimer: p.def.disclaimer,
       questionCount: p.questions.length, exam: p.def.exam, rating: p.def.rating, resources: p.def.resources,
+      profile: p.def.profile ?? null, card: cardFacts(p.def),
       provider: p.def.provider ?? null, examCode: p.def.exam.code ?? null, examName: p.def.exam.name ?? null,
       domains: p.def.domains.map((d) => ({
         id: d.id, title: d.title, weight: d.weight,
