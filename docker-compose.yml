@@ -9,5 +9,10 @@ services:
       EXAMCOMMONS_DATA_DIR: /data
     volumes:
       - ./packs-local:/packs:ro
-      - ./data:/data
+      # A named volume starts owned by the image's unprivileged user, so a fresh clone can save.
+      # A host folder (./data:/data) must be writable by uid 1000 first: mkdir -p data && chown 1000 data
+      - examcommons-data:/data
     restart: unless-stopped
+
+volumes:
+  examcommons-data:
