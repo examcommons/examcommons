@@ -525,16 +525,16 @@
   {
     "id": "isc2ai-4002",
     "subdomain": "4.1",
-    "stem": "A threat model for an internal assistant covers stolen user credentials and theft of the vector database. The assistant uses a hosted model with no fine-tuning and has no tools. It answers from a wiki that any employee can edit and from vendor web pages fetched every night. Which threat is the model MOST clearly missing?",
+    "stem": "A threat model for a public product-help assistant covers indirect prompt injection from the manuals it retrieves and theft of its vector database. The assistant has no tools and uses a hosted model with no fine-tuning. Anyone on the internet can use it without signing in, and each question can pull up to 50,000 tokens of manual text into the prompt. Which threat is the model MOST clearly missing?",
     "options": [
       {
         "id": "a",
-        "text": "Indirect prompt injection planted in wiki pages or fetched vendor pages",
+        "text": "Unbounded consumption that runs up cost and exhausts capacity",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Embedding inversion that recovers source text from vectors stolen from the store"
+        "text": "Indirect prompt injection planted in the manuals it retrieves"
       },
       {
         "id": "c",
@@ -546,15 +546,15 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Content that anyone can edit, and pages from outside the company, flow straight into the model's context, which is the textbook path for indirect prompt injection, and nothing in the current model covers that trust boundary. Embedding inversion is a real vector database threat, but it follows from theft of the store, which the model already covers. Excessive agency needs tools, and fine-tuning data poisoning needs a fine-tuned model; this design has neither.",
+    "rationale": "Anonymous access combined with very large prompts per question makes the inference component an easy target for denial of service and denial of wallet, and the threat model does not cover it. Indirect prompt injection from retrieved manuals is a real RAG threat, but the model already covers it. Excessive agency needs tools, and fine-tuning data poisoning needs a fine-tuned model; this design has neither.",
     "sources": [
-      "OWASP LLM01:2025 Prompt Injection (indirect prompt injection from external content)",
-      "OWASP LLM08:2025 Vector and Embedding Weaknesses (embedding inversion)",
+      "OWASP LLM10:2025 Unbounded Consumption (denial of service, denial of wallet, uncontrolled input size)",
+      "OWASP LLM01:2025 Prompt Injection (indirect prompt injection)",
       "Outline 4.1, AI threat modeling across architectural components (RAG, vector databases, inference)"
     ],
     "tags": [
       "threat-modeling",
-      "rag"
+      "inference"
     ],
     "status": "draft"
   },
@@ -666,35 +666,35 @@
   {
     "id": "isc2ai-4006",
     "subdomain": "4.1",
-    "stem": "An internal A2A agent performs tasks for client agents from several departments. Every request is authenticated with an OAuth token that names the calling agent. In a test, the marketing team's agent calls List Tasks without a context ID and receives task histories that the finance team's agent created. Which fix does the A2A specification call for?",
+    "stem": "An internal A2A agent performs tasks for client agents from several departments. It scopes every operation, including List Tasks, to the calling agent's identity. It takes that identity from an agentName field in each request body and accepts requests that carry no credential. Which fix does the A2A specification call for?",
     "options": [
       {
         "id": "a",
-        "text": "Require client agents to send a context ID with every List Tasks call they make"
+        "text": "Scope each operation's results to what the calling agent may access"
       },
       {
         "id": "b",
-        "text": "Scope each operation's results to what the authenticated caller may access",
+        "text": "Authenticate every request with a scheme the Agent Card declares, such as OAuth",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Sign the server's Agent Card so clients can verify that it is genuine"
+        "text": "Sign the server's Agent Card so that clients can verify it is genuine"
       },
       {
         "id": "d",
-        "text": "Replace OAuth tokens with mutual TLS for client agent authentication"
+        "text": "Require client agents to send a context ID with every List Tasks call they make"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Authentication works: the server knows which agent is calling. The flaw is authorization, and the A2A specification requires servers to scope every operation, including List Tasks with no filter, to the authenticated caller's authorization boundaries before querying anything. Mutual TLS would be the fix if callers could not be identified, but they already are. A required context ID moves the control to the client, which a malicious client ignores, and a signed Agent Card protects the card's integrity, not access to task data.",
+    "strongestDistractor": "a",
+    "rationale": "Scoping results to the caller is right, but it is only as good as the identity it uses, and a name in the request body is whatever the caller claims. The A2A specification requires the server to authenticate every incoming request from the credentials sent under the schemes its Agent Card declares. Scoping is already in place and is the fix when callers are authenticated but see too much. A signed Agent Card protects the card's integrity, and a required context ID is a client-side filter that a malicious client simply sets.",
     "sources": [
-      "A2A Protocol Specification v1.0.0, Section 13.1 (Data Access and Authorization Scoping) and Section 7.5 (Server Authorization Responsibilities)",
+      "A2A Protocol Specification v1.0.0, Section 7.3 (Client Authentication Process), Section 7.4 (the server MUST authenticate every incoming request) and Section 13.1 (authorization scoping)",
       "Outline 4.1, secure integration for tools, APIs and plugins (A2A)"
     ],
     "tags": [
       "a2a",
-      "authorization"
+      "authentication"
     ],
     "status": "draft"
   },
@@ -879,15 +879,15 @@
   {
     "id": "isc2ai-4012",
     "subdomain": "4.2",
-    "stem": "A GPU data hall is protected by wet-pipe sprinklers. Facilities worries that a sprinkler head struck during rack installation would flood energized equipment. The local fire code requires automatic water-based sprinklers in the hall. Which system BEST addresses the concern?",
+    "stem": "A GPU data hall is protected by wet-pipe sprinklers. Facilities wants a system that will never release water onto the energized racks. The local fire code and the insurer both accept a total-flooding clean-agent system as the hall's primary protection, and the hall can be sealed. Which system BEST meets the goal?",
     "options": [
       {
         "id": "a",
-        "text": "A dry-pipe system"
+        "text": "A double-interlock pre-action sprinkler system"
       },
       {
         "id": "b",
-        "text": "A clean-agent gaseous system in place of the sprinklers"
+        "text": "A dry-pipe sprinkler system"
       },
       {
         "id": "c",
@@ -895,15 +895,15 @@
       },
       {
         "id": "d",
-        "text": "A double-interlock pre-action system",
+        "text": "A clean-agent gaseous system designed for the sealed hall",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A double-interlock pre-action system keeps the pipes dry and admits water only when the detection system has activated and a sprinkler head has opened, so a head struck by accident releases air, not water. A dry-pipe system also keeps water out of the pipes, and suits unheated spaces, but it fills and discharges as soon as any head opens, including a damaged one. A clean-agent system is a strong choice for equipment where the code allows it in place of sprinklers, which this code does not, and a deluge system floods the whole zone when it trips.",
+    "rationale": "A clean agent puts out the fire without water and leaves no residue on equipment, and it works when the room can be sealed to hold the agent; here the code and insurer accept it as primary protection. A double-interlock pre-action system is the best choice when the code requires water-based sprinklers, because it keeps the pipes dry until both detection and a sprinkler head activate, but in a fire it still releases water. Dry-pipe and deluge systems release water too, deluge across the whole zone.",
     "sources": [
-      "NFPA 13, Standard for the Installation of Sprinkler Systems (system types: wet pipe, dry pipe, preaction including double interlock, deluge)",
-      "PHCP Pros, 'Comparing alternatives to traditional sprinkler systems for data center fire protection' (https://www.phcppros.com/articles/23922-comparing-alternatives-to-traditional-sprinkler-systems-for-data-center-fire-protection)",
+      "NFPA 2001, Standard on Clean Agent Fire Extinguishing Systems (total flooding of an enclosure)",
+      "NFPA 13, Standard for the Installation of Sprinkler Systems (system types: dry pipe, preaction including double interlock, deluge)",
       "Outline 4.2, physical and environmental security (fire suppression)"
     ],
     "tags": [
@@ -915,19 +915,19 @@
   {
     "id": "isc2ai-4013",
     "subdomain": "4.2",
-    "stem": "An AI inference site must keep running while any power or cooling component, or any distribution path, is taken down for planned maintenance. The business accepts that an unplanned equipment failure could still cause an outage. Which Uptime Institute tier is the LOWEST that meets this need?",
+    "stem": "An AI inference site must keep running while any power or cooling component, or any distribution path, is taken down for planned maintenance. It must also ride through any single unplanned failure of such a component or path without an outage. Which Uptime Institute tier is the LOWEST that meets this need?",
     "options": [
       {
         "id": "a",
-        "text": "Tier II, redundant capacity components"
+        "text": "Tier III, concurrently maintainable"
       },
       {
         "id": "b",
-        "text": "Tier IV, fault tolerant"
+        "text": "Tier II, redundant capacity components"
       },
       {
         "id": "c",
-        "text": "Tier III, concurrently maintainable",
+        "text": "Tier IV, fault tolerant",
         "correct": true
       },
       {
@@ -936,7 +936,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Tier III is concurrently maintainable: redundant components and distribution paths let any part be shut down for maintenance without affecting IT operations, though an unplanned failure can still cause an outage. Tier II adds redundant capacity components, but a single distribution path means some maintenance still needs a shutdown. Tier IV adds fault tolerance against unplanned failures, which the business does not require, and Tier I must shut down for maintenance.",
+    "rationale": "Tier IV adds fault tolerance to Tier III: independent, physically isolated systems mean a single equipment failure or path interruption does not affect IT operations. Tier III is the right answer when only planned maintenance must be survived, because it is concurrently maintainable but an unplanned failure can still cause an outage. Tier II and Tier I need shutdowns for some or all maintenance.",
     "sources": [
       "Uptime Institute, Tier Classification System (https://uptimeinstitute.com/tiers): Tier I to Tier IV definitions",
       "Outline 4.2, physical and environmental security (data center power, cooling)"
@@ -1021,20 +1021,20 @@
   {
     "id": "isc2ai-4016",
     "subdomain": "4.3",
-    "stem": "The repository that builds a company's release models accepts pull requests from contributors outside the company. Its CI runs on a self-hosted runner that is reused from job to job and holds the model registry's signing credentials. Which change BEST protects the release builds?",
+    "stem": "A model-build repository accepts changes only from employees, and its workflows run on ephemeral GitHub-hosted runners. The workflows reference third-party actions by version tag. Another company reports that the maintainer account of one of those actions was taken over and its tags were moved to a malicious commit. Which change BEST protects future builds?",
     "options": [
       {
         "id": "a",
-        "text": "Build releases on ephemeral runners that untrusted pull requests never reach",
+        "text": "Pin every third-party action in the workflows to a full commit SHA",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Require two reviewers before any pull request can be merged to main"
+        "text": "Run the build jobs on ephemeral runners that untrusted code never reaches"
       },
       {
         "id": "c",
-        "text": "Pin every third-party action in the workflows to a full commit SHA"
+        "text": "Require two reviewers before any pull request can be merged to main"
       },
       {
         "id": "d",
@@ -1042,15 +1042,14 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A pull request's workflow runs code on the runner before any review, and a reused self-hosted runner can be persistently compromised, which exposes the signing credentials to the next release build. GitHub's guidance is to keep untrusted pull requests off self-hosted runners and to use ephemeral, just-in-time runners that do one job each. Two reviewers guard what merges, not what runs before merging. Pinning actions counters a compromised third-party action, and secret scanning catches secrets committed in code, neither of which is this threat.",
+    "rationale": "A tag can be moved to any commit, so referencing an action by tag runs whatever the tag points to today; pinning to a full commit SHA fixes the exact code, and GitHub's guidance recommends it. Ephemeral runners are the right control against code that persists from one job to the next, and they are already in use, but a malicious action runs inside each fresh job anyway. Reviewers guard what employees merge, not what a third-party action does, and secret scanning catches secrets committed in code.",
     "sources": [
-      "GitHub Docs, Secure use reference: self-hosted runner security and ephemeral just-in-time runners",
-      "SLSA v1.0 build track (isolated, ephemeral build environments)",
+      "GitHub Docs, Secure use reference: pin actions to a full-length commit SHA; GitHub-hosted runners are ephemeral",
       "Outline 4.3, secure CI/CD and model deployment pipelines"
     ],
     "tags": [
       "ci-cd",
-      "build-runners"
+      "supply-chain"
     ],
     "status": "draft"
   },
@@ -1127,15 +1126,15 @@
   {
     "id": "isc2ai-4019",
     "subdomain": "4.3",
-    "stem": "A regulator asks a firm to reproduce a fine-tuning run from eight months ago. The run's records hold the dataset version hashes, the training code commit, the environment image, the hyperparameters and the random seed. The base model was recorded only by its hub repository name, and that repository has had several revisions since. Which missing record prevents the reproduction?",
+    "stem": "A regulator asks a firm to reproduce a fine-tuning run from eight months ago. The run's records hold the base model's revision hash, the training code commit, the environment image, the hyperparameters and the random seed. The dataset was recorded only as 'support-tickets/latest', and the data team has replaced that dataset several times since. Which missing record prevents the reproduction?",
     "options": [
       {
         "id": "a",
-        "text": "The evaluation results that approved the fine-tuned model for release"
+        "text": "The exact revision hash of the base model the run started from"
       },
       {
         "id": "b",
-        "text": "The labeling guidelines that produced the training dataset"
+        "text": "The evaluation results that approved the fine-tuned model for release"
       },
       {
         "id": "c",
@@ -1143,14 +1142,14 @@
       },
       {
         "id": "d",
-        "text": "The exact revision hash of the base model the run started from",
+        "text": "The version hash of the exact dataset the run trained on",
         "correct": true
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "A fine-tuned model is the base weights plus the run's changes, and a repository name points to whatever revision is current, so without the base model's revision hash the starting point cannot be recovered. Evaluation results show why the model was approved, which an audit of the release decision needs, but they do not let anyone rebuild it. Labeling guidelines matter for understanding the dataset, whose exact versions are already recorded, and the operator's name supports accountability, not reproduction.",
+    "strongestDistractor": "b",
+    "rationale": "A label such as 'latest' points to whatever data is current, so without the version hash of the data the run actually used, its input cannot be recovered. The base model's revision is the gap when only a repository name was kept, but here it was recorded. Evaluation results show why the model was approved, which an audit of the release needs, but they do not let anyone rebuild it, and the operator's name supports accountability, not reproduction.",
     "sources": [
-      "Hugging Face Hub documentation, loading a specific model revision by commit hash (the revision parameter)",
+      "NIST SP 800-218A (SSDF Community Profile for AI model development): track the provenance of training data and models",
       "Outline 4.3, lineage tracking for fine-tuning"
     ],
     "tags": [
@@ -1338,35 +1337,35 @@
   {
     "id": "isc2ai-4025",
     "subdomain": "4.4",
-    "stem": "A payments agent proposes about 20,000 transfers a day. The company's rules for them are fixed and precise: approved payees only, a limit per transfer, and a daily limit per account. Which design BEST ensures the rules hold even when the model is manipulated?",
+    "stem": "A marketing agent drafts about 50,000 personalized emails a day to investors. Compliance rules say the emails must not make misleading claims or imply guaranteed returns, which takes reading each draft in context to judge. A weekly human review of a sample already runs. Which guardrail BEST checks each email before it is sent?",
     "options": [
       {
         "id": "a",
-        "text": "A second model reviews each proposed transfer against the written rules"
+        "text": "A policy engine in the harness that checks each draft against fixed rules"
       },
       {
         "id": "b",
-        "text": "A human approves each transfer in a queue staffed around the clock"
+        "text": "A human who approves each email in a queue staffed around the clock"
       },
       {
         "id": "c",
-        "text": "A policy engine in the harness checks each proposed transfer before it runs",
+        "text": "A separate judge model that reviews each draft against the written rules",
         "correct": true
       },
       {
         "id": "d",
-        "text": "A daily reconciliation that flags any transfer breaking a rule, for reversal"
+        "text": "A daily reconciliation that flags rule-breaking emails for follow-up"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Precise rules are what deterministic code enforces best: the model proposes, and a policy check outside the model decides, so a manipulated model cannot talk its way past it. A second model is the better fit when the rules need judgment that code cannot express, but it can be manipulated too. Human approval of every transfer suits low volumes, not 20,000 a day, and reconciliation finds violations after the money has moved.",
+    "rationale": "Whether a claim is misleading is a judgment about meaning, so the check needs a model that reads each draft; a separate judge, given only the draft and the rules, applies it at this volume before anything is sent. A deterministic policy engine is the better guardrail when rules are precise, such as payee lists or amount limits, but keyword rules cannot tell a misleading claim from a fair one. Human approval cannot keep up with 50,000 emails a day, and a reconciliation acts after the emails have gone out.",
     "sources": [
-      "OWASP LLM06:2025 Excessive Agency, mitigation 7 (complete mediation: authorize in downstream systems rather than relying on an LLM)",
+      "OWASP LLM05:2025 Improper Output Handling (treat model output as untrusted and validate it before it is used)",
       "Outline 4.4, architectural guardrails for autonomous AI behavior (harness, orchestration)"
     ],
     "tags": [
       "harness",
-      "orchestration"
+      "output-guardrails"
     ],
     "status": "draft"
   },
@@ -1443,30 +1442,30 @@
   {
     "id": "isc2ai-4028",
     "subdomain": "4.4",
-    "stem": "In a stress test, the transfer tool that a finance agent uses was made to time out after the bank had already accepted the request. The agent retried, and the money moved twice. Which change BEST prevents this?",
+    "stem": "A finance agent's transfer tool sends a request ID, and the bank ignores any repeat of an ID it has already processed. In a stress test, the tool was made to time out after the bank had accepted a transfer. The agent retried, the tool generated a new request ID for the retry, and the money moved twice. Which change BEST prevents this?",
     "options": [
       {
         "id": "a",
-        "text": "Send a unique request ID with each transfer so the bank ignores repeats",
+        "text": "Reuse the original request ID whenever a timed-out transfer is retried",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Raise the tool's timeout so that slow responses are not treated as failures"
+        "text": "Send a unique request ID with each transfer so the bank ignores repeats"
       },
       {
         "id": "c",
-        "text": "Retry with exponential backoff and jitter, up to three attempts"
+        "text": "Raise the tool's timeout so that slow responses are not treated as failures"
       },
       {
         "id": "d",
-        "text": "Return a generic error that hides the bank's internal error details"
+        "text": "Retry with exponential backoff and jitter, up to three attempts"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A timeout does not tell the caller whether the operation happened, so retries are only safe when the operation is idempotent; a caller-supplied request ID lets the bank recognize a repeat and return the original result. A longer timeout makes the failure rarer but not impossible. Backoff with jitter is the right fix for throttling, but each retry here can still move money. Generic errors prevent information leaks, a different exception-handling failure.",
+    "rationale": "Idempotency only works if a retry carries the same identifier as the original request; a fresh ID makes the retry look like a new transfer. The tool already sends unique IDs, which is the right control in general, but it breaks the guarantee by issuing a new one on retry. A longer timeout makes the failure rarer but not impossible, and backoff with jitter is the right fix for throttling, not for duplicate side effects.",
     "sources": [
-      "AWS Builders' Library, 'Making retries safe with idempotent APIs' (caller-provided client request identifiers)",
+      "AWS Builders' Library, 'Making retries safe with idempotent APIs' (a caller-provided client request identifier, repeated on retry, marks the request as a duplicate)",
       "Outline 4.4, stress testing and exception handling validation"
     ],
     "tags": [
@@ -1548,11 +1547,11 @@
   {
     "id": "isc2ai-4031",
     "subdomain": "4.5",
-    "stem": "An agent ships as a desktop app on customers' laptops and calls the vendor's API with OAuth access tokens. Tokens copied from crash logs have been replayed from other machines. Many customers sit behind TLS-inspecting proxies that break client-certificate authentication. Which control BEST stops the replay?",
+    "stem": "A vendor's agent runs as a server-side service in each customer's data center and calls the vendor's API with OAuth access tokens. Tokens copied from logs have been replayed from other machines. The service connects to the API directly, with no proxy or TLS inspection in the path, and the vendor already issues each deployment a client certificate. Which control BEST stops the replay?",
     "options": [
       {
         "id": "a",
-        "text": "Bind each token to a client certificate under mutual TLS"
+        "text": "Bind each token to a key the service holds, using DPoP proofs"
       },
       {
         "id": "b",
@@ -1560,24 +1559,24 @@
       },
       {
         "id": "c",
-        "text": "Bind each token to a key the app holds, using DPoP proofs",
+        "text": "Bind each token to the service's client certificate under mutual TLS",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Rotate the refresh token every time the app uses it"
+        "text": "Rotate the refresh token every time the service uses it"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "DPoP sender-constrains tokens at the application layer: each request carries a proof signed with the app's private key, so a copied token is useless without that key. RFC 9449 describes it for cases where TLS-based binding is unavailable, and apps installed on a device can keep the key in protected storage. Certificate-bound tokens are the stronger option where client-certificate TLS works, but these proxies break it. A shorter lifetime narrows the replay window without closing it, and refresh rotation protects refresh tokens, not the access tokens being replayed.",
+    "rationale": "Certificate-bound access tokens (RFC 8705) make a copied token useless without the client certificate's private key, and this deployment already has certificates and a direct TLS path. RFC 9449 presents DPoP for cases where TLS-based binding is not available or not desirable, such as browser apps or paths with TLS-terminating intermediaries, and notes that TLS-based methods integrate more tightly with the transport. A shorter lifetime narrows the replay window without closing it, and refresh rotation protects refresh tokens, not the access tokens being replayed.",
     "sources": [
-      "IETF RFC 9449, OAuth 2.0 Demonstrating Proof of Possession (DPoP), Section 1",
       "IETF RFC 8705, OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens",
+      "IETF RFC 9449, OAuth 2.0 Demonstrating Proof of Possession (DPoP), Section 1 and Section 11",
       "Outline 4.5, machine-to-machine authentication protocols and API tokens"
     ],
     "tags": [
       "m2m-authentication",
-      "dpop"
+      "sender-constrained-tokens"
     ],
     "status": "draft"
   },
@@ -1725,19 +1724,19 @@
   {
     "id": "isc2ai-4036",
     "subdomain": "4.6",
-    "stem": "An accounts-payable agent reads invoice emails, creates new vendors and schedules payments to them. Each payment is capped at $5,000. An injected invoice email led the agent to create an attacker's vendor and send 14 payments, each under the cap. Which change BEST addresses the root weakness?",
+    "stem": "An accounts-payable agent reads invoice emails, schedules payments and can update vendor records. Procurement already approves each new vendor before the agent can pay it. An injected invoice email led the agent to change an approved vendor's bank account to the attacker's, and the next payments went there. Which change BEST addresses the root weakness?",
     "options": [
       {
         "id": "a",
-        "text": "Add a daily limit on the combined total of all payments the agent makes"
+        "text": "Have procurement approve each new vendor before the agent can pay it"
       },
       {
         "id": "b",
-        "text": "Lower the cap on each individual payment from $5,000 down to $1,000"
+        "text": "Add a daily limit on the combined total of all payments the agent makes"
       },
       {
         "id": "c",
-        "text": "Have someone other than the agent approve each new vendor before payment",
+        "text": "Have someone other than the agent approve changes to vendor bank details",
         "correct": true
       },
       {
@@ -1746,7 +1745,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "One identity both created the payee and paid it, so a single manipulation completed the whole fraud. Separating the duties, with vendor creation approved by a person or control other than the paying agent, breaks that chain. A daily total limit is the right control against a burst of payments to legitimate payees, but it still lets money reach the attacker. A lower cap only changes how many payments it takes, and a classifier reduces injections without fixing the missing separation.",
+    "rationale": "The agent could both change where money goes and send it, so one manipulation completed the fraud. Separating those duties, with bank-detail changes approved by a person or control other than the paying agent, breaks the chain. New-vendor approval is the right control for fake vendors, and it is in place, but it does not cover edits to an approved vendor. A daily limit caps losses without stopping payments to the attacker, and a classifier reduces injections without fixing the missing separation.",
     "sources": [
       "NIST SP 800-53 Rev. 5, AC-5 (Separation of Duties)",
       "OWASP LLM06:2025 Excessive Agency (excessive autonomy; require approval for high-impact actions)",
@@ -2012,7 +2011,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The leaver process did not disable the analyst's account on departure"
+        "text": "The leaver process did not retire the identities the person owned"
       },
       {
         "id": "b",
@@ -2181,11 +2180,11 @@
   {
     "id": "isc2ai-4049",
     "subdomain": "4.7",
-    "stem": "An auditor must confirm that the AI platform's session time-outs and per-identity rate limits operated throughout the past year, not only that they were set up. Which evidence BEST supports this?",
+    "stem": "The AI platform goes live next month. Before then, an auditor must confirm that session time-outs and per-identity rate limits are designed and configured as policy requires; whether they operate over time will be tested in a later review. Which evidence BEST supports the current assessment?",
     "options": [
       {
         "id": "a",
-        "text": "An export of today's gateway configuration showing both settings"
+        "text": "Gateway logs, by identity, of time-out terminations and rate-limit rejections"
       },
       {
         "id": "b",
@@ -2193,18 +2192,19 @@
       },
       {
         "id": "c",
-        "text": "Gateway logs, by identity, of time-out terminations and rate-limit rejections over the year",
+        "text": "An export of the current gateway configuration showing both settings",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Last month's penetration test that tried to exceed the rate limits"
+        "text": "A penetration test that tries to exceed the limits in production"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Operating effectiveness over a period is shown by records of the control acting during that period: logged session terminations and rate-limit rejections tied to identities. A configuration export proves the controls are set up today, which is the right evidence for design, not for the whole year. A policy shows intent, and a single test shows the limits worked at one point in time.",
+    "rationale": "A design and implementation assessment asks whether the controls are set up as required, which the current configuration shows directly. Logs of terminations and rejections over a period are the best evidence that controls operated, which is the later review's question, and before go-live there is no production history to log. The policy states the requirement but not the configuration, and a production penetration test is impossible before launch.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, AC-12 (Session Termination) and AU-6 (Audit Record Review, Analysis, and Reporting)",
+      "NIST SP 800-53A Rev. 5 (assessment methods: examine configuration settings; test mechanisms)",
+      "NIST SP 800-53 Rev. 5, AC-12 (Session Termination)",
       "Outline 4.7, audit of AI resource utilization (rate limits, session time-outs)"
     ],
     "tags": [
