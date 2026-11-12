@@ -35,7 +35,7 @@ This is best-effort study material. Coverage follows each public outline closely
 - **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet. The browser sees each option only as a random per-attempt token, never the pack's option id, so a pack whose answer is always option "a" gives nothing away.
 - **Certification profiles:** a pack can carry a sourced profile that helps a visitor decide whether the exam is right for them: who it is for, eligibility, vital stats, upkeep, career paths and related certifications. It sits at the top of the pack's Home page, and each fact links to its source and shows when it was last checked. Catalog cards add the level, format and fee.
 - **Catalog and study resources:** every loaded pack is listed by provider with its exam code and name. Each pack has a Resources page of curated public study sources (official, free, books, courses, labs, community, tools) with cost, a one-line note and a last-checked date, filterable by subdomain. Guide pages and results link to the resources tagged with a subdomain.
-- **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter moves on, and the layout works at phone width.
+- **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter submits and then moves on, and the layout works at phone width.
 - **Light and dark:** the app follows your system's color scheme. During an exam the header shrinks to the exam's title and a "Leave exam" button that asks first, so the question has the screen.
 
 ## Quick start
@@ -43,7 +43,7 @@ This is best-effort study material. Coverage follows each public outline closely
 Requires Node 22 or newer.
 
 ```sh
-git clone <this repository>
+git clone https://github.com/examcommons/examcommons.git
 cd examcommons
 ./start.sh          # installs if needed, builds, serves on http://localhost:5317
 ```
@@ -71,7 +71,7 @@ Set these in the environment or in a `.env` file in the repo root. `.env` is git
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `EXAMCOMMONS_PACKS_DIR` | Directories separated by `:`. Every subdirectory that holds a `pack.json` is loaded as a pack. | `./packs` |
+| `EXAMCOMMONS_PACKS_DIR` | Directories separated by `:`. A folder that holds a `pack.json` one or two levels down (`<dir>/<pack>/` or `<dir>/<provider>/<pack>/`) is loaded as a pack. | `./packs` |
 | `EXAMCOMMONS_DATA_DIR` | Where attempt records are written, as plain JSON | `./data` |
 | `EXAMCOMMONS_PORT` | Server port | `5317` |
 | `EXAMCOMMONS_HOST` | Address to listen on. Leave it alone unless you run in a container. | `127.0.0.1` |
