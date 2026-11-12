@@ -25,7 +25,7 @@
     "strongestDistractor": "a",
     "rationale": "The duplicates are one request delivered twice after a timeout, and POST requests are not idempotent, so the server treats the retry as a new purchase. The IETF Idempotency-Key draft describes exactly this case: a client whose request timed out cannot tell whether it can safely retry, and a key that identifies the request lets the server return the first result instead of acting again. An atomic check and debit is the strongest distractor and is the right fix for two different purchases racing for the same balance (CWE-362), but here both debits are valid on their own, so atomicity still charges twice. A one-second rate limit misses a retry sent after a timeout, and an amount recheck addresses tampering, not duplicates.",
     "sources": [
-      "IETF Internet-Draft draft-ietf-httpapi-idempotency-key-header-07, The Idempotency-Key HTTP Header Field, Section 1 (Introduction)",
+      "IETF Internet-Draft draft-ietf-httpapi-idempotency-key-header-08 (work in progress), The Idempotency-Key HTTP Header Field, Section 1 (Introduction)",
       "MITRE CWE-362, Concurrent Execution using Shared Resource with Improper Synchronization",
       "CSSLP Exam Outline (effective September 15, 2023), 5.1 (concurrency: database concurrency controls; session management)"
     ],
