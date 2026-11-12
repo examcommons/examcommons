@@ -56,8 +56,74 @@ const isoDate = z
     return !Number.isNaN(t.getTime()) && t.toISOString().startsWith(d);
   }, "is not a real calendar date");
 
-export const RESOURCE_CATEGORIES = ["official", "free", "book", "course", "community", "tool"] as const;
+export const RESOURCE_CATEGORIES = ["official", "free", "book", "course", "community", "tool", "lab"] as const;
 export const RESOURCE_COSTS = ["free", "paid", "mixed"] as const;
+
+export const PROFILE_LEVELS = ["entry", "intermediate", "advanced", "expert"] as const;
+export const PROFILE_RELATIONS = ["prerequisite", "next-step", "sibling"] as const;
+
+/** Every profile leaf is a value plus where it came from and when someone last confirmed it. */
+const sourced = <T extends z.ZodTypeAny>(value: T) =>
+  z.object({
+    value,
+    source: httpsUrl,
+    lastChecked: isoDate,
+  });
+const text = z.string().min(1);
+const moneySchema = z.object({
+  amount: z.number().nonnegative(),
+  currency: z.string().regex(/^[A-Z]{3}$/, "must be a three-letter currency code such as USD"),
+  note: z.string().min(1).optional(),
+});
+const relatedSchema = z
+  .object({
+    relation: z.enum(PROFILE_RELATIONS),
+    packId: z.string().min(1).optional(),
+    name: text.optional(),
+    url: httpsUrl.optional(),
+  })
+  .refine((r) => r.packId !== undefined || (r.name !== undefined && r.url !== undefined), {
+    message: "needs a packId, or a name and an official url for an exam outside the catalog",
+  });
+
+export const profileSchema = z.object({
+  audience: sourced(text).optional(),
+  level: sourced(z.enum(PROFILE_LEVELS)).optional(),
+  validates: sourced(text).optional(),
+  eligibility: z
+    .object({
+      experience: sourced(text).optional(),
+      paths: z.array(sourced(text)).default([]),
+      waivers: z.array(sourced(text)).default([]),
+      entryRoute: sourced(text).optional(),
+    })
+    .optional(),
+  stats: z
+    .object({
+      format: sourced(text).optional(),
+      passingScore: sourced(text).optional(),
+      languages: sourced(z.array(text).min(1)).optional(),
+      delivery: sourced(z.array(text).min(1)).optional(),
+      fee: sourced(moneySchema).optional(),
+    })
+    .optional(),
+  keeping: z
+    .object({
+      validity: sourced(text).optional(),
+      continuingEducation: sourced(text).optional(),
+      maintenanceFee: sourced(moneySchema).optional(),
+    })
+    .optional(),
+  careers: z
+    .object({
+      roles: z.array(sourced(text)).default([]),
+      niceRoles: z.array(sourced(z.object({ id: text, title: text }))).default([]),
+      dod8140: z.array(sourced(text)).default([]),
+    })
+    .optional(),
+  related: z.array(sourced(relatedSchema)).default([]),
+});
+export type Profile = z.infer<typeof profileSchema>;
 
 const providerSchema = z.object({
   id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, "must be lowercase letters, digits and dashes"),
@@ -92,6 +158,7 @@ export const packSchema = z.object({
     officialUrl: httpsUrl.optional(),
   }),
   provider: providerSchema.optional(),
+  profile: profileSchema.optional(),
   resources: z.array(resourceSchema).default([]),
   rating: z
     .object({

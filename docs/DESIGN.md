@@ -117,13 +117,63 @@ Packs are found at `<root>/<pack>/` or `<root>/<provider>/<pack>/` under each pa
 - `provider` groups packs in the catalog. A pack without a `provider` is listed under "Other".
 - `exam.code`, `exam.name`, `exam.outlineVersion` and `exam.officialUrl` identify the exam and the outline the pack was written to.
 - **`resources` is the study-source hub for the exam.**
-  - `category` is one of `official` (the certifying body's own pages, outline, FAQ and reference list), `free` (open standards, documentation and free courses), `book`, `course`, `community` or `tool`.
+  - `category` is one of `official` (the certifying body's own pages, outline, FAQ and reference list), `free` (open standards, documentation and free courses), `book`, `course`, `lab` (a hands-on practice environment: a free range, a paid lab platform or a build-your-own lab), `community` or `tool`.
   - `cost` is `free`, `paid` or `mixed`.
   - `note` says in one line why the source is worth the time.
   - `subdomains` (optional) ties a resource to outline subdomains, so results and guide pages can point to it.
   - `lastChecked` is the date someone last confirmed that the link works and the description is accurate.
   - Resources are curated by the pack author, each for a stated reason. The app does not scrape or import third-party ratings.
 - Every resource must be publicly reachable. Paid resources are allowed when the listing itself is public, such as a book's publisher page.
+
+### Certification profile (optional, still schemaVersion 1)
+
+`profile` tells a visitor whether the exam is right for them. It is optional and adds no required field to any pack. A **fact** is `{ "value": V, "source": "<https URL>", "lastChecked": "YYYY-MM-DD" }`. `source` and `lastChecked` are required on every fact, and `lastChecked` must be a real calendar date. Fields that hold several facts are arrays of facts.
+
+```json
+{
+  "profile": {
+    "audience": { "value": "Who the exam is for.", "source": "https://example.org/a", "lastChecked": "2026-11-11" },
+    "level": { "value": "entry", "source": "https://example.org/a", "lastChecked": "2026-11-11" },
+    "validates": { "value": "What the credential validates, paraphrased.", "source": "https://example.org/a", "lastChecked": "2026-11-11" },
+    "eligibility": {
+      "experience": { "value": "...", "source": "...", "lastChecked": "..." },
+      "paths": [ { "value": "One way to qualify.", "source": "...", "lastChecked": "..." } ],
+      "waivers": [ { "value": "...", "source": "...", "lastChecked": "..." } ],
+      "entryRoute": { "value": "A route for candidates with no experience yet.", "source": "...", "lastChecked": "..." }
+    },
+    "stats": {
+      "format": { "value": "Linear, multiple choice.", "source": "...", "lastChecked": "..." },
+      "passingScore": { "value": "700 on a scale of 100 to 1000.", "source": "...", "lastChecked": "..." },
+      "languages": { "value": ["English", "Spanish"], "source": "...", "lastChecked": "..." },
+      "delivery": { "value": ["Test center", "Online proctoring"], "source": "...", "lastChecked": "..." },
+      "fee": { "value": { "amount": 250, "currency": "USD" }, "source": "...", "lastChecked": "..." }
+    },
+    "keeping": {
+      "validity": { "value": "Three years.", "source": "...", "lastChecked": "..." },
+      "continuingEducation": { "value": "...", "source": "...", "lastChecked": "..." },
+      "maintenanceFee": { "value": { "amount": 40, "currency": "USD", "note": "per year" }, "source": "...", "lastChecked": "..." }
+    },
+    "careers": {
+      "roles": [ { "value": "A job role the body names.", "source": "...", "lastChecked": "..." } ],
+      "niceRoles": [ { "value": { "id": "XX-000", "title": "Work role title" }, "source": "...", "lastChecked": "..." } ],
+      "dod8140": [ { "value": "A DoD 8140 qualification listing where the credential appears.", "source": "...", "lastChecked": "..." } ]
+    },
+    "related": [
+      { "value": { "relation": "next-step", "packId": "other-pack" }, "source": "...", "lastChecked": "..." },
+      { "value": { "relation": "sibling", "name": "An exam with no pack", "url": "https://example.org/exam" }, "source": "...", "lastChecked": "..." }
+    ]
+  }
+}
+```
+
+- **Sections**, in the order the app shows them: who it is for (`audience`, `level`, `validates`), eligibility, vital stats, keeping it, career paths, where it fits. Every field is optional, and a section with no facts is not shown.
+- `level` is `entry`, `intermediate`, `advanced` or `expert`. `fee.value.currency` is a three-letter code such as `USD`; the app always shows the code beside the amount. `niceRoles` holds NICE Framework work roles (NIST SP 800-181 Rev. 1) with their ids.
+- **Vital stats** also show the item count and time limit from the pack's `exam` block, linked to `exam.officialUrl` when the pack has one. Those two values carry no separate source.
+- `related[].value.relation` is `prerequisite`, `next-step` or `sibling`. A related certification names either a `packId` (and may add a fallback `name`) or, for an exam outside the catalog, a `name` and an official `url`.
+- **Validation.** `validate-pack` reports every profile error at once, with the field path (for example `profile.eligibility.paths.0.source`). A `packId` that is not in the catalog `validate-pack` scans (the packs directories in the configuration) is a warning, not an error.
+- **Sourcing rules.** Public information only (hard rule 7 in CLAUDE.md). Cite the certifying body's own page, a public standard or a government source, never a training vendor's marketing. Paraphrase; do not quote at length. Fees and eligibility change, so check them on the day of writing and record that day in `lastChecked`. Out of scope: salary figures (at most a link to a government occupation page, labeled as occupation-level), holder counts unless the certifying body publishes them, pass rates and difficulty rankings.
+- **API.** `GET /api/packs/:id` returns the profile as `profile` (`null` when absent). `GET /api/packs` returns `card` for each pack: `{ level?, format?, fee? }`, or `null` without a profile. A profile holds no question content, and the leak tests cover both fields.
+- **Rendering.** See Screens: Home and Catalog.
 
 ## App-wide notice
 
@@ -133,11 +183,12 @@ Every page shows the notice's first sentence in the footer with a "Read the full
 
 ## Link checking
 
-`npm run check-links <pack-dir> [--update]` requests every resource URL and reports the status, any redirect, and failures.
+`npm run check-links -- <pack-dir> [--update]` requests every resource URL and reports the status, any redirect, and failures.
 
+- It checks every distinct resource URL and every profile `source` URL, each once.
 - It uses a HEAD request and falls back to GET when the server does not support HEAD.
 - It sends the user agent `examcommons-link-check`, runs at most four requests at a time, and treats a timeout as a failure.
-- With `--update` it writes today's date to `lastChecked` for the links that succeeded. It never removes a resource on its own.
+- With `--update` it writes today's date to `lastChecked` for the resources and profile facts whose link succeeded, and changes nothing else in the file. It never removes a resource on its own.
 
 ## Running in Docker
 
@@ -191,10 +242,10 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 
 ## Screens
 
-- **Catalog (v0.2):** every loaded pack, grouped by provider, with its exam code, name and question count.
-- **Resources (v0.2):** the pack's study sources grouped by category, filterable by subdomain, each showing its cost, note and last-checked date. A subdomain's guide page and its results row link to the resources tagged with it.
+- **Catalog (v0.2):** every loaded pack, grouped by provider, with its exam code, name and question count. A pack with a profile also shows its level, format and fee on its card.
+- **Resources (v0.2):** the pack's study sources grouped by category (official, free, books, courses, labs, community, tools), filterable by subdomain, each showing its cost, note and last-checked date. A subdomain's guide page and its results row link to the resources tagged with it.
 - **About (v0.2):** what the app is, the app-wide notice in full, and how packs are built.
-- **Home:** the pack and its disclaimer, the latest exam's readiness and weakest subdomains, the latest quiz's score when it is newer, and buttons for the forms, a mock exam, a quiz and the guide. The mock exam button states the count and time limit the mock will actually have, which are smaller than the real exam's when the bank is short.
+- **Home:** the pack and its disclaimer; a **Profile** section above the actions when the pack has one (a native `details` element: open on a desktop, collapsed on a phone) with the six sections in order, each fact followed by a small "Source" link and "checked <date>", and related packs that are loaded linked inside the app (others shown by name, with the official link when given); the latest exam's readiness and weakest subdomains, the latest quiz's score when it is newer, and buttons for the forms, a mock exam, a quiz and the guide. The mock exam button states the count and time limit the mock will actually have, which are smaller than the real exam's when the bank is short.
 - **Exam:** one question at a time, a countdown, progress, a guess flag, and Next. In linear mode there is no Back. While an attempt runs, the header is compact: the mark, the attempt's title and a "Leave exam" (or "Leave quiz") button, with no nav or pack switcher, so a stray tap cannot leave mid-question. Leaving asks first in the page, like "End early"; the attempt stays resumable from Home and a timed one keeps its clock running.
 - **Quiz:** choose domains or subdomains and a question count. After each answer you see whether it was right, the rationale, the sources and a link to the guide section.
 - **Results:** overall and readiness, a bar chart by domain, a grid of subdomains colored by rating (a subdomain with no answered item shows "Not reached" with its own glyph and a double border instead of a rating, and a partly answered one notes "1 of 2 answered"), the study-next list (answered subdomains only), and a review of every missed or guessed question with its rationale and guide link. Questions left unanswered by an early finish sit in their own collapsed section.

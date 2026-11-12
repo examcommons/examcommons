@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "example-advanced",
+  "title": "Example Advanced Networking",
+  "description": "A fictional test pack that the example pack names as its next step. It exists to test links between packs.",
+  "disclaimer": "Fictional test material.",
+  "exam": {
+    "itemCount": 8,
+    "timeLimitMinutes": 10,
+    "linear": true,
+    "code": "EX-201",
+    "name": "Example Advanced Practitioner"
+  },
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Imaginary Gardening",
+      "weight": 50,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Moon beans"
+        },
+        {
+          "id": "1.2",
+          "title": "Cloud soil"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Imaginary Weather",
+      "weight": 50,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Glass rain"
+        },
+        {
+          "id": "2.2",
+          "title": "Paper wind"
+        }
+      ]
+    }
+  ],
+  "forms": [
+    {
+      "id": "all",
+      "title": "Every question",
+      "description": "All eight questions in a fixed order.",
+      "questionIds": [
+        "sk-01",
+        "sk-02",
+        "sk-03",
+        "sk-04",
+        "sk-05",
+        "sk-06",
+        "sk-07",
+        "sk-08"
+      ],
+      "timeLimitMinutes": 10,
+      "linear": true
+    }
+  ],
+  "profile": {
+    "level": {
+      "value": "advanced",
+      "source": "https://example.org/exams/ex-201/about",
+      "lastChecked": "2026-11-11"
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "example"
+        },
+        "source": "https://example.org/exams/ex-201/path",
+        "lastChecked": "2026-11-11"
+      }
+    ]
+  }
+}

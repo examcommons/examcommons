@@ -608,7 +608,7 @@
     {
       "title": "CompTIA CertMaster Labs",
       "url": "https://www.comptia.org/en/resources/certmaster-training/labs/",
-      "category": "course",
+      "category": "lab",
       "cost": "paid",
       "note": "CompTIA's hands-on virtual labs, the closest official practice for performance-based items, which this app cannot simulate.",
       "lastChecked": "2026-11-11"
