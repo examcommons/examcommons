@@ -126,7 +126,7 @@ The outline says "OWASP LLM Top 10" without a year. Two editions are current in 
 | 09 | Misinformation | Vector and Embedding Weaknesses |
 | 10 | Unbounded Consumption | Improper Output Handling |
 
-The 2026 list was checked against three independent secondary summaries; OWASP's own page did not render the list for automated reading.
+The 2026 names were checked against three independent secondary summaries, not against OWASP's own page; confirm them on [OWASP's 2026 list page](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) before relying on the numbering.
 
 ## OWASP agentic AI threats
 
