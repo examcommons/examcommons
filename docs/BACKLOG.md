@@ -124,11 +124,19 @@ Found by the independent review of the OSCP baseline (November 11, 2026). Each i
 - **Domain 5 depth (MEDIUM for mock exams).** Documenting Findings carries 33% of the exam weight but has 4 of the 40 baseline items, so a weighted mock cannot be balanced until its two tasks grow.
 - **A length tell.** oscp-0038's key is the longest option by a clear margin.
 
+### Debt remaining from the first certification profiles
+
+Found while writing and reviewing the CompTIA profiles (November 11, 2026). Each is LOW.
+- **Link-check dates are UTC.** `check-links --update` stamps the UTC date, so an evening run in the Americas writes tomorrow's date. Use the local date, or say UTC in DESIGN.md and the profile UI.
+- **"Where it fits" flash.** On a direct page load the related-certifications list briefly shows "(no pack installed)" for installed packs until the catalog loads. Render a neutral placeholder until the catalog arrives.
+- **Catalog format chip wraps on phones.** A long format value wraps inside its pill at 390 px. Shorten the chip text or let the pill grow.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
 
 - **CompTIA Network+:** the pack is written to N10-009. CompTIA has published draft N10-010 objectives (version 1.2, September 2026) with no launch date and different weights. Move the pack when a launch date is public.
+- **CompTIA Security+ profile:** SY0-801 (V8) launches November 17, 2026; after launch, add its voucher price and delivery options from CompTIA's pages. The profile's level source is the V7 product page; move it when that page retires.
 - **CompTIA Security+:** the pack is written to SY0-801 (launches November 17, 2026; SY0-701 English retires June 11, 2027). Only two SY0-801 books had public listings in November 2026, and Professor Messer had no SY0-801 course yet. Refresh the book and course resources in early 2027.
 - **ISC2 CCSP:** the Wiley CCSP Study Guide 4th edition was a pre-order with a December 2026 publisher date in November 2026; confirm it shipped and update its note. ISO/IEC 27017:2026 and 27018:2025 are the editions linked.
 - **ISC2 CISSP:** the pack is written to the outline effective April 15, 2027. Candidates who test before then sit the April 15, 2024 outline; the pack's how-to-use page gives its weights.
