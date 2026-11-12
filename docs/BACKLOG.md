@@ -84,7 +84,6 @@ Checks that can only run once the repository exists on GitHub:
 Found while writing and reviewing the first profiles (November 11, 2026). Each is LOW.
 - **Link-check dates are UTC.** `check-links --update` stamps the UTC date, so an evening run in the Americas writes tomorrow's date. Use the local date, or say UTC in DESIGN.md and the profile UI.
 - **"Where it fits" flash.** On a direct page load the related-certifications list briefly shows "(no pack installed)" for installed packs until the catalog loads. Render a neutral placeholder until the catalog arrives.
-- **Catalog format chip wraps on phones.** A long format value wraps inside its pill at 390 px. Shorten the chip text or let the pill grow.
 
 ### Debt remaining from the mock-versus-real-exam fix
 

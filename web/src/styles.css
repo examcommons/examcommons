@@ -370,7 +370,7 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 .catalog h3 { margin: 0 0 var(--space-1); font-size: var(--text-md); }
 .catalog p { margin: var(--space-1) 0; }
 .catalog .card-foot { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
-.card-foot .badge { white-space: normal; }
+.card-foot .badge { white-space: normal; border-radius: var(--radius-sm); padding: 2px 8px; }
 /* The card's title link (its only link) covers the whole card, so the card is one large target. */
 .link-card { position: relative; transition: box-shadow 0.15s, border-color 0.15s; }
 .link-card h3 a { text-decoration: none; }
