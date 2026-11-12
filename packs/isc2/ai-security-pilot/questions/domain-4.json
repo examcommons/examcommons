@@ -565,7 +565,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Run the small classifier on every answer and the judge only on flagged ones"
+        "text": "Run the small classifier on every answer before display, and the judge on flagged ones"
       },
       {
         "id": "b",
@@ -883,7 +883,7 @@
     "options": [
       {
         "id": "a",
-        "text": "A double-interlock pre-action sprinkler system throughout the hall"
+        "text": "A single-interlock pre-action sprinkler system throughout the hall"
       },
       {
         "id": "b",
@@ -900,10 +900,12 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A clean agent puts out the fire without water and leaves no residue on equipment, and it works when the room can be sealed to hold the agent; here the code and insurer accept it as primary protection. A double-interlock pre-action system is the best choice when the code requires water-based sprinklers, because it keeps the pipes dry until both detection and a sprinkler head activate, but in a fire it still releases water. Dry-pipe and deluge systems release water too, deluge across the whole zone.",
+    "rationale": "A clean agent puts out the fire without water and leaves no residue on equipment, and it works when the room can be sealed to hold the agent; here the code and insurer accept it as primary protection. A single-interlock pre-action system is the usual sprinkler choice for equipment rooms when the code requires water, because its pipes stay dry until a detector operates, which guards against a leak or a broken head, but in a fire it still discharges water. Double interlock, which also waits for a head to open, is meant for freezers and delays water too long for computer rooms. Dry-pipe and deluge systems release water too, deluge across the whole zone.",
     "sources": [
       "NFPA 2001, Standard on Clean Agent Fire Extinguishing Systems (total flooding of an enclosure)",
-      "NFPA 13, Standard for the Installation of Sprinkler Systems (system types: dry pipe, preaction including double interlock, deluge)",
+      "NFPA 13, Standard for the Installation of Sprinkler Systems (system types: dry pipe, preaction, deluge)",
+      "UFC 3-600-01, Fire Protection Engineering for Facilities (Change 6, 2021), Section 9-13: clean agent systems comply with NFPA 2001 and are designed as total flooding systems for an enclosure",
+      "San Francisco Fire Department Administrative Bulletin 4.21, Single and Double Interlock Pre-Action Systems (single interlock for computer and server rooms; double interlock delays water)",
       "Outline 4.2, physical and environmental security (fire suppression)"
     ],
     "tags": [
@@ -1006,10 +1008,10 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Safetensors stores only tensors and metadata, so loading it cannot execute code, whoever wrote the file; plain weights convert without loss. Signing proves the file came from the pipeline unchanged, which is the right control against tampering after the save, but a compromised pipeline signs the malicious file too. Opcode scanning is the fallback for third-party pickles that cannot be converted, and it can be evaded. A sandbox limits what the code can reach once it runs, rather than stopping it from running.",
+    "rationale": "Safetensors stores only tensors and metadata, so loading it cannot execute code, whoever wrote the file; plain weights convert without loss. Signing proves the file came from the pipeline unchanged, which is the right control against tampering after the save, but a compromised pipeline signs the malicious file too. Opcode scanning is the fallback for third-party pickles that cannot be converted, and it can be evaded. A sandbox limits what the code can reach once it runs, rather than stopping it from running. PyTorch 2.6 and later default torch.load to weights_only=True, a restricted unpickler that narrows this risk, but the file is still a pickle and PyTorch still warns never to load one from an untrusted source; safetensors removes the code path entirely.",
     "sources": [
       "Hugging Face documentation, Safetensors (a format for storing tensors safely, as opposed to pickle)",
-      "PyTorch documentation, torch.load (warning that unpickling can execute arbitrary code)",
+      "PyTorch documentation, torch.load (uses an unpickler; never load data from an untrusted source) and Serialization semantics, torch.load with weights_only=True (the default since version 2.6)",
       "Outline 4.3, secure CI/CD and model deployment pipelines (packaging)"
     ],
     "tags": [
@@ -1254,7 +1256,7 @@
     "strongestDistractor": "b",
     "rationale": "The payload is invisible to people and to a classifier that does not see it as text, so the fix is sanitization: normalize the input and remove characters from the Unicode Tags block before any check or model sees it. Retraining the classifier helps against new visible phrasings, which is a different gap. Delimiters tell the model the content is data, which lowers the risk of visible injections but leaves the hidden text in the prompt. A fuller human read cannot reveal characters that render as nothing.",
     "sources": [
-      "AWS Security Blog, 'Defending LLM applications against Unicode character smuggling' (2025): the Tags block U+E0000 to U+E007F and sanitization",
+      "AWS Security Blog, 'Defending LLM applications against Unicode character smuggling' (September 30, 2025): the Tags block U+E0000 to U+E007F and sanitization",
       "OWASP LLM01:2025 Prompt Injection (hidden and obfuscated instructions)",
       "Outline 4.4, AI input/output handling (prompt sanitization)"
     ],
@@ -1535,7 +1537,7 @@
     "strongestDistractor": "a",
     "rationale": "A digital signature made with a private key that only the agent holds can be verified by anyone with the public key, and the broker cannot forge it, which is what non-repudiation requires. An HMAC proves integrity and origin between two parties, but because the broker holds the same key it could have produced the MAC itself. Mutual TLS authenticates the connection, not each stored order, and a bearer token proves authorization at request time, not who created an order later shown to a regulator.",
     "sources": [
-      "NIST SP 800-57 Part 1 Rev. 5 (digital signatures support non-repudiation; symmetric message authentication codes do not)",
+      "NIST SP 800-57 Part 1 Rev. 5, Section 3.5 (non-repudiation is associated with digital signature keys) and Section 5.1.1 (private signature keys support non-repudiation; symmetric authentication keys provide identity and integrity authentication only)",
       "Outline 4.5, identity architectures for non-repudiation and verified accountability"
     ],
     "tags": [
@@ -1902,7 +1904,7 @@
   {
     "id": "isc2ai-4041",
     "subdomain": "4.6",
-    "stem": "A document-search agent uses a third-party extension that offers read, edit and delete functions. The extension connects with a token limited to reading documents, and the agent asks the user before taking any action. Under the OWASP LLM Top 10, which root cause of excessive agency remains?",
+    "stem": "A document-search agent only needs to read documents. It uses a third-party extension that offers read, edit and delete functions. The extension connects with a token limited to reading documents, and the agent asks the user before taking any action. Under the OWASP LLM Top 10, which root cause of excessive agency remains?",
     "options": [
       {
         "id": "a",
@@ -1923,7 +1925,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "OWASP names three root causes of excessive agency. The extension offers edit and delete functions the agent does not need, which is excessive functionality, even though the read-only token would make those calls fail. Excessive permissions would mean the token itself grants more than reading, which it does not. Excessive autonomy would mean acting without approval, and the agent asks first. Improper output handling is a separate OWASP category about passing model output unchecked to other systems.",
+    "rationale": "OWASP names three root causes of excessive agency. The extension offers edit and delete functions the agent does not need, which is excessive functionality, even though the read-only token would make those calls fail. Excessive permissions would mean the token itself grants more than reading, which it does not. Excessive autonomy would mean acting without approval, and the agent asks first. Improper output handling is a separate OWASP category about passing model output unchecked to other systems. OWASP LLM06:2025 gives this exact pattern as its first example of excessive functionality, defines excessive permissions by the downstream identity, and excessive autonomy by acting without confirmation.",
     "sources": [
       "OWASP LLM06:2025 Excessive Agency (root causes: excessive functionality, permissions and autonomy; first example: a read-only need met by an extension that can also modify and delete)",
       "Outline 4.6, prevention of excessive agency"
@@ -1960,7 +1962,7 @@
     "rationale": "The approval step trusted a description written by the component it was meant to check. Showing the actual call and arguments, as the harness will execute them, lets the approver see that the target is a production table. A second approver guards against a careless or colluding first approver, but two people reading the same false summary would both approve it. Batching addresses fatigue, which the stem rules out, and recording approvals supports accountability without changing what approvers see.",
     "sources": [
       "OWASP LLM06:2025 Excessive Agency, mitigation 6 (require user approval for high-impact actions)",
-      "OWASP Top 10 for Agentic Applications (2026), Human-Agent Trust Exploitation",
+      "OWASP Top 10 for Agentic Applications for 2026, ASI09 Human-Agent Trust Exploitation (fabricated rationales that lead reviewers to approve harmful actions; mitigation 4: risk summaries that are not model-generated)",
       "Outline 4.6, prevention of excessive agency and over-delegation by autonomous agents"
     ],
     "tags": [
@@ -2030,7 +2032,7 @@
     "strongestDistractor": "a",
     "rationale": "A role change must cover what the person owns as well as what they can access: the agent and its service account needed a new owner on the claims team, or retirement, when the analyst moved. A leaver failure would be the answer if the analyst had left the company, but they are still employed in a new role. The service account's privilege level is not what lets claims data reach marketing, and the agent runs under its own account, not the analyst's sessions.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, AC-2 (Account Management: notify account managers when users are transferred, and modify accounts accordingly)",
+      "NIST SP 800-53 Rev. 5, AC-2 h.2 and l (Account Management: notify account managers when users are transferred; align account management with personnel transfer processes)",
       "Outline 4.7, provisioning and deprovisioning transitions"
     ],
     "tags": [
@@ -2099,7 +2101,7 @@
     "strongestDistractor": "a",
     "rationale": "A review only tests a request if someone other than the requester makes the decision, typically the business owner of the agent or a manager accountable for the data. Last-use data and plain descriptions are the right fix when reviewers cannot interpret what they approve, and these reviewers already have them. Monthly reviews by the same requester repeat the same conflict more often, and training does not remove it.",
     "sources": [
-      "NIST SP 800-53 Rev. 5, AC-5 (Separation of Duties) and AC-2(j) (review accounts for compliance with account management requirements)",
+      "NIST SP 800-53 Rev. 5, AC-5 (Separation of Duties) and AC-2 j (review accounts for compliance with account management requirements)",
       "Outline 4.7, periodic access reviews"
     ],
     "tags": [
