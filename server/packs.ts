@@ -189,6 +189,21 @@ export function loadPack(dir: string): PackResult {
   return { dir, pack: { dir, def: d, questions, byId, subdomainDomain, subdomainTitle, guide }, errors, warnings };
 }
 
+/**
+ * Related certifications that name a pack id the catalog does not hold. Only a warning: a pack
+ * may point at one that is not installed, and the app then shows the name without a link.
+ */
+export function relatedWarnings(def: PackDef, knownIds: ReadonlySet<string>): string[] {
+  const out: string[] = [];
+  (def.profile?.related ?? []).forEach((r, i) => {
+    const id = r.value.packId;
+    if (id !== undefined && !knownIds.has(id)) {
+      out.push(`pack.json: profile.related.${i}.value.packId: "${id}" is not a pack in the scanned catalog`);
+    }
+  });
+  return out;
+}
+
 /** Packs are the subdirectories (holding a pack.json) of each configured directory. */
 export function scanPackDirs(roots: string[]): { packs: Map<string, Pack>; invalid: { dir: string; errors: string[] }[] } {
   const packs = new Map<string, Pack>();
