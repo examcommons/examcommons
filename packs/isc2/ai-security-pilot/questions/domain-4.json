@@ -485,5 +485,1732 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-4001",
+    "subdomain": "4.1",
+    "stem": "A team is designing a RAG assistant that will index ten years of support tickets for all 3,000 employees. Many tickets contain customers' home addresses and phone numbers. A review of the questions the assistant must answer shows that no answer ever needs those details. At this design stage, which choice BEST applies privacy by design?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mask addresses and phone numbers in the assistant's answers before they are displayed"
+      },
+      {
+        "id": "b",
+        "text": "Filter retrieval so that each employee sees only the tickets for their own accounts"
+      },
+      {
+        "id": "c",
+        "text": "Redact addresses and phone numbers from tickets before they are chunked and embedded",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the vector store with a customer-managed key that is rotated every year"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "No answer needs the personal details, and the system is still being designed, so the strongest privacy-by-design choice is to keep that data out of the index altogether: data that is never embedded cannot be retrieved, leaked or inverted. Masking answers is the best control when an index already holds the data and cannot be rebuilt, but here it leaves the details in the store and depends on a filter catching every format. Per-account filtering fits when some users legitimately need the details, and encryption at rest protects against theft of the storage, not against what the assistant retrieves for its users.",
+    "sources": [
+      "GDPR Art. 25(1) (data protection by design) and Art. 5(1)(c) (data minimisation)",
+      "OWASP LLM02:2025 Sensitive Information Disclosure (data sanitization before training or indexing)",
+      "Outline 4.1, AI-specific security strategies (Privacy-by-Design)"
+    ],
+    "tags": [
+      "privacy-by-design",
+      "rag"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4002",
+    "subdomain": "4.1",
+    "stem": "A threat model for an internal assistant covers stolen user credentials and theft of the vector database. The assistant uses a hosted model with no fine-tuning and has no tools. It answers from a wiki that any employee can edit and from vendor web pages fetched every night. Which threat is the model MOST clearly missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Indirect prompt injection planted in wiki pages or fetched vendor pages",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Embedding inversion that recovers source text from vectors stolen from the store"
+      },
+      {
+        "id": "c",
+        "text": "Excessive agency through tool calls that the model triggers"
+      },
+      {
+        "id": "d",
+        "text": "Poisoning of training data for a model the company fine-tunes"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Content that anyone can edit, and pages from outside the company, flow straight into the model's context, which is the textbook path for indirect prompt injection, and nothing in the current model covers that trust boundary. Embedding inversion is a real vector database threat, but it follows from theft of the store, which the model already covers. Excessive agency needs tools, and fine-tuning data poisoning needs a fine-tuned model; this design has neither.",
+    "sources": [
+      "OWASP LLM01:2025 Prompt Injection (indirect prompt injection from external content)",
+      "OWASP LLM08:2025 Vector and Embedding Weaknesses (embedding inversion)",
+      "Outline 4.1, AI threat modeling across architectural components (RAG, vector databases, inference)"
+    ],
+    "tags": [
+      "threat-modeling",
+      "rag"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4003",
+    "subdomain": "4.1",
+    "stem": "A retail chatbot has a 2-second response budget, and harmful answers must be stopped before customers see them. A large LLM judge that reviews every answer would add about 1.5 seconds and double the cost per answer. A small classifier adds 50 ms, catches most harmful answers and flags the ones it is unsure of. Which design BEST balances latency, cost and safety?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the LLM judge on every answer and raise the response budget to 3.5 seconds"
+      },
+      {
+        "id": "b",
+        "text": "Deliver answers at once and run the LLM judge afterward to retract harmful ones"
+      },
+      {
+        "id": "c",
+        "text": "Run the small classifier alone and review a weekly sample of the answers it passed"
+      },
+      {
+        "id": "d",
+        "text": "Run the small classifier on every answer and the judge only on flagged ones",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A cascade keeps the common case fast and cheap while still applying the stronger judge, before display, to the answers the classifier cannot settle. Judging every answer is the right call when the risk justifies the extra latency and cost, but this stem fixes a 2-second budget. Judging after delivery suits a use where retraction is acceptable, and here harmful answers must never reach customers. The classifier alone, with a weekly sample, accepts misses that the requirement does not allow.",
+    "sources": [
+      "Outline 4.1, architectural trade-offs (latency vs. explainability vs. cost)",
+      "Microsoft Learn, Azure OpenAI content streaming (filtering before display versus asynchronous filtering, and the latency trade-off)"
+    ],
+    "tags": [
+      "architecture-tradeoffs",
+      "guardrails"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4004",
+    "subdomain": "4.1",
+    "stem": "A medical device maker will embed a language model in a regulated diagnostic product. Every model change triggers a revalidation that takes about nine months, and the product must run the same model version for at least four years. The hosted providers it surveyed retire model versions within about 18 months. The firm has an experienced ML platform team. Which option BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use a hosted API pinned to a dated model version, and revalidate at each retirement"
+      },
+      {
+        "id": "b",
+        "text": "Use a hosted API with provisioned throughput reserved for the product's peak load"
+      },
+      {
+        "id": "c",
+        "text": "Fine-tune a hosted model through the provider's tuning service for the diagnostic task"
+      },
+      {
+        "id": "d",
+        "text": "Self-manage an open-weight model pinned to one version in its own environment",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Only a self-managed open-weight model lets the firm keep one exact version for four years; it has the skills to run it, and it controls when the model changes. A pinned hosted version is the right answer when revalidation is cheap or the provider's support window is long enough, but here each retirement would force a nine-month revalidation inside the product's life. Provisioned throughput solves capacity, not version lifetime, and a model tuned on the provider's service is still retired on the provider's schedule.",
+    "sources": [
+      "Outline 4.1, build vs. buy evaluations (hosted vs. self-managed)",
+      "CISA and partners, Deploying AI Systems Securely (2024), on managing the deployment environment and model versions"
+    ],
+    "tags": [
+      "build-vs-buy",
+      "model-versioning"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4005",
+    "subdomain": "4.1",
+    "stem": "Developers want an MCP server for a SaaS ticketing system. The vendor offers it as a local package that runs over stdio with an API token in the client's config file, and as a remote server over Streamable HTTP that uses the protocol's OAuth authorization. The server needs none of the developers' files, local tools or local network. Which option BEST reduces risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the local package in a container with only its project folder mounted"
+      },
+      {
+        "id": "b",
+        "text": "Pin the local package to a vetted version and review its tool descriptions"
+      },
+      {
+        "id": "c",
+        "text": "Use the remote server and the protocol's authorization flow instead of a local install",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Give the local package its own narrowly scoped token in its per-server config"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The MCP project's local server guidance says a server that only wraps a remote API gains nothing from running on the developer's machine: the remote version runs no code locally, uses the protocol's authorization instead of a token in a config file, and is patched in one place. Containerizing the local package is the highest-leverage control when a server genuinely needs local access, and pinning and narrow tokens are good hygiene for local servers, but each keeps a local attack surface that this server does not need.",
+    "sources": [
+      "Model Context Protocol documentation (2026-07-28), Local Server Security: 'Ask Whether It Needs to Run Locally', 'Run Servers in an Isolated Environment', 'Isolate Credentials'",
+      "Outline 4.1, secure integration for tools, APIs and plugins (MCP)"
+    ],
+    "tags": [
+      "mcp",
+      "tool-integration"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4006",
+    "subdomain": "4.1",
+    "stem": "An internal A2A agent performs tasks for client agents from several departments. Every request is authenticated with an OAuth token that names the calling agent. In a test, the marketing team's agent calls List Tasks without a context ID and receives task histories that the finance team's agent created. Which fix does the A2A specification call for?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require client agents to send a context ID with every List Tasks call they make"
+      },
+      {
+        "id": "b",
+        "text": "Scope each operation's results to what the authenticated caller may access",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Sign the server's Agent Card so clients can verify that it is genuine"
+      },
+      {
+        "id": "d",
+        "text": "Replace OAuth tokens with mutual TLS for client agent authentication"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Authentication works: the server knows which agent is calling. The flaw is authorization, and the A2A specification requires servers to scope every operation, including List Tasks with no filter, to the authenticated caller's authorization boundaries before querying anything. Mutual TLS would be the fix if callers could not be identified, but they already are. A required context ID moves the control to the client, which a malicious client ignores, and a signed Agent Card protects the card's integrity, not access to task data.",
+    "sources": [
+      "A2A Protocol Specification v1.0.0, Section 13.1 (Data Access and Authorization Scoping) and Section 7.5 (Server Authorization Responsibilities)",
+      "Outline 4.1, secure integration for tools, APIs and plugins (A2A)"
+    ],
+    "tags": [
+      "a2a",
+      "authorization"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4007",
+    "subdomain": "4.1",
+    "stem": "An email assistant reads incoming customer mail and can send replies from the support mailbox. A prompt-injection classifier screens each incoming message, yet red teamers still get about one novel injection in fifty past it. Their worst outcome is the assistant mailing customer names and order histories, which match no fixed pattern, to an outside address. Which added layer BEST limits that outcome?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Scan the assistant's outgoing replies for card numbers and other regulated data"
+      },
+      {
+        "id": "b",
+        "text": "Hold outgoing mail to addresses outside the thread for an employee's approval",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add a second injection classifier from a different vendor in series with the first"
+      },
+      {
+        "id": "d",
+        "text": "Wrap each incoming message in delimiters that mark it as untrusted data"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Defense in depth assumes some injections will get through, so the next layer should cap the damage at the point of action: an approval step on mail to new outside addresses stops the exfiltration however the model was manipulated. Pattern-based scanning of outgoing mail is the right layer when the data has a fixed format, but names and order histories do not. A second classifier and delimiters both lower the injection rate, which helps, but neither stops the one that still succeeds.",
+    "sources": [
+      "OWASP LLM06:2025 Excessive Agency (example scenario: mailbox extension; require user approval before sending)",
+      "OWASP LLM01:2025 Prompt Injection (mitigations: segregate external content, human approval for high-risk actions)",
+      "Outline 4.1, AI-specific security strategies (Defense-in-Depth)"
+    ],
+    "tags": [
+      "defense-in-depth",
+      "prompt-injection"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4008",
+    "subdomain": "4.2",
+    "stem": "Engineers create GPU virtual machines for experiments by hand in the cloud console, outside any pipeline. Posture scans find a few VMs each week with public IP addresses or unencrypted disks, and each is fixed within a day. The CISO now requires that such VMs never exist, even briefly. Which control BEST meets this requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Policy checks in the IaC pipeline that reject public IPs and unencrypted disks"
+      },
+      {
+        "id": "b",
+        "text": "Automatic remediation that fixes each finding minutes after the posture scan"
+      },
+      {
+        "id": "c",
+        "text": "A hardened VM image for the GPU hosts, built to the CIS benchmark"
+      },
+      {
+        "id": "d",
+        "text": "An organization-level policy that denies creating such VMs in any account",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Only a preventive control at the cloud control plane stops a noncompliant VM from being created, whichever tool the engineer uses; organization policies and service control policies set those limits for every account. IaC policy checks are the best fit when every deployment goes through the pipeline, but these VMs are made by hand in the console. Automatic remediation still lets the VM exist for minutes, and a CIS-hardened image fixes the operating system, not public IPs or disk encryption.",
+    "sources": [
+      "Google Cloud documentation, restricting external IP addresses with the constraints/compute.vmExternalIpAccess organization policy",
+      "AWS Organizations User Guide, service control policies (SCPs) as permission guardrails",
+      "Outline 4.2, hardening of cloud, on-premises and hybrid AI deployments"
+    ],
+    "tags": [
+      "cloud-hardening",
+      "preventive-guardrails"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4009",
+    "subdomain": "4.2",
+    "stem": "A platform runs customers' own training code in containers on shared GPU nodes. Each customer has its own namespace, network policies and dedicated GPUs. A review warns that one Linux kernel exploit from a customer's container would expose other customers' jobs on the same node. Which control MOST directly addresses this finding?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run each customer's jobs in a sandboxed runtime, such as gVisor, between them and the host kernel",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Tighten the network policies so that customer namespaces cannot reach each other at all"
+      },
+      {
+        "id": "c",
+        "text": "Clear GPU memory between jobs from different customers on each node"
+      },
+      {
+        "id": "d",
+        "text": "Set resource quotas so that no customer's jobs can starve the node"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Containers share the host kernel, so a kernel exploit crosses every namespace boundary; a sandboxed runtime puts its own kernel layer between untrusted code and the host, and gVisor supports GPU workloads through its proxy driver. Network policies are already in place and stop network paths, not a kernel escape. Clearing GPU memory addresses data left on shared accelerators, which dedicated GPUs already avoid, and quotas address resource starvation.",
+    "sources": [
+      "gVisor documentation, GPU Support (nvproxy; sandboxing untrusted AI workloads)",
+      "NIST SP 800-190, Application Container Security Guide (host OS risks: a shared kernel)",
+      "Outline 4.2, isolation and sandboxing for AI training and inference workloads"
+    ],
+    "tags": [
+      "sandboxing",
+      "multi-tenant-training"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4010",
+    "subdomain": "4.2",
+    "stem": "A public chatbot enforces 30 requests per minute per API key, and the abusive traffic stays within that limit. Costs still spiked, because a few keys send documents of about 100,000 tokens and ask for the longest possible answer every time. Which control MOST directly addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A lower request limit per key, such as 10 requests per minute instead of 30"
+      },
+      {
+        "id": "b",
+        "text": "GPU autoscaling with a monthly spending ceiling for the service"
+      },
+      {
+        "id": "c",
+        "text": "A CAPTCHA at sign-up to slow the creation of new API keys"
+      },
+      {
+        "id": "d",
+        "text": "Per-request caps on input and output tokens, plus a token budget per key",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The cost comes from the size of each request, not the number of requests, so the control has to limit tokens: caps on input and output per request, and a token budget per key. A lower request limit is the answer when many small requests drive the load, but these keys are already within the limit and would still send huge requests. Autoscaling with a ceiling pays for the abuse until the ceiling cuts off everyone, and a sign-up CAPTCHA targets account farming, which is not the pattern here.",
+    "sources": [
+      "OWASP LLM10:2025 Unbounded Consumption (input validation and size limits; rate limiting and user quotas)",
+      "Outline 4.2, availability controls against resource exhaustion (rate limiting, compute throttling)"
+    ],
+    "tags": [
+      "resource-exhaustion",
+      "denial-of-wallet"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4011",
+    "subdomain": "4.2",
+    "stem": "Customer-facing fraud scoring and research fine-tuning share an on-premises GPU pool, and new hardware takes six months to arrive. Fraud data may not leave the data center. Each team has a GPU quota, and last night research's jobs, all within quota, filled the pool while fraud scoring waited 40 minutes. Which change BEST prevents a repeat?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Burst fraud scoring to cloud GPUs whenever the on-premises pool is full"
+      },
+      {
+        "id": "b",
+        "text": "Split each GPU into Multi-Instance GPU slices so more jobs run at once"
+      },
+      {
+        "id": "c",
+        "text": "Rate-limit the number of jobs the research team can submit each hour"
+      },
+      {
+        "id": "d",
+        "text": "Reserve GPU capacity in the pool that only fraud scoring can use",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Quotas did their job and still left fraud scoring without capacity, so the critical workload needs capacity set aside that other jobs cannot take. Bursting to the cloud is the right answer when the data may leave the site and spare cloud capacity is acceptable, but fraud data must stay in the data center. MIG slicing improves sharing of underused GPUs, not priority, and limiting job submissions does nothing about a few large jobs within quota.",
+    "sources": [
+      "Outline 4.2, isolated accelerator capacity",
+      "NVIDIA Multi-Instance GPU User Guide (partitioning a GPU into isolated instances)"
+    ],
+    "tags": [
+      "accelerator-capacity",
+      "availability"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4012",
+    "subdomain": "4.2",
+    "stem": "A GPU data hall is protected by wet-pipe sprinklers. Facilities worries that a sprinkler head struck during rack installation would flood energized equipment. The local fire code requires automatic water-based sprinklers in the hall. Which system BEST addresses the concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A dry-pipe system"
+      },
+      {
+        "id": "b",
+        "text": "A clean-agent gaseous system in place of the sprinklers"
+      },
+      {
+        "id": "c",
+        "text": "A deluge system with open sprinkler heads"
+      },
+      {
+        "id": "d",
+        "text": "A double-interlock pre-action system",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A double-interlock pre-action system keeps the pipes dry and admits water only when the detection system has activated and a sprinkler head has opened, so a head struck by accident releases air, not water. A dry-pipe system also keeps water out of the pipes, and suits unheated spaces, but it fills and discharges as soon as any head opens, including a damaged one. A clean-agent system is a strong choice for equipment where the code allows it in place of sprinklers, which this code does not, and a deluge system floods the whole zone when it trips.",
+    "sources": [
+      "NFPA 13, Standard for the Installation of Sprinkler Systems (system types: wet pipe, dry pipe, preaction including double interlock, deluge)",
+      "PHCP Pros, 'Comparing alternatives to traditional sprinkler systems for data center fire protection' (https://www.phcppros.com/articles/23922-comparing-alternatives-to-traditional-sprinkler-systems-for-data-center-fire-protection)",
+      "Outline 4.2, physical and environmental security (fire suppression)"
+    ],
+    "tags": [
+      "physical-security",
+      "fire-suppression"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4013",
+    "subdomain": "4.2",
+    "stem": "An AI inference site must keep running while any power or cooling component, or any distribution path, is taken down for planned maintenance. The business accepts that an unplanned equipment failure could still cause an outage. Which Uptime Institute tier is the LOWEST that meets this need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Tier II, redundant capacity components"
+      },
+      {
+        "id": "b",
+        "text": "Tier IV, fault tolerant"
+      },
+      {
+        "id": "c",
+        "text": "Tier III, concurrently maintainable",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Tier I, basic capacity"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Tier III is concurrently maintainable: redundant components and distribution paths let any part be shut down for maintenance without affecting IT operations, though an unplanned failure can still cause an outage. Tier II adds redundant capacity components, but a single distribution path means some maintenance still needs a shutdown. Tier IV adds fault tolerance against unplanned failures, which the business does not require, and Tier I must shut down for maintenance.",
+    "sources": [
+      "Uptime Institute, Tier Classification System (https://uptimeinstitute.com/tiers): Tier I to Tier IV definitions",
+      "Outline 4.2, physical and environmental security (data center power, cooling)"
+    ],
+    "tags": [
+      "physical-security",
+      "data-center-tiers"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4014",
+    "subdomain": "4.2",
+    "stem": "A company's on-premises GPU servers have their baseboard management controllers (BMCs) on the same VLAN as the training data network. The default BMC passwords were changed at installation, and the BMC firmware is current. Which hardening step should come NEXT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace the BMC passwords with longer ones that rotate automatically every 90 days"
+      },
+      {
+        "id": "b",
+        "text": "Move the BMCs to a separate management network reached only from admin hosts",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Lock each GPU rack and log every opening of its cabinet doors"
+      },
+      {
+        "id": "d",
+        "text": "Enable full-disk encryption on the servers' local NVMe drives"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "BMCs are highly privileged and run below the operating system, so anyone on the training network can try to reach them. With credentials and firmware already addressed, network segmentation is the remaining core hardening step that CISA and NSA highlight. Longer rotating passwords are a refinement of a control already in place. Rack locks counter physical access, not network access, and disk encryption protects data at rest, not the management plane.",
+    "sources": [
+      "CISA and NSA, joint guidance on Hardening Baseboard Management Controllers (June 14, 2023): hardened credentials, firmware updates and network segmentation",
+      "Outline 4.2, hardening of cloud, on-premises and hybrid AI deployments"
+    ],
+    "tags": [
+      "on-premises-hardening",
+      "bmc"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4015",
+    "subdomain": "4.3",
+    "stem": "A training pipeline saves fine-tuned models in Python's pickle-based format, and the serving platform loads them. The models are plain weights with no custom code. The security team wants serving to be unable to run code from a model file, even one the pipeline itself saved after a compromised dependency altered it. Which change BEST achieves this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sign each model file in the pipeline and verify the signature before loading"
+      },
+      {
+        "id": "b",
+        "text": "Save and load model weights only in the safetensors format",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Scan each pickle file for dangerous opcodes before the platform loads it"
+      },
+      {
+        "id": "d",
+        "text": "Load each model in a sandbox with no network access or credentials"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Safetensors stores only tensors and metadata, so loading it cannot execute code, whoever wrote the file; plain weights convert without loss. Signing proves the file came from the pipeline unchanged, which is the right control against tampering after the save, but a compromised pipeline signs the malicious file too. Opcode scanning is the fallback for third-party pickles that cannot be converted, and it can be evaded. A sandbox limits what the code can reach once it runs, rather than stopping it from running.",
+    "sources": [
+      "Hugging Face documentation, Safetensors (a format for storing tensors safely, as opposed to pickle)",
+      "PyTorch documentation, torch.load (warning that unpickling can execute arbitrary code)",
+      "Outline 4.3, secure CI/CD and model deployment pipelines (packaging)"
+    ],
+    "tags": [
+      "model-packaging",
+      "serialization"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4016",
+    "subdomain": "4.3",
+    "stem": "The repository that builds a company's release models accepts pull requests from contributors outside the company. Its CI runs on a self-hosted runner that is reused from job to job and holds the model registry's signing credentials. Which change BEST protects the release builds?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Build releases on ephemeral runners that untrusted pull requests never reach",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Require two reviewers before any pull request can be merged to main"
+      },
+      {
+        "id": "c",
+        "text": "Pin every third-party action in the workflows to a full commit SHA"
+      },
+      {
+        "id": "d",
+        "text": "Scan each pull request for secrets before its workflow is allowed to run"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A pull request's workflow runs code on the runner before any review, and a reused self-hosted runner can be persistently compromised, which exposes the signing credentials to the next release build. GitHub's guidance is to keep untrusted pull requests off self-hosted runners and to use ephemeral, just-in-time runners that do one job each. Two reviewers guard what merges, not what runs before merging. Pinning actions counters a compromised third-party action, and secret scanning catches secrets committed in code, neither of which is this threat.",
+    "sources": [
+      "GitHub Docs, Secure use reference: self-hosted runner security and ephemeral just-in-time runners",
+      "SLSA v1.0 build track (isolated, ephemeral build environments)",
+      "Outline 4.3, secure CI/CD and model deployment pipelines"
+    ],
+    "tags": [
+      "ci-cd",
+      "build-runners"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4017",
+    "subdomain": "4.3",
+    "stem": "Raw partner data is hashed when it arrives, and those hashes still match. Yet records in the curated training set were altered: a data engineer had edited the transformation job directly in production, outside version control. Which control would MOST directly have prevented this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Deploy transformation code only from reviewed commits, through the pipeline",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Have the partner hash each file before transfer, and compare the hashes on arrival"
+      },
+      {
+        "id": "c",
+        "text": "Validate each raw batch against its schema before it lands in staging"
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the staging and curated buckets with separate managed keys"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The raw data was intact, so the integrity gap was in the transformation step: code that anyone could change in production without review. Allowing only reviewed, version-controlled transformation code to reach production closes it. Hashing at the partner's side is the fix for tampering in transit, which the matching hashes rule out. Schema validation catches malformed input, not a deliberate change made after it, and encryption protects confidentiality, not the logic that rewrites records.",
+    "sources": [
+      "NIST SP 800-218 (SSDF) PS.1, protect all forms of code from unauthorized access and tampering; SP 800-218A extends it to AI model development",
+      "Outline 4.3, integrity and confidentiality controls for data ingestion and transformation"
+    ],
+    "tags": [
+      "data-ingestion",
+      "integrity"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4018",
+    "subdomain": "4.3",
+    "stem": "Every night a bank sends training data from its data center to a cloud region over TLS, to a public storage endpoint. A regulator now requires that this data never cross the public internet, encrypted or not. Which change BEST meets the requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A site-to-site IPsec VPN from the data center to the provider's cloud network"
+      },
+      {
+        "id": "b",
+        "text": "A dedicated private connection to the provider, such as Direct Connect",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Client-side encryption with keys that only the bank holds"
+      },
+      {
+        "id": "d",
+        "text": "Mutual TLS between the bank's uploader and the storage endpoint"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A dedicated connection carries traffic from the bank's network to the provider over a private link that bypasses internet service providers, which is what the regulator asks for. A site-to-site VPN is the right answer when encryption over the internet is acceptable, but its tunnel still crosses the internet. Client-side encryption keeps the provider from reading the data, and mutual TLS authenticates both ends; both still send the data over the public internet.",
+    "sources": [
+      "AWS Direct Connect User Guide, 'What is Direct Connect?' (a dedicated connection that bypasses internet service providers)",
+      "Outline 4.3, integrity and confidentiality controls for data ingestion and transformation"
+    ],
+    "tags": [
+      "data-ingestion",
+      "confidentiality"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4019",
+    "subdomain": "4.3",
+    "stem": "A regulator asks a firm to reproduce a fine-tuning run from eight months ago. The run's records hold the dataset version hashes, the training code commit, the environment image, the hyperparameters and the random seed. The base model was recorded only by its hub repository name, and that repository has had several revisions since. Which missing record prevents the reproduction?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The evaluation results that approved the fine-tuned model for release"
+      },
+      {
+        "id": "b",
+        "text": "The labeling guidelines that produced the training dataset"
+      },
+      {
+        "id": "c",
+        "text": "The name of the engineer who launched the fine-tuning run"
+      },
+      {
+        "id": "d",
+        "text": "The exact revision hash of the base model the run started from",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A fine-tuned model is the base weights plus the run's changes, and a repository name points to whatever revision is current, so without the base model's revision hash the starting point cannot be recovered. Evaluation results show why the model was approved, which an audit of the release decision needs, but they do not let anyone rebuild it. Labeling guidelines matter for understanding the dataset, whose exact versions are already recorded, and the operator's name supports accountability, not reproduction.",
+    "sources": [
+      "Hugging Face Hub documentation, loading a specific model revision by commit hash (the revision parameter)",
+      "Outline 4.3, lineage tracking for fine-tuning"
+    ],
+    "tags": [
+      "lineage",
+      "fine-tuning"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4020",
+    "subdomain": "4.3",
+    "stem": "A fine-tuning pipeline runs its data quality and poisoning checks after training, alongside the model evaluations. Last month a bad batch was caught only after it had used two days of GPU time and been written into shared checkpoints that other runs reuse. Where should the data checks run?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As a gate after evaluation, before the model is promoted to staging"
+      },
+      {
+        "id": "b",
+        "text": "As a canary stage that compares live metrics with the current model"
+      },
+      {
+        "id": "c",
+        "text": "As a quarterly audit of a sample of each team's training data"
+      },
+      {
+        "id": "d",
+        "text": "As a gate before training starts, so a failing batch never reaches a run",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Data checks belong at the earliest point where they can stop bad data, which is before training, so a failed batch costs no GPU time and never contaminates shared checkpoints. A gate before promotion is the right place for model evaluations, and it still stops a bad model from shipping, but by then the damage this stem describes has already happened. A canary tests behavior in production, after training and release, and a quarterly sample is an audit, not a gate.",
+    "sources": [
+      "NIST AI 100-2 E2025, poisoning mitigations (training data sanitization before training)",
+      "Outline 4.3, validation checkpoints and pipeline gating patterns"
+    ],
+    "tags": [
+      "pipeline-gating",
+      "data-validation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4021",
+    "subdomain": "4.3",
+    "stem": "A company trains a recommendation model on customer data and expects hundreds of erasure requests a month. It must be able to show that an erased customer's data has no influence at all on the model it serves afterward. Full retraining takes three weeks. Which approach BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Sharded training, such as SISA, so that only the affected shard is retrained",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Approximate unlearning that adjusts the weights to reduce the data's influence"
+      },
+      {
+        "id": "c",
+        "text": "An output filter that suppresses recommendations tied to erased customers"
+      },
+      {
+        "id": "d",
+        "text": "Differentially private training that bounds each record's influence in advance"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SISA training splits the data into shards with separate constituent models, so removing a record means retraining only its shard without that record, which is exact unlearning at a fraction of full retraining. Approximate unlearning is cheaper and fits when reduced influence is acceptable, but it cannot show zero influence. An output filter hides results while leaving the data's influence in the model, and differential privacy limits each record's influence without removing it.",
+    "sources": [
+      "Bourtoule et al., 'Machine Unlearning', IEEE Symposium on Security and Privacy 2021 (SISA training)",
+      "Outline 4.3, data unlearning capabilities for trained artifacts"
+    ],
+    "tags": [
+      "unlearning",
+      "sisa"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4022",
+    "subdomain": "4.4",
+    "stem": "A resume-screening assistant passes uploaded text through a prompt-injection classifier before the model reads it, and recruiters skim each resume too. An attacker hid instructions in Unicode tag characters, which display as nothing but which the model still interprets. The classifier and the recruiters missed them. Which control BEST addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Normalize input and strip invisible tag characters before the classifier and the model",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Retrain the classifier on a larger set of known prompt-injection examples"
+      },
+      {
+        "id": "c",
+        "text": "Present each resume to the model inside delimiters marking it as untrusted"
+      },
+      {
+        "id": "d",
+        "text": "Have recruiters read each resume in full before the model processes it"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The payload is invisible to people and to a classifier that does not see it as text, so the fix is sanitization: normalize the input and remove characters from the Unicode Tags block before any check or model sees it. Retraining the classifier helps against new visible phrasings, which is a different gap. Delimiters tell the model the content is data, which lowers the risk of visible injections but leaves the hidden text in the prompt. A fuller human read cannot reveal characters that render as nothing.",
+    "sources": [
+      "AWS Security Blog, 'Defending LLM applications against Unicode character smuggling' (2025): the Tags block U+E0000 to U+E007F and sanitization",
+      "OWASP LLM01:2025 Prompt Injection (hidden and obfuscated instructions)",
+      "Outline 4.4, AI input/output handling (prompt sanitization)"
+    ],
+    "tags": [
+      "input-sanitization",
+      "prompt-injection"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4023",
+    "subdomain": "4.4",
+    "stem": "An assistant's code pastes retrieved document chunks into the system prompt, right after the developer's instructions. A chunk from a vendor knowledge base, written in plain policy language with no command-like phrasing, said that refunds are no longer offered, and the model told users so as if it were company policy. Which change BEST fixes the root cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run a prompt-injection classifier over every chunk before the model uses it"
+      },
+      {
+        "id": "b",
+        "text": "Index only vendor pages that the vendor's support team has approved"
+      },
+      {
+        "id": "c",
+        "text": "Hold answers that mention refunds for review by a support lead"
+      },
+      {
+        "id": "d",
+        "text": "Pass retrieved chunks in a separate message, delimited and marked as data",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The root cause is a broken context boundary: untrusted retrieved text was placed in the system prompt, the channel the model treats as the developer's authority. Keeping it in a separate, clearly marked data message restores the boundary for every topic, not just refunds. A classifier is the right layer for command-like injections, but this text had none. The company cannot control which vendor pages are approved, and holding refund answers patches one symptom.",
+    "sources": [
+      "OWASP LLM01:2025 Prompt Injection, mitigation 6 (segregate and identify external content)",
+      "Outline 4.4, AI input/output handling (context boundary validation)"
+    ],
+    "tags": [
+      "context-boundary",
+      "rag"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4024",
+    "subdomain": "4.4",
+    "stem": "A chat app streams model output to the screen token by token while a moderation check runs alongside and retracts text that fails. Compliance now requires that harmful text never be displayed. Product requires the first words to appear within two seconds, and full answers take up to 20 seconds. Which design BEST meets both requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Wait for the complete answer, moderate it, then display it all in one piece"
+      },
+      {
+        "id": "b",
+        "text": "Keep moderation alongside the stream and cut retraction time to 100 ms"
+      },
+      {
+        "id": "c",
+        "text": "Buffer output in short segments and release each only after it passes moderation",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Moderate users' prompts more strictly before any generation starts"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Moderating buffered segments before release means nothing is shown unchecked, and the first segment still appears quickly; this is how a default filtered streaming mode works, and the final segment needs the same check. Moderating the full answer before display meets the safety rule and suits short answers, but here it would delay the first words by up to 20 seconds. Faster retraction still displays harmful text, and stricter prompt moderation does not catch harmful output from benign prompts.",
+    "sources": [
+      "Microsoft Learn, Azure OpenAI content streaming: default streaming buffers and filters content before return; Asynchronous Filter returns tokens first and delays filtering signals",
+      "Outline 4.4, AI input/output handling (content filtering)"
+    ],
+    "tags": [
+      "content-filtering",
+      "streaming"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4025",
+    "subdomain": "4.4",
+    "stem": "A payments agent proposes about 20,000 transfers a day. The company's rules for them are fixed and precise: approved payees only, a limit per transfer, and a daily limit per account. Which design BEST ensures the rules hold even when the model is manipulated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A second model reviews each proposed transfer against the written rules"
+      },
+      {
+        "id": "b",
+        "text": "A human approves each transfer in a queue staffed around the clock"
+      },
+      {
+        "id": "c",
+        "text": "A policy engine in the harness checks each proposed transfer before it runs",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A daily reconciliation that flags any transfer breaking a rule, for reversal"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Precise rules are what deterministic code enforces best: the model proposes, and a policy check outside the model decides, so a manipulated model cannot talk its way past it. A second model is the better fit when the rules need judgment that code cannot express, but it can be manipulated too. Human approval of every transfer suits low volumes, not 20,000 a day, and reconciliation finds violations after the money has moved.",
+    "sources": [
+      "OWASP LLM06:2025 Excessive Agency, mitigation 7 (complete mediation: authorize in downstream systems rather than relying on an LLM)",
+      "Outline 4.4, architectural guardrails for autonomous AI behavior (harness, orchestration)"
+    ],
+    "tags": [
+      "harness",
+      "orchestration"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4026",
+    "subdomain": "4.4",
+    "stem": "Before upgrading an agent's model, the team ran its functional test suite, which compares each final answer with an expected answer, and the new model passed. In production it reaches the same final answers but deletes and recreates calendar entries instead of editing them. Which change to functional testing would have caught this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add harder test cases, each with its own expected final answer"
+      },
+      {
+        "id": "b",
+        "text": "Assert the expected tool calls and their arguments for each test case",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Load test the new model at twice the expected peak traffic"
+      },
+      {
+        "id": "d",
+        "text": "Red-team the new model with prompt-injection attempts"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The defect is in how the agent reaches its answers, so functional tests for agents must check the actions taken, the tools called and their arguments, not only the final text. More answer-only cases would still pass a model that gets there the wrong way. Load testing measures behavior under volume, and red-teaming probes adversarial inputs; neither checks which tool calls a benign task produces.",
+    "sources": [
+      "Outline 4.4, functional, performance and load testing",
+      "OWASP LLM06:2025 Excessive Agency (unneeded functions and unexpected actions)"
+    ],
+    "tags": [
+      "functional-testing",
+      "agents"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4027",
+    "subdomain": "4.4",
+    "stem": "A load test at expected peak passed every latency target. It used a mock of the LLM provider that answers instantly. At the real peak, a third of requests failed because the account's tokens-per-minute quota at the provider ran out. What should the load test have included?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A stress test at three times the expected peak to find the breaking point"
+      },
+      {
+        "id": "b",
+        "text": "A soak test that holds peak load for several hours to expose memory leaks"
+      },
+      {
+        "id": "c",
+        "text": "The provider's real quotas, via the provider or a mock that enforces them",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Chaos tests that kill application pods while test traffic is running"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A load test is only as good as its model of the dependencies, and an instant, unlimited mock hid the binding constraint: the provider's token quota. Testing against the provider, or a mock that enforces the account's real limits, would have shown failures at expected peak. A stress test beyond peak is the right way to find a breaking point, but against the same unlimited mock it would also miss the quota. Soak and chaos tests target leaks and node failures.",
+    "sources": [
+      "OpenAI API documentation, rate limits (requests per minute and tokens per minute per organization)",
+      "Outline 4.4, functional, performance and load testing"
+    ],
+    "tags": [
+      "load-testing",
+      "provider-quotas"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4028",
+    "subdomain": "4.4",
+    "stem": "In a stress test, the transfer tool that a finance agent uses was made to time out after the bank had already accepted the request. The agent retried, and the money moved twice. Which change BEST prevents this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send a unique request ID with each transfer so the bank ignores repeats",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Raise the tool's timeout so that slow responses are not treated as failures"
+      },
+      {
+        "id": "c",
+        "text": "Retry with exponential backoff and jitter, up to three attempts"
+      },
+      {
+        "id": "d",
+        "text": "Return a generic error that hides the bank's internal error details"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A timeout does not tell the caller whether the operation happened, so retries are only safe when the operation is idempotent; a caller-supplied request ID lets the bank recognize a repeat and return the original result. A longer timeout makes the failure rarer but not impossible. Backoff with jitter is the right fix for throttling, but each retry here can still move money. Generic errors prevent information leaks, a different exception-handling failure.",
+    "sources": [
+      "AWS Builders' Library, 'Making retries safe with idempotent APIs' (caller-provided client request identifiers)",
+      "Outline 4.4, stress testing and exception handling validation"
+    ],
+    "tags": [
+      "exception-handling",
+      "stress-testing"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4029",
+    "subdomain": "4.5",
+    "stem": "A new policy requires phishing-resistant MFA on every account in the identity provider. A report shows 300 accounts that never complete MFA: they belong to CI pipelines and AI agents that sign in with passwords stored in a vault. What is the BEST response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Put them in an exclusion group that exempts them from the MFA policy"
+      },
+      {
+        "id": "b",
+        "text": "Rotate their vaulted passwords every 30 days and alert on failed sign-ins"
+      },
+      {
+        "id": "c",
+        "text": "Convert them to workload identities that cannot sign in interactively",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Allow their sign-ins only from the IP ranges of the pipeline and agent hosts"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "These are non-human identities posing as user accounts. Classifying them correctly, as workload identities that use workload credentials and cannot sign in interactively, removes the passwords and brings them under controls built for software. An exclusion group is a common stopgap, but it leaves 300 password-based accounts outside the MFA policy. Rotation and IP restrictions are compensating controls on a password that should not exist.",
+    "sources": [
+      "Microsoft Entra documentation, 'What are workload identities?' (workload identities versus human identities; managed identities and workload identity federation without secrets)",
+      "Outline 4.5, classification of human vs. non-human identities"
+    ],
+    "tags": [
+      "non-human-identity",
+      "mfa"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4030",
+    "subdomain": "4.5",
+    "stem": "A broker must be able to prove to a regulator that a specific trading agent issued each order. The broker itself must not be able to create an order that appears to come from that agent. Which mechanism BEST meets both requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The agent and broker compute an HMAC over each order with a shared key"
+      },
+      {
+        "id": "b",
+        "text": "The agent authenticates each connection to the broker with mutual TLS"
+      },
+      {
+        "id": "c",
+        "text": "The agent signs each order with a private key that only it can use",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The agent sends a short-lived OAuth access token with each order"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A digital signature made with a private key that only the agent holds can be verified by anyone with the public key, and the broker cannot forge it, which is what non-repudiation requires. An HMAC proves integrity and origin between two parties, but because the broker holds the same key it could have produced the MAC itself. Mutual TLS authenticates the connection, not each stored order, and a bearer token proves authorization at request time, not who created an order later shown to a regulator.",
+    "sources": [
+      "NIST SP 800-57 Part 1 Rev. 5 (digital signatures support non-repudiation; symmetric message authentication codes do not)",
+      "Outline 4.5, identity architectures for non-repudiation and verified accountability"
+    ],
+    "tags": [
+      "non-repudiation",
+      "digital-signatures"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4031",
+    "subdomain": "4.5",
+    "stem": "An agent ships as a desktop app on customers' laptops and calls the vendor's API with OAuth access tokens. Tokens copied from crash logs have been replayed from other machines. Many customers sit behind TLS-inspecting proxies that break client-certificate authentication. Which control BEST stops the replay?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bind each token to a client certificate under mutual TLS"
+      },
+      {
+        "id": "b",
+        "text": "Cut the access-token lifetime from 60 minutes to 5 minutes"
+      },
+      {
+        "id": "c",
+        "text": "Bind each token to a key the app holds, using DPoP proofs",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Rotate the refresh token every time the app uses it"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "DPoP sender-constrains tokens at the application layer: each request carries a proof signed with the app's private key, so a copied token is useless without that key. RFC 9449 describes it for cases where TLS-based binding is unavailable, and apps installed on a device can keep the key in protected storage. Certificate-bound tokens are the stronger option where client-certificate TLS works, but these proxies break it. A shorter lifetime narrows the replay window without closing it, and refresh rotation protects refresh tokens, not the access tokens being replayed.",
+    "sources": [
+      "IETF RFC 9449, OAuth 2.0 Demonstrating Proof of Possession (DPoP), Section 1",
+      "IETF RFC 8705, OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens",
+      "Outline 4.5, machine-to-machine authentication protocols and API tokens"
+    ],
+    "tags": [
+      "m2m-authentication",
+      "dpop"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4032",
+    "subdomain": "4.5",
+    "stem": "An inference service on a managed Kubernetes cluster reads model files from cloud storage with an access key stored in a Kubernetes secret. The cloud provider can issue short-lived credentials to pods based on their Kubernetes service account. Which change BEST improves this credential?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move the key into a secrets manager and rotate it automatically every 30 days"
+      },
+      {
+        "id": "b",
+        "text": "Use workload identity, giving each pod short-lived credentials for its role",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Encrypt Kubernetes secrets at rest with a key held in the cloud KMS"
+      },
+      {
+        "id": "d",
+        "text": "Narrow the key's permissions to read-only access on the model bucket"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "When the platform can issue short-lived, automatically rotated credentials tied to the pod's service account, the static key can be removed entirely, along with the risk of it leaking. A secrets manager with rotation is the best answer when a service supports only static keys, but this one does not need a static key at all. Encrypting secrets at rest protects the etcd store, not a key that pods read in plaintext, and narrowing permissions is worth doing but leaves a long-lived key in place.",
+    "sources": [
+      "Amazon EKS User Guide, EKS Pod Identities (credentials for pods through a service account association instead of distributed keys; credential isolation)",
+      "Outline 4.5, machine-to-machine authentication protocols and API tokens; secrets and key management"
+    ],
+    "tags": [
+      "workload-identity",
+      "secrets"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4033",
+    "subdomain": "4.5",
+    "stem": "A nightly job evaluates models and writes scores to an internal API. No user is involved, and the job acts on its own authority, on records it owns. It runs as a confidential client with its own registered credentials. Which OAuth 2.0 grant fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Token exchange (RFC 8693)"
+      },
+      {
+        "id": "b",
+        "text": "Authorization code grant with PKCE"
+      },
+      {
+        "id": "c",
+        "text": "Client credentials grant",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Device authorization grant"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The client credentials grant is for a confidential client acting on its own behalf, on resources under its own control, with no user present. Token exchange fits when a service must act downstream on behalf of a user or another party whose token it already holds. The authorization code grant with PKCE and the device authorization grant both need a user to sign in and approve access.",
+    "sources": [
+      "IETF RFC 6749, The OAuth 2.0 Authorization Framework, Section 4.4 (Client Credentials Grant)",
+      "IETF RFC 8693, OAuth 2.0 Token Exchange, Section 1",
+      "Outline 4.5, machine-to-machine authentication protocols and API tokens"
+    ],
+    "tags": [
+      "oauth",
+      "m2m-authentication"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4034",
+    "subdomain": "4.5",
+    "stem": "Model registry administrators are supposed to sign in with FIDO2 security keys, but the SSO policy falls back to push-notification MFA whenever an administrator chooses 'use another method'. An attacker sent one administrator to a look-alike page that relayed the password and the push to the real site in real time, then took the session. Which change BEST prevents a repeat?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add number matching and the sign-in location to every push notification"
+      },
+      {
+        "id": "b",
+        "text": "Remove the push fallback so administrators can use only FIDO2 keys",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Shorten administrator sessions on the registry to eight hours"
+      },
+      {
+        "id": "d",
+        "text": "Replace the push fallback with six-digit codes from an authenticator app"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The FIDO2 requirement was right but not enforced: the fallback let a phishing proxy relay a push. FIDO2 authenticators bind their output to the real site's name, so a look-alike page cannot relay them, and NIST does not count push or code-based methods as phishing resistant because their output can be relayed. Number matching and location context help against MFA fatigue but still depend on the user spotting the fraud. Shorter sessions limit how long a stolen session lasts, and authenticator codes are as relayable as a push.",
+    "sources": [
+      "NIST SP 800-63B-4, Section 3.2.5 (Phishing Resistance: manually entered and out-of-band outputs are not phishing-resistant; WebAuthn verifier name binding)",
+      "Outline 4.5, federated identities, MFA and SSO"
+    ],
+    "tags": [
+      "mfa",
+      "phishing-resistance"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4035",
+    "subdomain": "4.5",
+    "stem": "To let an agent query the orders database, a developer put the database connection string, password included, in the agent's system prompt. The system prompt is never shown to users. Which change BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Filter the model's output for strings that look like connection strings"
+      },
+      {
+        "id": "b",
+        "text": "Let the tool layer fetch the credential from a vault, out of the model's view",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Rotate the database password monthly and update the system prompt to match"
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the stored prompt logs so that the connection string is protected at rest"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A system prompt is not a secret store and can be extracted, so credentials belong where the model cannot reach them: the tool runtime fetches the secret and connects, and the model only asks for a query. An output filter is a useful backstop against leaks of data the model must see, but here the model has no need for the password, and filters can be evaded by encoding. Rotation and log encryption shorten or narrow the exposure while keeping the secret in the prompt.",
+    "sources": [
+      "OWASP LLM07:2025 System Prompt Leakage (do not place credentials or connection strings in system prompts; externalize them to systems the model does not access)",
+      "Outline 4.5, secrets and key management for AI platforms"
+    ],
+    "tags": [
+      "secrets-management",
+      "system-prompt"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4036",
+    "subdomain": "4.6",
+    "stem": "An accounts-payable agent reads invoice emails, creates new vendors and schedules payments to them. Each payment is capped at $5,000. An injected invoice email led the agent to create an attacker's vendor and send 14 payments, each under the cap. Which change BEST addresses the root weakness?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a daily limit on the combined total of all payments the agent makes"
+      },
+      {
+        "id": "b",
+        "text": "Lower the cap on each individual payment from $5,000 down to $1,000"
+      },
+      {
+        "id": "c",
+        "text": "Have someone other than the agent approve each new vendor before payment",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Screen every incoming invoice email with a prompt-injection classifier first"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "One identity both created the payee and paid it, so a single manipulation completed the whole fraud. Separating the duties, with vendor creation approved by a person or control other than the paying agent, breaks that chain. A daily total limit is the right control against a burst of payments to legitimate payees, but it still lets money reach the attacker. A lower cap only changes how many payments it takes, and a classifier reduces injections without fixing the missing separation.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-5 (Separation of Duties)",
+      "OWASP LLM06:2025 Excessive Agency (excessive autonomy; require approval for high-impact actions)",
+      "Outline 4.6, PoLP and SoD across AI models and agentic workflows"
+    ],
+    "tags": [
+      "separation-of-duties",
+      "agents"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4037",
+    "subdomain": "4.6",
+    "stem": "Access to training datasets must depend on each dataset's classification, the requesting project's approved purpose and the user's work location, with EU data open only to EU staff. The company already has 400 roles and adds more every month to cover new combinations. Which authorization model fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Role-based access control (RBAC) with roles per data domain"
+      },
+      {
+        "id": "b",
+        "text": "Relationship-based access control (ReBAC) on the sharing graph"
+      },
+      {
+        "id": "c",
+        "text": "Discretionary access control (DAC) by each dataset's owner"
+      },
+      {
+        "id": "d",
+        "text": "Attribute-based access control (ABAC)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Decisions that combine attributes of the subject (location), the resource (classification) and the context (approved purpose) are what ABAC evaluates directly, without a role for every combination. RBAC suits stable job functions, but here it has already led to role explosion. ReBAC fits access that follows relationships, such as documents shared with a group, and DAC leaves each decision to the owner, which cannot enforce a company-wide rule such as EU data for EU staff.",
+    "sources": [
+      "NIST SP 800-162, Guide to Attribute Based Access Control (ABAC) Definition and Considerations",
+      "Outline 4.6, authorization methodologies (RBAC, ABAC, PBAC)"
+    ],
+    "tags": [
+      "abac",
+      "authorization-models"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4038",
+    "subdomain": "4.6",
+    "stem": "Eight services, from the LLM gateway to the tool runners, each code their own authorization checks, and the rules have drifted apart. Auditors want one versioned place to read, test and change those rules, applied the same way by every service, without redeploying the services. Which approach BEST meets this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A shared authorization library that is compiled into each of the eight services"
+      },
+      {
+        "id": "b",
+        "text": "A central policy engine, called by every service, evaluating policy as code",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Richer role and attribute claims added to every access token issued"
+      },
+      {
+        "id": "d",
+        "text": "A quarterly review that compares each service's authorization rules"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Policy-based access control moves the rules out of application code into versioned policies that a policy engine evaluates for every service, so they can be read, tested and changed in one place. A shared library also makes the logic consistent, and suits teams that want no runtime dependency, but each rule change means rebuilding and redeploying all eight services. Richer token claims give services better inputs without unifying the rules, and a quarterly comparison finds drift rather than preventing it.",
+    "sources": [
+      "NIST SP 800-162 (policy decision and enforcement points)",
+      "Open Policy Agent documentation (decoupling policy decisions from application code)",
+      "Outline 4.6, authorization methodologies (PBAC)"
+    ],
+    "tags": [
+      "pbac",
+      "policy-as-code"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4039",
+    "subdomain": "4.6",
+    "stem": "A reporting agent only needs to read sales figures from a CRM. The CRM's API offers a single scope that grants full read and write access, and the vendor will not add narrower ones. Which control BEST limits what the agent can do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Route its calls through a gateway that allows only the read endpoints it needs",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Exchange its token for a down-scoped, read-only token at the authorization server"
+      },
+      {
+        "id": "c",
+        "text": "Grant the full scope just in time for each report, then revoke it afterward"
+      },
+      {
+        "id": "d",
+        "text": "Log every write call the agent makes and alert the CRM owner on each one"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "When the API cannot express a narrower scope, the boundary has to be enforced in front of it: a gateway that allows only the specific read endpoints and methods turns a full-access token into read-only access in practice. Token exchange for a read-only token is the better answer where the authorization server offers such a scope, which this one does not. Just-in-time access shortens how long the full scope is held but still grants writes during each report, and alerts detect misuse rather than prevent it.",
+    "sources": [
+      "OWASP LLM06:2025 Excessive Agency (excessive permissions; complete mediation in downstream systems)",
+      "Outline 4.6, execution boundaries and API scope limitations"
+    ],
+    "tags": [
+      "api-scope",
+      "execution-boundaries"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4040",
+    "subdomain": "4.6",
+    "stem": "Twelve agents run in one service mesh, and every call between them uses mutual TLS with a certificate for each agent. Authorization policies listing the agent-to-agent calls each workflow needs were written last year but left in audit-only mode. A compromised web-browsing agent then called the finance agent's payment API, a path no policy allows. Which change BEST blocks this lateral movement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Switch the mesh authorization policies from audit-only to enforcing",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Screen the browsing agent's fetched pages with an injection classifier"
+      },
+      {
+        "id": "c",
+        "text": "Shorten every agent's certificate lifetime and renew it automatically"
+      },
+      {
+        "id": "d",
+        "text": "Rotate the finance agent's API credentials after each security incident"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The right control already exists: per-path authorization policies that allow only the calls workflows need. Left in audit mode they only log, so enforcing them would have blocked the browsing agent's call to the payment API. Mutual TLS authenticates each agent but authorizes any authenticated caller, and shorter certificates do not change that. A classifier lowers the chance an agent is compromised, which helps, but does not stop a compromised one from moving sideways, and rotating the finance agent's credentials does nothing about who may call it.",
+    "sources": [
+      "NIST SP 800-207, Zero Trust Architecture (per-request access decisions between resources)",
+      "OWASP LLM06:2025 Excessive Agency (compromised peer agents in multi-agent systems)",
+      "Outline 4.6, prevention of excessive agency, over-delegation and lateral movement by autonomous agents"
+    ],
+    "tags": [
+      "lateral-movement",
+      "service-mesh"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4041",
+    "subdomain": "4.6",
+    "stem": "A document-search agent uses a third-party extension that offers read, edit and delete functions. The extension connects with a token limited to reading documents, and the agent asks the user before taking any action. Under the OWASP LLM Top 10, which root cause of excessive agency remains?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Excessive functionality",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Excessive permissions"
+      },
+      {
+        "id": "c",
+        "text": "Excessive autonomy"
+      },
+      {
+        "id": "d",
+        "text": "Improper output handling"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "OWASP names three root causes of excessive agency. The extension offers edit and delete functions the agent does not need, which is excessive functionality, even though the read-only token would make those calls fail. Excessive permissions would mean the token itself grants more than reading, which it does not. Excessive autonomy would mean acting without approval, and the agent asks first. Improper output handling is a separate OWASP category about passing model output unchecked to other systems.",
+    "sources": [
+      "OWASP LLM06:2025 Excessive Agency (root causes: excessive functionality, permissions and autonomy; first example: a read-only need met by an extension that can also modify and delete)",
+      "Outline 4.6, prevention of excessive agency"
+    ],
+    "tags": [
+      "excessive-agency"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4042",
+    "subdomain": "4.6",
+    "stem": "A cleanup agent needs human approval before any delete. The approver reads the agent's own summary of each request, such as 'remove stale test tables'. Approvals are rare and get careful attention. An injected instruction led the agent to describe a production table drop that way, and it was approved. Which change BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require a second approver for every delete request the agent makes"
+      },
+      {
+        "id": "b",
+        "text": "Show approvers the exact tool call and arguments taken from the harness",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Batch the delete requests into one daily review to reduce approval fatigue"
+      },
+      {
+        "id": "d",
+        "text": "Record each approval with the approver's identity and stated reason"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The approval step trusted a description written by the component it was meant to check. Showing the actual call and arguments, as the harness will execute them, lets the approver see that the target is a production table. A second approver guards against a careless or colluding first approver, but two people reading the same false summary would both approve it. Batching addresses fatigue, which the stem rules out, and recording approvals supports accountability without changing what approvers see.",
+    "sources": [
+      "OWASP LLM06:2025 Excessive Agency, mitigation 6 (require user approval for high-impact actions)",
+      "OWASP Top 10 for Agentic Applications (2026), Human-Agent Trust Exploitation",
+      "Outline 4.6, prevention of excessive agency and over-delegation by autonomous agents"
+    ],
+    "tags": [
+      "human-in-the-loop",
+      "excessive-agency"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4043",
+    "subdomain": "4.7",
+    "stem": "A company's AI identity inventory is built from its corporate identity provider. A breach review finds that an agent used an LLM provider API key and a SaaS personal access token, and neither appears in the inventory. Which change BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require a named owner and an expiry date for every identity provider account"
+      },
+      {
+        "id": "b",
+        "text": "Discover credentials issued in provider consoles, SaaS tools and cloud IAM",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Run quarterly access reviews of every identity listed in the inventory"
+      },
+      {
+        "id": "d",
+        "text": "Enforce phishing-resistant MFA for every human account in the inventory"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Many non-human credentials are issued outside the identity provider, in model provider consoles, SaaS tools and cloud IAM, so an inventory fed only by the identity provider misses them. Discovery across those sources is the fix. Owners and expiry dates are the right fields for every entry, but they cannot be applied to credentials the inventory never sees, and the same is true of access reviews. MFA applies to human sign-ins, not to API keys and tokens.",
+    "sources": [
+      "OWASP Non-Human Identities Top 10 (2025) (unmanaged and long-lived NHI credentials)",
+      "Outline 4.7, AI identity inventories (human, non-human)"
+    ],
+    "tags": [
+      "identity-inventory",
+      "non-human-identity"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4044",
+    "subdomain": "4.7",
+    "stem": "An analyst moved from the claims team to marketing, and the identity provider changed their groups the same day. A month later, a claims-data agent the analyst built still runs nightly under a service account the analyst owns, and it mails reports to the analyst. Which process gap does this show?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The leaver process did not disable the analyst's account on departure"
+      },
+      {
+        "id": "b",
+        "text": "Provisioning gave the service account more access than its job needed"
+      },
+      {
+        "id": "c",
+        "text": "Session time-outs let the analyst's old sign-in sessions stay active"
+      },
+      {
+        "id": "d",
+        "text": "The mover process did not reassign the identities the person owned",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A role change must cover what the person owns as well as what they can access: the agent and its service account needed a new owner on the claims team, or retirement, when the analyst moved. A leaver failure would be the answer if the analyst had left the company, but they are still employed in a new role. The service account's privilege level is not what lets claims data reach marketing, and the agent runs under its own account, not the analyst's sessions.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-2 (Account Management: notify account managers when users are transferred, and modify accounts accordingly)",
+      "Outline 4.7, provisioning and deprovisioning transitions"
+    ],
+    "tags": [
+      "provisioning",
+      "mover-process"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4045",
+    "subdomain": "4.7",
+    "stem": "The CISO wants continuous, automated detection of dormant accounts, over-privileged service principals, missing MFA and long-lived keys across two identity providers, three clouds and the main SaaS tools. What matters is the configuration of those identities, not their runtime behavior. Which capability fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Identity security posture management (ISPM)",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Cloud security posture management (CSPM)"
+      },
+      {
+        "id": "c",
+        "text": "User and entity behavior analytics (UEBA)"
+      },
+      {
+        "id": "d",
+        "text": "Access certification campaigns in an IGA tool"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "ISPM continuously analyzes identity configuration across identity providers, clouds and SaaS for exactly these risks. CSPM checks cloud resource configuration, such as public buckets and open ports, and covers only the clouds, not the identity providers or SaaS tools. UEBA looks at behavior, which the CISO excludes, and certification campaigns are periodic human reviews, not continuous automated detection.",
+    "sources": [
+      "Outline 4.7, periodic access reviews and Identity Security Posture Management (ISPM)",
+      "OWASP Non-Human Identities Top 10 (2025) (overprivileged NHIs, long-lived secrets)"
+    ],
+    "tags": [
+      "ispm"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4046",
+    "subdomain": "4.7",
+    "stem": "In quarterly access reviews of agent identities, business managers approve 99% of entitlements in a few seconds each. Interviews show they cannot tell what scopes such as 'files.readwrite.all' mean, or whether the agent still uses them. Which change BEST improves the reviews?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the reviews monthly instead of quarterly, for every agent identity"
+      },
+      {
+        "id": "b",
+        "text": "Add a second business manager to approve each agent's entitlements"
+      },
+      {
+        "id": "c",
+        "text": "Train managers once a year on the company's access review policy"
+      },
+      {
+        "id": "d",
+        "text": "Show each entitlement's last use and plain meaning, flagging unused ones",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Reviewers are rubber-stamping because they lack the information to decide; plain descriptions and last-use data, with unused access flagged for removal, let them make real decisions. More frequent reviews are right for high-risk access when reviews work, but more of the same uninformed approvals would not help. A second uninformed reviewer adds cost, not insight, and policy training does not explain what a given scope does.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-2(j) (review accounts for compliance with account management requirements) and AC-6(7) (review of user privileges)",
+      "Outline 4.7, periodic access reviews"
+    ],
+    "tags": [
+      "access-reviews"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4047",
+    "subdomain": "4.7",
+    "stem": "Monthly LLM spend doubled. Every internal application calls the provider through one shared API key, and the provider's dashboard shows only the total. Finance must find which application, agent or user drove the rise. Which change BEST enables this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set an organization-wide monthly spending cap in the provider's admin console"
+      },
+      {
+        "id": "b",
+        "text": "Rotate the shared key and issue a fresh copy to every application"
+      },
+      {
+        "id": "c",
+        "text": "Route calls through a gateway that counts tokens per app, agent and user",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Cap the maximum number of output tokens on every request"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Attribution needs token accounting tied to identities, which a shared key cannot give; a gateway that tags each call with the application, agent and user, and records its tokens, answers the question and supports anomaly detection. A spending cap is the right control to limit spend, but it does not say who drove it. Rotating a shared key keeps it shared, and output caps limit cost per request without attributing it.",
+    "sources": [
+      "OWASP LLM10:2025 Unbounded Consumption (monitoring resource usage and quotas)",
+      "Outline 4.7, audit of AI resource utilization (token accounting)"
+    ],
+    "tags": [
+      "token-accounting",
+      "cost-attribution"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4048",
+    "subdomain": "4.7",
+    "stem": "After a change to an agent's tool-retry logic, its token use per task rose tenfold. Requests come from the usual host, at the usual hours, under the agent's own identity. Tokens per request are unchanged, but requests per task jumped from about 5 to about 50. What is the MOST likely cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The agent is looping through repeated tool calls in each task",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "An attacker stole the agent's credential and is now using it elsewhere"
+      },
+      {
+        "id": "c",
+        "text": "Someone is extracting the model through systematic queries"
+      },
+      {
+        "id": "d",
+        "text": "Users are submitting much longer documents to the agent"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The rise started with the retry change and shows up as many more requests per task from the agent's normal origin and hours, which is the signature of a loop. A stolen credential is the first suspect when use comes from a new origin or at odd hours, and neither changed here. Extraction would show large numbers of systematic queries rather than more steps per task, and longer documents would raise tokens per request, which stayed flat.",
+    "sources": [
+      "Outline 4.7, audit of AI resource utilization (token accounting, rate limits)",
+      "OWASP LLM10:2025 Unbounded Consumption"
+    ],
+    "tags": [
+      "token-accounting",
+      "runaway-agents"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-4049",
+    "subdomain": "4.7",
+    "stem": "An auditor must confirm that the AI platform's session time-outs and per-identity rate limits operated throughout the past year, not only that they were set up. Which evidence BEST supports this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An export of today's gateway configuration showing both settings"
+      },
+      {
+        "id": "b",
+        "text": "The approved policy that requires session time-outs and per-identity rate limits"
+      },
+      {
+        "id": "c",
+        "text": "Gateway logs, by identity, of time-out terminations and rate-limit rejections over the year",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Last month's penetration test that tried to exceed the rate limits"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Operating effectiveness over a period is shown by records of the control acting during that period: logged session terminations and rate-limit rejections tied to identities. A configuration export proves the controls are set up today, which is the right evidence for design, not for the whole year. A policy shows intent, and a single test shows the limits worked at one point in time.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AC-12 (Session Termination) and AU-6 (Audit Record Review, Analysis, and Reporting)",
+      "Outline 4.7, audit of AI resource utilization (rate limits, session time-outs)"
+    ],
+    "tags": [
+      "audit",
+      "session-timeouts"
+    ],
+    "status": "draft"
   }
 ]
