@@ -43,7 +43,7 @@ A pack may carry a `profile` that tells a visitor whether the exam is right for 
   - holder counts, unless the certifying body publishes them (then cite it);
   - pass rates and difficulty rankings.
 - **Related certifications** use pack ids so the app can link them. For an exam with no pack, give a name and its official URL. A pack id that is not loaded is a warning in `validate-pack`, not an error.
-- **Run `npm run validate-pack` and `npm run check-links`.** The link check covers profile sources too, and `--update` refreshes their `lastChecked`.
+- **Run `npm run validate-pack` and `npm run check-links`.** The link check covers profile sources too, and `npm run check-links -- <pack-dir> --update` refreshes their `lastChecked` (keep the `--`, or npm swallows `--update`).
 
 ## Add questions to an existing exam
 

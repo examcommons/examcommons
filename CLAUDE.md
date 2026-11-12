@@ -13,7 +13,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
   - `attempts.ts`: atomic JSON attempt store.
   - `config.ts`: environment settings.
   - `validate-cli.ts`: `npm run validate-pack`.
-  - `check-links.ts` and `check-links-cli.ts`: `npm run check-links <pack-dir> [--update]`, which checks resource and profile source URLs and rewrites only `lastChecked` values in place.
+  - `check-links.ts` and `check-links-cli.ts`: `npm run check-links -- <pack-dir> [--update]`, which checks resource and profile source URLs and rewrites only `lastChecked` values in place.
 - `shared/types.ts`: types shared by the server and the web app.
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
 - `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
@@ -31,7 +31,7 @@ npm run dev                         # API on 5317, Vite on 5318 (proxies /api)
 ./start.sh                          # production build, served on 5317
 npm test && npm run typecheck && npm run lint
 npm run validate-pack <pack-dir>
-npm run check-links <pack-dir> [--update]   # network; never run it in tests
+npm run check-links -- <pack-dir> [--update]   # network; never run it in tests; npm drops --update without the --
 docker compose up -d                # optional: the app in a container on 5317
 ```
 

@@ -183,7 +183,7 @@ Every page shows the notice's first sentence in the footer with a "Read the full
 
 ## Link checking
 
-`npm run check-links <pack-dir> [--update]` requests every resource URL and reports the status, any redirect, and failures.
+`npm run check-links -- <pack-dir> [--update]` requests every resource URL and reports the status, any redirect, and failures.
 
 - It checks every distinct resource URL and every profile `source` URL, each once.
 - It uses a HEAD request and falls back to GET when the server does not support HEAD.
