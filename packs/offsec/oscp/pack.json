@@ -9,6 +9,160 @@
     "name": "OffSec",
     "url": "https://www.offsec.com"
   },
+  "profile": {
+    "audience": {
+      "value": "Security and IT professionals moving into penetration testing, and anyone starting a penetration testing career. OffSec names infosec professionals, network administrators and other technology professionals among those the PEN-200 course suits.",
+      "source": "https://www.offsec.com/courses/pen-200/",
+      "lastChecked": "2026-11-11"
+    },
+    "level": {
+      "value": "intermediate",
+      "source": "https://www.offsec.com/frameworks/nice-22/",
+      "lastChecked": "2026-11-11"
+    },
+    "validates": {
+      "value": "Practical, hands-on ethical hacking and penetration testing: finding vulnerabilities, exploiting systems, escalating privileges and documenting the findings, shown against live machines rather than in a written test.",
+      "source": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide",
+      "lastChecked": "2026-11-11"
+    },
+    "eligibility": {
+      "experience": {
+        "value": "No formal prerequisites. OffSec strongly recommends a solid understanding of TCP/IP networking, reasonable Windows and Linux administration experience, and basic Bash or Python scripting.",
+        "source": "https://www.offsec.com/courses/pen-200/",
+        "lastChecked": "2026-11-11"
+      },
+      "paths": [
+        {
+          "value": "Take the PEN-200 course with an exam attempt: the Course + Cert Bundle (1,749 USD, 90 days of course and lab access, one attempt) or Learn One (2,749 USD a year list price, one year of access, two attempts).",
+          "source": "https://www.offsec.com/courses/pen-200/",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Buy the OSCP+ Standalone Exam without the course. OffSec says the exam content is identical, and recommends some penetration testing experience and familiarity with the OSCP+ Body of Knowledge.",
+          "source": "https://help.offsec.com/hc/en-us/articles/31628160634004-Standalone-OffSec-Certification-Exam-FAQ",
+          "lastChecked": "2026-11-11"
+        }
+      ],
+      "waivers": [
+        {
+          "value": "The minimum age is 18. Learners aged 16 or 17 may register after an approved application signed by a parent or legal guardian.",
+          "source": "https://help.offsec.com/hc/en-us/articles/360040158392-Is-there-a-minimum-age-requirement-for-taking-a-course-or-exam-with-OffSec",
+          "lastChecked": "2026-11-11"
+        }
+      ],
+      "entryRoute": {
+        "value": "OffSec's role mapping for vulnerability analysis puts its SEC-100 course (CyberCore Security Essentials) at the foundational level, before PEN-200 at the intermediate level.",
+        "source": "https://www.offsec.com/frameworks/nice-22/",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "stats": {
+      "format": {
+        "value": "Hands-on and proctored: 23 hours 45 minutes against 3 standalone machines and 1 Active Directory set of 3 machines in a private VPN lab, then 24 hours to submit a penetration test report.",
+        "source": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide",
+        "lastChecked": "2026-11-11"
+      },
+      "passingScore": {
+        "value": "Exams starting before December 1, 2026 08:00 GMT pass at 70 of 100 points. From then on, a scaled score of 400 on a 100 to 500 scale; the raw points needed vary by exam set and are not published.",
+        "source": "https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ",
+        "lastChecked": "2026-11-11"
+      },
+      "delivery": {
+        "value": [
+          "Online from your own computer, with a live proctor watching through your webcam and OffSec's proctoring application"
+        ],
+        "source": "https://help.offsec.com/hc/en-us/articles/15295546432148-Proctored-Exam-Requirements-FAQ",
+        "lastChecked": "2026-11-11"
+      },
+      "fee": {
+        "value": {
+          "amount": 1699,
+          "currency": "USD",
+          "note": "OSCP+ Standalone Exam: two exam attempts, no course materials"
+        },
+        "source": "https://www.offsec.com/products/oscp-plus/",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "keeping": {
+      "validity": {
+        "value": "OSCP never expires. OSCP+ expires three years after it is issued; letting it lapse leaves the OSCP in place.",
+        "source": "https://www.offsec.com/courses/pen-200/",
+        "lastChecked": "2026-11-11"
+      },
+      "continuingEducation": {
+        "value": "To keep OSCP+, earn 120 CPE credits over the three years, pass the exam again, or pass a qualifying higher-level OffSec exam; each route also needs annual maintenance coverage (the Annual Maintenance Fee or the Annual Membership Program). The CPE handbook (updated October 15, 2026) lists OSWA, OSEP, OSWE, OSED, OSMR, OSEE and OSAI+ as qualifying exams, while OffSec's PEN-200 page and Recertification Exam FAQ list only OSEP, OSWA, OSED and OSEE. A 90-day grace period follows expiry.",
+        "source": "https://help.offsec.com/hc/en-us/articles/35366391096596-OffSec-CPE-Program-and-Annual-Maintenance-Handbook",
+        "lastChecked": "2026-11-11"
+      },
+      "maintenanceFee": {
+        "value": {
+          "amount": 145,
+          "currency": "USD",
+          "note": "per year for OSCP+ (the Annual Maintenance Fee); an Annual Membership Program subscription also covers it. OSCP alone needs no fee"
+        },
+        "source": "https://help.offsec.com/hc/en-us/articles/47648267491476-OffSec-Annual-Maintenance-Fee-AMF-FAQ",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "careers": {
+      "roles": [
+        {
+          "value": "Penetration tester",
+          "source": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Security analyst",
+          "source": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Security consultant",
+          "source": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide",
+          "lastChecked": "2026-11-11"
+        }
+      ]
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "next-step",
+          "name": "OffSec OSEP (PEN-300)",
+          "url": "https://www.offsec.com/courses/pen-300/"
+        },
+        "source": "https://www.offsec.com/courses/pen-200/",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "name": "OffSec OSWE (WEB-300)",
+          "url": "https://www.offsec.com/courses/web-300/"
+        },
+        "source": "https://www.offsec.com/products/oscp-plus/",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "name": "OffSec OSED (EXP-301)",
+          "url": "https://www.offsec.com/courses/exp-301/"
+        },
+        "source": "https://www.offsec.com/products/oscp-plus/",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "sibling",
+          "name": "OffSec OSWA (WEB-200)",
+          "url": "https://www.offsec.com/courses/web-200/"
+        },
+        "source": "https://help.offsec.com/hc/en-us/articles/360050682771-What-is-your-course-code-system",
+        "lastChecked": "2026-11-11"
+      }
+    ]
+  },
   "exam": {
     "itemCount": 50,
     "timeLimitMinutes": 60,
