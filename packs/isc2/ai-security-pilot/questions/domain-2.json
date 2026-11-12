@@ -475,5 +475,480 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2001",
+    "subdomain": "2.1",
+    "stem": "A software company's AI products are all minimal-risk under the EU AI Act. Several enterprise customers now require independent, third-party evidence that the company runs its AI work under a recognized management system, kept current through regular surveillance audits. Which should the company pursue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An EU AI Act conformity assessment for each of its AI products"
+      },
+      {
+        "id": "b",
+        "text": "A NIST AI RMF profile mapping its products to the framework's outcomes"
+      },
+      {
+        "id": "c",
+        "text": "Certification of its AI management system against ISO/IEC 42001",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "An ISO/IEC 23894 risk process reviewed by an outside consultant"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "ISO/IEC 42001 sets certifiable requirements for an AI management system, and accredited certification bodies audit against it and run surveillance audits, which is the independent, recurring evidence the customers want. An EU AI Act conformity assessment is the strongest distractor because it is third-party evidence in some cases, but it applies to high-risk AI systems and assesses a product, not the organization's management system; minimal-risk products need none. The NIST AI RMF is voluntary and cannot be certified against, and ISO/IEC 23894 is risk management guidance, not certifiable requirements.",
+    "sources": [
+      "ISO/IEC 42001:2023, Artificial intelligence: Management system (iso.org/standard/81230.html)",
+      "ISO/IEC 42006:2025, requirements for bodies that audit and certify AI management systems",
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 43 (conformity assessment for high-risk systems)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Part 1 (voluntary use)"
+    ],
+    "tags": [
+      "certifiable-ai-management-system"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2002",
+    "subdomain": "2.1",
+    "stem": "An IT risk process rates each system by the confidentiality, integrity and availability of the data it handles. A new resume-screening model reads applications that are already classified confidential, access is limited to recruiters, and its hosting meets the availability target, so the process rates it low risk. What should AI governance add to this assessment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Criteria for harm to applicants, such as biased rejection",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A higher confidentiality rating for the resume data"
+      },
+      {
+        "id": "c",
+        "text": "A penetration test of the screening app before launch"
+      },
+      {
+        "id": "d",
+        "text": "A recovery objective for the peak hiring season"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "AI governance differs from IT governance because an AI system can harm the people it makes decisions about, through bias or error, even when its data is fully protected and available. A CIA-only method misses that, so the assessment needs criteria for harm to applicants, such as unfair rejection by group. Raising the confidentiality rating is the strongest distractor, but the resumes are already classified confidential with restricted access, so it changes nothing. A penetration test and a recovery objective address security and availability, which the stem says are already handled.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Section 3 (trustworthy characteristics, including fair with harmful bias managed) and Appendix B (how AI risks differ from traditional software risks)",
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Annex III point 4 (employment and recruitment as a high-risk area)"
+    ],
+    "tags": [
+      "ai-vs-it-governance-harm-criteria"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2003",
+    "subdomain": "2.1",
+    "stem": "The AI governance committee approved a policy that confidential data may be entered only into approved AI tools. Teams now ask which tools are approved and which settings, such as single sign-on and zero data retention, each one must have enabled. These requirements will be mandatory and will change as tools are added. Where should they be written?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An amendment to the policy itself"
+      },
+      {
+        "id": "b",
+        "text": "A guideline teams may adapt to fit"
+      },
+      {
+        "id": "c",
+        "text": "A procedure for each team's workflow"
+      },
+      {
+        "id": "d",
+        "text": "A standard issued under the policy",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A standard sets compulsory, uniform use of specific technologies and parameters to implement a policy, and it can be updated as tools change without reopening the policy. Amending the policy is the strongest distractor, but a policy states broad management intent and should stay stable; a tool list that changes often belongs below it. A guideline is not mandatory, and a procedure gives the steps for a task rather than the approved tools and settings.",
+    "sources": [
+      "NIST SP 800-12 Rev. 1, An Introduction to Information Security, Section 5.1 (standards, guidelines and procedures)",
+      "ISO/IEC 42001:2023, Annex A.2 (policies related to AI)"
+    ],
+    "tags": [
+      "policy-standard-hierarchy"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2004",
+    "subdomain": "2.1",
+    "stem": "A company builds its AI use-case inventory from its model registry and from procurement requests that mention AI. A data incident then involves a generative AI feature that a CRM vendor switched on by default at contract renewal. The sales team using it did not know it was AI. Which change BEST closes this gap in the inventory?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have every team re-attest its uses of AI each quarter"
+      },
+      {
+        "id": "b",
+        "text": "Check vendor renewals and updates for new AI features",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Scan egress traffic for calls to AI provider domains"
+      },
+      {
+        "id": "d",
+        "text": "Require a registry entry before any model is deployed"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The inventory must cover AI embedded in purchased software, and this feature arrived through a vendor change at renewal, so the intake that feeds the inventory has to look at renewals and vendor feature changes. Quarterly re-attestation is the strongest distractor and works when teams know what they use, but this team did not know the feature was AI. Egress scanning finds employees calling AI services directly, while this feature runs inside the CRM vendor's cloud. A registry entry covers models the company deploys, not a vendor's built-in feature.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.6 (mechanisms to inventory AI systems) and GOVERN 6.1 (third-party AI risks)",
+      "ISO/IEC 42001:2023, Annex A.10 (third-party and customer relationships)"
+    ],
+    "tags": [
+      "inventory-embedded-saas-ai"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2005",
+    "subdomain": "2.1",
+    "stem": "A support chatbot uses a persona with a human first name and a warm, casual style. It tells users it is an AI at the start of every chat, and legal has confirmed that this meets every applicable law. Several staff still object that the persona encourages lonely users to form emotional attachments. Under the company's AI governance charter, which role should own the review of this concern and decide whether to escalate it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The data protection officer"
+      },
+      {
+        "id": "b",
+        "text": "The AI ethics officer",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The chief AI officer"
+      },
+      {
+        "id": "d",
+        "text": "The chatbot's AI champion"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The concern is ethical, not legal: the design is lawful, but staff think it may harm vulnerable users. The AI ethics officer owns responsible-AI principles, ethics review and escalation. The chief AI officer is the strongest distractor, as the executive accountable for the AI program, and is a likely escalation point, but does not run individual ethics reviews. The data protection officer covers personal data compliance, which is not the issue raised, and an AI champion is a business-unit first point of contact.",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.1 organizational roles",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.1 (roles and lines of communication documented) and GOVERN 4.1 (critical thinking and safety-first mindset)"
+    ],
+    "tags": [
+      "ai-ethics-officer-role"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2006",
+    "subdomain": "2.1",
+    "stem": "Business units submit AI use-case intake forms that are often incomplete, and staff say they do not know whom to ask about approved tools. The central AI governance team of five people serves 40 units. Which role would BEST address this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A chief AI officer to own the AI program"
+      },
+      {
+        "id": "b",
+        "text": "An AI ethics officer to review each use case"
+      },
+      {
+        "id": "c",
+        "text": "A governance council with one member per unit"
+      },
+      {
+        "id": "d",
+        "text": "AI champions embedded in each business unit",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "AI champions are embedded advocates who act as the first point of contact in their units, help people use approved tools and complete intake properly, and extend a small central team's reach. A governance council with a member from each unit is the strongest distractor, but a council approves policy and high-risk uses at its meetings; it does not give everyday help across 40 units. A chief AI officer provides executive accountability, and an ethics officer reviews ethical concerns; neither fixes day-to-day guidance and intake quality.",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.1 organizational roles",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.1 (roles, responsibilities and lines of communication)"
+    ],
+    "tags": [
+      "ai-champions-role"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2007",
+    "subdomain": "2.1",
+    "stem": "A firm established only in Singapore runs a credit-scoring system on its own servers in Singapore. A bank in Germany sends it applicant data and uses the scores to decide loans for EU residents. The firm says the EU AI Act cannot reach it because it has no EU presence and nothing runs in the EU. Which response is correct?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The Act applies to it, because the system's output is used in the EU",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The Act applies only to the bank, as the EU-based deployer"
+      },
+      {
+        "id": "c",
+        "text": "The Act applies to it only once it names an authorized EU representative"
+      },
+      {
+        "id": "d",
+        "text": "The Act applies to it only if an EU importer places the system on the market"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Article 2(1)(c) brings providers and deployers located in a third country within scope where the output of the AI system is used in the Union, so the firm's location does not take it out of the Act. That the bank alone is covered is the strongest distractor: the bank is covered as a deployer established in the EU, but that does not remove the firm. Appointing an authorized representative is an obligation a third-country provider of a high-risk system must meet (Article 22), not the trigger for the Act applying, and the Act reaches the provider whether or not an importer is involved.",
+    "sources": [
+      "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 2(1)(a) to (c) (scope) and Art. 22 (authorized representatives)"
+    ],
+    "tags": [
+      "eu-ai-act-extraterritorial-scope"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2008",
+    "subdomain": "2.2",
+    "stem": "A skin-lesion classifier has a much higher error rate for patients with darker skin. Analysis traces the gap to very few training images of darker skin; dermatologists verified that the labels are accurate. The team owns the training pipeline and retrains every month. Which mitigation BEST addresses the cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set a separate decision threshold for each skin-tone group"
+      },
+      {
+        "id": "b",
+        "text": "Add a penalty for gaps in group error rates to the training loss"
+      },
+      {
+        "id": "c",
+        "text": "Collect more darker-skin images and rebalance the training set",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Have a second dermatologist relabel the darker-skin images"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The cause is underrepresentation in the training data, and the team controls that data, so pre-processing that adds and rebalances examples fixes the cause. A fairness penalty in the loss (in-processing) is the strongest distractor; it is the right tool when the data is adequate but the objective drives a disparity, but it cannot supply the visual information the model never saw and may trade away accuracy. Per-group thresholds (post-processing) suit a model you cannot retrain, and relabeling addresses label bias, which was ruled out.",
+    "sources": [
+      "NIST SP 1270, Towards a Standard for Identifying and Managing Bias in AI (2022), Section 3.1 (datasets) and Section 3.2.2 (pre-, in- and post-processing mitigation)"
+    ],
+    "tags": [
+      "bias-mitigation-preprocessing"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2009",
+    "subdomain": "2.2",
+    "stem": "A university's model flags applicants for a scholarship interview. The concern raised is that, among applicants who would in fact qualify, those from one group are flagged less often than those from others. Which fairness measure tests exactly this concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Demographic parity: equal flag rates across groups"
+      },
+      {
+        "id": "b",
+        "text": "Equal opportunity: equal true positive rates across groups",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Predictive parity: equal precision of flags across groups"
+      },
+      {
+        "id": "d",
+        "text": "Calibration: equal outcome rates at each score across groups"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The concern is limited to applicants who would qualify, and the share of them who are flagged is the true positive rate, so equal opportunity tests it directly. Demographic parity is the strongest distractor because it also compares flag rates, but it compares all applicants regardless of qualification. Predictive parity asks whether flagged applicants are equally likely to qualify, and calibration asks whether a score means the same thing in each group.",
+    "sources": [
+      "Hardt, Price and Srebro, Equality of Opportunity in Supervised Learning (NeurIPS 2016)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MEASURE 2.11 (fairness and bias evaluated)"
+    ],
+    "tags": [
+      "fairness-metric-equal-opportunity"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2010",
+    "subdomain": "2.2",
+    "stem": "A lender will keep its vendor-supplied credit model. Rejected applicants must be told, in plain terms, what they could change that would most likely lead to approval. Which explanation method BEST serves this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Global feature importance computed over the full validation set"
+      },
+      {
+        "id": "b",
+        "text": "A model card on the model's purpose, data and limits"
+      },
+      {
+        "id": "c",
+        "text": "Replacing the model with an inherently interpretable scorecard"
+      },
+      {
+        "id": "d",
+        "text": "Counterfactual explanations for each rejected applicant",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A counterfactual explanation states the smallest change to an applicant's inputs that would change the outcome, which is exactly what each rejected applicant must be told, and it works without opening the vendor's model. Replacing the model with an interpretable scorecard is the strongest distractor and would be a good design choice, but the lender is keeping its current model. Global feature importance describes the model across all applicants rather than one person's options, and a model card informs deployers and reviewers, not individual applicants.",
+    "sources": [
+      "Wachter, Mittelstadt and Russell, Counterfactual Explanations Without Opening the Black Box (Harvard Journal of Law and Technology, 2018)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Section 3.5 (explainable and interpretable)"
+    ],
+    "tags": [
+      "counterfactual-explanations"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2011",
+    "subdomain": "2.2",
+    "stem": "A support team plans to send each of about two million tickets a month to a large generative LLM only to assign one of 12 categories. A small fine-tuned classifier tested on the same tickets is just as accurate. The company has set a goal to cut the energy its AI workloads use. Which choice BEST meets the goal and the need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use the small classifier and keep the large LLM off this task",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Run the LLM in a cloud region powered mostly by renewable energy"
+      },
+      {
+        "id": "c",
+        "text": "Batch the LLM calls overnight when grid demand is lower"
+      },
+      {
+        "id": "d",
+        "text": "Report the LLM's estimated emissions in the annual ESG report"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "At two million calls a month, inference dominates the footprint, and NIST notes that generative tasks use more energy than discriminative ones such as classification; a smaller model that meets the accuracy need cuts the energy used. A renewable-powered region is the strongest distractor and lowers carbon intensity, but the goal is energy use, which stays the same. Overnight batching shifts when energy is used, not how much, and reporting emissions measures the impact without reducing it.",
+    "sources": [
+      "NIST AI 600-1, Generative AI Profile (2024), Section 2.5 (environmental impacts)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, MEASURE 2.12 (environmental impact and sustainability)"
+    ],
+    "tags": [
+      "ai-energy-model-choice"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2012",
+    "subdomain": "2.2",
+    "stem": "Most lenders in one country now license the same third-party credit model. Regulators find that applicants rejected by one lender are almost always rejected by all the others, and that one data error at the vendor shifted approvals across the whole market within a week. Which systemic risk does this describe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Market power concentrated in one vendor"
+      },
+      {
+        "id": "b",
+        "text": "Drift as the applicant population changes"
+      },
+      {
+        "id": "c",
+        "text": "Algorithmic monoculture across the lenders",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Automation bias among loan officers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "When many decision makers rely on the same model, people meet the same outcome everywhere and a single failure spreads at once; NIST calls this an algorithmic monoculture, with increased susceptibility to correlated failures in settings such as lending. Market concentration is the strongest distractor and is related, but the harm described is the correlated rejections and the market-wide failure, not pricing power. Drift is a model degrading as data changes, and automation bias is human over-reliance on one system's output.",
+    "sources": [
+      "NIST AI 600-1, Generative AI Profile (2024), Section 2 (risk scope, note 3 on algorithmic monocultures) and Section 2.6 (harmful bias and homogenization)",
+      "Bommasani et al., Picking on the Same Person: Does Algorithmic Monoculture Lead to Outcome Homogenization? (NeurIPS 2022)"
+    ],
+    "tags": [
+      "algorithmic-monoculture"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2013",
+    "subdomain": "2.2",
+    "stem": "For a hiring screen, the governance committee set this rule: the gap in selection rates between groups must be no more than 3 percentage points, and among the models that meet that limit, the most accurate one is chosen. Data science reports four candidate models. Which should be selected?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Model 1: 92.5% accuracy, 7-point gap"
+      },
+      {
+        "id": "b",
+        "text": "Model 2: 89% accuracy, 3-point gap",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Model 3: 88% accuracy, 1-point gap"
+      },
+      {
+        "id": "d",
+        "text": "Model 4: 87% accuracy, 2-point gap"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The committee resolved the accuracy and fairness trade-off in advance: first the gap limit, then accuracy. Models 2, 3 and 4 meet the 3-point limit, and Model 2 is the most accurate of them. Model 3 is the strongest distractor because it has the smallest gap, but the rule does not reward going below the limit at the cost of accuracy. Model 1 is the most accurate overall but breaks the limit.",
+    "sources": [
+      "NIST AI 100-1, AI Risk Management Framework 1.0, Section 3 (trade-offs among trustworthiness characteristics) and MEASURE 2.11 (fairness and bias evaluated and documented)"
+    ],
+    "tags": [
+      "accuracy-fairness-tradeoff-rule"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2014",
+    "subdomain": "2.2",
+    "stem": "A city is designing an AI phone line that residents will use to report problems and request services. No model has been chosen yet. The project wants to apply the inclusiveness principle during requirements and design. Which activity BEST does this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare the chosen model's error rates across protected groups of callers"
+      },
+      {
+        "id": "b",
+        "text": "Publish a plain-language notice explaining what the line can and cannot do"
+      },
+      {
+        "id": "c",
+        "text": "Route low-confidence calls to a human operator automatically"
+      },
+      {
+        "id": "d",
+        "text": "Co-design and test it with residents who face speech or language barriers",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Inclusiveness means designing so that AI empowers and engages everyone, including people of all abilities, and at the requirements stage that means involving the people most likely to be excluded. Comparing error rates across protected groups is the strongest distractor; it is the fairness check for a built model, and no model exists yet. A capability notice serves transparency, and routing low-confidence calls to a person serves reliability and safety.",
+    "sources": [
+      "Microsoft, Responsible AI principles and approach (inclusiveness: empower everyone and engage all people)",
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 5.1 (feedback from those external to the team)"
+    ],
+    "tags": [
+      "inclusiveness-codesign"
+    ],
+    "status": "draft"
   }
 ]
