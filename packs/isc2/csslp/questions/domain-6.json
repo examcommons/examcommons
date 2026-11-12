@@ -1,0 +1,551 @@
+[
+  {
+    "id": "csslp-0065",
+    "subdomain": "6.1",
+    "stem": "A product team has five days of testing budget before release. Testers have the source code, the design documents and test accounts. The goal is to find as many implementation flaws as possible and to gain confidence that the security controls work as designed. Which testing approach BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Known environment testing, with the design and code guiding the tests",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Unknown environment testing, starting from what an outside attacker sees"
+      },
+      {
+        "id": "c",
+        "text": "Acceptance testing against the customer's documented acceptance criteria"
+      },
+      {
+        "id": "d",
+        "text": "Functional testing of each feature against the published user guide"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-53A separates test depth by what the tester knows: basic testing assumes no knowledge of internal structure, and comprehensive testing assumes explicit and substantial knowledge of it, which gives greater confidence that controls are implemented correctly and operate as intended. With code and design in hand and a short budget, known environment testing uses that knowledge to reach more flaws per day. Unknown environment testing is the strongest distractor and is right when the goal is to measure what an outsider can find, but it spends the budget rediscovering what the testers already know. Acceptance and functional testing check stated requirements and features, not implementation flaws.",
+    "sources": [
+      "NIST SP 800-53A Rev. 5, Appendix C (test method: depth attribute; basic, focused and comprehensive testing)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.1 (testing techniques: known and unknown environment testing)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0066",
+    "subdomain": "6.1",
+    "stem": "A software company has run a published vulnerability disclosure policy, with a security.txt contact, for three years and handles reports well. It is launching a new payments product and wants many skilled outside researchers to test it soon. The board has approved a budget for rewards. What should the security lead add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A disclosure policy with a reporting channel and a no-legal-action pledge"
+      },
+      {
+        "id": "b",
+        "text": "An annual penetration test by an outside firm before each major product release"
+      },
+      {
+        "id": "c",
+        "text": "A public bug bounty program that pays researchers for each valid vulnerability report",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A private bug bounty program that pays a small group of invited researchers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The disclosure policy already gives researchers a channel and authorization, as CISA's VDP template describes, and the template notes that a VDP can point to a bug bounty for eligible systems. What the company lacks is a reason for many researchers to spend time on the new product, which rewards provide, and the budget now exists. The disclosure policy is the strongest distractor and is the right first step for an organization with no reporting channel, but this one has had it for three years. A private bounty suits a program that wants a few vetted researchers, not many, and a penetration test gives one team's view at one point in time.",
+    "sources": [
+      "CISA, Vulnerability Disclosure Policy Template (Authorization; reference to bug bounty programs)",
+      "RFC 9116, A File Format to Aid in Security Vulnerability Disclosure",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.1 (security researcher outreach: bug bounties)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0067",
+    "subdomain": "6.2",
+    "stem": "A team fuzzes a parser for a simple line-based text format that has no checksums or length fields. The fuzzer started from a single two-line sample file, and coverage stopped growing after it reached the first few record types. The project's test suite already holds valid sample files for every record type. Which change BEST improves the fuzzing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the same fuzzer for longer on more machines, with the settings unchanged"
+      },
+      {
+        "id": "b",
+        "text": "Give the mutation fuzzer a much larger corpus of valid sample files to start from",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Use a structure-aware fuzzer that keeps lengths and checksums valid"
+      },
+      {
+        "id": "d",
+        "text": "Replace the fuzzing with DAST scans of the web page that accepts the files"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Google's structure-aware fuzzing guide notes that mutation-based fuzzers are easier to set up than grammar-based ones and can be relatively effective when nothing like a checksum rejects mutated input and a comprehensive seed corpus is provided. This format has no integrity fields, and the fuzzer stalled because its single seed showed it only a few record types; seeding it with the existing samples of every type lets mutations start from all of them. A structure-aware fuzzer is the strongest distractor and is the right tool for formats with lengths and checksums that break ordinary mutation, but that is not this format's problem. More run time repeats the same narrow start, and DAST tests the web layer, not the parser.",
+    "sources": [
+      "Google, Structure-Aware Fuzzing with libFuzzer (introduction; PNG example on seed corpora)",
+      "OWASP Community, Fuzzing",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.2 (fuzzing: generated, mutated)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0068",
+    "subdomain": "6.2",
+    "stem": "A requirement says that an attacker who has seen many earlier password-reset tokens must not be able to predict the next one. The test lead must choose the test case that BEST validates this requirement. Which one should the lead choose?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run a large sample of tokens through the NIST SP 800-22 statistical test suite"
+      },
+      {
+        "id": "b",
+        "text": "Confirm that each token holds 128 bits and expires one hour after it is issued"
+      },
+      {
+        "id": "c",
+        "text": "Check that no token repeats across a sample of one million reset requests"
+      },
+      {
+        "id": "d",
+        "text": "Confirm in review that tokens come from a cryptographically secure generator",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Unpredictability depends on how the generator works. CWE-338 notes that non-cryptographic generators such as rand() and Random.nextInt() can be predicted by an attacker even though their output looks random, so the test must confirm a cryptographically secure generator with a proper seed. The SP 800-22 suite is the strongest distractor and is useful for spotting statistical defects, but SP 800-22 itself says no set of statistical tests can certify a generator for a particular application and cannot substitute for cryptanalysis. Uniqueness and length are necessary but are also met by predictable generators, and expiry limits the window without making tokens unpredictable.",
+    "sources": [
+      "NIST SP 800-22 Rev. 1a, Section 1 (statistical testing cannot substitute for cryptanalysis)",
+      "MITRE CWE-338, Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.2 (cryptographic validation: pseudorandom number generators, entropy)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0069",
+    "subdomain": "6.3",
+    "stem": "Version 5.2 fixes a flaw that exposed API keys, and the fix protects a customer only after that customer's administrators rotate their keys. The draft release notes say only 'bug fixes and performance improvements'. A documentation verifier must decide whether the release documentation passes. What should the verifier do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pass the release notes and brief support staff to explain key rotation to callers who ask"
+      },
+      {
+        "id": "b",
+        "text": "Fail the user guide until it explains how API keys are created, stored and protected"
+      },
+      {
+        "id": "c",
+        "text": "Fail the release notes until they name the fix and tell administrators to rotate keys",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Pass the release notes, since a separate advisory will go out once most customers upgrade"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Release notes are the document administrators read when they upgrade, and here the upgrade alone does not protect them; they must act. Documentation verification checks that the documents tell their readers what they need to do, and CISA's Secure by Design guidance calls for complete and accurate vulnerability advisories and CVE records. The later advisory is the strongest distractor and is right when the fix needs no customer action, but customers who upgrade now would believe they are protected while their exposed keys still work. Briefing support helps only those who call, and the user guide is the wrong document for an upgrade action.",
+    "sources": [
+      "CISA and partners, Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design Software (October 2023), Principle 2 (radical transparency: complete and accurate advisories and CVE records)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.3 (verify and validate documentation: release notes)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0070",
+    "subdomain": "6.3",
+    "stem": "Last release, the installation guide passed an editorial review and a subject-matter expert's read-through, yet it left out a step, and every new installation kept a default administrator password. For this release, which verification method would MOST likely catch that kind of error?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An automated check confirms that every link and command name in the guide is valid"
+      },
+      {
+        "id": "b",
+        "text": "A second subject-matter expert reads the guide and marks any steps that look missing or unclear"
+      },
+      {
+        "id": "c",
+        "text": "A technical writer checks the guide against the style guide and the product glossary"
+      },
+      {
+        "id": "d",
+        "text": "A tester follows the guide on a clean system and checks the resulting configuration",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-53 SA-5 expects administrator documentation to describe secure installation and configuration, and the way to verify that it does is to perform the installation as written and compare the result with the intended secure configuration. A missing step is invisible to a reader who already knows the product, which is why the read-through failed. A second expert reading is the strongest distractor and catches unclear or wrong statements, but it repeats the method that missed the omission. A style check improves clarity, and a link check finds broken references, not a missing step.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SA-5 (administrator documentation: secure configuration, installation and operation)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.3 (verify and validate documentation: installation and setup instructions)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0071",
+    "subdomain": "6.4",
+    "stem": "A team suspects its product contains functions that no specification describes. It has the source code and a full automated test suite that exercises every documented feature. Which technique BEST points testers at code that may implement undocumented functionality?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fuzz every documented input to find crashes and unexpected error responses"
+      },
+      {
+        "id": "b",
+        "text": "Measure code coverage while the full suite runs and review the code that never executes",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Review the user guide and API reference for documented features that have no test cases"
+      },
+      {
+        "id": "d",
+        "text": "Run SCA against the build to list every third-party component and its version"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "If the suite exercises every documented feature, code that never runs during the suite does something the documentation does not cover. CWE-511 gives exactly this detection method for hidden logic: conduct code coverage analysis using live testing, then inspect any code that is not covered. Reviewing the documentation for untested features is the strongest distractor and finds the reverse gap, documented features without tests, not code without documentation. Fuzzing finds robustness flaws in documented inputs, and SCA inventories third-party components rather than first-party functions.",
+    "sources": [
+      "MITRE CWE-511, Logic/Time Bomb (detection methods: code coverage analysis)",
+      "MITRE CWE-912, Hidden Functionality",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.4 (identify undocumented functionality); 6.2 (unit testing and code coverage)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0072",
+    "subdomain": "6.4",
+    "stem": "A company plans to deploy a closed-source monitoring agent from a vendor on every server. The vendor will not share source code. The security team wants to find out whether the agent does anything its documentation does not describe, such as opening listening ports or contacting hosts that are not listed. What should the team do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run the agent in an instrumented lab and compare its behavior with the documentation",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Review the vendor's SOC 2 report on the controls in its development process"
+      },
+      {
+        "id": "c",
+        "text": "Have SAST run over the agent's code before each of the vendor's future releases"
+      },
+      {
+        "id": "d",
+        "text": "Ask the vendor for an SBOM and check each listed component against vulnerability databases"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Without source code, the team can still observe behavior: run the agent in a monitored environment and compare what it actually does with what the documentation says it does. Hidden functionality, as CWE-912 defines it, is functionality that is not documented and not obvious to users or administrators, so a documented-versus-observed comparison is the direct test. The SBOM is the strongest distractor and is the right request when the concern is known vulnerabilities in components, but an undocumented listener can exist in first-party code with no CVE. SAST needs the source the vendor will not give, and a SOC 2 report describes the vendor's controls, not this binary's behavior.",
+    "sources": [
+      "MITRE CWE-912, Hidden Functionality (description)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.4 (identify undocumented functionality)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0073",
+    "subdomain": "6.5",
+    "stem": "A penetration test reports 34 findings of many different types, such as cross-site scripting, broken access control and weak session settings, spread across unrelated modules. Root cause analysis finds no shared cause. The team already requires its parameterized data-access library and runs SAST in CI. What is the BEST response to these results?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Fix the 34 findings one at a time, in order of their CVSS scores, before the release",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Make the safe data-access library mandatory and block concatenated queries in CI"
+      },
+      {
+        "id": "c",
+        "text": "Deploy WAF rules that block common SQL injection patterns in front of the application"
+      },
+      {
+        "id": "d",
+        "text": "Retest the whole application in six months to confirm that the findings were fixed"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SSDF RV.3 asks teams to analyze root causes for patterns, and when a pattern exists, to remove the whole class of vulnerability. Here the analysis found no shared cause and the findings are of many types, so the useful response is to fix each one, highest risk first, before release. Mandating the data-access library and blocking concatenated queries is the strongest distractor and is the right response when many findings share one injection cause, but the library is already mandatory and these findings are not injection. WAF rules for SQL injection do not address these findings, and a retest in six months ships them unfixed.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), RV.3.1 to RV.3.3 (root causes, patterns, classes of vulnerabilities)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.5 (analyze security implications of test results: prioritization)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0074",
+    "subdomain": "6.5",
+    "stem": "A pipeline's documented break/build rule fails a build for any high-severity finding reachable from the internet, and the documented exception process lets the product owner accept such a finding for 30 days. IAST reports a high-severity flaw in the public checkout page, and the business must ship today to meet a legal deadline. What should happen to this build?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It passes, and the flaw is tracked to the deadline for its severity"
+      },
+      {
+        "id": "b",
+        "text": "It fails until the product owner signs a risk acceptance for the high-severity flaw",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "It passes, and the finding is closed, because the release deadline is a legal one"
+      },
+      {
+        "id": "d",
+        "text": "It fails, because any high-severity flaw must be fixed before a release can ship"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SSDF PO.4.1 asks organizations to define criteria for security checks, and this organization's criteria include both the break rule and an exception path. The checkout page is internet-reachable, so the rule fails the build; the documented exception, signed by the product owner, is how the business ships on time with the risk accepted by the right person for a limited period. Passing with the flaw tracked is the strongest distractor and is the right outcome for a high finding that is not internet-reachable, which the break rule does not cover. Requiring a fix ignores the exception process the organization defined, and a legal deadline does not close a finding.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PO.4.1 (define criteria for software security checks)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.5 (impact on product management; break/build criteria)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0075",
+    "subdomain": "6.6",
+    "stem": "A product security team scores every vulnerability in its products with CVSS v4.0. It wants the scores to change when threat intelligence shows that proof-of-concept code has been published or that a flaw is being exploited in the wild. Which CVSS v4.0 metric group captures this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Base metrics"
+      },
+      {
+        "id": "b",
+        "text": "Supplemental metrics"
+      },
+      {
+        "id": "c",
+        "text": "Environmental metrics"
+      },
+      {
+        "id": "d",
+        "text": "Threat metrics",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "In CVSS v4.0, the Threat metric group measures the current state of exploit techniques or code availability, through Exploit Maturity, which the consumer populates from threat intelligence. Environmental metrics are the strongest distractor; they adjust a score for the consumer's own environment and security requirements, not for changes in exploit availability. Base metrics describe the intrinsic characteristics of a vulnerability, which stay constant over time, and Supplemental metrics add context without changing the score.",
+    "sources": [
+      "FIRST, CVSS v4.0 Specification Document, Section 1 (metric groups) and the Threat Metrics section (Exploit Maturity)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.6 (risk scoring: CVSS)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0076",
+    "subdomain": "6.6",
+    "stem": "An engineering director wants to know which kinds of coding mistakes keep producing security bugs across 40 teams, so that next year's training targets the most common ones. Each security bug in the tracker already carries a CVSS score. Which field should the teams add to each bug record?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The CVSS vector string behind the score"
+      },
+      {
+        "id": "b",
+        "text": "The CAPEC identifier of the attack pattern"
+      },
+      {
+        "id": "c",
+        "text": "The CWE identifier of the underlying weakness",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The CVE identifier of the published vulnerability"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "CWE defines a weakness as a condition in software that can contribute to vulnerabilities, so a CWE identifier on each bug names the kind of mistake, and counting them shows which mistakes recur. The CVE identifier is the strongest distractor; it names one specific, published vulnerability instance, many internal bugs will never get one, and it does not group bugs by cause. CAPEC describes how attackers exploit weaknesses, not what the developer did, and the CVSS vector explains severity, which the tracker already captures.",
+    "sources": [
+      "MITRE CWE, About (definition of a weakness)",
+      "CVE Program, CVE Numbering Authorities page (CVE IDs assigned to vulnerabilities and published in CVE Records)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.6 (classify and track security errors)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0077",
+    "subdomain": "6.7",
+    "stem": "Testers need realistic customer and order data to exercise a new reporting feature, but nothing in the tests depends on production's exact records. The privacy office forbids any copy of production data outside production, even with the identifiers replaced. Which approach BEST provides the test data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace each identifier with one consistent pseudonym, the same in each table"
+      },
+      {
+        "id": "b",
+        "text": "Generate synthetic customers and orders from a statistical model of production",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Replace each identifier with a new random value in each table, independently"
+      },
+      {
+        "id": "d",
+        "text": "Delete the identifier columns from every table before the copy reaches testers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-188 describes fully synthetic data as having no one-to-one mapping to the original records: a model is built from the original data and then used to generate records consistent with it, while keeping the relationships among values. Testers get realistic, linked data without any copy of production leaving production, which the privacy office requires. Consistent pseudonymization is the strongest distractor and is the right choice when tests depend on production's exact mix and a de-identified copy is allowed, but here a copy is forbidden in any form. The other two options are also copies of production, and they break the links between tables as well.",
+    "sources": [
+      "NIST SP 800-188, De-Identifying Government Datasets, Section 4.4.4 (fully synthetic data)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.7 (generate test data: referential integrity, statistical quality, production representative)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0078",
+    "subdomain": "6.7",
+    "stem": "Before sharing a copy of a patient dataset with an outside test vendor, a team removed names, account numbers and Social Security numbers. The copy still holds each patient's full date of birth, five-digit ZIP code and sex. Which step BEST reduces the remaining privacy risk?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace the removed names with consistent pseudonyms so records stay linked"
+      },
+      {
+        "id": "b",
+        "text": "Require the test vendor to sign a confidentiality and no-reidentification agreement"
+      },
+      {
+        "id": "c",
+        "text": "Generalize dates of birth to years and ZIP codes to their first three digits",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the copy at rest and in transit to the test vendor's environment"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Date of birth, ZIP code and sex are quasi-identifiers. NISTIR 8053 recounts Sweeney's re-identification of a governor's medical record from exactly these three fields and her estimate that they uniquely identify up to 87 percent of the U.S. population, and it lists generalization, such as reporting a ZIP code as a range, as a treatment. A confidentiality agreement is the strongest distractor and is a sensible contractual control, but it leaves the data just as identifiable to anyone who obtains it. Encryption protects the copy in storage and transit, not from the vendor who decrypts it, and adding pseudonyms does nothing about the quasi-identifiers.",
+    "sources": [
+      "NISTIR 8053, De-Identification of Personal Information, Sections 3.3 (re-identification through linkage attacks) and 3.4 (de-identification of quasi-identifiers)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.7 (reuse of production data: anonymization, data aggregation mitigation)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0079",
+    "subdomain": "6.8",
+    "stem": "A regulator requires independent verification and validation (IV&V) of a medical device's software. The device maker proposes four arrangements. Which one BEST meets the usual meaning of independence in IV&V?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A separate organization with its own managers and budget, choosing what to test",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The maker's QA group, which reports to the same project manager as the developers"
+      },
+      {
+        "id": "c",
+        "text": "An outside test firm that the development manager hires, funds and directs"
+      },
+      {
+        "id": "d",
+        "text": "The hospital customer, through acceptance testing before the device goes into use"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "NASA's IV&V program describes independence, as IEEE defines it, in three parts: technical (the IV&V team uses its own expertise apart from the developer), managerial (responsibility sits in an organization separate from the one building the system, and it selects what to analyze and test), and financial (its budget is independent of the development organization). Only the first option has all three. The outside firm is the strongest distractor; it is technically independent, but the development manager funds and directs it, so it lacks managerial and financial independence. The internal QA group is internal V&V, and customer acceptance testing is validation by the user, not IV&V.",
+    "sources": [
+      "NASA, IV&V Overview (What is Independence?: technical, managerial and financial independence)",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.8 (independent/internal verification and validation)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0080",
+    "subdomain": "6.8",
+    "stem": "User acceptance testing of a payroll application passed last week. A reviewer now finds that the test environment ran with single sign-on and role checks turned off to save testers time; production will have both turned on. What should the release manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept the results, since the business users confirmed that every payroll workflow works"
+      },
+      {
+        "id": "b",
+        "text": "Plan a penetration test of production after go-live to cover the access controls"
+      },
+      {
+        "id": "c",
+        "text": "Add unit tests for the role checks and accept the acceptance results as they stand"
+      },
+      {
+        "id": "d",
+        "text": "Repeat the acceptance tests with sign-on and role checks set up as in production",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Validation confirms that the system fulfills the requirements for its intended use, and the outline's test guidance calls for simulating the production environment. Tests run with access control switched off did not exercise the system that will run in production: users may be blocked from tasks they need, or allowed into ones they should not reach. Accepting the business sign-off is the strongest distractor and is right when the test environment matched production, but here it did not. Unit tests check the role code in isolation, not the end-to-end workflows, and a penetration test after go-live finds problems only once real payroll data is exposed.",
+    "sources": [
+      "NIST CSRC Glossary, validation",
+      "CSSLP Exam Outline (effective September 15, 2023), 6.2 (simulation: simulating production environment) and 6.8 (acceptance test)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
