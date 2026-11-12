@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { AttemptStore } from "./attempts";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
-import { mockExam, mockPlan, mockTimeLimit, quizSelection, shuffle, type Rng } from "./sampling";
+import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, type Rng } from "./sampling";
 import { summarize } from "./scoring";
 import type { Attempt, AttemptItem } from "./schema";
 import { APP_NOTICE } from "../shared/notice";
@@ -97,7 +97,10 @@ export function createApp(opts: AppOptions) {
     if (!pr) return null;
     const out: CardFacts = {};
     if (pr.level) out.level = pr.level.value;
-    out.format = pr.stats?.format?.value ?? `${def.exam.itemCount} items, ${def.exam.timeLimitMinutes} min`;
+    const { itemCount, timeLimitMinutes } = def.exam;
+    const counted = itemCount !== undefined && timeLimitMinutes !== undefined ? `${itemCount} items, ${timeLimitMinutes} min` : undefined;
+    const format = pr.stats?.format?.value ?? counted ?? def.exam.summary;
+    if (format) out.format = format;
     if (pr.stats?.fee) out.fee = { amount: pr.stats.fee.value.amount, currency: pr.stats.fee.value.currency };
     return out;
   };
@@ -138,6 +141,7 @@ export function createApp(opts: AppOptions) {
         id: d.id, title: d.title, weight: d.weight,
         subdomains: d.subdomains.map((s) => ({ id: s.id, title: s.title, reviewed: count(s.id, "reviewed"), draft: count(s.id, "draft") })),
       })),
+      mockSize: mockSize(p),
       mock: { reviewed: mockPlan(p, false), withDrafts: mockPlan(p, true) },
       forms: p.def.forms.map((f) => ({
         id: f.id, title: f.title, description: f.description, itemCount: f.questionIds.length,
@@ -193,7 +197,7 @@ export function createApp(opts: AppOptions) {
       kind = "mock"; title = "Mock exam";
       questionIds = sel.questions.map((q) => q.id);
       limit = mockTimeLimit(p, questionIds.length);
-      if (sel.short) note = `The question bank has ${questionIds.length} of the ${sel.requested} questions the real exam asks, so this mock uses all of them with a proportional time limit.`;
+      if (sel.short) note = `The question bank has ${questionIds.length} of the ${sel.requested} questions a full mock exam has, so this mock uses all of them with a proportional time limit.`;
     } else if (b.mode === "quiz") {
       const count = Math.max(1, Math.min(500, Math.floor(Number(b.count) || 10)));
       const subs = Array.isArray(b.subdomains) ? b.subdomains.map(String) : [];

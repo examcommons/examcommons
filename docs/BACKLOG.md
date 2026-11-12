@@ -149,6 +149,21 @@ Found by the independent review of the six ISC2 profiles (November 11, 2026). Ea
 - **Language detail.** CISSP and CCSP list Simplified Chinese without ISC2's note that it is offered only in certain appointment windows; add the qualifier or link the windows page.
 - **Two item counts side by side.** For CISSP and CCSP the profile's "Items and time" row shows the mock's 150 items next to ISC2's adaptive 100 to 150; label which is which, or show only the real exam's figure in the profile.
 
+### Debt remaining from the OSCP certification profile
+
+Found by the independent review of the OSCP profile (November 11, 2026). Each is LOW.
+- **Entry route source.** The SEC-100 course name ("CyberCore Security Essentials") comes from OffSec's course-code article, not the cited NICE 2.2 page; cite both.
+- **Renewal detail.** The "pass the exam again" route is the Recertification Exam, open from six months before expiry, and passing it without the annual maintenance fee issues a new three-year OSCP+ rather than extending the old one. Add both to the continuing-education fact.
+
+### Debt remaining from the mock-versus-real-exam fix
+
+Found by the independent verify of the fix that gives packs a separate mock size (November 11, 2026). Each is LOW.
+- **Screen-reader text.** The profile's "Real exam" row link still carries the hidden text "for items and time", which no longer fits when the row shows a summary.
+- **Doubled colon.** The Home note reads "The real exam: Hands-on practical: ..." for OSCP; reword so the summary does not start with its own label.
+- **Repeated rows.** On CISSP and CCSP the "Real exam" and "Format" rows say much the same thing; show one or make them distinct.
+- **Type cast.** `mockSize()` in `server/sampling.ts` casts with `as number` and relies on the schema to guarantee the value; narrow the type instead.
+- **CompTIA counts (pre-existing).** Network+ and Security+ say "90 items" where CompTIA says "up to 90".
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.

@@ -45,11 +45,13 @@ export interface PackSummary {
 }
 export interface PackListResponse { packs: PackSummary[]; invalid: { dir: string; errors: string[] }[] }
 export interface PackMeta extends PackSummary {
-  exam: { itemCount: number; timeLimitMinutes: number; linear: boolean; code?: string; name?: string; outlineVersion?: string; officialUrl?: string };
+  exam: { itemCount?: number; timeLimitMinutes?: number; summary?: string; linear: boolean; code?: string; name?: string; outlineVersion?: string; officialUrl?: string };
   resources: ResourceItem[];
   profile: PackProfile | null;
   rating: { thresholds: [number, number]; guessCredit: number };
   domains: DomainMeta[];
+  /** The size of a full mock exam: the pack's mock block, else its exam block. */
+  mockSize: { itemCount: number; timeLimitMinutes: number };
   /** What a mock exam drawn now would hold, with reviewed questions only and with drafts too. */
   mock: { reviewed: MockPlan; withDrafts: MockPlan };
   forms: FormMeta[];

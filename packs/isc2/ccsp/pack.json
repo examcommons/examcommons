@@ -10,13 +10,16 @@
     "url": "https://www.isc2.org"
   },
   "exam": {
-    "itemCount": 150,
-    "timeLimitMinutes": 180,
     "linear": true,
+    "summary": "Computerized adaptive: 100 to 150 items in up to 3 hours, with no going back.",
     "code": "CCSP",
     "name": "Certified Cloud Security Professional",
     "outlineVersion": "2026-08-01",
     "officialUrl": "https://www.isc2.org/certifications/ccsp"
+  },
+  "mock": {
+    "itemCount": 150,
+    "timeLimitMinutes": 180
   },
   "profile": {
     "audience": {
