@@ -16,10 +16,13 @@ permissions:
 jobs:
   claude:
     # Write access is the bar for both parties: the commenter and the author
-    # of the thread (issue or pull request) must be the owner, an organization
-    # member or a collaborator. Otherwise a trusted person typing @claude on an
-    # outsider's thread would feed attacker-written text to the bot. A past
-    # contributor (CONTRIBUTOR) qualifies as neither. On an issue_comment event
+    # of the thread (issue or pull request). Otherwise a trusted person typing
+    # @claude on an outsider's thread would feed attacker-written text to the
+    # bot. This `if:` is only a first filter on author_association: MEMBER is
+    # any member of the owning organization and COLLABORATOR includes read and
+    # triage collaborators, so neither proves write access. The first step
+    # checks each login's actual repository permission. A past contributor
+    # (CONTRIBUTOR) passes neither check. On an issue_comment event
     # github.event.issue is the pull request too, so one field covers both.
     if: |
       (
@@ -51,7 +54,7 @@ jobs:
     permissions:
       # Check out the code and read it. Nothing in this job pushes with this token.
       contents: read
-      # The fork guard below runs `gh pr view`, and the action documents write
+      # The guard below runs `gh pr view`, and the action documents write
       # here for the bot's replies on pull requests.
       pull-requests: write
       # The action documents write here for the bot's replies on issues.
@@ -61,6 +64,32 @@ jobs:
       # Lets the bot read CI run status and logs (additional_permissions below).
       actions: read
     steps:
+      # The permission endpoint reports admin, write, read or none; maintain
+      # reports as write. A failed lookup counts as none, so an unknown login
+      # is never trusted.
+      - name: Require write access for the commenter and the thread author
+        id: access
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          COMMENTER: ${{ github.event.comment.user.login || github.event.review.user.login || github.event.issue.user.login }}
+          THREAD_AUTHOR: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
+        run: |
+          set -euo pipefail
+          skip=false
+          for who in "$COMMENTER" "$THREAD_AUTHOR"; do
+            perm=none
+            if [ -n "$who" ]; then
+              perm=$(gh api "repos/$REPO/collaborators/$who/permission" --jq '.permission // "none"' 2>/dev/null) || perm=none
+            fi
+            echo "login ${who:-<none>} permission=$perm"
+            case "$perm" in admin|maintain|write) ;; *) skip=true ;; esac
+          done
+          if [ "$skip" = "true" ]; then
+            echo "::notice::The @claude bot runs only when the commenter and the thread author both have write access."
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+
       # The author_association gate above checks who commented, not whose code
       # the bot would read. On a pull request from a fork the action would work
       # on fork-controlled files with a write token and the OAuth secret, so
@@ -70,6 +99,7 @@ jobs:
       # second layer and not a substitute for this check.
       - name: Skip cross-repository pull requests
         id: guard
+        if: ${{ steps.access.outputs.skip != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
@@ -99,7 +129,7 @@ jobs:
           fi
 
       - name: Check out the repository
-        if: ${{ steps.guard.outputs.skip != 'true' }}
+        if: ${{ steps.access.outputs.skip == 'false' && steps.guard.outputs.skip == 'false' }}
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
@@ -107,7 +137,7 @@ jobs:
 
       - name: Run Claude Code
         id: claude
-        if: ${{ steps.guard.outputs.skip != 'true' }}
+        if: ${{ steps.access.outputs.skip == 'false' && steps.guard.outputs.skip == 'false' }}
         uses: anthropics/claude-code-action@4036a180cf690f49529f5d8c79c998855287f590 # v1.0.230
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}

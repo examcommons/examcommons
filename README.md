@@ -59,7 +59,7 @@ docker compose up -d        # builds the image and serves http://localhost:5317
 docker compose down         # stops it
 ```
 
-Packs and data stay on your machine. `docker-compose.yml` mounts `./packs-local` (put your own packs there, one folder per pack) at `/packs`, and `./data` (your attempt records) at `/data`. The image includes every pack in `packs/`, runs as a non-root user and is published on `127.0.0.1` only. On Linux, make `./data` writable by uid 1000 (`chown 1000 data`).
+Packs and data stay on your machine. `docker-compose.yml` mounts `./packs-local` (put your own packs there, one folder per pack) at `/packs`, and keeps your attempt records in a Docker volume named `examcommons-data` at `/data`, which works on a fresh clone with no setup. The image includes every pack in `packs/`, runs as a non-root user and is published on `127.0.0.1` only. To keep the records in a folder you can open instead, change the volume line in `docker-compose.yml` to `./data:/data` and, on Linux, run `mkdir -p data && chown 1000 data` first (the container's user is uid 1000, and Docker would otherwise create `data` owned by root).
 
 The app loads every pack under `packs/`, a growing catalog of community-built exam packs grouped by provider (`packs/<provider>/<exam>/`), plus a small fictional demo pack, `packs/example`. To add packs you are still drafting, point `EXAMCOMMONS_PACKS_DIR` at them (see below).
 

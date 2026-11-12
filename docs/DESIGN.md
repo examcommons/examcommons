@@ -242,6 +242,9 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 
 - `optionOrder` holds pack option ids in the order the options were presented. `optionTokens` runs parallel to it: `optionTokens[i]` is the token the client saw for `optionOrder[i]`. `answer` stays a pack option id, so tools that read records need no mapping.
 - `optionTokens` was added after the first release without a `schemaVersion` bump, because it is a new field. Records written before it lack it. An unfinished one gets fresh tokens the first time the server loads it, and is then saved with them, so it can be resumed. A finished one needs no tokens: results use display letters.
+- Finishing a quiz drops its unanswered items from the stored record, so a quiz's record holds only what was answered. An exam keeps every item, answered or not.
+- A record that is damaged or fails the schema is skipped when listing attempts (the server logs one warning naming the file) and answers 404 when fetched by id.
+- If a pack later drops a question or option that an existing attempt refers to, the endpoints that need it answer 409 with a message naming the question, rather than failing.
 - Writes are atomic: the server writes a temporary file and then renames it. An in-progress attempt is saved after every answer, so reloading the browser resumes it.
 - When the time limit runs out, the exam goes on untimed and records `timerExpiredAtIndex`. The diagnostic still covers every subdomain, and the results show what you reached in time.
 - The records are plain JSON so that other tools can read them.

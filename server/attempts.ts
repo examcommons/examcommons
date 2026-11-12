@@ -23,14 +23,22 @@ export class AttemptStore {
   }
 
   get(id: string): Attempt | null {
+    const file = this.file(id);
     let raw: string;
     try {
-      raw = fs.readFileSync(this.file(id), "utf8");
+      raw = fs.readFileSync(file, "utf8");
     } catch {
       return null;
     }
-    const r = attemptSchema.safeParse(JSON.parse(raw));
-    return r.success ? r.data : null;
+    // A damaged or invalid record is skipped, never thrown, so one bad file cannot break the list.
+    try {
+      const r = attemptSchema.safeParse(JSON.parse(raw));
+      if (r.success) return r.data;
+    } catch {
+      // fall through to the warning
+    }
+    console.warn(`skipping unreadable attempt record ${path.basename(file)}`);
+    return null;
   }
 
   exists(id: string): boolean {
