@@ -72,7 +72,7 @@ Add them to the pack's `questions/` folder with new, unique ids and `"status": "
 
 ## Review: from draft to reviewed
 
-[docs/HOW-PACKS-ARE-BUILT.md](docs/HOW-PACKS-ARE-BUILT.md) explains the review, the blind multi-model check and the leak rate behind the rules above.
+[docs/HOW-PACKS-ARE-BUILT.md](docs/HOW-PACKS-ARE-BUILT.md) explains the review, the blind multi-model check and the leak rate behind the rules above. The maintainers run that check on every batch with the [model panel](tools/panel/README.md) (`npm run panel`). It is optional for contributors: it needs your own model CLIs and accounts, and it sends the questions to those providers.
 
 Someone other than the question's author reviews it before it becomes `reviewed`. The reviewer:
 1. answers the question cold, before reading the key;

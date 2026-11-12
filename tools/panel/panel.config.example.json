@@ -1,0 +1,59 @@
+{
+  "$comment": "Example panel: the four model families this project used, each through its own CLI. Copy to tools/panel/panel.config.json (git ignores it) and edit freely: any CLI that takes a prompt and returns JSON can be a panelist. Model names, efforts and timeouts here are examples; each CLI must be installed, on your PATH and signed in. See tools/panel/README.md.",
+  "panelists": [
+    {
+      "name": "codex",
+      "family": "OpenAI (Codex CLI)",
+      "description": "Read-only sandbox, no saved session, none of your own config.toml (so none of your MCP servers), structured output enforced with the answer schema. Add \"-m\", \"<model>\" to pin a model.",
+      "argv": [
+        "codex", "exec", "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config",
+        "-c", "model_reasoning_effort=high",
+        "--output-schema", "{schemaFile}", "-o", "{outFile}", "-"
+      ],
+      "prompt": "stdin",
+      "answer": { "from": "file" },
+      "timeoutSeconds": 900
+    },
+    {
+      "name": "claude",
+      "family": "Anthropic (Claude Code CLI)",
+      "description": "Isolated: no tools, no settings files, no MCP servers and a plain system prompt, so it answers from its own knowledge without the operator's instructions or plugins.",
+      "argv": [
+        "claude", "-p", "--model", "claude-sonnet-5-5", "--output-format", "text",
+        "--tools", "", "--setting-sources", "", "--strict-mcp-config",
+        "--system-prompt", "You are a certification exam candidate. Follow the user's instructions exactly."
+      ],
+      "prompt": "stdin",
+      "answer": { "from": "stdout" },
+      "timeoutSeconds": 900
+    },
+    {
+      "name": "gemini",
+      "family": "Google (Antigravity CLI)",
+      "description": "agy takes the prompt as a command-line argument. The answer sits in its JSON envelope under structured_output, or as text under response. A leak probe has taken this model close to 15 minutes, so the limit is 30.",
+      "argv": [
+        "agy", "-p", "{promptText}", "--model", "gemini-4-carbon", "--effort", "high",
+        "--output-format", "json", "--json-schema", "{schemaFile}", "--print-timeout", "{cliTimeoutSeconds}s"
+      ],
+      "prompt": "argument",
+      "answer": { "from": "envelope", "fields": ["structured_output", "result", "response", "text"], "statusField": "status", "successValues": ["SUCCESS"] },
+      "timeoutSeconds": 1800,
+      "retries": 1,
+      "retryDelaySeconds": 60
+    },
+    {
+      "name": "gptoss",
+      "family": "Open weights (gpt-oss through the Antigravity CLI)",
+      "description": "An open-weights model through the same CLI. It often leaves structured_output empty and answers in response, wrapped in prose or a code fence.",
+      "argv": [
+        "agy", "-p", "{promptText}", "--model", "gpt-oss-120b", "--effort", "medium",
+        "--output-format", "json", "--json-schema", "{schemaFile}", "--print-timeout", "{cliTimeoutSeconds}s"
+      ],
+      "prompt": "argument",
+      "answer": { "from": "envelope", "fields": ["structured_output", "result", "response", "text"], "statusField": "status", "successValues": ["SUCCESS"] },
+      "timeoutSeconds": 1800,
+      "retries": 1,
+      "retryDelaySeconds": 60
+    }
+  ]
+}

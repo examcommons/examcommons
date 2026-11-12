@@ -11,3 +11,6 @@ data-export/
 *.log
 .DS_Store
 coverage/
+# Model panel: the local panelist config (machine-specific commands) and run folders (they hold answer keys).
+tools/panel/panel.config.json
+panel-runs/

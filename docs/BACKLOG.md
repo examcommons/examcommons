@@ -113,6 +113,16 @@ Found by the Antigravity review of the pre-publication fix round (November 12, 2
 - **Empty "Vital stats" heading.** `web/src/ProfileSection.tsx` always renders the Vital stats section, so a profile with no real-exam text and no stats shows an empty heading. Render the section only when it has rows.
 - **Changed pack during an answer.** `/answer` checks only the chosen option; if a pack drops the keyed option mid-attempt it saves and returns 200 with an empty correct option, where DESIGN.md documents 409. Check the keyed option before saving.
 
+### Debt remaining from the model panel verify
+
+Found by the independent verify of the model panel (`tools/panel/`, November 12, 2026), its fix round and the re-verify. Each is LOW unless marked.
+- **MEDIUM, accepted debt: a hangup orphans the panelists.** Panelists run in their own process groups, so SIGHUP (closing the terminal, a dropped SSH session) no longer reaches them: they keep running and leave their scratch folders. Add SIGHUP to the panel's signal handlers and exit 129, with a test.
+- **Braces in prose break parsing.** `extractJson` (`tools/panel/parse.ts`) parses from the first `{` to the last `}`, so a brace in prose before or after the JSON makes the panelist drop out with an unclear message such as "Unexpected non-whitespace character after JSON at position 1474". It happens when a model repeats the prompt's `{"answers": [...]}` line before its answer, or writes a brace after the code fence. It fails closed (a dropout, never a wrong score). Fix: try fenced blocks first, then a balanced-brace scan from each `{`.
+- **Windows stops only the panelist itself.** Windows has no process groups to signal, so a timeout or Ctrl-C there leaves any process the panelist started. Use `taskkill /T /F /PID <pid>` on Windows, and run the panel's process tests there.
+- **Process tests share the temp folder.** The process tests' `scratchLeft` check scans the shared `os.tmpdir()`, so several suites running at once on one machine see each other's live folders and fail (5 of 8 in the verify). CI runs one suite and is unaffected. Give each process test its own `TMPDIR`. A laptop that sleeps mid-run can also fail the two time-bound process tests.
+- **The shell guard misses wrapped forms.** Config validation rejects a shell as the program, also behind a plain `env`, but not `env -u NAME bash`, `env -S`, `nice bash`, `busybox sh` or an interpreter with `-c`. Extend the guard or say in the README that it is a guard against mistakes, not a sandbox.
+- **Checks not yet run.** The Antigravity entries were not run in the verify. On Linux, an argument prompt for a large batch could exceed the 128 KB limit on one argument and drop out with E2BIG; try a full-size batch with `prompt: "argument"`.
+
 ### Quiz drafts toggle gives no count
 
 - **What:** on the focus quiz screen, "Include draft questions" does not say how many draft items exist in the selected subdomains, so a learner cannot tell whether the toggle changes anything. LOW.

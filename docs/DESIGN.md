@@ -279,7 +279,7 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 
 - Accessible: works fully from the keyboard, has visible focus, uses labelled controls, and meets WCAG AA contrast. Charts carry text labels or a table equivalent and never depend on color alone.
 - Works at phone width (about 390 px) and on desktop, with no sideways scrolling.
-- Tests (Vitest): scoring and ratings, pack and profile validation, mock exam sampling, the link checker, damaged and copied attempt records, and the API, including the rule that unanswered questions never expose their answers.
+- Tests (Vitest): scoring and ratings, pack and profile validation, mock exam sampling, the link checker, damaged and copied attempt records, the model panel (against a stub panelist, never a real model), and the API, including the rule that unanswered questions never expose their answers.
 - `npm run validate-pack <dir>` checks a pack against this schema and reports every error found. It also warns, without failing, about:
   - a `{name}` placeholder left in a stem, an option or a rationale (for example `{S}`), which the app would show as written;
   - an option id that is the key in more than half of the questions, in a pack of 8 or more. The app hides ids from the client, but a pattern like that usually means the questions were written to a template;
