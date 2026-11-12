@@ -71,17 +71,21 @@ Found by the independent review of the Security+ baseline (November 11, 2026). E
 ### Debt remaining from the CI baseline
 
 Found by the independent verify of the CI and repository-controls branch (November 11, 2026). The review gate has had two fix rounds, so these are filed rather than fixed.
-- **MEDIUM, needs a race: the verdict can come from the wrong comment.** `verdict-extract` reads the latest comment by `claude[bot]`. If someone uses `@claude` on the pull request while the review is running, it can read the bot's reply instead of the review and report a false PASS. Fix by having the review write a fixed marker line and selecting only the comment that carries it for the current head SHA.
-- **LOW: long pull requests refuse the override.** With more than 30 issue events, `gh api --paginate --jq` applies the filter per page, so the label lookup finds nothing and the override is refused. It fails closed. Slurp the pages before filtering.
-- **LOW: applying `review-ack` does not re-run the gate.** Say in CONTRIBUTING.md (maintainer note) that after applying the label, re-run the failed `review-gate` job.
-- **LOW: a transient API error turns a passing gate red.** Retry the comment listing once before reporting INCONCLUSIVE.
 - **LOW: the publish runbook does not prove the maintainer is a direct collaborator,** which CODEOWNERS enforcement needs. Add a read-back of the collaborator permission.
 - **LOW: dependency review is not a required check.** Decide whether to require it at publish time.
 - **LOW: the hygiene check misses Windows paths** (`C:\Users\`). Extend the pattern in both CLAUDE.md rule 4 and `ci.yml`.
 
 - **MEDIUM, needs a maintainer to invoke the bot on a mixed thread: outsider comments reach the bot.** The `@claude` gate checks the commenter and the thread author, but the bot reads every comment in the thread, so an outsider's comment on a trusted thread can carry injected instructions. Impact is bounded: the bot's tools are read and search only, its job token is read-only for contents, and it cannot push. Fix by a pre-step that lists the thread's comments and reviews (`gh api`, paginated) and skips the run if any author is not OWNER, MEMBER or COLLABORATOR, or by the action's comment-filtering option if a pinned version offers one. SECURITY.md tells maintainers not to invoke the bot on threads with unread outside comments meanwhile.
 
-Checks that can only run once the repository exists on GitHub: the gate's four states on real pull requests (including a deliberate BLOCK), the require-SHA setting against transitive actions, the guard that fails the review on a pull request that edits the review workflow, that a workflow run's creation time stays fixed across "re-run failed jobs", CODEOWNERS enforcement, and the `@claude` bot's tool limits (that the deny list removes the git write tools the action adds, and that the `git * --output*` patterns match).
+Checks that can only run once the repository exists on GitHub:
+- the gate's five states on real pull requests: PASS, a deliberate BLOCK, INCONCLUSIVE, FORK, and the dependabot skip;
+- a fork pull request end to end: the gate red with the fork message, then green after `review-ack` and a re-run of `review-gate`, with the fork's read-only token reading the labels, the label events, the collaborator permission and the runs list;
+- a same-repository override: the ack refused on the gate's first run, accepted on a re-run, and refused again after "re-run all jobs" produces a new review;
+- that the extractor finds the review by its job link (the pinned action's "Claude finished" header), and that a second push cancels the older run;
+- the require-SHA setting against transitive actions, and the guard that fails the review on a pull request that edits the review workflow;
+- CODEOWNERS enforcement;
+- the review's and the extractor's tool limits: the scoped `gh pr` rules and the inline-comment tool work, and git, file writes and the commit tools are refused;
+- the `@claude` bot: the permission step skips a read or triage collaborator, and the deny list removes the git write tools the action adds.
 
 ### Debt remaining from the CISSP pack reviews
 
