@@ -1,0 +1,266 @@
+[
+  {
+    "id": "oscp-0001",
+    "subdomain": "1.1",
+    "stem": "An authorized lab host is reachable through its web application, but a routed Nmap scan reports that the host seems down. Discovery probes are filtered. Which change BEST allows a TCP port inventory of this one host?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use -sn to discover the address without scanning its ports."
+      },
+      {
+        "id": "b",
+        "text": "Use -sL to list the address without sending scan probes."
+      },
+      {
+        "id": "c",
+        "text": "Use -Pn to scan the specified address without host discovery.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Use -PE to discover the address with ICMP echo probes."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "-Pn skips the discovery gate and attempts the requested port scan. The strongest distractor, -sn, is useful for finding live hosts but omits the port scan needed here. -sL lists targets, and ICMP discovery still depends on a response that the scenario says is filtered.",
+    "sources": [
+      "Nmap Reference Guide, Host Discovery: https://nmap.org/book/man-host-discovery.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0002",
+    "subdomain": "1.1",
+    "stem": "A lab inventory requires checking TCP ports 1 through 65535 on a known live host. The tester can tolerate a longer scan and must avoid omitting uncommon listening ports. Which port selection BEST meets that requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use -p- for the TCP scan.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Use --top-ports 1000 for the TCP scan."
+      },
+      {
+        "id": "c",
+        "text": "Use -p 1-1023 for the TCP scan."
+      },
+      {
+        "id": "d",
+        "text": "Use -p 80,443,8080 for the TCP scan."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "-p- selects the full requested port range. --top-ports 1000 favors commonly used ports and is the strongest distractor when speed matters, but it cannot meet this coverage requirement. The other selections deliberately limit the inventory.",
+    "sources": [
+      "Nmap Reference Guide, Port Specification and Scan Order: https://nmap.org/book/man-port-specification.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0003",
+    "subdomain": "1.2",
+    "stem": "A TCP scan marks port 8443 open and labels it with a name from the port-number database. The tester needs to identify the actual application before selecting further tests. Which action is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Look up that port in the local service-name table."
+      },
+      {
+        "id": "b",
+        "text": "Expand the TCP scan to every remaining port number."
+      },
+      {
+        "id": "c",
+        "text": "Resolve the host address to its reverse DNS name."
+      },
+      {
+        "id": "d",
+        "text": "Probe the listener with service/version detection.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Version detection interrogates the listener rather than inferring its identity from a port number. The service-name table is the strongest distractor because it gives a likely protocol, but services can run on nonstandard ports. Wider scanning and reverse DNS answer different inventory questions.",
+    "sources": [
+      "Nmap Reference Guide, Service and Version Detection: https://nmap.org/book/man-version-detection.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0004",
+    "subdomain": "1.2",
+    "stem": "A UDP probe receives no response and Nmap reports open|filtered. Which statement BEST describes what the tester can conclude from this result alone?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The probe confirms that an application accepts traffic on the port."
+      },
+      {
+        "id": "b",
+        "text": "The probe cannot distinguish a silent service from packet filtering.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The probe confirms that no application is listening on the port."
+      },
+      {
+        "id": "d",
+        "text": "The probe shows reachability while leaving open versus closed unresolved."
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "open|filtered expresses uncertainty between an open port that did not respond and filtering that suppressed a response. The strongest distractor describes unfiltered, a different Nmap state. An unanswered UDP probe alone does not confirm an open or a closed port.",
+    "sources": [
+      "Nmap Reference Guide, Port Scanning Basics: https://nmap.org/book/man-port-scanning-basics.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0005",
+    "subdomain": "1.3",
+    "stem": "A SearchSploit search returns irrelevant entries because the requested version number occurs in their filesystem paths. The tester wants the same terms matched only against exploit titles. Which option BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use -e to require an exact title match."
+      },
+      {
+        "id": "b",
+        "text": "Use -t to restrict matching to titles.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Use -p to display the selected exploit path."
+      },
+      {
+        "id": "d",
+        "text": "Use -m to copy the selected exploit locally."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "-t removes path matching while preserving a title search for the supplied terms. -e is the strongest distractor because it also narrows results, but requires exact matching rather than merely excluding paths. -p and -m operate on locating or copying an entry.",
+    "sources": [
+      "Exploit Database, SearchSploit Manual, Title Searching and Mirror: https://www.exploit-db.com/searchsploit"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0006",
+    "subdomain": "1.3",
+    "stem": "An offline lab tester has selected a public exploit by EDB-ID and wants an editable copy in the current directory while leaving the local database copy intact. Which SearchSploit operation BEST meets this need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Examine the entry with -x and its EDB-ID."
+      },
+      {
+        "id": "b",
+        "text": "Print the entry path with -p and its EDB-ID."
+      },
+      {
+        "id": "c",
+        "text": "Print the online link with -w and its EDB-ID."
+      },
+      {
+        "id": "d",
+        "text": "Mirror the entry with -m and its EDB-ID.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "-m copies the chosen entry into the working directory. -x is the strongest distractor because it is useful for inspecting code before use, but opens it for examination rather than creating the requested working copy. A path or web link identifies the entry without copying it.",
+    "sources": [
+      "Exploit Database, SearchSploit Manual, Title Searching and Mirror: https://www.exploit-db.com/searchsploit"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0007",
+    "subdomain": "1.4",
+    "stem": "An authorized service assessment permits read-only checks but prohibits disruption. A proposed NSE category includes vulnerability tests with different behaviors. Which selection method BEST respects the scope?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Review individual script behavior and choose checks within the permission.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Select the entire default category as the standard starting point."
+      },
+      {
+        "id": "c",
+        "text": "Select the entire vuln category to cover the suspected weaknesses."
+      },
+      {
+        "id": "d",
+        "text": "Select the entire intrusive category to exercise unusual service behavior."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "NSE categories describe purposes, not blanket authorization. Individual behavior must fit the read-only constraint. The default category is the strongest distractor because it is a convenient starting point, but Nmap explicitly notes that some default scripts are intrusive. Broad category selection cannot establish compliance with this scope.",
+    "sources": [
+      "Nmap Reference Guide, Nmap Scripting Engine: https://nmap.org/book/man-nse.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0008",
+    "subdomain": "1.4",
+    "stem": "In a practice assessment, a scanner flags a known flaw using only a remote version banner. The vendor advisory says that the flaw also requires an optional feature. Which evidence would MOST directly establish applicability?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The severity score and impact description in the vulnerability record."
+      },
+      {
+        "id": "b",
+        "text": "The number of public exploits available for that product family."
+      },
+      {
+        "id": "c",
+        "text": "The installed patch level and whether the affected feature is enabled.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The popularity of the service port in the scanner database."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Applicability depends on the target meeting the advisory conditions, including feature and patch state. Severity is the strongest distractor because it helps prioritize a confirmed finding, but does not validate it. Exploit availability and port popularity also fail to establish the required configuration.",
+    "sources": [
+      "NIST SP 800-115, sections 4.3 (Vulnerability Scanning), 7.3 (Analysis), and 8.2 (Reporting): https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

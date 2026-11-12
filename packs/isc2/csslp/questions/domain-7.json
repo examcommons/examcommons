@@ -1,0 +1,892 @@
+[
+  {
+    "id": "csslp-0081",
+    "subdomain": "7.1",
+    "stem": "An operational risk analysis for a new internal expense portal, used by all 5,000 employees, finds that the most likely cause of a serious incident is employees giving their portal passwords to phishing sites. The few administrators already receive role-based training, and their settings are locked down and reviewed. Which treatment BEST addresses this finding?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A quarterly audit of the portal's security settings by the internal audit team"
+      },
+      {
+        "id": "b",
+        "text": "Role-based training for administrators on the new isolation settings"
+      },
+      {
+        "id": "c",
+        "text": "A new chapter in the administrator guide that explains the portal's settings"
+      },
+      {
+        "id": "d",
+        "text": "Security awareness training for all users on phishing and password reuse",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-53 AT-2 calls for security literacy and awareness training for all system users, and its enhancement AT-2(3) covers recognizing and reporting social engineering such as phishing. The risk sits with the 5,000 users, not the administrators. Role-based administrator training is the strongest distractor and is the right treatment when administrators' configuration mistakes are the main risk, as AT-3 describes, but those administrators are already trained and controlled. A settings audit and an administrator guide address configuration, which is not where this risk lies.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AT-2 (literacy training and awareness) and AT-2(3) (social engineering and mining); AT-3 (role-based training)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.1 (personnel training: administrators vs. users)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0082",
+    "subdomain": "7.1",
+    "stem": "A company is moving its product from software that customers install to a hosted service that customers use through a browser, and it will stop distributing the software. The product includes four open-source components that the company has modified. For which component's license does this move REMOVE the source-code obligation that applied while the software was distributed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The component under the MIT License"
+      },
+      {
+        "id": "b",
+        "text": "The component under the GNU GPL version 2",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The component under the Apache License, version 2.0"
+      },
+      {
+        "id": "d",
+        "text": "The component under the GNU AGPL version 3"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The GPL's source-code obligations follow distribution, and the GNU FAQ says a company may run a modified GPL program on a web site without releasing the modified source. Once the company stops distributing, that obligation no longer applies to the GPL version 2 component. The AGPL component is the strongest distractor because it is the one most often discussed for hosted services, but its Section 13 requires modified versions to offer source to users who interact with them over a network, so its obligation continues after the move. The Apache and MIT licenses never required source to be provided, only notices.",
+    "sources": [
+      "GNU, Frequently Asked Questions about the GNU Licenses (#UnreleasedMods and #UnreleasedModsAGPL)",
+      "GNU Affero General Public License version 3, Section 13 (Remote Network Interaction)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.1 (legal compliance: copyright)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0083",
+    "subdomain": "7.2",
+    "stem": "An approved baseline configuration exists for the application servers. During last quarter's incidents, administrators changed several settings by hand; each change was approved through the emergency change process and recorded in its ticket, but nobody updated the baseline. An audit now finds that the servers no longer match it, and every difference it lists is one of those approved changes. What should the operations manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove administrator access to production servers except during scheduled change windows"
+      },
+      {
+        "id": "b",
+        "text": "Rebuild every server from the baseline image once a year to clear accumulated drift"
+      },
+      {
+        "id": "c",
+        "text": "Update the baseline to include the changes approved through the emergency tickets",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Use a configuration tool to check servers against the baseline and fix or flag drift"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SP 800-53 CM-2 requires a current baseline, reviewed and updated when circumstances require and when components change, under configuration control. These changes went through change control and are approved, so the baseline is what is out of date; updating it brings the record back in line with the approved state. Automated drift correction is the strongest distractor and is the right fix when differences are unapproved, but against an out-of-date baseline it would undo approved incident fixes. Restricting access and yearly rebuilds do not address a baseline that no longer reflects approved changes.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-2 (baseline configuration: review and update) and CM-3 (configuration change control)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.2 (baseline configuration; documentation practices)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0084",
+    "subdomain": "7.2",
+    "stem": "An attacker who stole a developer's access token pushed a backdoor straight to the main branch, and it shipped in the next release because nothing required anyone else to look at the change. Which version-control practice would BEST have prevented this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Requiring two approving reviewers before any change can merge into the main branch",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Backing up the source repository every night to separate storage"
+      },
+      {
+        "id": "c",
+        "text": "Tagging each release commit and recording the artifact's hash against it"
+      },
+      {
+        "id": "d",
+        "text": "Linking every commit message to the ticket that requested the change"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "OWASP's CICD-SEC-1 describes insufficient flow control: an attacker with access to source control can single-handedly push code that travels to production without review. Its first recommendation is branch protection on production branches, with no accounts exempted, so that changes need review before they merge. Required reviews mean a stolen token alone cannot ship code. Tagging releases with artifact hashes is the strongest distractor and is the right practice for proving which commit produced a binary, which would help investigators afterward, but it records the backdoor faithfully rather than stopping it. Ticket links and backups do not stop a push either.",
+    "sources": [
+      "OWASP Top 10 CI/CD Security Risks, CICD-SEC-1 Insufficient Flow Control Mechanisms (recommendations)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.2 (version control)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0085",
+    "subdomain": "7.3",
+    "stem": "A team is adding tools to its delivery pipeline. One tool scans the application for flaws such as missing security headers and injectable parameters by sending it crafted HTTP requests while it runs. At which point in the pipeline does this tool BEST fit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "After deployment to a test environment, before promotion to production",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "On each commit, before code review and merge into the main branch"
+      },
+      {
+        "id": "c",
+        "text": "At build time, when dependencies are resolved and the package is assembled"
+      },
+      {
+        "id": "d",
+        "text": "In production only, running inside the application's own process"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The tool described is DAST, which the OWASP DevSecOps Guideline calls black-box testing of a running application by injecting payloads. It needs the application deployed somewhere it can be attacked safely, so it belongs after deployment to a test environment and before production. The commit stage is the strongest distractor and is where SAST and secret scanning fit, because they read code, but there is nothing running yet to send requests to. Build time suits SCA, and in-process protection in production describes RASP, not a pipeline scan.",
+    "sources": [
+      "OWASP DevSecOps Guideline, Dynamic Application Security Testing",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.3 (secure CI/CD pipeline; application security toolchain)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0086",
+    "subdomain": "7.3",
+    "stem": "An open-source project learned that its CI ran pull requests from forks with access to its cloud deployment credentials. It has now moved fork jobs to isolated runners with no secrets and requires maintainer approval before privileged jobs. Its logs show that a fork pull request job read the credentials two weeks ago. What should the maintainers do NEXT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run fork pull request jobs on isolated runners without secrets, behind approval"
+      },
+      {
+        "id": "b",
+        "text": "Require signed commits from every contributor before the pipeline will run"
+      },
+      {
+        "id": "c",
+        "text": "Run SAST on each pull request before any of the build steps are allowed to start"
+      },
+      {
+        "id": "d",
+        "text": "Revoke and replace the deployment credentials, then review how they were used since",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Isolating fork jobs, which OWASP's CICD-SEC-4 recommends against poisoned pipeline execution, stops future exposure, but the logs show the credentials were already read by an outsider's job. The OWASP Secrets Management Cheat Sheet says exposed secrets should be revoked and rotated immediately, and that responders need to know when they were used. Isolating fork jobs is the strongest distractor and is the right fix for the pipeline design, but it is already done and does not invalidate credentials that have already left. SAST and signed commits do not affect credentials that are already exposed.",
+    "sources": [
+      "OWASP Top 10 CI/CD Security Risks, CICD-SEC-4 Poisoned Pipeline Execution (recommendations)",
+      "OWASP Secrets Management Cheat Sheet, Section 9.2 (remediation: revocation, rotation, logging)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.3 (secure CI/CD pipeline)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0087",
+    "subdomain": "7.4",
+    "stem": "An online retailer renews all of its TLS certificates automatically with ACME, keeps a complete certificate inventory, and has had no expiry outages in two years. An audit finds that the private keys for the payment site's certificates are stored as plain files on each web server, and several administrators have copied them to their laptops. What should the operations director do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Replace the individual service certificates with one wildcard certificate"
+      },
+      {
+        "id": "b",
+        "text": "Buy certificates with the longest validity period that public CAs allow"
+      },
+      {
+        "id": "c",
+        "text": "Move the payment site's private keys into an HSM managed by one central security team",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Inventory all certificates and automate their renewal, for example with ACME"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "NIST SP 1800-16 notes that TLS private keys are often stored in plaintext files that administrators can reach, recommends limiting access to authorized personnel, and says private keys for mission-critical systems should be stored in an HSM. The payment site is mission-critical, and its keys are already spreading to laptops. Inventory and automated renewal is the strongest distractor and is the right fix for expiry outages, but that program is already in place and does not protect keys. A wildcard certificate would put every service behind the same exposed key, and longer validity keeps a stolen key useful for longer.",
+    "sources": [
+      "NIST SP 1800-16B, Securing Web Transactions: TLS Server Certificate Management, Section 5.1.10 (private key security)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.4 (keys/certificates)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0088",
+    "subdomain": "7.4",
+    "stem": "A developer pushed a cloud access key to a public repository. Within an hour of the alert, the on-call engineer revoked the key and issued a replacement, and the key was the only secret in that repository. What should the incident lead do NEXT?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rotate the other credentials held by the team that owns the repository"
+      },
+      {
+        "id": "b",
+        "text": "Check the provider's logs for any use of the old key while it was exposed",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Move all application secrets into a secrets manager so none are kept in code again"
+      },
+      {
+        "id": "d",
+        "text": "Turn on pre-commit secret scanning for every developer in the organization"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The OWASP Secrets Management Cheat Sheet lists containment steps after a secret is exposed: revoke it, rotate it, remove it, and use logs to learn who had access and when the secret was used. Revocation and rotation are done; what remains unknown is whether someone used the key while it was public, which decides whether this is a near miss or a breach. A secrets manager is the strongest distractor and is the right long-term fix to keep secrets out of code, but it does not answer whether this key was abused. Pre-commit scanning prevents the next leak, and rotating unrelated credentials responds to an exposure the stem rules out.",
+    "sources": [
+      "OWASP Secrets Management Cheat Sheet, Section 9 (Incident Response: revocation, rotation, deletion, logging)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.4 (credentials; secrets)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0089",
+    "subdomain": "7.5",
+    "stem": "Administrators download a product's installer from public mirror sites, and last month one mirror served a tampered copy that installed a backdoor. Which change BEST lets administrators detect a tampered installer before they run it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have the installer create an unprivileged account and run the service under it"
+      },
+      {
+        "id": "b",
+        "text": "Require administrators to approve each installation through a change management ticket"
+      },
+      {
+        "id": "c",
+        "text": "Sign the installer so administrators can verify where the package came from",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Have the installer write a log of every file and setting that it changes"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SSDF PS.2.1 asks producers to make integrity verification information available to acquirers, with code signing as an example, so recipients can confirm that software is what the producer released. A signature made with a key the mirrors never hold fails on a tampered copy, wherever it was downloaded. A hash published only on the same mirror would not help, because the attacker can change both. Running the service unprivileged is the strongest distractor and is the right installation change for least privilege, limiting what a compromised service can do, but a tampered installer runs its backdoor with the installer's own rights. Change tickets and installation logs do not reveal tampering either.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PS.2.1 (integrity verification information; Examples 1 and 2)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.5 (ensure secure installation; secure provisioning)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0090",
+    "subdomain": "7.5",
+    "stem": "A team builds about 40 new servers a month from an approved golden image that is now nine months old, and several critical patches have been released since the image was built. Rebuilding the image takes one day, and the next installations are not due until next week. What should the team do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Connect each server with automatic updates turned on so that it patches itself"
+      },
+      {
+        "id": "b",
+        "text": "Rebuild the golden image with current patches before installing anything",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Install and patch each server on an isolated build network, then move it to production"
+      },
+      {
+        "id": "d",
+        "text": "Connect each server to production and patch it in the next monthly window"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-53 CM-2 expects a baseline that is kept current and updated when components change, and SP 800-123 warns that unpatched new servers can be compromised if they are reachable while being patched. With a week before the next build and 40 servers a month coming off this image, refreshing the image fixes every future installation at once. Patching each server on an isolated build network is the strongest distractor and is the right method when a server must be installed before the image can be refreshed, but here there is time, and repeating it 40 times a month wastes effort and invites mistakes. Connecting before patching exposes the known flaws on the production network.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, CM-2 (baseline configuration: review and update)",
+      "NIST SP 800-123, Guide to General Server Security, Section 4.1 (patch and upgrade the operating system)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.5 (environment hardening: secure patch/updates; secure provisioning)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0091",
+    "subdomain": "7.6",
+    "stem": "An agency system is ready for its authorization decision. The authorizing official is on extended leave, and the official's designated representative, who coordinated the whole assessment, offers to sign the authorization decision so the system can go live on schedule. What should happen?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The system owner signs an interim decision until the authorizing official returns"
+      },
+      {
+        "id": "b",
+        "text": "The representative signs, since the official delegated the day-to-day RMF duties"
+      },
+      {
+        "id": "c",
+        "text": "The senior agency information security officer signs on the official's behalf"
+      },
+      {
+        "id": "d",
+        "text": "The authorizing official must make and sign the decision; it cannot be delegated",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-37 Rev. 2 says the authorizing official may delegate many RMF activities to a designated representative, but not the authorization decision and the signing of the decision document, because that is the acceptance of risk. The decision waits for the official or for a newly assigned official, who would then sign a new decision. The representative signing is the strongest distractor because the representative does carry out most RMF work, but this one activity is excluded by name. The system owner and the senior agency information security officer have their own RMF roles, and neither accepts risk on the official's behalf.",
+    "sources": [
+      "NIST SP 800-37 Rev. 2, Appendix D (authorizing official designated representative)",
+      "NIST SP 800-37 Rev. 2, Appendix F (change in the authorizing official)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.6 (risk acceptance, sign-off at appropriate level)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0092",
+    "subdomain": "7.6",
+    "stem": "A system holds a current authorization to operate. The team plans to add a report screen that shows data the system already holds, to users who already have access, using existing controls. The change review, applying the organization's documented criteria, finds that this is not a significant change, and the continuous monitoring strategy says such changes are reported to the authorizing official in the next quarterly monitoring report. What should the system owner do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Release under the current authorization and report it in the next monitoring report",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Run a penetration test of the screen and wait for the official's written approval"
+      },
+      {
+        "id": "c",
+        "text": "Restart the whole RMF from preparation and reassess every control in the system"
+      },
+      {
+        "id": "d",
+        "text": "Send the change analysis to the authorizing official and wait for a decision"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SP 800-37 Rev. 2 says organizations set criteria for what counts as a significant change, that only significant changes trigger an authorization action, and that impact analysis results help decide this. The documented review has already applied those criteria and found the change not significant, so the existing authorization covers it, and the monitoring report keeps the authorizing official informed as the strategy requires. Sending the analysis and waiting for a decision is the strongest distractor and is the right step for a significant change, such as a new way of processing PII, but this one is not. A full restart is never required even for significant changes, which target only affected controls, and waiting for written approval treats a routine change as a new authorization.",
+    "sources": [
+      "NIST SP 800-37 Rev. 2, Appendix F (event-driven triggers and significant changes; organizational criteria)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.6 (obtain security approval to operate)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0093",
+    "subdomain": "7.7",
+    "stem": "A platform team wants an alert within minutes whenever the overall rate of authorization failures across its 12 microservices rises sharply above normal, for example during a credential-stuffing run. It does not need the detail of each request. Which observable data BEST supports this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Distributed traces linking each service's work on the request"
+      },
+      {
+        "id": "b",
+        "text": "Each service's own event logs, read again one service at a time"
+      },
+      {
+        "id": "c",
+        "text": "Host telemetry on CPU, memory and network use per container"
+      },
+      {
+        "id": "d",
+        "text": "Per-service metrics on request rates, latency and error counts",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "OpenTelemetry describes a metric as a measurement captured at runtime. Counts of authorization failures, tracked as a rate, are what this alert needs: a cheap, continuous number that can be compared with its normal level. Traces are the strongest distractor and are the right data for following one request through every service it touched, but the team wants an aggregate rate, not a single request's path. Reading logs one service at a time is slow and manual, and host telemetry measures resource use rather than authorization outcomes.",
+    "sources": [
+      "OpenTelemetry documentation, Signals (metrics; traces)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.7 (observable data: logs, events, telemetry, trace data, metrics)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0094",
+    "subdomain": "7.7",
+    "stem": "An application team relies on network intrusion detection sensors to spot attacks on its web application. TLS ends at the load balancer, and the sensors watch the decrypted traffic behind it. A new exploit technique against the application's framework went undetected for a week, although the sensors saw every request; the sensor vendor has since published signatures for it. Which change BEST restores detection?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Update the network sensors' signatures for current web attack patterns",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Monitor on the application hosts themselves, where the traffic is decrypted"
+      },
+      {
+        "id": "c",
+        "text": "Keep the perimeter sensors' alerts in the SIEM for a full year instead of 90 days"
+      },
+      {
+        "id": "d",
+        "text": "Add flow analysis of connection volumes between the internet and the servers"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-94 says signature-based detection is very effective against known threats but largely ineffective against previously unknown ones. The sensors could see the decrypted requests; they missed the attack because the technique was new, and signatures for it now exist. Host-based monitoring is the strongest distractor and is the right change when traffic stays encrypted all the way to the hosts, which SP 800-94 notes network sensors cannot inspect, but these sensors already see plaintext. Flow analysis looks at volumes rather than payloads, and longer retention keeps alerts that were never raised.",
+    "sources": [
+      "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems, Sections 2.3.1 (signature-based detection) and 4.3.3.4 (technology limitations)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.7 (intrusion detection/response; threat intelligence)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0095",
+    "subdomain": "7.8",
+    "stem": "Responders find a compromised container in a production Kubernetes cluster. Legal counsel expects the incident to end in litigation and has asked that evidence be preserved. The orchestrator would replace the container within seconds if it were deleted. What should responders do FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rotate every secret and token that the container was able to read"
+      },
+      {
+        "id": "b",
+        "text": "Isolate the container with a network policy and capture its memory and file system",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Delete the container so that the orchestrator replaces it with a clean, patched copy"
+      },
+      {
+        "id": "d",
+        "text": "Start a root cause analysis of how the container was first compromised"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-86 says volatile data, which is lost when a system shuts down, should generally be acquired before non-volatile data. Deleting a container destroys its memory and its writable layer, so the evidence counsel needs must be captured first, while network isolation stops further harm. Deleting the container is the strongest distractor and is the fast, sound response when evidence is not needed, but here it destroys exactly what counsel asked for. Rotating secrets is necessary soon after and does not destroy evidence, but it does not preserve any either. Root cause analysis comes later and depends on the captured evidence.",
+    "sources": [
+      "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response, Section 3.1.2 (acquiring data: volatility)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.8 (incident triage; forensics)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0096",
+    "subdomain": "7.8",
+    "stem": "An attacker used a path traversal flaw in a file download feature to read configuration files. The team has patched the flaw, confirmed the patch and rotated the exposed credentials. The root cause analysis finds that the flaw passed code review because reviewers had no guidance on file path handling and no tool checked for it. What corrective action BEST addresses the root cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Block the attacker's address ranges at the web application firewall"
+      },
+      {
+        "id": "b",
+        "text": "Search the access logs for anyone else who used the same flaw before it was patched"
+      },
+      {
+        "id": "c",
+        "text": "Add path checks to the review checklist and a SAST rule for unchecked file paths",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Retrain the developer who wrote the download feature on safe file path handling"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SSDF RV.3 asks teams to find root causes and then update the toolchain and manual processes so future instances are detected (RV.3.2, Examples 2 and 3) and the SDLC so the cause does not recur (RV.3.4). The cause here is a review process with no guidance and no tool, so the fix belongs there. Retraining one developer is the strongest distractor; it helps that person, but any other developer could make the same mistake and reviewers would still miss it. Searching the logs scopes the incident, which matters but does not address the cause, and blocking addresses is containment.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), RV.3.1, RV.3.2 (Examples 2 and 3) and RV.3.4",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.8 (root cause analysis)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0097",
+    "subdomain": "7.9",
+    "stem": "A vendor announces a remote code execution flaw in an internet-facing component that attackers are actively exploiting. No patch exists yet; the vendor has published a configuration change that blocks the attack and says a patch will follow within two weeks. The component runs customer ordering and cannot be taken offline. What should the operations manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use the emergency patching procedure with shortened testing"
+      },
+      {
+        "id": "b",
+        "text": "Apply the vendor's published workaround now, then patch once the fix is released",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Follow the routine two-week test cycle so the patch cannot disrupt production"
+      },
+      {
+        "id": "d",
+        "text": "Take the component offline until the routine two-week test cycle is complete"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-40 Rev. 4 describes emergency mitigation as the crisis procedure for temporarily mitigating a vulnerability before a patch is available, and emergency patching as the procedure once a patch exists. With active exploitation, no patch and a vendor workaround that blocks the attack, mitigation now is what protects the system. Emergency patching is the strongest distractor and is the right response once the vendor releases the fix, but there is nothing to install yet. A routine test cycle has no patch to test, and taking the component offline is ruled out.",
+    "sources": [
+      "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning, Section 3.3 (emergency patching; emergency mitigation)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.9 (perform patch management)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0098",
+    "subdomain": "7.9",
+    "stem": "A hospital runs imaging devices whose vendor has ended support, so no patch will come for a newly published remote code execution flaw in them. Replacements are budgeted for next year. What should the security manager do in the meantime?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Isolate the devices on a restricted network segment and track them as unpatchable",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Accept the risk until the replacement, since no patch can be applied to the devices"
+      },
+      {
+        "id": "c",
+        "text": "Install endpoint anti-malware on each device and schedule a weekly full scan"
+      },
+      {
+        "id": "d",
+        "text": "Apply the vendor's last available patch set and close the vulnerability finding"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SP 800-40 Rev. 4 names unpatchable assets as their own risk response scenario, for example when the vendor no longer provides patches, and says to mitigate them by isolation or other methods. It also says such assets belong in a maintenance group rather than being treated as exceptions. Accepting the risk is the strongest distractor and may be acceptable for a low-impact flaw, but a remote code execution flaw on clinical devices for a year calls for mitigation. The last patch set predates this flaw, and anti-malware does not stop exploitation of an unpatched service, even where the vendor allows it to be installed.",
+    "sources": [
+      "NIST SP 800-40 Rev. 4, Sections 3.3 (unpatchable assets) and 3.4 (maintenance groups)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.9 (perform patch management)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0099",
+    "subdomain": "7.10",
+    "stem": "Customers ask whether a product is affected by a newly published CVE in an open-source library. The product ships that library, but the team has confirmed that the product never calls the vulnerable function. Which artifact BEST answers the customers?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A security advisory that announces a patched release of the product"
+      },
+      {
+        "id": "b",
+        "text": "A CVSS score calculated for the product's typical customer deployment"
+      },
+      {
+        "id": "c",
+        "text": "A VEX statement marking the product not affected, with a justification",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "An updated SBOM that lists the library and the version the product ships"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A VEX statement tells consumers whether a product is affected by a vulnerability. CISA's minimum requirements define the statuses not affected, affected, fixed and under investigation, and for not affected they call for a justification, one of which is that the vulnerable code is not in the execute path. That is exactly this case. The SBOM is the strongest distractor; it shows the library is present, which is what prompted the question, but it cannot say whether the flaw is exploitable. An advisory announcing a patch fits an affected product, and a CVSS score rates severity without settling whether the product is affected.",
+    "sources": [
+      "CISA, Minimum Requirements for Vulnerability Exploitability eXchange (VEX), April 2023, Section 2.7.1 (status; not_affected justifications)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.10 (vulnerability management: tracking, triaging, CVE)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0100",
+    "subdomain": "7.10",
+    "stem": "A software vendor wants to assign CVE IDs to vulnerabilities in its own products and publish the CVE records itself, on its own release schedule. What should the vendor do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Register with FIRST so that it can publish CVSS scores for its flaws"
+      },
+      {
+        "id": "b",
+        "text": "Submit each vulnerability to CISA for listing in the KEV catalog"
+      },
+      {
+        "id": "c",
+        "text": "Publish advisories on its own website using its own internal identifiers"
+      },
+      {
+        "id": "d",
+        "text": "Join the CVE Program as a CVE Numbering Authority for its products",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The CVE Program describes CVE Numbering Authorities as organizations, including vendors, authorized to assign CVE IDs and publish CVE Records within their own scope; joining has minimal requirements and no fee or contract. Publishing advisories with internal identifiers is the strongest distractor and is a reasonable choice for a vendor that does not need CVE IDs, but the stem says it wants them. The KEV catalog lists vulnerabilities with reliable evidence of exploitation in the wild, not every vulnerability, and CVSS is a scoring standard anyone may use; neither assigns IDs.",
+    "sources": [
+      "CVE Program, CVE Numbering Authorities (CNAs) page",
+      "CISA Known Exploited Vulnerabilities Catalog page (criteria: evidence of active exploitation)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.10 (Common Vulnerabilities and Exposures)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0101",
+    "subdomain": "7.11",
+    "stem": "An API receives JSON in which one field holds base64-encoded data. The application decodes the field deep inside its code and later uses the result in a database query. The WAF in front of the API cannot see the decoded value. The team wants an attack in that value detected and blocked when the query runs. Which control BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A web application firewall rule for SQL injection patterns"
+      },
+      {
+        "id": "b",
+        "text": "Address space layout randomization on the API servers"
+      },
+      {
+        "id": "c",
+        "text": "Runtime application self-protection in the application",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Data execution prevention enforced on the database servers"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-53 SI-7(17) describes runtime application self-protection as runtime instrumentation that uses information from the software in execution to detect and block exploitation, and it contrasts this with perimeter protections that see only network information without context. RASP sees the decoded value at the query. A WAF rule is the strongest distractor and is the right perimeter control for attacks visible in the request, but this payload is encoded and only becomes dangerous after decoding inside the application. ASLR and DEP defend against memory corruption, not injection.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SI-7(17) (runtime application self-protection)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.11 (incorporate runtime protection: RASP, WAF)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0102",
+    "subdomain": "7.11",
+    "stem": "A legacy Windows service has a stack buffer overflow. Data execution prevention is already enforced on the server, yet a public exploit still succeeds by redirecting execution to functions in a system library that loads at the same address every time. Which mitigation BEST counters this exploit?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Address space layout randomization, so library addresses change",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Data execution prevention enforced for every process on the server"
+      },
+      {
+        "id": "c",
+        "text": "Runtime application self-protection added to the legacy service"
+      },
+      {
+        "id": "d",
+        "text": "A web application firewall placed in front of the legacy service"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Microsoft's exploit protection reference explains that DEP stops execution of code injected into memory not marked executable, while ASLR counters attacks that reuse code already in memory, such as return-to-libc, by making its location unpredictable. The exploit reuses library code at a known address, so it is the case ASLR addresses. DEP is the strongest distractor because it is the classic overflow defense, but it is already enforced and this exploit does not execute injected code. A WAF and RASP target application-layer attacks on web requests, not memory corruption in a Windows service.",
+    "sources": [
+      "Microsoft Learn, Exploit protection reference (Data Execution Prevention; Force randomization for images (Mandatory ASLR))",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.11 (ASLR, dynamic execution prevention)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0103",
+    "subdomain": "7.12",
+    "stem": "A company backs up every server nightly to a backup server that is joined to the same Active Directory domain and uses a domain admin account. In a ransomware exercise, the red team shows that an attacker with domain admin rights could delete or encrypt every backup. What should the continuity manager do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Encrypt the backups with a key that is stored on the backup server itself"
+      },
+      {
+        "id": "b",
+        "text": "Back up every hour instead of nightly to shorten the window of lost data"
+      },
+      {
+        "id": "c",
+        "text": "Test restores from a sample of the backups every month and record the results"
+      },
+      {
+        "id": "d",
+        "text": "Keep a backup copy offline or immutable, beyond the reach of domain accounts",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "CISA's #StopRansomware Guide says to keep offline, encrypted backups and test them, because many ransomware variants try to find and delete or encrypt accessible backups. Backups that domain admin can reach fail exactly that test, so at least one copy must sit outside the domain's reach, offline or in immutable storage. Restore testing is the strongest distractor and is required by the same guidance, but a tested backup that an attacker can encrypt is still lost. Encryption with a key on the same server does not stop deletion, and more frequent backups shorten data loss without protecting the copies.",
+    "sources": [
+      "CISA and partners, #StopRansomware Guide, Part 1 (offline, encrypted backups; CPG 2.R)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.12 (backup, archiving, retention; resiliency)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0104",
+    "subdomain": "7.12",
+    "stem": "A plan is written for a company's customer service department as a whole. It describes how the department will keep serving customers during and after a major disruption, whichever of its several supporting systems or facilities is lost, and its authors coordinated it with the owners of those systems. Under NIST SP 800-34 Rev. 1, which type of plan is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An incident response plan"
+      },
+      {
+        "id": "b",
+        "text": "A business continuity plan",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A disaster recovery plan"
+      },
+      {
+        "id": "d",
+        "text": "An information system contingency plan"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SP 800-34 Rev. 1 says a business continuity plan focuses on sustaining an organization's mission and business processes, such as customer service, during and after a disruption; it may be written for a single business unit, and its planner must coordinate with the information system owners. This plan is scoped to a department's process across all of its systems, which is that. The information system contingency plan is the strongest distractor; it is written for one system, covers that system's assessment and recovery, and its template even includes manual alternate processing for that system's users, but it is not organized around a business process that spans several systems and facilities. A disaster recovery plan is a site-specific plan for relocating systems to an alternate site after a major disruption, and an incident response plan handles cyber incidents.",
+    "sources": [
+      "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, Sections 2.2.1 (BCP), 2.2.6 (DRP) and 2.2.7 (ISCP), and Appendix A (sample ISCP templates, including their alternate processing procedures appendix)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.12 (business continuity plan; disaster recovery plan)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0105",
+    "subdomain": "7.13",
+    "stem": "A platform team's objective is that 99.9 percent of requests in each 30-day window complete in under 300 milliseconds. The other 0.1 percent of requests may be slow without breaking the objective, and the team stops shipping new releases once that allowance is used up. In site reliability engineering terms, what is that allowance?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A service level objective"
+      },
+      {
+        "id": "b",
+        "text": "A service level agreement"
+      },
+      {
+        "id": "c",
+        "text": "A service level indicator"
+      },
+      {
+        "id": "d",
+        "text": "An error budget",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Google's SRE book derives the error budget from the SLO: the difference between the objective and perfect service is the amount of unreliability allowed in a period, and as long as budget remains, new releases can be pushed. The 0.1 percent of requests that may be slow is that budget. The SLO is the strongest distractor; it is the 99.9 percent target itself, not the allowance left over. An SLA is a contract with consequences for missing its SLOs, and an SLI is the measurement, here request latency.",
+    "sources": [
+      "Google, Site Reliability Engineering, Chapter 3 (Embracing Risk: forming your error budget)",
+      "Google, Site Reliability Engineering, Chapter 4 (Service Level Objectives)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.13 (service level objectives)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0106",
+    "subdomain": "7.13",
+    "stem": "A SaaS contract promises 99.95 percent availability each month, measured over a 30-day month. How much total downtime can the provider have in such a month and still meet the SLA?",
+    "options": [
+      {
+        "id": "a",
+        "text": "3.6 hours"
+      },
+      {
+        "id": "b",
+        "text": "43.2 minutes"
+      },
+      {
+        "id": "c",
+        "text": "21.6 minutes",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "4.3 minutes"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A 30-day month has 30 x 24 x 60 = 43,200 minutes, and 0.05 percent of that is 21.6 minutes. 43.2 minutes is the strongest distractor; it is the allowance at 99.9 percent, a common target that is easy to confuse with 99.95. 4.3 minutes is the allowance at 99.99 percent, and 3.6 hours (216 minutes) is the allowance at 99.5 percent.",
+    "sources": [
+      "Google, Site Reliability Engineering, Chapter 4 (availability as a fraction of time; SLAs)",
+      "CSSLP Exam Outline (effective September 15, 2023), 7.13 (service-level agreements: availability)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
