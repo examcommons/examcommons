@@ -33,6 +33,8 @@ export interface CheckOptions {
   fetchImpl?: typeof fetch;
   /** Overrides BOT_BLOCKING_HOSTS; tests use it to name a local server. */
   botBlockingHosts?: readonly string[];
+  /** Pause before the single retry of a transient failure. */
+  retryDelayMs?: number;
 }
 
 function isListedHost(url: string, hosts: readonly string[]): boolean {
@@ -43,8 +45,23 @@ function isListedHost(url: string, hosts: readonly string[]): boolean {
   }
 }
 
+/** A timeout, a reset or refused connection, or a 5xx may pass on a second try; 403, 404 and 410 will not. */
+function isTransient(r: LinkResult): boolean {
+  if (r.ok || r.unverified) return false;
+  if (r.status !== null) return r.status >= 500;
+  return /timed out|ECONNRESET|ECONNREFUSED/.test(r.error ?? "");
+}
+
+/** Checks a URL once, and once more after a short pause when the first result looks transient. The second result is reported. */
+export async function checkUrl(url: string, opts: CheckOptions = {}): Promise<LinkResult> {
+  const first = await checkUrlOnce(url, opts);
+  if (!isTransient(first)) return first;
+  await new Promise((r) => setTimeout(r, opts.retryDelayMs ?? 2000));
+  return checkUrlOnce(url, opts);
+}
+
 /** HEAD first; a server that rejects or mishandles HEAD gets one GET. A timeout counts as a failure. */
-export async function checkUrl(url: string, { timeoutMs = 10_000, fetchImpl = fetch, botBlockingHosts = BOT_BLOCKING_HOSTS }: CheckOptions = {}): Promise<LinkResult> {
+async function checkUrlOnce(url: string, { timeoutMs = 10_000, fetchImpl = fetch, botBlockingHosts = BOT_BLOCKING_HOSTS }: CheckOptions = {}): Promise<LinkResult> {
   const attempt = async (method: "HEAD" | "GET") => {
     const res = await fetchImpl(url, {
       method,

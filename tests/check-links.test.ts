@@ -12,6 +12,7 @@ let active = 0;
 let maxActive = 0;
 const agents: string[] = [];
 const methods: string[] = [];
+let flakyHits = 0;
 
 beforeAll(async () => {
   server = http.createServer((req, res) => {
@@ -20,6 +21,7 @@ beforeAll(async () => {
     const url = req.url ?? "";
     if (url === "/ok") return res.writeHead(200).end("ok");
     if (url === "/nohead") return req.method === "HEAD" ? res.writeHead(405).end() : res.writeHead(200).end("ok");
+    if (url === "/flaky") return ++flakyHits <= 2 ? res.writeHead(503).end() : res.writeHead(200).end("ok");
     if (url === "/blocked") return res.writeHead(403).end();
     if (url === "/throttled") return res.writeHead(429).end();
     if (url === "/gone") return res.writeHead(404).end();
@@ -62,12 +64,12 @@ describe("checkUrl", () => {
   });
   it("fails on a 404 and on a refused connection", async () => {
     expect(await checkUrl(`${base}/gone`)).toMatchObject({ ok: false, status: 404, error: "HTTP 404" });
-    const dead = await checkUrl("http://127.0.0.1:1/x");
+    const dead = await checkUrl("http://127.0.0.1:1/x", { retryDelayMs: 0 });
     expect(dead).toMatchObject({ ok: false, status: null });
     expect(dead.error).toBeTruthy();
   });
   it("treats a timeout as a failure", async () => {
-    const r = await checkUrl(`${base}/hang`, { timeoutMs: 150 });
+    const r = await checkUrl(`${base}/hang`, { timeoutMs: 150, retryDelayMs: 0 });
     expect(r.ok).toBe(false);
     expect(r.error).toContain("timed out");
   });
@@ -167,8 +169,8 @@ describe("bot-blocking hosts", () => {
   });
   it("keeps 404, a refused connection and a timeout failures on a listed host", async () => {
     expect(await checkUrl(`${base}/gone`, listed)).toMatchObject({ ok: false, unverified: false, status: 404 });
-    expect(await checkUrl("http://127.0.0.1:1/x", listed)).toMatchObject({ ok: false, unverified: false, status: null });
-    expect(await checkUrl(`${base}/hang`, { ...listed, timeoutMs: 150 })).toMatchObject({ ok: false, unverified: false });
+    expect(await checkUrl("http://127.0.0.1:1/x", { ...listed, retryDelayMs: 0 })).toMatchObject({ ok: false, unverified: false, status: null });
+    expect(await checkUrl(`${base}/hang`, { ...listed, timeoutMs: 150, retryDelayMs: 0 })).toMatchObject({ ok: false, unverified: false });
   });
   const pack = (urls: string[]) => {
     const dir = tmpDir();
@@ -197,5 +199,36 @@ describe("bot-blocking hosts", () => {
     expect(onlyUnverified.lines.at(-1)).toBe("1 of 2 links ok, 0 failed, 1 unverified.");
     const withFailure = summarize(await checkPack(pack([`${base}/blocked`, `${base}/gone`]).dir, listed), false);
     expect(withFailure).toMatchObject({ failed: 1, unverified: 1, exitCode: 1 });
+  });
+});
+
+describe("retry", () => {
+  it("retries a 5xx once and reports the second result", async () => {
+    flakyHits = 0;
+    methods.length = 0;
+    expect(await checkUrl(`${base}/flaky`, { retryDelayMs: 0 })).toMatchObject({ ok: true, status: 200 });
+    expect(methods).toEqual(["HEAD /flaky", "GET /flaky", "HEAD /flaky"]);
+  });
+  it("waits the retry delay before the second attempt", async () => {
+    flakyHits = 0;
+    const t = Date.now();
+    await checkUrl(`${base}/flaky`, { retryDelayMs: 120 });
+    expect(Date.now() - t).toBeGreaterThanOrEqual(110);
+  });
+  it("does not retry a 404 or a 403", async () => {
+    methods.length = 0;
+    await checkUrl(`${base}/gone`, { retryDelayMs: 0 });
+    await checkUrl(`${base}/blocked`, { retryDelayMs: 0 });
+    expect(methods).toEqual(["HEAD /gone", "GET /gone", "HEAD /blocked", "GET /blocked"]);
+  });
+  it("retries a refused connection once and then fails", async () => {
+    const calls: string[] = [];
+    const fetchImpl = (async (u: string, init?: RequestInit) => {
+      calls.push(`${init?.method} ${u}`);
+      throw Object.assign(new TypeError("fetch failed"), { cause: { code: "ECONNREFUSED" } });
+    }) as unknown as typeof fetch;
+    const r = await checkUrl("http://example.invalid/x", { fetchImpl, retryDelayMs: 0 });
+    expect(r).toMatchObject({ ok: false, status: null });
+    expect(calls).toHaveLength(4);
   });
 });
