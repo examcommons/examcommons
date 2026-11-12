@@ -691,5 +691,246 @@
       "vector-database-tenancy"
     ],
     "status": "draft"
+  },
+  {
+    "id": "isc2ai-1015",
+    "subdomain": "1.3",
+    "stem": "An HR assistant answers from an index of policy documents. An audit finds that its fabricated answers, including citations of policy sections that do not exist, occur almost entirely when an employee asks about a topic no indexed document covers. Leadership wants it to stop inventing answers on any uncovered topic. Which change BEST meets this goal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Index policy documents for each topic the audit found uncovered"
+      },
+      {
+        "id": "b",
+        "text": "Set the sampling temperature to zero for every HR question"
+      },
+      {
+        "id": "c",
+        "text": "Fine-tune the model on the HR handbook and past approved answers"
+      },
+      {
+        "id": "d",
+        "text": "Answer only from retrieved passages; decline when none match",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The fabrications appear when retrieval returns nothing relevant and the model fills the gap. Requiring answers to rest on retrieved passages, and to decline when none match, stops invention on any uncovered topic. Indexing documents for the topics the audit found fixes those topics only, and leadership wants the behavior gone for every uncovered topic. Temperature zero makes output more repeatable but does not stop the model from stating a fabricated answer. Fine-tuning on the handbook changes style and recall but still leaves the model free to generate an answer where no source exists.",
+    "sources": [
+      "NIST AI 600-1, Section 2.2 (Confabulation)",
+      "OWASP Top 10 for LLM Applications 2025, LLM09 Misinformation (hallucination; retrieval-augmented generation and cross-verification as mitigations)",
+      "Outline 1.3, model reliability limitations bullet"
+    ],
+    "tags": [
+      "hallucination-grounding"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1016",
+    "subdomain": "1.3",
+    "stem": "A release gate sends each of 200 test prompts once to a support bot and fails the build if any answer misses its required facts. The bot runs at temperature 0.7, which product requires for natural replies, and the model version is pinned. The same build passes on one run and fails on the next. Which change BEST makes the gate trustworthy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Pin the model version so the provider cannot change it mid-test"
+      },
+      {
+        "id": "b",
+        "text": "Compare each answer with a stored golden answer by exact text match"
+      },
+      {
+        "id": "c",
+        "text": "Repeat each case many times and gate on the observed pass rate",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Run the gate at temperature 0 while production stays at 0.7"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Sampling at temperature 0.7 makes the bot's answers vary from run to run, so one run per prompt measures luck. Repeated trials with a pass-rate threshold measure how often the bot meets the requirement in the configuration users actually get. Testing at temperature 0 tests a configuration production does not use, and even temperature 0 does not guarantee identical output. The model version is already pinned, so pinning again changes nothing. Exact text matching against a golden answer would fail natural rewordings and make the gate flakier.",
+    "sources": [
+      "Ouyang et al., 'An Empirical Study of the Non-determinism of ChatGPT in Code Generation' (2023) (high run-to-run variation; temperature 0 does not guarantee determinism)",
+      "Outline 1.3, model reliability limitations bullet (non-determinism)"
+    ],
+    "tags": [
+      "non-determinism-testing"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1017",
+    "subdomain": "1.3",
+    "stem": "A triage model rates chest X-rays as urgent or routine and auto-files routine ones when its confidence exceeds 0.95. After a hospital added a new scanner model, the triage model reports confidence above 0.97 on that scanner's images yet misfiles many of them. No labeled images from the new scanner exist yet. Which control BEST reduces harm NOW?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Raise the auto-filing confidence threshold from 0.95 to 0.99"
+      },
+      {
+        "id": "b",
+        "text": "Route the new scanner's images to a radiologist until validated",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Recalibrate the confidence scores on the original validation set"
+      },
+      {
+        "id": "d",
+        "text": "Retrain the model on images taken by the new scanner"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Images from an unseen scanner are out of distribution, and modern networks are often confidently wrong on such inputs, so the model's confidence cannot be trusted for them. Routing those images to a human until the model is validated on them removes the harm at once. A higher threshold still relies on the same confidence score, which is already above 0.97 on the misfiled images. Retraining needs labeled images from the new scanner, and none exist yet. Recalibrating on the old validation set tunes confidence for the old scanners, not the new one.",
+    "sources": [
+      "Guo et al., 'On Calibration of Modern Neural Networks' (ICML 2017)",
+      "Hendrycks and Gimpel, 'A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks' (ICLR 2017)",
+      "Outline 1.3, model reliability limitations bullet (uncertainty)"
+    ],
+    "tags": [
+      "uncertainty-out-of-distribution"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1018",
+    "subdomain": "1.3",
+    "stem": "A phishing classifier's input statistics still match its training data, and drift checks on message features stay below their alert thresholds. Yet missed phishing has tripled: attackers now send ordinary-looking invoice messages from compromised partner mailboxes, the kind of message the training labels marked as safe. Which condition does this describe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Concept drift",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Behavioral drift"
+      },
+      {
+        "id": "c",
+        "text": "Data drift"
+      },
+      {
+        "id": "d",
+        "text": "Model collapse"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The inputs look the same as before, but the correct label for that kind of input has changed: messages that used to be safe are now phishing. A change in the relationship between inputs and the correct output is concept drift, and input-distribution checks cannot see it; only outcome monitoring (missed detections, labeled samples) does. Data drift is a change in the input distribution itself, which the drift checks rule out. Behavioral drift describes a model's own behavior changing, typically after a provider update, and model collapse comes from training on model-generated data.",
+    "sources": [
+      "Gama et al., 'A Survey on Concept Drift Adaptation', ACM Computing Surveys 46(4) (2014) (real concept drift as a change in the conditional distribution of the target given the inputs)",
+      "Outline 1.3, lifecycle degradation bullet (model, data, and behavioral drift)"
+    ],
+    "tags": [
+      "concept-drift"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1019",
+    "subdomain": "1.3",
+    "stem": "An internal assistant calls a hosted LLM by an alias that the provider repoints whenever it releases a new model. Overnight, the assistant's refusal rate doubled and its summaries changed format. The team changed no prompts, code or retrieval content, and the questions users ask look the same as last week's. Which cause is MOST likely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The model being served was replaced by a newer version",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Users began asking about topics the usage policy restricts"
+      },
+      {
+        "id": "c",
+        "text": "Random sampling produced an unlucky run of model outputs"
+      },
+      {
+        "id": "d",
+        "text": "New documents in the index changed the retrieved context"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "When an application calls a model through an alias that the provider moves to new releases, the provider can change the model underneath it without notice, and a sudden, lasting shift in refusals and format with nothing changed on the team's side is the sign of that behavioral drift. Pinning a dated version and re-evaluating before moving prevents it. A shift in what users ask would show in the questions, which look the same. Retrieval content did not change. Sampling randomness varies individual answers but does not double a rate overnight and hold it.",
+    "sources": [
+      "Chen, Zaharia and Zou, 'How is ChatGPT's behavior changing over time?' (2023) (same-named models changed behavior between March and June 2023 releases)",
+      "Outline 1.3, lifecycle degradation bullet (behavioral drift)"
+    ],
+    "tags": [
+      "behavioral-drift"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1020",
+    "subdomain": "1.3",
+    "stem": "A coding model scores 90% on a public benchmark that was published two years before its training data was collected. On a new set of problems that the company's engineers wrote last month, which independent reviewers matched to the benchmark's difficulty, it scores 55%. Which explanation is MOST likely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The new problems are harder than the benchmark's problems"
+      },
+      {
+        "id": "b",
+        "text": "Random sampling variation made the two scores differ by chance"
+      },
+      {
+        "id": "c",
+        "text": "Copies of the benchmark were among what the model learned from",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The model's behavior drifted after the benchmark was run"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A benchmark published long before the training data was collected is likely to appear in that data, along with its solutions. A model that has seen the test items scores far above its real ability, and the gap appears on fresh problems of the same difficulty. This is benchmark contamination, which is why task-specific, held-out evaluation sets matter. Reviewers matched the new set's difficulty, which rules out harder problems. Nothing indicates the model changed between runs, and a 35-point gap on full test sets is far beyond sampling noise.",
+    "sources": [
+      "Sainz et al., 'NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark' (2023)",
+      "Golchin and Surdeanu, 'Time Travel in LLMs: Tracing Data Contamination in Large Language Models' (2023)",
+      "Outline 1.3, standard evaluation metrics and benchmarks bullet"
+    ],
+    "tags": [
+      "benchmark-contamination"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1021",
+    "subdomain": "1.3",
+    "stem": "An IT agent asks a human to approve every action, about 300 requests per reviewer per shift. Nearly all are routine password resets and read-only log lookups, which are logged and easily reversed; a few are account deletions and firewall changes. Reviewers approve 99.8% within seconds, and in a red-team test they approved 4 of 5 planted harmful actions. Which change BEST restores meaningful oversight?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require reviewers to type a justification before every approval"
+      },
+      {
+        "id": "b",
+        "text": "Add reviewers so that each one handles fewer requests per shift"
+      },
+      {
+        "id": "c",
+        "text": "Move every action to after-the-fact monitoring by an on-call analyst"
+      },
+      {
+        "id": "d",
+        "text": "Require approval only for the few high-impact, irreversible steps",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Approving hundreds of routine requests trains reviewers to click through (automation bias and approval fatigue), so the human-in-the-loop step has become a formality. Matching the operational mode to impact and reversibility fixes the cause: low-impact, reversible actions run automatically under logging, and human approval is kept for the few irreversible, high-impact ones, where attention can now go. A typed justification adds friction to every request without cutting the volume of routine approvals. More reviewers still each see mostly routine requests. After-the-fact monitoring comes too late for deletions and firewall changes that cannot easily be undone.",
+    "sources": [
+      "NIST AI 600-1, Section 2.7 (Human-AI Configuration: automation bias and over-reliance)",
+      "Outline 1.3, operational modes bullet (HITL vs. automated execution)"
+    ],
+    "tags": [
+      "operational-modes-oversight"
+    ],
+    "status": "draft"
   }
 ]
