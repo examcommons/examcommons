@@ -569,8 +569,7 @@
     "strongestDistractor": "a",
     "rationale": "A procedure gives the detailed, ordered steps for carrying out a task, here requesting and reviewing a new tool. A standard is the strongest distractor and is where the list of approved tools and their mandatory settings belongs, but it states what is required rather than how to carry out a task. A guideline is advice that may be adapted, and a policy states broad management intent.",
     "sources": [
-      "NIST SP 800-12 Rev. 1, An Introduction to Information Security, Section 5.1 (standards, guidelines and procedures)",
-      "ISO/IEC 42001:2023, Annex A.2 (policies related to AI)"
+      "NIST SP 800-12 Rev. 1, An Introduction to Information Security, Section 5.1 (standards, guidelines and procedures)"
     ],
     "tags": [
       "policy-standard-procedure-hierarchy"
@@ -603,8 +602,7 @@
     "strongestDistractor": "a",
     "rationale": "The right control exists but does not work, because an optional question can be skipped, as it was here. Making the AI-feature question a required step in renewal approval closes the gap at its source. Quarterly re-attestation is the strongest distractor, but the team did not know the feature was AI, so it would not report it. The feature runs in the CRM vendor's cloud, so egress logs show only the CRM, and a registry entry covers models the company itself deploys.",
     "sources": [
-      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.6 (mechanisms to inventory AI systems) and GOVERN 6.1 (third-party AI risks)",
-      "ISO/IEC 42001:2023, Annex A.10 (third-party and customer relationships)"
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.6 (mechanisms to inventory AI systems) and GOVERN 6.1 (third-party AI risks)"
     ],
     "tags": [
       "inventory-embedded-saas-ai"
@@ -894,7 +892,7 @@
       },
       {
         "id": "b",
-        "text": "Model 3: 88% accuracy, 1-point gap",
+        "text": "Model 3: 88.5% accuracy, 1-point gap",
         "correct": true
       },
       {
@@ -1045,7 +1043,7 @@
     "sources": [
       "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.3 impact assessments (autonomous actions)",
       "NIST AI 100-1, AI Risk Management Framework 1.0, MAP 5.1 (likelihood and magnitude of impacts)",
-      "ISO/IEC 42005:2025, AI system impact assessment"
+      "ISO/IEC 42005:2025, AI system impact assessment (iso.org/standard/44545.html)"
     ],
     "tags": [
       "autonomous-action-impact"
@@ -1146,7 +1144,7 @@
     "strongestDistractor": "b",
     "rationale": "Opening the assistant to contractors adds a new user population, one of the policy's triggers, and changes who can see HR policy content and how it may be used. The drift increase is the strongest distractor because drift is a trigger, but it is still below the 5% threshold the policy uses. Rebuilding the index from the same sources adds no new data source, and routine operating system patching is normal change management.",
     "sources": [
-      "ISO/IEC 42001:2023, clause 8.2 (AI risk assessment at planned intervals or when significant changes are proposed or occur)",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.3 reassessment triggers (model updates, behavioral drift, vulnerability disclosures)",
       "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 1.5 (ongoing monitoring and periodic review)"
     ],
     "tags": [
@@ -1190,34 +1188,33 @@
   {
     "id": "isc2ai-2022",
     "subdomain": "2.4",
-    "stem": "A defense contractor wants to back up an unclassified, ITAR-controlled training dataset of technical data to a cloud storage service in Ireland and Germany. The data is encrypted end to end with FIPS 140-3 validated modules before it leaves the contractor, the keys stay with U.S. persons in the United States, and the data is never decrypted outside the United States. How does ITAR treat this backup?",
+    "stem": "An engineer at a defense contractor wants to use a commercial LLM API to summarize unclassified, ITAR-controlled technical data. The provider encrypts traffic and stored data, but it runs inference in Ireland and Germany, where each request is decrypted for processing, and its support staff include foreign persons. What should the security manager require before any technical data is sent?",
     "options": [
       {
         "id": "a",
-        "text": "It is an export, since the technical data is stored outside the U.S."
+        "text": "Confirm the provider's encryption uses FIPS 140-3 validated modules"
       },
       {
         "id": "b",
-        "text": "It is not an export, as it meets the encryption conditions",
+        "text": "Send it only to a U.S.-hosted deployment run by U.S. persons",
         "correct": true
       },
       {
         "id": "c",
-        "text": "It is an export, since the provider's foreign staff run the servers"
+        "text": "Strip personal data from the documents before each request"
       },
       {
         "id": "d",
-        "text": "It needs a license, since the dataset will train a model"
+        "text": "Add a contract clause that bars training on submitted data"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Under 22 CFR 120.54(a)(5), sending or storing unclassified technical data is not an export when it is secured end to end with FIPS 140-2 (or successor) validated cryptography and is not sent to or stored in a proscribed country; Ireland and Germany are not proscribed. Storage abroad is the strongest distractor, and it would be an export if the data were unencrypted there or decrypted outside the United States (120.56(a)(4)). Foreign staff cannot see encrypted data without the keys, which stay with U.S. persons, and the intended use for training does not change the rule.",
+    "rationale": "Inference needs the data in plain form, so the provider decrypts it in Ireland and Germany. That is not end-to-end encryption, because the provider holds the means of decryption, so the 22 CFR 120.54(a)(5) carve-out does not apply, and causing technical data to be unencrypted outside the United States, or open to foreign persons, is a release that needs authorization (120.56(a)). Keeping the work on a U.S.-hosted deployment that only U.S. persons operate avoids the export. Validated encryption is the strongest distractor: it is one condition of the carve-out for data that is only sent or stored encrypted, but it cannot help once the provider decrypts the data abroad to process it. Stripping personal data addresses privacy law, not export control, and a no-training clause limits reuse but not the export.",
     "sources": [
-      "22 CFR 120.50 (export), 120.54(a)(5) (end-to-end encrypted technical data) and 120.56(a)(3) and (a)(4) (release), eCFR as of 2026-11-01",
-      "22 CFR 126.1 (proscribed countries)"
+      "22 CFR 120.50 (export), 120.54(a)(5) and (b) (end-to-end encryption conditions and definition) and 120.56(a) (release), eCFR as of 2026-11-01"
     ],
     "tags": [
-      "export-controlled-encrypted-storage"
+      "export-controlled-foreign-ai-processing"
     ],
     "status": "draft"
   },
@@ -1450,8 +1447,8 @@
     "strongestDistractor": "a",
     "rationale": "A certificate covers only the activities, products and sites in its scope, so due diligence must confirm that the scope includes the product being bought. Here it did not. Reviewing subprocessors is the strongest distractor and is essential due diligence, but it examines where the vendor sends data, not whether the certificate covers the product. A SOC 2 bridge letter covers the period since a report closed, and penetration tests check technical weaknesses rather than whether AI governance covers the product.",
     "sources": [
-      "ISO/IEC 42001:2023, clause 4.3 (determining the scope of the AI management system)",
-      "ISO/IEC 42006:2025 (requirements for bodies certifying AI management systems)",
+      "ISO/IEC 42001:2023, AI management systems (iso.org/standard/81230.html): requirements for an AI management system within the context of an organization",
+      "ISO/IEC 42006:2025, requirements for AI management system audit and certification bodies (iso.org/standard/44546.html)",
       "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 6.1 (third-party AI risks)"
     ],
     "tags": [
@@ -1486,7 +1483,6 @@
     "rationale": "The open exposure is the provider's right to train on customer inputs, which would put policyholders' claim data into models other customers use. A clause barring training on submitted data closes it. Notice of model changes is the strongest distractor and is a key AI contract term, but the draft already gives 180 days. Service credits and a shorter breach deadline strengthen terms that are already present without addressing the training right.",
     "sources": [
       "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 6.1 (third-party AI risks) and MANAGE 3.1",
-      "ISO/IEC 42001:2023, Annex A.10 (third-party and customer relationships)",
       "GDPR, Regulation (EU) 2016/679, Art. 28(3)(a) (processor acts only on documented instructions)"
     ],
     "tags": [
@@ -1497,20 +1493,20 @@
   {
     "id": "isc2ai-2031",
     "subdomain": "2.5",
-    "stem": "An AI vendor's contract requires notice within 24 hours of personal data breaches and of AI incidents such as model poisoning or harmful outputs. The vendor gave notice on time that its hosted model had been poisoned for three weeks, but the company could not tell which of its own customers had received harmful advice, because only the vendor logs requests. Which contract change BEST helps next time?",
+    "stem": "An AI vendor's contract requires notice within 24 hours of any personal data breach. Its hosted model was poisoned and gave some of the company's customers harmful advice for three weeks. No personal data was exposed, so the vendor sent no notice, and the company learned of the problem from complaints. The company logs every request it sends to the vendor, with the customer and the response. Which contract change BEST helps next time?",
     "options": [
       {
         "id": "a",
-        "text": "A right to the vendor's records of the company's affected requests",
+        "text": "Extend notice to incidents affecting the model's integrity or outputs",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Extend notice to incidents affecting the model's integrity or outputs"
+        "text": "A right to the vendor's records of the company's affected requests"
       },
       {
         "id": "c",
-        "text": "Shorten the notice period for AI incidents from 24 hours to 12 hours"
+        "text": "Shorten the notice period for breaches from 24 hours to 12 hours"
       },
       {
         "id": "d",
@@ -1518,13 +1514,12 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Notice arrived on time, but the company could not scope the harm to its own customers without the request records only the vendor holds. A right to receive those records for affected requests lets it find and contact the people affected. Extending notice to AI incidents is the strongest distractor, but the contract already covers them. A shorter deadline would not supply the records, and insurance compensates losses without identifying who was harmed.",
+    "rationale": "The notice clause exists but covers only personal data breaches, so a poisoned model that harmed customers triggered no duty to tell the company. Extending notice to incidents affecting the model's integrity or outputs closes that gap. A right to the vendor's request records is the strongest distractor, and it is the fix when only the vendor can tell which customers were affected, but this company keeps its own logs. A shorter deadline still would not apply to this incident, and insurance compensates losses without warning the company.",
     "sources": [
-      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 6.2 (contingency processes for failures or incidents in third-party data or AI systems) and MANAGE 3.1",
-      "ISO/IEC 42001:2023, Annex A.10 (third-party and customer relationships)"
+      "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 6.2 (contingency processes for failures or incidents in third-party data or AI systems) and MANAGE 3.1"
     ],
     "tags": [
-      "incident-records-access"
+      "ai-incident-notification-scope"
     ],
     "status": "draft"
   },
@@ -1824,7 +1819,6 @@
     "strongestDistractor": "b",
     "rationale": "A decision log records each automated decision with its inputs, output and model version, which is exactly what the auditor asks for about one customer. The exception record is the strongest distractor and proves that automatic increases were authorized, but it says nothing about a single decision. A model card and a validation report describe the model version in general, not how it treated this customer.",
     "sources": [
-      "ISO/IEC 42001:2023, clause 7.5 (documented information)",
       "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 12 (record-keeping) and Art. 26(6) (deployers keep logs)",
       "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.6 governance artifacts (model documentation, decision logs, exception records)"
     ],
@@ -1893,7 +1887,7 @@
     "rationale": "A drift audit compares live performance with the baseline measured at validation, which is the committee's question. A business-outcome audit is the strongest distractor because it also compares live results with an earlier target, but it measures business value, such as handling time, and that has been shown. Compliance and bias audits answer different questions and have already been done.",
     "sources": [
       "NIST AI 100-1, AI Risk Management Framework 1.0, MEASURE 2.4 (functionality and behavior monitored in production) and MANAGE 2.2",
-      "ISO/IEC 42001:2023, clauses 9.1 (monitoring and measurement) and 9.2 (internal audit)"
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.6 internal and external audits for compliance, bias, drift and business outcomes"
     ],
     "tags": [
       "drift-audit"
@@ -1926,7 +1920,7 @@
     "strongestDistractor": "a",
     "rationale": "The gap analysis is done and has found a specific gap, so training should target that skill: recognizing outputs that rest on stale retrieved content. Practical testing against role skills is the strongest distractor and is the right way to find gaps, but it has already been done. A generic awareness course would not address this skill, and a confidence survey measures self-belief rather than ability.",
     "sources": [
-      "ISO/IEC 42001:2023, clause 7.2 (competence determined, and actions taken to acquire it)",
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.7 skills assessments and gap analyses for AI operator competence",
       "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.2"
     ],
     "tags": [
@@ -1961,7 +1955,7 @@
     "rationale": "Role-based training matches content to what each role does, and SOC analysts need to read AI telemetry and follow AI incident procedures. Secure coding against prompt injection is the strongest distractor because it covers the same threats, but it belongs in developer training. Deepfake and phishing awareness belongs in training for all staff, and bias measurement in training for data scientists.",
     "sources": [
       "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.2 (training to perform duties and responsibilities)",
-      "ISO/IEC 42001:2023, clauses 7.2 (competence) and 7.3 (awareness)"
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.7 role-based AI security and ethics training programs"
     ],
     "tags": [
       "role-based-training-soc"
@@ -2096,7 +2090,7 @@
     "rationale": "Oversight must be assigned only to people with the necessary competence, and without the 3 the night shift has no qualified overseer, so go-live waits until every shift can be staffed by operators who passed. Going live with the 37 is the strongest distractor and would be right if they covered every shift, but here they cannot. Letting the 3 oversee before they are competent breaks the requirement, and running unattended at night removes oversight altogether.",
     "sources": [
       "EU AI Act, Regulation (EU) 2024/1689, consolidated text of 27 July 2026 as amended by Regulation (EU) 2026/1744 (eur-lex.europa.eu, CELEX 02024R1689-20260727), Art. 14(1) (effective oversight while in use) and Art. 26(2) (oversight by persons with competence, training and authority)",
-      "ISO/IEC 42001:2023, clause 7.2 (competence)"
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.7 skills assessments and gap analyses for AI operator competence"
     ],
     "tags": [
       "competence-before-oversight"
@@ -2130,7 +2124,7 @@
     "rationale": "The gap is recognition: staff do not notice unequal treatment in outputs, so training should teach them what it looks like. The escalation path is the strongest distractor and is what to teach when staff notice problems but do not act, but they already know and trust it. Computing fairness metrics is specialist content for data scientists, and the prompt data rules address a different risk.",
     "sources": [
       "NIST AI 100-1, AI Risk Management Framework 1.0, GOVERN 2.2 (training) and GOVERN 4.1 (critical thinking and safety-first mindset)",
-      "ISO/IEC 42001:2023, clause 7.3 (awareness)"
+      "ISC2 AI Security Pilot Exam Outline (effective October 26, 2026), 2.7 role-based AI security and ethics training programs"
     ],
     "tags": [
       "unfairness-recognition-training"
