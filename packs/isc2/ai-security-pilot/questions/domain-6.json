@@ -1205,7 +1205,7 @@
       "red-teaming",
       "rules-of-engagement"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6023",
@@ -1240,7 +1240,7 @@
       "red-teaming",
       "non-determinism"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6024",
@@ -1277,7 +1277,7 @@
       "rag",
       "authorization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6025",
@@ -1314,7 +1314,7 @@
       "multi-agent",
       "indirect-prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6026",
@@ -1351,7 +1351,7 @@
       "llm-graders",
       "version-pinning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6027",
@@ -1388,7 +1388,7 @@
       "security-tools",
       "adversarial-ml"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6028",
@@ -1425,7 +1425,7 @@
       "red-teaming",
       "release-decisions"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6029",
@@ -1434,23 +1434,23 @@
     "options": [
       {
         "id": "a",
-        "text": "Low: the refund tool enforces the same ceiling on its own",
-        "correct": true
-      },
-      {
-        "id": "b",
         "text": "High: attackers can now talk the model past its refund rule"
       },
       {
-        "id": "c",
+        "id": "b",
         "text": "Medium: the persona and rules let competitors copy the bot"
+      },
+      {
+        "id": "c",
+        "text": "Low: the refund tool enforces the same ceiling on its own",
+        "correct": true
       },
       {
         "id": "d",
         "text": "High: a leaked system prompt shows the injection defenses failed"
       }
     ],
-    "strongestDistractor": "b",
+    "strongestDistractor": "a",
     "rationale": "OWASP's point about system prompt leakage is that the prompt should not be treated as a secret or as a security control; the real risk lies in what it contains or controls. This prompt holds no secrets, and the one rule that matters for security, the refund ceiling, is enforced again by the refund tool, so a model talked past the rule still cannot issue a larger refund. The disclosure itself is therefore low risk. Talking the model past its rule is the strongest distractor, and it would make the finding high if the prompt were the only control, as OWASP's own example of transaction limits shows, but here the tool holds the line. Persona copying is a business concern rather than a security exposure, and extracting a prompt does not by itself show that other injection defenses failed, since OWASP expects attackers to infer most prompt content anyway.",
     "sources": [
       "OWASP LLM07:2025 System Prompt Leakage, Description (disclosure of the system prompt is not itself the real risk; the system prompt should not be used as a security control), Common Risk 2 (exposure of internal rules such as transaction limits) and Prevention and Mitigation Strategy 4 (enforce security controls independently from the LLM)",
@@ -1461,7 +1461,7 @@
       "system-prompt",
       "authorization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6030",
@@ -1496,7 +1496,7 @@
       "model-limitations",
       "hallucination"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6031",
@@ -1531,7 +1531,7 @@
       "atlas",
       "framework-mapping"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6032",
@@ -1567,7 +1567,7 @@
       "evidence",
       "reproducibility"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6033",
@@ -1602,7 +1602,7 @@
       "reporting",
       "risk-communication"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6034",
@@ -1639,7 +1639,7 @@
       "reproducibility",
       "jailbreak"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6035",
@@ -1675,7 +1675,7 @@
       "framework-mapping",
       "model-extraction"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6036",
@@ -1712,7 +1712,7 @@
       "data-validation",
       "data-poisoning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6037",
@@ -1741,7 +1741,7 @@
     "rationale": "This is a transfer evasion attack: perturbations crafted on a surrogate model work on the deployed one. Adversarial training, which adds correctly labeled adversarial examples to training, is one of the few evasion defenses that has held up, and the quarterly retrain is the place to apply it; it reduces the risk rather than removing it and can cost some clean accuracy. Query monitoring is the strongest distractor and is the right answer when attackers probe the production model, but these attackers never do. Provenance tracking protects training data from poisoning, and a weight watermark proves ownership.",
     "sources": [
       "NIST AI 100-2 E2025, Section 2.2.3 (transferability of attacks) and Section 2.2.5 (adversarial training as a mitigation, with its costs)",
-      "Brown et al., 'Adversarial Patch' (2017)",
+      "Brown et al., 'Adversarial Patch' (arXiv:1712.09665, 2017): printable patches that make image classifiers report a chosen class",
       "Outline 6.6, targeted mitigations (adversarial training, provenance tracking, data validation)"
     ],
     "tags": [
@@ -1749,7 +1749,7 @@
       "adversarial-training",
       "evasion"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6038",
@@ -1786,7 +1786,7 @@
       "sandboxing",
       "supply-chain"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6039",
@@ -1814,8 +1814,8 @@
     "strongestDistractor": "d",
     "rationale": "Because the weights have not been released, the company can embed an ownership watermark now, for example by training the model to give secret, unusual responses to a trigger set that only the owner knows. Showing that a suspect model responds to the trigger set is strong evidence of copying. Fingerprinting is the strongest distractor and the right tool when nothing was embedded before release, but it is weaker evidence, and here embedding is still possible. Text watermarks and Content Credentials mark generated content, not the weights themselves.",
     "sources": [
-      "Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018)",
-      "OWASP LLM10:2025 Unbounded Consumption, mitigation 8 (watermarking)",
+      "Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018; arXiv:1802.04633)",
+      "OWASP LLM10:2025 Unbounded Consumption, mitigation 8 (watermarking to detect unauthorized use of LLM outputs, which marks generated content rather than weights)",
       "Outline 6.6, filtering, sandboxing, rate limiting, and watermarking"
     ],
     "tags": [
@@ -1823,7 +1823,7 @@
       "watermarking",
       "model-ownership"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6040",
@@ -1837,7 +1837,7 @@
       },
       {
         "id": "b",
-        "text": "Fix 3, put in the interim control for 4, and start the redesign"
+        "text": "Fix 1 and 3, and start the redesign for 4 with the last day"
       },
       {
         "id": "c",
@@ -1849,7 +1849,7 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Treatment is prioritized by impact and likelihood weighed against available resources. The two high risks come first: finding 3 is fixed outright, and finding 4's exposure is cut at once by its interim control while the redesign is planned and the remaining risk documented. Finding 1 fills the last day and closes a medium risk completely. Starting the redesign instead is the strongest distractor, since it begins the permanent fix for a high risk, but the redesign is already planned and staffed to start next sprint, so a day spent on it now changes little, while the interim control already removes most of finding 4's exposure and the medium risk would stay open. Both plans that spend two days on the low-risk finding 2 leave a high risk exposed: one defers finding 4's interim control, and the other leaves finding 3 unfixed.",
+    "rationale": "Treatment is prioritized by impact and likelihood weighed against available resources. The two high risks come first: finding 3 is fixed outright, and finding 4's exposure is cut at once by its interim control while the redesign, already planned and staffed for next sprint, proceeds and the remaining risk is documented. Finding 1 fills the last day and closes a medium risk completely. Starting the redesign instead of the interim control is the strongest distractor, since it begins the permanent fix, but it leaves a high risk fully exposed for months when one day's work would reduce it now, and the redesign is due to start next sprint anyway. Both plans that spend two days on the low-risk finding 2 leave a high risk exposed: one defers finding 4's interim control, and the other leaves finding 3 unfixed.",
     "sources": [
       "NIST AI 100-1, MANAGE 1.2 (treatment prioritized on impact, likelihood and available resources), MANAGE 1.3 (responses to high-priority risks) and MANAGE 1.4 (residual risks documented)",
       "Outline 6.6, mitigation prioritization based on risk feasibility and business context"
@@ -1858,7 +1858,7 @@
       "mitigations",
       "prioritization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6041",
@@ -1894,7 +1894,7 @@
       "mitigations",
       "regression-testing"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6042",
@@ -1931,6 +1931,6 @@
       "monitoring",
       "guardrails"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
