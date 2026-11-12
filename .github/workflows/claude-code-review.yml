@@ -179,7 +179,8 @@ jobs:
           track_progress: true
           allowed_bots: 'claude[bot]'
           # Keep claude_args after prompt (the last key of this step): the local review pack stops reading the
-          # prompt at the next key, and takes the first --model in this file.
+          # prompt at the next key, and reads the review model from the first model flag in this file, so no
+          # comment above this point may spell that flag out.
           prompt: >-
             /code-review:code-review ${{ github.repository }}/pull/${{ github.event.pull_request.number }} --comment
 

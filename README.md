@@ -167,7 +167,7 @@ A pack may carry an optional `profile`. Every fact in it is `{ "value": ..., "so
 ### Checking resource links
 
 ```sh
-npm run check-links path/to/my-pack               # report status, redirects and failures
+npm run check-links path/to/my-pack               # report status, redirects, failures and unverified links (hosts that block bots)
 npm run check-links -- path/to/my-pack --update   # also stamp today's date on the links that worked
 ```
 
