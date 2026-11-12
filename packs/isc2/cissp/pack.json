@@ -18,6 +18,267 @@
     "outlineVersion": "2027-04-15",
     "officialUrl": "https://www.isc2.org/certifications/cissp"
   },
+  "profile": {
+    "audience": {
+      "value": "Experienced security practitioners, managers and executives who want to prove knowledge across a wide range of security practices, in roles from security analyst and auditor to security architect, security manager and CISO.",
+      "source": "https://www.isc2.org/certifications/cissp",
+      "lastChecked": "2026-11-12"
+    },
+    "level": {
+      "value": "advanced",
+      "source": "https://www.isc2.org/certifications/cissp",
+      "lastChecked": "2026-11-12"
+    },
+    "validates": {
+      "value": "Deep technical and managerial knowledge and experience to design, engineer and manage an organization's overall security posture, across the eight domains of the CISSP outline.",
+      "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+      "lastChecked": "2026-11-12"
+    },
+    "eligibility": {
+      "experience": {
+        "value": "Five years of cumulative, full-time work experience in two or more of the eight CISSP domains, plus a passing exam result.",
+        "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+        "lastChecked": "2026-11-12"
+      },
+      "paths": [
+        {
+          "value": "Experience path: pass the exam and show five years of cumulative, full-time experience in at least two of the eight domains.",
+          "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Waiver path: pass the exam and show four years of that experience, with a qualifying degree or an approved credential covering the fifth year.",
+          "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Associate path: pass the exam without the experience, become an Associate of ISC2, and earn the five years within six years.",
+          "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        }
+      ],
+      "waivers": [
+        {
+          "value": "A bachelor's or master's degree in computer science, information technology or a related field can satisfy up to one year.",
+          "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "A credential on ISC2's approved list can satisfy up to one year. The list includes CCSP, CSSLP, SSCP, CGRC, CISM, CompTIA Security+, CySA+ and SecurityX, CCNA and several GIAC, Cisco, AWS, Microsoft and Zscaler credentials.",
+          "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Only one year of experience can be waived in total, by degree or by credential.",
+          "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Part-time work (20 to 34 hours a week, where 2,080 hours count as 12 months) and paid or unpaid internships also count toward the experience.",
+          "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+          "lastChecked": "2026-11-12"
+        }
+      ],
+      "entryRoute": {
+        "value": "Associate of ISC2: pass the CISSP exam without the experience and hold the Associate designation for up to six years while you earn it, at an annual fee of U.S. $50.",
+        "source": "https://www.isc2.org/certifications/associate",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "stats": {
+      "format": {
+        "value": "Computerized adaptive (CAT) for every exam: 100 to 150 items in up to 3 hours, multiple choice and advanced item types.",
+        "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+        "lastChecked": "2026-11-12"
+      },
+      "passingScore": {
+        "value": "700 out of 1000 points.",
+        "source": "https://www.isc2.org/certifications/cissp/cissp-certification-exam-outline",
+        "lastChecked": "2026-11-12"
+      },
+      "languages": {
+        "value": [
+          "English",
+          "Simplified Chinese",
+          "German",
+          "Japanese",
+          "Spanish"
+        ],
+        "source": "https://www.isc2.org/exams/exam-language-availability",
+        "lastChecked": "2026-11-12"
+      },
+      "delivery": {
+        "value": [
+          "In person only, at Pearson Professional Centers and ISC2-authorized Pearson Select test centers"
+        ],
+        "source": "https://www.isc2.org/certifications/computerized-adaptive-testing",
+        "lastChecked": "2026-11-12"
+      },
+      "fee": {
+        "value": {
+          "amount": 749,
+          "currency": "USD",
+          "note": "standard registration in the Americas, Asia Pacific, Middle East and Africa; EUR 719.04 in EMEA and GBP 606.69 in the UK"
+        },
+        "source": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "keeping": {
+      "validity": {
+        "value": "A three-year certification cycle, kept in good standing by earning CPE credits each cycle and paying the annual maintenance fee.",
+        "source": "https://www.isc2.org/policies-procedures/member-policies",
+        "lastChecked": "2026-11-12"
+      },
+      "continuingEducation": {
+        "value": "120 CPE credits in each three-year cycle, at least 90 of them Group A; ISC2 suggests 40 a year.",
+        "source": "https://www.isc2.org/policies-procedures/member-policies",
+        "lastChecked": "2026-11-12"
+      },
+      "maintenanceFee": {
+        "value": {
+          "amount": 135,
+          "currency": "USD",
+          "note": "per year, one fee however many ISC2 certifications a member holds; an Associate of ISC2 pays U.S. $50"
+        },
+        "source": "https://www.isc2.org/Policies-Procedures/AMFs-Overview",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "careers": {
+      "roles": [
+        {
+          "value": "Chief Information Security Officer",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Chief Information Officer",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Director of Security",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "IT Director/Manager",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Security Systems Engineer",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Security Analyst",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Security Manager",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Security Auditor",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Security Architect",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Security Consultant",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Network Architect",
+          "source": "https://www.isc2.org/certifications/cissp",
+          "lastChecked": "2026-11-12"
+        }
+      ]
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "comptia-security-plus",
+          "name": "CompTIA Security+"
+        },
+        "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "isc2-csslp",
+          "name": "CSSLP"
+        },
+        "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "prerequisite",
+          "name": "SSCP",
+          "url": "https://www.isc2.org/certifications/sscp"
+        },
+        "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "isc2-issap",
+          "name": "ISSAP"
+        },
+        "source": "https://www.isc2.org/certifications/issap",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "isc2-issep",
+          "name": "ISSEP"
+        },
+        "source": "https://www.isc2.org/certifications/issep",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "name": "ISSMP",
+          "url": "https://www.isc2.org/certifications/issmp"
+        },
+        "source": "https://www.isc2.org/certifications/issmp",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "isc2-ccsp",
+          "name": "CCSP"
+        },
+        "source": "https://www.isc2.org/certifications/ccsp/ccsp-experience-requirements",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "isc2-ai-security-pilot",
+          "name": "ISC2 AI Security Certification (pilot)"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      }
+    ]
+  },
   "resources": [
     {
       "title": "CISSP Certification Exam Outline, effective April 15, 2027 (PDF)",
@@ -25,7 +286,7 @@
       "category": "official",
       "cost": "free",
       "note": "The source of truth this pack follows: the eight domains, their average weights and every subdomain bullet.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISSP Certification Exam Outline, effective April 15, 2024 (PDF)",
@@ -33,7 +294,7 @@
       "category": "official",
       "cost": "free",
       "note": "The outline in force for anyone who tests before April 15, 2027. Same 62 subdomain numbers, different weights and some wording.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISSP Certification Exam Outline summary page",
@@ -41,7 +302,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's web version of the outline, with the exam format, the language list, the outline PDFs and its note on how AI security runs through every domain.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 CISSP certification page",
@@ -49,7 +310,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's own overview of the credential, the path to certification and the notice that a new outline takes effect April 15, 2027.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 Computerized Adaptive Testing (CAT) FAQ",
@@ -57,7 +318,7 @@
       "category": "official",
       "cost": "free",
       "note": "Explains how the CISSP CAT exam picks items, why there is no item review, the 100 to 150 item range, the 3-hour limit and when the exam ends.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISSP experience requirements",
@@ -65,7 +326,7 @@
       "category": "official",
       "cost": "free",
       "note": "The five-year experience rule, the one-year waiver options and the Associate of ISC2 path for those who pass without the experience.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 suggested references: CISSP",
@@ -73,7 +334,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's public reading list for CISSP; the ISC2-listed books below come from it.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 Code of Ethics",
@@ -84,7 +345,7 @@
         "1.1"
       ],
       "note": "Named in subdomain 1.1 and on ISC2's CISSP reference list; know the preamble and the four canons in order and apply them to scenarios.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 Code of Professional Conduct",
@@ -95,7 +356,7 @@
         "1.1"
       ],
       "note": "On ISC2's CISSP reference list; it extends the Code of Ethics with conduct expectations for members.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 CISSP self-study resources",
@@ -103,7 +364,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's page of official CISSP self-study tools: the outline, its self-paced training, free flash cards and the ISC2 Study Hub.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Official ISC2 CISSP flash cards",
@@ -111,7 +372,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's free interactive flash cards, linked from its self-study page, for terminology drills.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 exams: process, scheduling and policies",
@@ -119,7 +380,7 @@
       "category": "official",
       "cost": "free",
       "note": "Registration, exam day, scoring and retake policies for every ISC2 exam, CISSP included.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 CISSP Online Self-Paced Training",
@@ -127,7 +388,7 @@
       "category": "course",
       "cost": "paid",
       "note": "ISC2's own self-paced course; check which outline it is aligned to before buying if you test on or after April 15, 2027.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST Cybersecurity Framework (CSF) 2.0",
@@ -139,7 +400,7 @@
         "1.9"
       ],
       "note": "The NIST framework behind the outline's governance and risk framework bullets; its six functions, including the new GOVERN function, organize a security program.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-37 Rev. 2: Risk Management Framework",
@@ -152,7 +413,7 @@
         "6.1"
       ],
       "note": "The seven-step RMF (prepare, categorize, select, implement, assess, authorize, monitor) that ties risk, control selection and authorization together.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
@@ -165,7 +426,7 @@
         "3.3"
       ],
       "note": "On ISC2's CISSP reference list; the control catalog behind control selection, scoping and tailoring, and control assessments.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-30 Rev. 1: Guide for Conducting Risk Assessments",
@@ -176,7 +437,7 @@
         "1.9"
       ],
       "note": "The standard description of threat sources, likelihood, impact and risk determination for the risk analysis bullets.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide",
@@ -191,7 +452,7 @@
         "7.13"
       ],
       "note": "Business impact analysis, recovery strategies and plan testing in one place, which covers the BC and DR subdomains in both Domain 1 and Domain 7.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations",
@@ -202,7 +463,7 @@
         "7.6"
       ],
       "note": "NIST's current incident response guidance, mapped to CSF 2.0, for the detection, response, recovery and lessons learned steps.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-86: Integrating Forensic Techniques into Incident Response",
@@ -213,7 +474,7 @@
         "7.1"
       ],
       "note": "The collection, examination, analysis and reporting phases of digital forensics, and evidence handling for investigations.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization",
@@ -226,7 +487,7 @@
         "7.5"
       ],
       "note": "NIST's guidance for running a media sanitization program and choosing techniques by information sensitivity; the source for media destruction, remanence and disposal questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-63-4: Digital Identity Guidelines",
@@ -239,7 +500,7 @@
         "5.6"
       ],
       "note": "Requirements for identity proofing, enrollment, authenticators and federation, the basis for assurance levels and current authentication guidance.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-207: Zero Trust Architecture",
@@ -252,7 +513,7 @@
         "5.4"
       ],
       "note": "Defines zero trust tenets and the policy decision point and policy enforcement point model the outline names.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-160 Vol. 1 Rev. 1: Engineering Trustworthy Secure Systems",
@@ -264,7 +525,7 @@
         "3.10"
       ],
       "note": "Systems security engineering principles and life cycle processes behind secure design and the information system lifecycle.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management",
@@ -275,7 +536,7 @@
         "3.6"
       ],
       "note": "Key types, cryptoperiods and key life cycle states, for the cryptographic life cycle and key management practices.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST Post-Quantum Cryptography project",
@@ -287,7 +548,7 @@
         "3.6"
       ],
       "note": "Home of the FIPS 203, 204 and 205 post-quantum standards, now named in the outline's cryptographic methods bullet.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
@@ -300,7 +561,7 @@
         "6.4"
       ],
       "note": "Review, target identification and vulnerability validation techniques, and how to plan and report an assessment.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning",
@@ -311,7 +572,7 @@
         "7.8"
       ],
       "note": "Treats patching as preventive maintenance and covers the risk responses when a patch cannot be applied.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-161 Rev. 1: Cybersecurity Supply Chain Risk Management",
@@ -323,7 +584,7 @@
         "8.4"
       ],
       "note": "C-SCRM practices for acquiring products and services, including supplier assessment and monitoring.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-218: Secure Software Development Framework (SSDF) Version 1.1",
@@ -335,7 +596,7 @@
         "8.2"
       ],
       "note": "The SSDF practice groups the outline names in 8.1; the basis for secure SDLC and attestation questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program",
@@ -346,7 +607,7 @@
         "1.12"
       ],
       "note": "How to design, run and measure an awareness and training program, which matches the outline's new emphasis on measuring the program.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "FIPS 199: Standards for Security Categorization",
@@ -358,7 +619,7 @@
         "2.6"
       ],
       "note": "Low, moderate and high impact categorization by confidentiality, integrity and availability, the basis of classification-driven control selection.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI Risk Management Framework 1.0 (NIST AI 100-1)",
@@ -370,7 +631,7 @@
         "1.9"
       ],
       "note": "Trustworthy AI characteristics and the GOVERN, MAP, MEASURE and MANAGE functions, for the outline's ethics in AI bullet and AI risk.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI 100-2 E2025: Adversarial Machine Learning taxonomy",
@@ -381,7 +642,7 @@
         "3.7"
       ],
       "note": "Names and defines evasion, poisoning, privacy and misuse attacks, for the outline's AI threats bullet in 3.7.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISO/IEC 27001:2022 information security management systems (iso.org listing)",
@@ -394,7 +655,7 @@
         "1.9"
       ],
       "note": "The ISMS standard behind the outline's ISO references in governance and risk frameworks; the listing describes scope and structure, the text is paid.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "General Data Protection Regulation: Regulation (EU) 2016/679 (EUR-Lex)",
@@ -406,7 +667,7 @@
         "2.4"
       ],
       "note": "Named in subdomain 1.4; the source for controller and processor roles, lawful bases, transfers and breach notification.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "HHS: HIPAA Security Rule",
@@ -417,7 +678,7 @@
         "1.4"
       ],
       "note": "Named in subdomain 1.4; the US regulator's own summary of the administrative, physical and technical safeguards.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "PCI Security Standards Council document library",
@@ -429,7 +690,7 @@
         "1.9"
       ],
       "note": "PCI DSS is named in subdomains 1.3 and 1.9; the council's library holds the current standard and its supporting guidance.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "FedRAMP (Federal Risk and Authorization Management Program)",
@@ -440,7 +701,7 @@
         "1.3"
       ],
       "note": "Named in subdomain 1.3; the US government-wide program that standardizes security assessment of cloud services used by federal agencies.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Top 10",
@@ -451,7 +712,7 @@
         "8.5"
       ],
       "note": "The standard list of web application risk categories, for source-code weaknesses and secure coding questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP API Security Top 10",
@@ -462,7 +723,7 @@
         "8.5"
       ],
       "note": "API-specific risks such as broken object level authorization, for the outline's API security bullet.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Application Security Verification Standard (ASVS)",
@@ -474,7 +735,7 @@
         "8.5"
       ],
       "note": "Testable security requirements in three levels, useful for assessing software security and writing coding standards.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP SAMM: Software Assurance Maturity Model",
@@ -486,7 +747,7 @@
         "8.3"
       ],
       "note": "SAMM is named in the outline's maturity models bullet; its business functions and practices measure a software security program.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MITRE CWE Top 25 Most Dangerous Software Weaknesses",
@@ -497,7 +758,7 @@
         "8.5"
       ],
       "note": "Source-code weakness categories ranked by real-world impact, for the 8.5 source-code bullet.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MITRE ATT&CK",
@@ -509,7 +770,7 @@
         "7.2"
       ],
       "note": "The adversary tactics and techniques knowledge base used in threat modeling, threat hunting and detection engineering.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Threat Modeling Manifesto",
@@ -521,7 +782,7 @@
         "3.1"
       ],
       "note": "A short statement of threat modeling values and the four key questions, a quick anchor for subdomain 1.10.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA: Software Bill of Materials (SBOM)",
@@ -534,7 +795,7 @@
         "8.4"
       ],
       "note": "SBOM is named in 1.11 and 8.1; CISA's hub explains minimum elements and how SBOMs support supply chain risk decisions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
@@ -546,7 +807,7 @@
         "4.1"
       ],
       "note": "The primary source for the TLS 1.3 handshake, forward secrecy and removed legacy features.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 4120: The Kerberos Network Authentication Service (V5)",
@@ -558,7 +819,7 @@
         "5.6"
       ],
       "note": "Tickets, the KDC and the authentication exchanges behind Kerberos questions in IAM and cryptanalytic attacks.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 6749: The OAuth 2.0 Authorization Framework",
@@ -570,7 +831,7 @@
         "5.6"
       ],
       "note": "Roles, grants and tokens in OAuth 2.0, for federation with third-party services and authorization systems.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OpenID Connect Core 1.0",
@@ -581,7 +842,7 @@
         "5.3"
       ],
       "note": "The identity layer on OAuth 2.0 and its ID token, the usual answer when a question asks for authentication through a federated provider.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "FIDO Alliance: Passkeys",
@@ -592,7 +853,7 @@
         "5.2"
       ],
       "note": "FIDO, WebAuthn and passkeys are named in 5.2; this explains how passkeys provide phishing-resistant passwordless sign-in.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 CISSP Official Study Guide, 10th Edition (Chapple, Stewart and Gibson, Sybex, 2024)",
@@ -600,7 +861,7 @@
       "category": "book",
       "cost": "paid",
       "note": "ISC2's official study guide; Wiley says it is aligned to the 2024 outline, so pair it with the 2027 outline's changes.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 CISSP Official Practice Tests, 4th Edition (Chapple and Seidl, Sybex, 2024)",
@@ -608,7 +869,7 @@
       "category": "book",
       "cost": "paid",
       "note": "Official practice questions by domain plus full practice exams, aligned to the 2024 outline.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISSP All-in-One Exam Guide, Ninth Edition (Maymí and Harris, McGraw Hill)",
@@ -616,7 +877,7 @@
       "category": "book",
       "cost": "paid",
       "note": "A long-standing, detailed alternative to the official guide; written to the 2021 outline, so check newer topics elsewhere.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Threat Modeling: Designing for Security (Shostack, Wiley, 2014)",
@@ -628,7 +889,7 @@
         "3.1"
       ],
       "note": "On ISC2's CISSP reference list; the standard text on STRIDE and the four-question approach.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Security in Computing, 6th Edition (Pfleeger, Pfleeger and Coles-Kemp, Addison-Wesley, 2023)",
@@ -641,7 +902,7 @@
         "5.4"
       ],
       "note": "On ISC2's CISSP reference list; a broad textbook on authentication, access control, cryptography, operating systems, networks and cloud.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Solving Identity Management in Modern Applications, 2nd Edition (Wilson and Hingnikar, Apress, 2022)",
@@ -655,7 +916,7 @@
         "5.6"
       ],
       "note": "On ISC2's CISSP reference list; explains OAuth 2, OpenID Connect and SAML 2 through the identity life cycle.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Wireshark",
@@ -667,7 +928,7 @@
         "7.1"
       ],
       "note": "Watching real packets makes the OSI and TCP/IP models, protocol behavior and secure channels concrete.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Nmap",
@@ -678,7 +939,7 @@
         "6.2"
       ],
       "note": "The standard network scanner; running it shows what discovery and vulnerability assessment actually produce.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ZAP (Zed Attack Proxy)",
@@ -690,7 +951,7 @@
         "8.2"
       ],
       "note": "A free dynamic application security testing proxy, for seeing DAST and interface testing in practice.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     }
   ],
   "rating": {
