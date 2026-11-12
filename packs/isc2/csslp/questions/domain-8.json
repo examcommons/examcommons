@@ -1,0 +1,343 @@
+[
+  {
+    "id": "csslp-0107",
+    "subdomain": "8.1",
+    "stem": "A vendor produces an SBOM for its product once a year, for its annual audit. When a widely exploited library flaw was announced, the team needed four days to learn which shipped versions contained the library, because the SBOM did not reflect builds released since the audit. What should the product security lead change?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Generate an SBOM with every build and check each one against new vulnerability data",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Publish the annual SBOM to customers so that they can look for the library themselves"
+      },
+      {
+        "id": "c",
+        "text": "Add every transitive dependency to the annual SBOM, not only the direct dependencies"
+      },
+      {
+        "id": "d",
+        "text": "Pin dependency versions so that builds change less between the annual SBOM updates"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SSDF PS.3.2 asks producers to maintain provenance data, such as an SBOM, for all components of each release and to update it every time a component changes, and it asks that the data reach the producer's own response teams. A per-build SBOM checked against new vulnerability data turns the four-day search into a lookup. Adding transitive dependencies is the strongest distractor and is the right fix when the SBOM is too shallow, but this one failed because it was out of date. Publishing a stale SBOM shares the same gap with customers, and pinning versions reduces drift without recording what each release contains.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PS.3.2 (provenance data for each release; Examples 2 and 4) and PW.4.4",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.1 (maintaining third-party components list; monitoring for changes and vulnerabilities)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0108",
+    "subdomain": "8.1",
+    "stem": "A company's builds pull packages from both its private registry and the public registry. An attacker publishes a package on the public registry with the same name as an internal package and a higher version number, and the next build installs the attacker's package. Which control BEST prevents this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require signed commits in the source repository of each internal package"
+      },
+      {
+        "id": "b",
+        "text": "Configure package sources so internal names resolve only from the private registry",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Scan every build's dependencies with SCA for vulnerabilities that have been published"
+      },
+      {
+        "id": "d",
+        "text": "Watch the public registry for new packages with names close to popular package names"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "This is dependency confusion. The OpenSSF Secure Supply Chain Consumption Framework maps it to securely configuring package source files (ENF-1) and to enforcing a curated feed (ENF-2), and notes that mixing internal and external packages requires a secured source configuration. Watching for look-alike names is the strongest distractor and addresses typosquatting, where the name is slightly different, but this attack uses the exact internal name. SCA finds published vulnerabilities, and a new malicious package has none. Signed commits protect the internal package's source, not which registry the build resolves it from.",
+    "sources": [
+      "OpenSSF, Secure Supply Chain Consumption Framework (S2C2F), threat mapping (dependency confusion: ENF-1, ENF-2) and ingestion practice",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.1 (identification and selection of the components)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0109",
+    "subdomain": "8.2",
+    "stem": "A procurement policy requires, for any cloud provider that handles customer data, an independent third-party assessment that covers the cloud-specific controls in the CSA Cloud Controls Matrix. A provider offers several documents. Which one meets the policy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Its CSA STAR Level 2 certification or attestation",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Its ISO/IEC 27001 certificate, without the STAR extension"
+      },
+      {
+        "id": "c",
+        "text": "Its CSA STAR Level 1 CAIQ self-assessment"
+      },
+      {
+        "id": "d",
+        "text": "Its own answers to the buyer's security questionnaire"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "CSA describes STAR Level 1 as a published CAIQ that documents controls without a third-party audit, and Level 2 as independent assessment: certification that extends an ISO/IEC 27001 certification with cloud-specific controls, or attestation that adds them to SOC 2 reporting. Only Level 2 is both independent and CCM-specific. The ISO/IEC 27001 certificate is the strongest distractor; it is independent, but without the STAR extension it does not cover the CCM's cloud-specific controls. The Level 1 CAIQ covers the CCM but is a self-assessment, and questionnaire answers are self-reported too.",
+    "sources": [
+      "Cloud Security Alliance, About STAR (Level 1 self-assessment; Level 2 certification and attestation)",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.2 (assessment reports: cloud controls matrix)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0110",
+    "subdomain": "8.2",
+    "stem": "In November 2026, an agency is buying encryption software for a new system that will protect controlled unclassified information. Policy requires a cryptographic module validated by NIST's Cryptographic Module Validation Program (CMVP). Which vendor claim BEST meets the requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A FIPS 140-2 certificate on the CMVP list for the module version offered"
+      },
+      {
+        "id": "b",
+        "text": "A FIPS 140-3 certificate on the CMVP Active list for the exact module version",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A statement that the module uses only FIPS-approved encryption algorithms"
+      },
+      {
+        "id": "d",
+        "text": "A FIPS 140-3 certificate on the CMVP Active list for an earlier module version"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST's CMVP page says FIPS 140-2 validated modules could be accepted for protecting controlled unclassified information through September 21, 2026, after which they move to the Historical list and may be used for existing systems only. A new system bought in November 2026 needs a module validated to FIPS 140-3, and the certificate must cover the version actually supplied. The FIPS 140-2 certificate is the strongest distractor and would have met the policy before that date. A certificate for an earlier version does not cover the code being bought, and using approved algorithms is not the same as having a validated module.",
+    "sources": [
+      "NIST CSRC, Cryptographic Module Validation Program (CMVP) project page (applicability of validated modules; FIPS 140-2 transition)",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.2 (certifications)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0111",
+    "subdomain": "8.3",
+    "stem": "A team deploys a container image whose SLSA provenance is signed. Its admission check verifies the provenance signature with the build platform's public key and then admits the image. An attacker who can start builds on the same trusted build platform builds a modified fork of the project, and the image is admitted. What should the check add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Verify the image digest against the digest that the container registry publishes for it"
+      },
+      {
+        "id": "b",
+        "text": "Scan the image for known vulnerabilities before the cluster admits it to run"
+      },
+      {
+        "id": "c",
+        "text": "Compare the provenance's source repository and build parameters with the expected values",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Require the build platform to meet a higher SLSA build level than it does now"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SLSA's verification guidance has two steps: check the provenance signature and builder identity, then check the provenance against expectations. It says to compare at least the builder identity, the canonical source repository, the build type and the external parameters, and gives preventing a build from an unofficial fork as the reason for checking the repository. The admission check did only the first step. A higher build level is the strongest distractor; it strengthens what the provenance proves about the platform, but the attacker used the trusted platform, and only the expectation check notices the wrong source. The registry digest matches the attacker's image, and a fork can carry no known vulnerabilities.",
+    "sources": [
+      "SLSA v1.0, Verifying artifacts (Step 1: check SLSA provenance; Step 2: check expectations)",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.3 (verify pedigree and provenance)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0112",
+    "subdomain": "8.3",
+    "stem": "A company runs one pool of self-hosted CI runners for all of its projects, and the runners keep their tool cache between jobs. Investigators find that a job from a low-value internal project replaced the compiler in the shared cache, and a later release build of the flagship product used it. Which control would BEST have prevented this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Two reviewers on every change to the flagship product's source code"
+      },
+      {
+        "id": "b",
+        "text": "Signing each release artifact with a private key that is held in an HSM"
+      },
+      {
+        "id": "c",
+        "text": "Provenance for every build that records the build's inputs and the platform that ran it"
+      },
+      {
+        "id": "d",
+        "text": "Ephemeral build environments, created fresh for each job and then discarded",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SLSA Build Level 3 requires isolated builds: among other things, it must not be possible for one build to persist in or influence the build environment of a later build. Fresh environments per job meet that and would have discarded the poisoned compiler. Provenance is the strongest distractor; it is also a SLSA requirement and may help investigators, but it records what happened rather than preventing one job from tampering with the next. Signing in an HSM signs the tainted output faithfully, and source review cannot catch a change that never touched the flagship's code.",
+    "sources": [
+      "SLSA v1.0, Requirements (Build platform: isolation strength, Isolated)",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.3 (build environment security; system sharing/interconnections)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0113",
+    "subdomain": "8.4",
+    "stem": "A SaaS payroll provider's own infrastructure was breached, exposing customer records, and the provider told its customers four months later. One customer's security operations center already receives the service's audit logs in near real time, but the breach was in provider systems the customer cannot see. For the renewal contract, which requirement BEST closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Near-real-time export of the service's audit logs into the customer's SIEM"
+      },
+      {
+        "id": "b",
+        "text": "Notification by the provider of security incidents within 72 hours of discovery",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A right to audit the provider's security controls once each contract year"
+      },
+      {
+        "id": "d",
+        "text": "An independent assessment report on the provider's controls every year"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-53 SR-8 calls for agreements with supply chain entities for notification of compromises, and its discussion says early notification is essential for organizations to respond effectively. A breach inside the provider's own systems is visible only to the provider, so a contractual notification deadline is what closes this gap. Log export is the strongest distractor and is the right requirement when the customer cannot see activity in its own tenant, but this customer already has it, and tenant logs do not show the provider's infrastructure. Audit rights and assessment reports check controls periodically and would not have told the customer about this breach in time.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SR-8 (notification agreements)",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.4 (vulnerability/incident notification, response, coordination, and reporting)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0114",
+    "subdomain": "8.4",
+    "stem": "A buyer compares two suppliers of a software library. Supplier A has published 40 security advisories in five years, each with a CVE ID and a fix within two weeks of the report. Supplier B has never published an advisory or a CVE and offers no way to report flaws. Which conclusion about their security track records is BEST supported?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The records cannot be compared until both suppliers share independent audit reports"
+      },
+      {
+        "id": "b",
+        "text": "B's record is stronger, since no vulnerability has ever been published for its code"
+      },
+      {
+        "id": "c",
+        "text": "A shows a working disclosure process; B's silence is not evidence either way",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A's record is weaker, since 40 advisories in five years show a high rate of defects"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "CISA's Secure by Design guidance asks manufacturers to keep advisories and CVE records complete and accurate, and warns against counting CVEs as a negative metric, since such numbers are also a sign of healthy code analysis and testing. A's record shows flaws being found, disclosed and fixed quickly. B's silence, with no reporting channel, shows only that nobody can report, not that its code is sound. Reading B's record as stronger is the strongest distractor because it looks clean, but absence of advisories without a disclosure process is not evidence. Counting A's advisories as defects is the error CISA warns against, and audit reports cover process, which does not prevent comparing the records already in hand.",
+    "sources": [
+      "CISA and partners, Shifting the Balance of Cybersecurity Risk: Principles and Approaches for Secure by Design Software (October 2023), Principle 2 (CVE records; do not count CVEs as a negative metric)",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.4 (security track record; vulnerability notification)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0115",
+    "subdomain": "8.5",
+    "stem": "A company paid an independent development firm to write a standalone mobile app. The contract says only that the app is a 'work made for hire'. While preparing to sell the company, counsel warns that this clause may not give the company ownership of the app's copyright. What should the company do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Register the app's copyright with the Copyright Office in the company's own name"
+      },
+      {
+        "id": "b",
+        "text": "Add an end-user license agreement to the app that names the company as its owner"
+      },
+      {
+        "id": "c",
+        "text": "Rely on the clause, since the company ordered the work, specified it and paid for it"
+      },
+      {
+        "id": "d",
+        "text": "Obtain a written assignment of the app's copyright, signed by the development firm",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The Copyright Office's Circular 30 explains that a commissioned work by a non-employee is a work made for hire only if it falls in one of nine listed categories and the parties agree in a signed writing; otherwise it is not one, and the creator owns the copyright. A standalone app may not fit those categories, so the company needs ownership transferred, and 17 U.S.C. 204(a) requires a transfer to be in writing and signed by the owner. Relying on the clause is the strongest distractor and works when the work fits a category, which is the doubt counsel raised. Registration does not settle ownership, since the applicant decides whether a work is made for hire, and an EULA governs users, not who owns the copyright.",
+    "sources": [
+      "U.S. Copyright Office, Circular 30, Works Made for Hire (specially ordered or commissioned works; registration)",
+      "17 U.S.C. 204(a) (execution of transfers of copyright ownership)",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.5 (intellectual property ownership)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "csslp-0116",
+    "subdomain": "8.5",
+    "stem": "A customer wants a contract term that sets measurable targets for a SaaS provider's availability and support response times, with service credits when the provider misses them. Which contract element BEST provides this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A service level agreement",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "An end-user license agreement"
+      },
+      {
+        "id": "c",
+        "text": "A source code escrow agreement"
+      },
+      {
+        "id": "d",
+        "text": "A warranty clause"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Google's SRE book defines an SLA as a contract with users that includes consequences of meeting or missing the service level objectives it contains, and notes that the consequences are most easily recognized when they are financial, such as a rebate. Measurable targets with service credits are that. A warranty clause is the strongest distractor; it promises that the software will perform as described and provides a remedy if it does not, but it does not set ongoing service targets such as availability. An escrow agreement gives access to source code if the vendor fails under agreed conditions, and an EULA sets the terms on which users may use the software.",
+    "sources": [
+      "Google, Site Reliability Engineering, Chapter 4 (Agreements)",
+      "CSSLP Exam Outline (effective September 15, 2023), 8.5 (warranty, code escrow, EULA, service-level agreements)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

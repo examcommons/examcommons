@@ -104,6 +104,19 @@ Found by the independent review of the ISSAP baseline (November 11, 2026). Each 
 - **Long catalog descriptions.** A catalog card prints a pack's whole description; a long one (ISSAP's) makes the card tall. Clamp it to a few lines with a "more" link, or show only the first sentence.
 - **One recall-like item.** issap-0005 (TOGAF) is the closest item to recall; add a SABSA or TOGAF judgment item in the next round.
 
+### Debt remaining from the CSSLP pack reviews
+
+Found by the two independent reviews of the CSSLP baseline (November 11, 2026). Each is LOW.
+- **Absolutes in distractors.** "Every" and "all" appear far more often in distractors than in keys across Domains 5 to 8. Balance them in the next round.
+- **One persistent model disagreement.** csslp-0068's key rests on NIST SP 800-22 Section 1 (statistical tests cannot certify a generator); one model family keeps choosing the test suite. Watch it in the panel after the next edit.
+- **Dated facts.** csslp-0110 depends on FIPS 140-2 modules being accepted for new systems only through September 21, 2026 (NIST CMVP); recheck if NIST changes the policy.
+
+### Debt remaining from the ISSEP pack review
+
+Found by the independent review of the ISSEP baseline (November 11, 2026). Each is LOW.
+- **Thin evidence reads as strong.** A subdomain with one answered item that is correct rates "3, solid" on Results. With a single item that is thin evidence; consider showing "1 answered" beside the rating, or capping the rating until at least two items are answered.
+- **Coverage gaps.** Outline 1.6's MTBF, MTTF and MTTR have no item (no readable primary source for the availability formula was found), and issep-0014, 0030 and 0038 lean toward recall. Add decision items in the next round.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
