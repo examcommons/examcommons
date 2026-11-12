@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0028",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0029",
@@ -97,7 +97,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0030",
@@ -130,7 +130,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0031",
@@ -163,7 +163,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0032",
@@ -196,7 +196,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0033",
@@ -230,7 +230,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0034",
@@ -264,7 +264,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0035",
@@ -293,12 +293,13 @@
     "rationale": "GenericAll on a group permits modifying that group membership; a fresh logon can incorporate the membership into a token. Password reset is the strongest distractor for GenericAll over a user, but the controlled object here is a group. Service configuration and domain replication require rights on different objects.",
     "sources": [
       "SpecterOps BloodHound, GenericAll, With GenericAll Over a Group: https://bloodhound.specterops.io/resources/edges/generic-all",
-      "Microsoft Learn, whoami, Parameters: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami"
+      "Microsoft Learn, whoami, Parameters: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami",
+      "Microsoft Learn, Access tokens (the system produces an access token at logon): https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0036",
@@ -331,6 +332,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

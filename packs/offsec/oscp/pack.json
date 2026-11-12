@@ -288,7 +288,7 @@
     {
       "title": "OffSec Proving Grounds (Play and Practice)",
       "url": "https://www.offsec.com/products/proving-grounds/",
-      "category": "course",
+      "category": "lab",
       "cost": "mixed",
       "subdomains": [
         "1.1",
@@ -315,7 +315,7 @@
     {
       "title": "OWASP Juice Shop",
       "url": "https://owasp.org/www-project-juice-shop/",
-      "category": "tool",
+      "category": "lab",
       "cost": "free",
       "subdomains": [
         "2.1",
@@ -327,7 +327,7 @@
     {
       "title": "DVWA (Damn Vulnerable Web Application)",
       "url": "https://github.com/digininja/DVWA",
-      "category": "tool",
+      "category": "lab",
       "cost": "free",
       "subdomains": [
         "2.1",
@@ -340,7 +340,7 @@
     {
       "title": "Metasploitable 2 (setup guide)",
       "url": "https://docs.rapid7.com/metasploit/metasploitable-2/",
-      "category": "tool",
+      "category": "lab",
       "cost": "free",
       "subdomains": [
         "1.1",
@@ -354,7 +354,7 @@
     {
       "title": "Metasploitable3",
       "url": "https://github.com/rapid7/metasploitable3",
-      "category": "tool",
+      "category": "lab",
       "cost": "free",
       "subdomains": [
         "3.1",
@@ -368,7 +368,7 @@
     {
       "title": "VulnHub",
       "url": "https://www.vulnhub.com/",
-      "category": "free",
+      "category": "lab",
       "cost": "free",
       "subdomains": [
         "1.1",
@@ -382,7 +382,7 @@
     {
       "title": "GOAD (Game of Active Directory)",
       "url": "https://github.com/Orange-Cyberdefense/GOAD",
-      "category": "tool",
+      "category": "lab",
       "cost": "free",
       "subdomains": [
         "4.1",
@@ -411,7 +411,7 @@
     {
       "title": "Hack The Box Labs",
       "url": "https://www.hackthebox.com/hacker/hacking-labs",
-      "category": "course",
+      "category": "lab",
       "cost": "mixed",
       "subdomains": [
         "1.1",
@@ -425,7 +425,7 @@
     {
       "title": "TryHackMe",
       "url": "https://tryhackme.com/pricing",
-      "category": "course",
+      "category": "lab",
       "cost": "mixed",
       "subdomains": [
         "1.1",

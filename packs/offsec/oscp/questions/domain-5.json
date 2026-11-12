@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0038",
@@ -59,12 +59,12 @@
     "rationale": "Preventing untrusted modification removes the demonstrated path into privileged execution; parent directory control matters because it can allow replacement. Process alerting is the strongest distractor because it improves detection, but leaves the vulnerable permission boundary in place. Scheduling and logging also do not remove that boundary.",
     "sources": [
       "Cronie crontab(5), DESCRIPTION and Jobs in /etc/cron.d/: https://man7.org/linux/man-pages/man5/crontab.5.html",
-      "NIST SP 800-115, sections 4.3 (Vulnerability Scanning), 7.4 (Analysis), and 8.2 (Reporting): https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf"
+      "NIST SP 800-115, sections 4.3 (Vulnerability Scanning), 7.3 (Analysis), and 8.2 (Reporting): https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0039",
@@ -97,7 +97,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0040",
@@ -130,6 +130,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

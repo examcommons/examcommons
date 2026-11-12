@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0002",
@@ -63,7 +63,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0003",
@@ -96,7 +96,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0004",
@@ -129,7 +129,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0005",
@@ -162,7 +162,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0006",
@@ -195,7 +195,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0007",
@@ -228,7 +228,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0008",
@@ -256,11 +256,11 @@
     "strongestDistractor": "a",
     "rationale": "Applicability depends on the target meeting the advisory conditions, including feature and patch state. Severity is the strongest distractor because it helps prioritize a confirmed finding, but does not validate it. Exploit availability and port popularity also fail to establish the required configuration.",
     "sources": [
-      "NIST SP 800-115, sections 4.3 (Vulnerability Scanning), 7.4 (Analysis), and 8.2 (Reporting): https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf"
+      "NIST SP 800-115, sections 4.3 (Vulnerability Scanning), 7.3 (Analysis), and 8.2 (Reporting): https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

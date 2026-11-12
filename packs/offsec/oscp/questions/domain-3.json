@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0018",
@@ -63,7 +63,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0019",
@@ -96,7 +96,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0020",
@@ -129,7 +129,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0021",
@@ -162,7 +162,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0022",
@@ -190,12 +190,13 @@
     "strongestDistractor": "b",
     "rationale": "An unquoted path with spaces can be interpreted using earlier executable candidates, but an attacker must be able to place a file at a usable candidate for that route. Reading the real binary is the strongest distractor for investigating the service, but does not establish that placement capability. Querying state or a PID also grants no file write.",
     "sources": [
-      "Microsoft Learn, CreateServiceA, lpBinaryPathName: https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicea"
+      "Microsoft Learn, CreateServiceA, lpBinaryPathName: https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicea",
+      "Microsoft Learn, CreateProcessA, lpApplicationName (how an unquoted path with spaces is interpreted): https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessa"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0023",
@@ -228,7 +229,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0024",
@@ -261,7 +262,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0025",
@@ -295,7 +296,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "oscp-0026",
@@ -329,6 +330,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
