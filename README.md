@@ -40,7 +40,7 @@ This is best-effort study material. Coverage follows each public outline closely
 
 ## Screenshots
 
-These use the ISC2 AI Security pilot pack and practice data.
+These use one of the catalog's exam packs and practice data.
 
 **The catalog** lists every pack by provider, with its level, format and fee.
 
@@ -48,7 +48,7 @@ These use the ISC2 AI Security pilot pack and practice data.
 
 **A pack's Home page** opens with its certification profile: who the exam is for, eligibility and vital stats, each fact with its source and the date it was checked.
 
-<img src="docs/assets/screenshots/pack-profile.png" alt="The ISC2 AI Security pilot pack's Home page with its certification profile open" width="800">
+<img src="docs/assets/screenshots/pack-profile.png" alt="A pack's Home page with its certification profile open" width="800">
 
 **A practice exam** shows one question at a time with a countdown, and a box to mark a guess.
 
