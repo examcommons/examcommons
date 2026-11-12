@@ -18,6 +18,245 @@
     "outlineVersion": "2026-10-26",
     "officialUrl": "https://www.isc2.org/new-ai-certification"
   },
+  "profile": {
+    "audience": {
+      "value": "Experienced cybersecurity professionals, including security architects, engineers, operations leads, risk managers and strategists, who lead, assess and govern the secure and responsible adoption of AI.",
+      "source": "https://www.isc2.org/new-ai-certification",
+      "lastChecked": "2026-11-12"
+    },
+    "level": {
+      "value": "advanced",
+      "source": "https://www.isc2.org/new-ai-certification",
+      "lastChecked": "2026-11-12"
+    },
+    "validates": {
+      "value": "The knowledge, skills and judgment to secure AI models and infrastructure, defend against adversarial and AI-driven attacks, and use AI to strengthen security operations, assurance testing and threat detection.",
+      "source": "https://www.isc2.org/new-ai-certification",
+      "lastChecked": "2026-11-12"
+    },
+    "eligibility": {
+      "experience": {
+        "value": "The pilot exam is open only to candidates ISC2 selects from volunteers who completed its interest form by November 4, 2026, with space for 3,000. ISC2 sought volunteers with four years of cumulative, paid full-time experience in cybersecurity or AI-related fields.",
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      "paths": [
+        {
+          "value": "Pilot: selected volunteers register from mid-November 2026 and sit the exam from mid-December 2026, with appointments available until January 24, 2027; ISC2 may shorten or extend the window.",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Certification, as ISC2's FAQ states it: four years of cumulative, paid full-time experience in cybersecurity or AI-related fields, two of them in cybersecurity and one in two or more of the outline's domains.",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Credential path: an active CISSP, ISSAP, ISSEP, ISSMP, CCSP or CSSLP substitutes for the entire experience requirement.",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Passing the pilot leads to the certification only if the pilot succeeds and becomes the operational scheme, and the candidate meets any experience requirements. ISC2 does not expect the certification to be operational until 2027.",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        }
+      ],
+      "waivers": [
+        {
+          "value": "A bachelor's or master's degree in computer science, IT, a STEM field or a related field can satisfy up to one year; only one year can be waived.",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Part-time work and internships may also count toward the experience.",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        }
+      ]
+    },
+    "stats": {
+      "format": {
+        "value": "Linear, standard fixed form: 160 multiple-choice items in a 3-hour maximum that includes breaks. Items cannot be skipped and revisited.",
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      "passingScore": {
+        "value": "Not published. Pass or fail appears on the ISC2 Dashboard 8 to 12 weeks after the pilot period ends, with no score or domain feedback.",
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      "languages": {
+        "value": [
+          "English"
+        ],
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      "delivery": {
+        "value": [
+          "In person only, at ISC2-authorized Pearson Professional Centers; not at Pearson Authorized Test Centers and not online"
+        ],
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      "fee": {
+        "value": {
+          "amount": 0,
+          "currency": "USD",
+          "note": "no charge for the pilot; pricing for the operational certification is not yet announced"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "keeping": {
+      "validity": {
+        "value": "Not yet set. ISC2 says the certification will require ongoing continuing education and renewal.",
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      "continuingEducation": {
+        "value": "Not yet established; ISC2 will set CPE requirements in the final certification framework.",
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      "maintenanceFee": {
+        "value": {
+          "amount": 135,
+          "currency": "USD",
+          "note": "expected, not yet determined: ISC2 says the fee should be in line with the U.S. $135 of its other certifications"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "careers": {
+      "roles": [
+        {
+          "value": "AI Infrastructure Security Architect",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "AI Risk and Governance Analyst",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "AI Security Engineer",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "AI Trust and Safety Manager",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Data Privacy and AI Compliance Officer",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Machine Learning (ML) Security Specialist SecOps Engineer",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Chief AI Officer",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Chief Data Officer",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "SOC Analyst",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Forward Deployed Engineer",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Third-Party Risk Manager",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Forensics Analyst",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "AI Security Consultant",
+          "source": "https://www.isc2.org/new-ai-certification",
+          "lastChecked": "2026-11-12"
+        }
+      ]
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "isc2-cissp",
+          "name": "CISSP"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "isc2-ccsp",
+          "name": "CCSP"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "isc2-csslp",
+          "name": "CSSLP"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "isc2-issap",
+          "name": "ISSAP"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "isc2-issep",
+          "name": "ISSEP"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "prerequisite",
+          "name": "ISSMP",
+          "url": "https://www.isc2.org/certifications/issmp"
+        },
+        "source": "https://www.isc2.org/new-ai-certification",
+        "lastChecked": "2026-11-12"
+      }
+    ]
+  },
   "resources": [
     {
       "title": "Artificial Intelligence Security Pilot Exam Outline (PDF)",
@@ -25,7 +264,7 @@
       "category": "official",
       "cost": "free",
       "note": "The source of truth for the six domains, their weights and every subdomain bullet this pack is written to.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 AI Security Certification program page and FAQ",
@@ -33,7 +272,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's own description of the certification, the pilot exam, its eligibility rules and the pilot FAQ.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 suggested references: AI Security Pilot Exam",
@@ -41,7 +280,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's public reading list for this exam, the origin of every title in the book group below.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "What Will the ISC2 AI Security Certification Cover?",
@@ -49,7 +288,7 @@
       "category": "official",
       "cost": "free",
       "note": "ISC2's own walkthrough of the outline at release, useful for seeing how ISC2 frames each domain.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 exams: process, scheduling and policies",
@@ -57,7 +296,7 @@
       "category": "official",
       "cost": "free",
       "note": "Covers registration, exam day, scoring, rescheduling and the policies that apply to the pilot.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Register for an ISC2 exam",
@@ -65,7 +304,7 @@
       "category": "official",
       "cost": "free",
       "note": "The page the outline cites for exam policies and procedures, with registration and test-center information.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 Code of Ethics",
@@ -77,7 +316,7 @@
         "2.6"
       ],
       "note": "On ISC2's reference list for this exam; know the preamble and the four canons and apply them to AI scenarios.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISC2 Code of Professional Conduct",
@@ -90,7 +329,7 @@
         "2.7"
       ],
       "note": "On ISC2's reference list for this exam; extends the Code of Ethics with conduct principles on integrity, competence and reporting concerns.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI Risk Management Framework 1.0 (NIST AI 100-1)",
@@ -105,7 +344,7 @@
         "1.3"
       ],
       "note": "The outline names the AI RMF directly; its GOVERN, MAP, MEASURE and MANAGE functions and trustworthiness characteristics anchor the governance and risk questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI RMF Playbook",
@@ -120,7 +359,7 @@
         "5.1"
       ],
       "note": "Suggested actions for every AI RMF subcategory, which turns the framework into the concrete controls that scenario questions ask about.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Top 10 for LLM Applications 2026",
@@ -136,7 +375,7 @@
         "6.6"
       ],
       "note": "The outline names the OWASP LLM Top 10 for correlating findings; its prompt injection, excessive agency and output handling entries drive guardrail and testing questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI 100-2 E2025: Adversarial Machine Learning taxonomy",
@@ -152,7 +391,7 @@
         "1.1"
       ],
       "note": "The standard vocabulary for evasion, poisoning, extraction, inversion and GenAI attacks and their mitigations, which Domains 3 and 6 test by name.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MITRE ATLAS",
@@ -167,7 +406,7 @@
         "5.7"
       ],
       "note": "The outline names ATLAS for mapping findings; its tactics, techniques and case studies frame threat modeling, detection and forensics on AI systems.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI 600-1: Generative AI Profile",
@@ -182,7 +421,7 @@
         "6.4"
       ],
       "note": "Applies the AI RMF to GenAI risks such as confabulation, information security and value-chain integrity, and gives suggested actions including red teaming.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "EU AI Act: Regulation (EU) 2024/1689 (EUR-Lex)",
@@ -197,7 +436,7 @@
         "5.2"
       ],
       "note": "The official text the outline names; know the risk tiers, prohibited practices, high-risk obligations, logging, human oversight and transparency duties.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Top 10 for Agentic Applications for 2026",
@@ -213,7 +452,7 @@
         "6.5"
       ],
       "note": "The agentic counterpart to the LLM Top 10, covering tool misuse, identity and privilege abuse and agentic supply chain risks the outline stresses.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Agentic AI: Threats and Mitigations",
@@ -228,7 +467,7 @@
         "5.3"
       ],
       "note": "A threat taxonomy for agents with memory, tools and multi-agent communication, matched to mitigations for excessive agency and over-delegation.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CSA MAESTRO: Agentic AI Threat Modeling Framework",
@@ -240,7 +479,7 @@
         "4.1"
       ],
       "note": "The outline lists MAESTRO beside STRIDE and PASTA; this is the Cloud Security Alliance's description of its seven layers.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "General Data Protection Regulation: Regulation (EU) 2016/679 (EUR-Lex)",
@@ -255,7 +494,7 @@
         "5.5"
       ],
       "note": "Named twice in the outline; know lawful basis, data minimization, the right to erasure, DPIAs, privacy by design, transfers and breach notification.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "ISO/IEC 42001:2023 AI management systems (iso.org listing)",
@@ -269,7 +508,7 @@
         "3.5"
       ],
       "note": "The AI management system standard the outline names; the public listing gives scope and structure, and the standard itself must be bought.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Digital Omnibus on AI: Regulation (EU) 2026/1744 (EUR-Lex)",
@@ -280,7 +519,7 @@
         "2.1"
       ],
       "note": "The July 2026 regulation amending the AI Act's timelines and obligations; read it so AI Act answers reflect the law as amended.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MCP specification: Authorization",
@@ -293,7 +532,7 @@
         "4.6"
       ],
       "note": "The outline names MCP for secure tool integration; this is the current OAuth-based authorization model for MCP clients and servers.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MCP Security Best Practices",
@@ -307,7 +546,7 @@
         "6.1"
       ],
       "note": "Covers confused deputy, token passthrough and session hijacking attacks on MCP integrations and their mitigations.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP GenAI Red Teaming Guide",
@@ -319,7 +558,7 @@
         "6.5"
       ],
       "note": "A vendor-neutral method for scoping and running red teams against models, RAG and agents, matching the outline's red-teaming tasks.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA 2026 Minimum Elements for a Software Bill of Materials (SBOM)",
@@ -332,7 +571,7 @@
         "3.7"
       ],
       "note": "The current US SBOM baseline, replacing the 2021 NTIA minimum elements and covering AI software, for the dependency-tracking bullets.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Software Bill of Materials for AI: Minimum Elements (CISA and G7)",
@@ -345,7 +584,7 @@
         "3.7"
       ],
       "note": "Joint G7 guidance on the extra AI SBOM fields for models, datasets and infrastructure, the closest public basis for AIBOM questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NCSC and CISA: Guidelines for Secure AI System Development",
@@ -359,7 +598,7 @@
         "5.1"
       ],
       "note": "Joint international guidance organized by secure design, development, deployment and operation, which mirrors the outline's lifecycle domains.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA and partners: AI Data Security",
@@ -373,7 +612,7 @@
         "3.7"
       ],
       "note": "Best practices for protecting training and operational data across the AI lifecycle, including provenance, integrity and poisoning risks.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-218A: Secure Software Development Practices for Generative AI",
@@ -386,7 +625,7 @@
         "3.5"
       ],
       "note": "Extends the SSDF to model development, covering secure pipelines, model and data integrity, and change control.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST AI 100-4: Reducing Risks Posed by Synthetic Content",
@@ -399,7 +638,7 @@
         "6.6"
       ],
       "note": "Covers content provenance, watermarking and synthetic content detection, which back the labeling and watermarking bullets.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations",
@@ -413,7 +652,7 @@
         "5.1"
       ],
       "note": "The current NIST incident response guide, aligned to CSF 2.0, that frames the AI-specific response, containment and recovery tasks.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization",
@@ -425,7 +664,7 @@
         "5.7"
       ],
       "note": "The reference for clear, purge, destroy and cryptographic erase, which the outline tests for high-density AI storage and decommissioning.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 1270: Towards a Standard for Identifying and Managing Bias in AI",
@@ -437,7 +676,7 @@
         "3.2"
       ],
       "note": "NIST's treatment of systemic, statistical and human bias in AI, the basis for the fairness and bias-mitigation bullets.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "SLSA: Supply-chain Levels for Software Artifacts",
@@ -450,7 +689,7 @@
         "3.7"
       ],
       "note": "The build-provenance framework behind attestation and pedigree questions for models, datasets and pipelines.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CycloneDX ML-BOM",
@@ -463,7 +702,7 @@
         "3.7"
       ],
       "note": "Shows what a machine-readable AI bill of materials records about models, datasets and their dependencies.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "OWASP Non-Human Identities Top 10",
@@ -476,7 +715,7 @@
         "5.3"
       ],
       "note": "The main risks for service accounts, API keys and agent identities, matching the outline's human versus non-human identity bullets.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-207: Zero Trust Architecture",
@@ -488,7 +727,7 @@
         "4.6"
       ],
       "note": "The Zero Trust reference the outline names as an AI security strategy, useful for agent, API and inference-endpoint access questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Agent2Agent (A2A) Protocol specification",
@@ -501,7 +740,7 @@
         "4.5"
       ],
       "note": "The outline names A2A beside MCP; read its authentication and agent card sections to reason about agent-to-agent trust.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "The Developer's Playbook for Large Language Model Security (Wilson, O'Reilly, 2024)",
@@ -516,7 +755,7 @@
         "6.5"
       ],
       "note": "Written by the OWASP LLM Top 10 lead; the clearest single book on LLM trust boundaries, guardrails and testing.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Adversarial AI Attacks, Mitigations, and Defense Strategies (Sotiropoulos, Packt, 2024)",
@@ -531,7 +770,7 @@
         "6.4"
       ],
       "note": "Hands-on coverage of poisoning, evasion, extraction and inversion with secure-by-design defenses aligned to OWASP and NIST.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Principles of AI Governance and Model Risk Management (Sayles, Apress, 2024)",
@@ -546,7 +785,7 @@
         "2.7"
       ],
       "note": "The deepest governance title on the list, covering governance frameworks, oversight models, auditing and model risk management.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "AI-Native LLM Security (Malik, Huang and Dawson, Packt, 2025)",
@@ -561,7 +800,7 @@
         "5.6"
       ],
       "note": "Covers LLM threat modeling, the OWASP LLM Top 10 and incident response for LLM deployments, filling the AI-specific side of Domain 5.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Privacy and Security for Large Language Models (Lin, O'Reilly, 2026)",
@@ -575,7 +814,7 @@
         "4.2"
       ],
       "note": "Covers differential privacy, federated learning, encryption and secure deployment for LLMs, matching Domain 3's privacy and protection bullets.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Software Supply Chain Security (Crossley, O'Reilly, 2024)",
@@ -589,7 +828,7 @@
         "4.3"
       ],
       "note": "The best general treatment of SBOMs, provenance, build integrity and vendor risk, which carry over directly to AI supply chains.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "AI Strategy and Security (Wendt, Apress, 2025)",
@@ -603,7 +842,7 @@
         "4.1"
       ],
       "note": "A security leader's roadmap from AI strategy through governance, regulation and operations, good for the management view of Domain 2.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Beyond the Algorithm: AI, Security, Privacy, and Ethics (Santos and Radanliev, Addison-Wesley, 2024)",
@@ -618,7 +857,7 @@
         "6.1"
       ],
       "note": "A broad survey of AI fundamentals, attacks on AI systems, privacy, ethics and regulation that spans most of the outline.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Defensive Security Handbook, 2nd Edition (Brotherston, Berlin and Reyor, O'Reilly, 2024)",
@@ -633,7 +872,7 @@
         "5.7"
       ],
       "note": "The general security-operations frame (incident response, logging, vulnerability management, IAM) that Domain 5 applies to AI.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Combating Cyberattacks Targeting the AI Ecosystem (Sood, Mercury Learning and Information, 2024)",
@@ -647,7 +886,7 @@
         "5.3"
       ],
       "note": "Case studies of real attacks on LLMs, GenAI applications and AI infrastructure with assessment methods and defenses.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Is Building Secure ML Possible? (Nelson, O'Reilly, 2021)",
@@ -660,7 +899,7 @@
         "3.3"
       ],
       "note": "A short report that surveys ML-specific risks such as poisoning, model theft and membership inference and the practical mitigations.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "AI Trust, Risk, and Security Management (Manoj et al., Wiley-Scrivener, 2026)",
@@ -674,7 +913,7 @@
         "3.5"
       ],
       "note": "An edited volume on AI TRiSM, covering adaptive governance, model cards, bias audits and zero trust in the AI lifecycle.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Building an Anonymization Pipeline (Arbuckle and El Emam, O'Reilly, 2020)",
@@ -687,7 +926,7 @@
         "3.1"
       ],
       "note": "The practical reference for pseudonymization, anonymization and identifiability, behind the data protection technique questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "The Machine Learning Solutions Architect Handbook, 2nd Edition (Ping, Packt, 2024)",
@@ -701,7 +940,7 @@
         "4.3"
       ],
       "note": "Explains ML and GenAI architectures, RAG, MLOps platforms and AI risk management, useful background for Domains 1 and 4.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Security Architecture for Hybrid Cloud (Buckwell, Van daele and Horst, O'Reilly, 2024)",
@@ -714,7 +953,7 @@
         "2.5"
       ],
       "note": "A method for security architecture with threat modeling, shared responsibility and zero trust on hybrid cloud, where most AI platforms run.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Agentic AI for Offensive Cybersecurity (Yildirim, Packt, 2026)",
@@ -726,7 +965,7 @@
         "1.2"
       ],
       "note": "Shows agents and MCP tooling used for penetration testing, which supports the AI-assisted security testing bullet.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Core Software Security: Security at the Source (Ransome and Misra, Auerbach)",
@@ -737,7 +976,7 @@
         "6.2"
       ],
       "note": "A secure development lifecycle reference that the AI development lifecycle and change management tasks build on.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Security Policies and Implementation Issues, 3rd Edition (Johnson and Easttom, Jones & Bartlett, 2020)",
@@ -749,7 +988,7 @@
         "2.7"
       ],
       "note": "A textbook on writing and enforcing security policy frameworks, standards and procedures, background for AI policy questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Hands-On Cybersecurity for Finance (Ozkaya and Aslaner, Packt, 2019)",
@@ -761,7 +1000,7 @@
         "3.4"
       ],
       "note": "General risk, audit and encryption material from a regulated sector, with one chapter on AI and cybersecurity; low priority.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Advanced Infrastructure Penetration Testing (Chebbi, Packt, 2018)",
@@ -773,7 +1012,7 @@
         "4.2"
       ],
       "note": "Classic infrastructure penetration testing technique; background for test scoping and infrastructure attacks, not AI-specific.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "AI Incident Database",
@@ -787,7 +1026,7 @@
         "2.3"
       ],
       "note": "A searchable record of real AI failures and harms, good practice material for triage, root cause and post-incident questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MIT AI Risk Repository",
@@ -799,7 +1038,7 @@
         "6.1"
       ],
       "note": "A classified database of AI risks drawn from published frameworks, useful for risk mapping and impact assessment practice.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "PyRIT (Python Risk Identification Tool for generative AI)",
@@ -811,7 +1050,7 @@
         "6.5"
       ],
       "note": "An open-source framework for automated GenAI red teaming, showing how AI-assisted attack generation and scoring work in practice.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "garak: LLM vulnerability scanner",
@@ -824,7 +1063,7 @@
         "6.6"
       ],
       "note": "An open-source scanner that probes LLMs for prompt injection, jailbreaks and data leakage, a concrete example of adversarial testing.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Adversarial Robustness Toolbox (ART)",
@@ -837,7 +1076,7 @@
         "3.3"
       ],
       "note": "The reference open-source library for evasion, poisoning, extraction and inference attacks and defenses on classic ML models.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     }
   ],
   "rating": {
