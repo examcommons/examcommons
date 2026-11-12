@@ -35,15 +35,47 @@ This is best-effort study material. Coverage follows each public outline closely
 - **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet. The browser sees each option only as a random per-attempt token, never the pack's option id, so a pack whose answer is always option "a" gives nothing away.
 - **Certification profiles:** a pack can carry a sourced profile that helps a visitor decide whether the exam is right for them: who it is for, eligibility, vital stats, upkeep, career paths and related certifications. It sits at the top of the pack's Home page, and each fact links to its source and shows when it was last checked. Catalog cards add the level, format and fee.
 - **Catalog and study resources:** every loaded pack is listed by provider with its exam code and name. Each pack has a Resources page of curated public study sources (official, free, books, courses, labs, community, tools) with cost, a one-line note and a last-checked date, filterable by subdomain. Guide pages and results link to the resources tagged with a subdomain.
-- **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter moves on, and the layout works at phone width.
+- **Keyboard and phone friendly:** keys 1 to 4 or A to D choose, Enter submits and then moves on, and the layout works at phone width.
 - **Light and dark:** the app follows your system's color scheme. During an exam the header shrinks to the exam's title and a "Leave exam" button that asks first, so the question has the screen.
+
+## Screenshots
+
+These use the ISC2 AI Security pilot pack and practice data.
+
+**The catalog** lists every pack by provider, with its level, format and fee.
+
+<img src="docs/assets/screenshots/catalog.png" alt="The catalog page, with CompTIA, example and ISC2 packs shown as cards grouped by provider" width="800">
+
+**A pack's Home page** opens with its certification profile: who the exam is for, eligibility and vital stats, each fact with its source and the date it was checked.
+
+<img src="docs/assets/screenshots/pack-profile.png" alt="The ISC2 AI Security pilot pack's Home page with its certification profile open" width="800">
+
+**A practice exam** shows one question at a time with a countdown, and a box to mark a guess.
+
+<img src="docs/assets/screenshots/exam-question.png" alt="Question 12 of 74 in a baseline exam, with one option selected and the I am guessing box checked" width="800">
+
+**A focus quiz** shows the key, the rationale, the sources and a link to the study page after each answer.
+
+<img src="docs/assets/screenshots/quiz-feedback.png" alt="Quiz feedback after a wrong answer, with the correct option marked, the rationale, sources and a guide link" width="800">
+
+**Results** give the overall score, readiness, a bar for each domain and a rating for each subdomain.
+
+<img src="docs/assets/screenshots/results.png" alt="Results of a baseline exam, with the score for each domain and the subdomain rating grid" width="800">
+
+**History** keeps every attempt, with a trend chart for each domain.
+
+<img src="docs/assets/screenshots/history.png" alt="The History page with three attempts and a trend chart for each of six domains" width="800">
+
+The app follows the system's dark mode and works at phone width.
+
+<img src="docs/assets/screenshots/results-dark.png" alt="The Results page in dark mode" width="560"> <img src="docs/assets/screenshots/exam-question-phone.png" alt="An exam question at phone width" width="220">
 
 ## Quick start
 
 Requires Node 22 or newer.
 
 ```sh
-git clone <this repository>
+git clone https://github.com/examcommons/examcommons.git
 cd examcommons
 ./start.sh          # installs if needed, builds, serves on http://localhost:5317
 ```
@@ -71,7 +103,7 @@ Set these in the environment or in a `.env` file in the repo root. `.env` is git
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `EXAMCOMMONS_PACKS_DIR` | Directories separated by `:`. Every subdirectory that holds a `pack.json` is loaded as a pack. | `./packs` |
+| `EXAMCOMMONS_PACKS_DIR` | Directories separated by `:`. A folder that holds a `pack.json` one or two levels down (`<dir>/<pack>/` or `<dir>/<provider>/<pack>/`) is loaded as a pack. | `./packs` |
 | `EXAMCOMMONS_DATA_DIR` | Where attempt records are written, as plain JSON | `./data` |
 | `EXAMCOMMONS_PORT` | Server port | `5317` |
 | `EXAMCOMMONS_HOST` | Address to listen on. Leave it alone unless you run in a container. | `127.0.0.1` |

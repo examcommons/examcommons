@@ -15,6 +15,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
   - `validate-cli.ts`: `npm run validate-pack`.
   - `check-links.ts` and `check-links-cli.ts`: `npm run check-links -- <pack-dir> [--update]`, which checks resource and profile source URLs and rewrites only `lastChecked` values in place.
 - `shared/types.ts`: types shared by the server and the web app.
+- `shared/examFacts.ts`: the one sentence the app states about the real exam (from `exam.itemCount` and `exam.timeLimitMinutes`, else `exam.summary`), used by Home and the profile so neither presents the mock's size as the real exam's.
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
 - `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
 - `docs/BACKLOG.md`: known issues and checks still to run. Remove an entry in the change that fixes it.

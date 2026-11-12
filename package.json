@@ -4,6 +4,10 @@
   "private": true,
   "description": "Local, exam-agnostic certification practice app driven by content packs.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/examcommons/examcommons.git"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
