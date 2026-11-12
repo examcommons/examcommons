@@ -17,7 +17,7 @@
     },
     "level": {
       "value": "entry",
-      "source": "https://www.comptia.org/en-us/blog/what-is-on-the-comptia-security-exam/",
+      "source": "https://www.comptia.org/en-us/certifications/security/v7/",
       "lastChecked": "2026-11-12"
     },
     "validates": {
@@ -134,7 +134,7 @@
           "packId": "isc2-cissp",
           "name": "ISC2 CISSP"
         },
-        "source": "https://www.comptia.org/en-us/resources/ce/renew-options/renewing-security-single/",
+        "source": "https://www.isc2.org/certifications/cissp/cissp-experience-requirements",
         "lastChecked": "2026-11-12"
       }
     ]
