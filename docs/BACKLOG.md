@@ -28,7 +28,7 @@ These items were found by the independent v0.2 verify (November 11, 2026). Each 
 - **Confirm dialogs.** Escape does not cancel "Leave exam" or "End early". Initial focus lands on the irreversible "Yes" button; it should land on the safe choice. The two buttons differ in width.
 - **Times.** Home's latest-exam card shows the finish time; the Results subtitle shows the start time. Pick one, or label both.
 - **Unknown pack URL.** At `/p/<unknown>` the header shows another pack and highlights Home. Show no pack context on that error.
-- **History table at 390 px.** It needs a sideways scroll inside its card (the Overall column is cut off). Stack the rows or drop columns at narrow widths.
+- **History table at 390 px.** The attempts table sits in a sideways scroll region (`.table-scroll`, `web/src/pages/History.tsx`), but nothing shows that it scrolls, so the Overall and Readiness columns, the score, are cut off at the right edge. On narrow screens drop the Questions column, or add an edge fade that hints at sideways scrolling.
 - **Titles and labels.**
   - The guide index page title repeats the pack name.
   - The pack picker truncates long titles.
