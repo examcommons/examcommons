@@ -9,6 +9,156 @@
     "name": "CompTIA",
     "url": "https://www.comptia.org"
   },
+  "profile": {
+    "audience": {
+      "value": "People preparing for jobs in technical support, network operations and system administration.",
+      "source": "https://www.comptia.org/en-us/certifications/network/",
+      "lastChecked": "2026-11-12"
+    },
+    "level": {
+      "value": "entry",
+      "source": "https://www.comptia.org/en-us/certifications/network/",
+      "lastChecked": "2026-11-12"
+    },
+    "validates": {
+      "value": "Knowledge of core networking tools and concepts, assessed across connectivity, documentation, configuring network services, data centers, cloud and virtual networking, monitoring, troubleshooting and security hardening.",
+      "source": "https://www.comptia.org/en-us/certifications/network/",
+      "lastChecked": "2026-11-12"
+    },
+    "eligibility": {
+      "experience": {
+        "value": "CompTIA lists A+ certification plus 9 to 12 months of hands-on work as a junior network administrator or network support technician as recommended experience.",
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "stats": {
+      "format": {
+        "value": "Up to 90 questions, a mix of multiple-choice and performance-based items",
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-12"
+      },
+      "passingScore": {
+        "value": "720 on a scale of 100 to 900",
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-12"
+      },
+      "languages": {
+        "value": [
+          "English",
+          "German",
+          "Japanese",
+          "Portuguese",
+          "Spanish"
+        ],
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-12"
+      },
+      "delivery": {
+        "value": [
+          "Pearson VUE test center",
+          "Online with a remote proctor"
+        ],
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-12"
+      },
+      "fee": {
+        "value": {
+          "amount": 399,
+          "currency": "USD",
+          "note": "U.S. list price of a Network+ exam voucher"
+        },
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "keeping": {
+      "validity": {
+        "value": "Three years.",
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-12"
+      },
+      "continuingEducation": {
+        "value": "Earn 30 continuing education units (CEUs) in each three-year cycle, or renew with one qualifying activity, such as a CertMaster CE course or earning a qualifying higher-level certification.",
+        "source": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+        "lastChecked": "2026-11-12"
+      },
+      "maintenanceFee": {
+        "value": {
+          "amount": 150,
+          "currency": "USD",
+          "note": "per three-year cycle, only when renewing by uploading CEUs"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+        "lastChecked": "2026-11-12"
+      }
+    },
+    "careers": {
+      "roles": [
+        {
+          "value": "Network administrator",
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Network engineer",
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": "Help desk technician",
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-12"
+        }
+      ],
+      "niceRoles": [
+        {
+          "value": {
+            "id": "IO-WRL-007",
+            "title": "Technical Support"
+          },
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": {
+            "id": "IO-WRL-004",
+            "title": "Network Operations"
+          },
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-12"
+        },
+        {
+          "value": {
+            "id": "IO-WRL-005",
+            "title": "Systems Administration"
+          },
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-12"
+        }
+      ]
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "prerequisite",
+          "name": "CompTIA A+",
+          "url": "https://www.comptia.org/en-us/certifications/a/"
+        },
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-12"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "comptia-security-plus",
+          "name": "CompTIA Security+"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+        "lastChecked": "2026-11-12"
+      }
+    ]
+  },
   "exam": {
     "itemCount": 90,
     "timeLimitMinutes": 90,
@@ -169,7 +319,7 @@
       "category": "official",
       "cost": "free",
       "note": "CompTIA's own page for the exam: current version, item count, time, passing score, languages and a summary of every domain.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Network+ N10-009 Exam Objectives (PDF, document version 6.0)",
@@ -177,7 +327,7 @@
       "category": "official",
       "cost": "free",
       "note": "The source of truth for the five domains, their weights, every numbered objective and the acronym list this pack is written to.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Exam Objectives Under Development",
@@ -185,7 +335,7 @@
       "category": "official",
       "cost": "free",
       "note": "Where CompTIA posts draft objectives for the next Network+ version (N10-010). Watch it for the successor; study N10-009 until you book the new exam.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA: Performance-Based Questions Explained",
@@ -193,7 +343,7 @@
       "category": "official",
       "cost": "free",
       "note": "CompTIA's own explanation of performance-based items, with a sample. It lists Network+ among the exams with simulation PBQs, which you can skip and return to.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Candidate Testing Policies",
@@ -201,7 +351,7 @@
       "category": "official",
       "cost": "free",
       "note": "The rules for retakes, identification, conduct and unauthorized study material. Read before booking.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA CertMaster Learn",
@@ -209,7 +359,7 @@
       "category": "course",
       "cost": "paid",
       "note": "CompTIA's own self-paced course built on the objectives, with lessons, videos and practice questions.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA CertMaster Labs",
@@ -224,7 +374,7 @@
         "4.3",
         "5.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "IANA Service Name and Transport Protocol Port Number Registry",
@@ -235,7 +385,7 @@
       "subdomains": [
         "1.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "IANA IPv4 Special-Purpose Address Registry",
@@ -246,7 +396,7 @@
       "subdomains": [
         "1.7"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 1918: Address Allocation for Private Internets",
@@ -257,7 +407,7 @@
       "subdomains": [
         "1.7"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 4632: Classless Inter-domain Routing (CIDR)",
@@ -269,7 +419,7 @@
         "1.7",
         "2.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 9293: Transmission Control Protocol (TCP)",
@@ -281,7 +431,7 @@
         "1.1",
         "1.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 4301: Security Architecture for the Internet Protocol",
@@ -293,7 +443,7 @@
         "1.4",
         "3.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
@@ -305,7 +455,7 @@
         "1.8",
         "3.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 6146: Stateful NAT64",
@@ -316,7 +466,7 @@
       "subdomains": [
         "1.8"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 7348: Virtual eXtensible Local Area Network (VXLAN)",
@@ -327,7 +477,7 @@
       "subdomains": [
         "1.8"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 4271: A Border Gateway Protocol 4 (BGP-4)",
@@ -338,7 +488,7 @@
       "subdomains": [
         "2.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 2328: OSPF Version 2",
@@ -349,7 +499,7 @@
       "subdomains": [
         "2.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 7868: Cisco's Enhanced Interior Gateway Routing Protocol (EIGRP)",
@@ -360,7 +510,7 @@
       "subdomains": [
         "2.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 9568: Virtual Router Redundancy Protocol (VRRP) Version 3",
@@ -371,7 +521,7 @@
       "subdomains": [
         "2.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 3022: Traditional IP Network Address Translator (Traditional NAT)",
@@ -382,7 +532,7 @@
       "subdomains": [
         "2.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 2131: Dynamic Host Configuration Protocol",
@@ -394,7 +544,7 @@
         "3.4",
         "5.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 4862: IPv6 Stateless Address Autoconfiguration",
@@ -405,7 +555,7 @@
       "subdomains": [
         "3.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 1034: Domain Names, Concepts and Facilities",
@@ -416,7 +566,7 @@
       "subdomains": [
         "3.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 4033: DNS Security Introduction and Requirements",
@@ -428,7 +578,7 @@
         "3.4",
         "4.2"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 8484: DNS Queries over HTTPS (DoH)",
@@ -439,7 +589,7 @@
       "subdomains": [
         "3.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 7858: Specification for DNS over Transport Layer Security (TLS)",
@@ -450,7 +600,7 @@
       "subdomains": [
         "3.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 5905: Network Time Protocol Version 4",
@@ -461,7 +611,7 @@
       "subdomains": [
         "3.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 8915: Network Time Security for the Network Time Protocol",
@@ -472,7 +622,7 @@
       "subdomains": [
         "3.4"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 3414: User-based Security Model (USM) for SNMPv3",
@@ -483,7 +633,7 @@
       "subdomains": [
         "3.2"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 5424: The Syslog Protocol",
@@ -494,7 +644,7 @@
       "subdomains": [
         "3.2"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 7011: IP Flow Information Export (IPFIX) Protocol",
@@ -505,7 +655,7 @@
       "subdomains": [
         "3.2"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 2865: Remote Authentication Dial In User Service (RADIUS)",
@@ -517,7 +667,7 @@
         "4.1",
         "4.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "RFC 8907: The TACACS+ Protocol",
@@ -528,7 +678,7 @@
       "subdomains": [
         "4.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "IEEE GET Program: free access to IEEE 802 standards",
@@ -542,7 +692,7 @@
         "2.3",
         "4.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "IEEE 802.11 Wireless LAN Working Group",
@@ -554,7 +704,7 @@
         "1.5",
         "2.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Wi-Fi Alliance: Wi-Fi security (WPA3)",
@@ -565,7 +715,7 @@
       "subdomains": [
         "2.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-207: Zero Trust Architecture",
@@ -577,7 +727,7 @@
         "1.8",
         "4.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-145: The NIST Definition of Cloud Computing",
@@ -588,7 +738,7 @@
       "subdomains": [
         "1.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
@@ -600,7 +750,7 @@
         "1.2",
         "4.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-153: Guidelines for Securing Wireless Local Area Networks",
@@ -612,7 +762,7 @@
         "2.3",
         "4.2"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems",
@@ -623,7 +773,7 @@
       "subdomains": [
         "3.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security",
@@ -634,7 +784,7 @@
       "subdomains": [
         "4.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "PCI Security Standards Council document library",
@@ -645,7 +795,7 @@
       "subdomains": [
         "4.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "General Data Protection Regulation (EU) 2016/679, EUR-Lex",
@@ -656,7 +806,7 @@
       "subdomains": [
         "4.1"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "MITRE ATT&CK: Adversary-in-the-Middle: ARP Cache Poisoning (T1557.002)",
@@ -667,7 +817,7 @@
       "subdomains": [
         "4.2"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CISA: Understanding and Responding to Distributed Denial-of-Service Attacks",
@@ -678,7 +828,7 @@
       "subdomains": [
         "4.2"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "AWS: What is Amazon VPC?",
@@ -689,7 +839,7 @@
       "subdomains": [
         "1.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "AWS Direct Connect User Guide",
@@ -700,7 +850,7 @@
       "subdomains": [
         "1.3"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Microsoft Learn: Windows commands reference",
@@ -711,7 +861,7 @@
       "subdomains": [
         "5.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Linux man page: ip(8)",
@@ -722,7 +872,7 @@
       "subdomains": [
         "5.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Network+ Study Guide: Exam N10-009, 6th Edition (Lammle and Buhagiar, Sybex)",
@@ -730,7 +880,7 @@
       "category": "book",
       "cost": "paid",
       "note": "A full study guide organized by the five domains, with online practice questions and flashcards.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "CompTIA Network+ N10-009 Cert Guide, 2nd Edition (Sequeira, Pearson IT Certification)",
@@ -738,7 +888,7 @@
       "category": "book",
       "cost": "paid",
       "note": "A second full guide with per-chapter quizzes and key-topic tables, useful as a cross-check on the first.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Professor Messer: CompTIA Network+ N10-009 Training Course",
@@ -746,7 +896,7 @@
       "category": "course",
       "cost": "free",
       "note": "A free video course that follows the N10-009 objectives in order.",
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Cisco Networking Academy: Networking Basics",
@@ -760,7 +910,7 @@
         "1.7",
         "2.2"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Wireshark",
@@ -774,7 +924,7 @@
         "3.2",
         "5.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "tcpdump and libpcap",
@@ -786,7 +936,7 @@
         "3.2",
         "5.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Nmap Reference Guide",
@@ -798,7 +948,7 @@
         "3.2",
         "5.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "iperf3",
@@ -810,7 +960,7 @@
         "5.4",
         "5.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     },
     {
       "title": "Cisco Packet Tracer",
@@ -824,7 +974,7 @@
         "5.3",
         "5.5"
       ],
-      "lastChecked": "2026-11-11"
+      "lastChecked": "2026-11-12"
     }
   ],
   "forms": [
