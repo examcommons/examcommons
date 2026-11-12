@@ -214,7 +214,7 @@
     {
       "title": "CompTIA CertMaster Labs",
       "url": "https://www.comptia.org/en-us/resources/certmaster-training/labs/",
-      "category": "course",
+      "category": "lab",
       "cost": "paid",
       "note": "CompTIA's browser-based labs, the closest official practice for the hands-on, performance-based items this app cannot reproduce.",
       "subdomains": [
@@ -815,7 +815,7 @@
     {
       "title": "Cisco Packet Tracer",
       "url": "https://www.netacad.com/cisco-packet-tracer",
-      "category": "tool",
+      "category": "lab",
       "cost": "free",
       "note": "A free network simulator for practicing VLANs, trunking, routing and device show commands.",
       "subdomains": [
