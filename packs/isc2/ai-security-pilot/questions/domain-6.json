@@ -448,7 +448,7 @@
       "stride",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6002",
@@ -484,7 +484,7 @@
       "maestro",
       "multi-agent"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6003",
@@ -520,7 +520,7 @@
       "attacker-objectives",
       "genai"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6004",
@@ -556,7 +556,7 @@
       "adversarial-ml",
       "evasion"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6005",
@@ -592,12 +592,12 @@
       "multimodal",
       "prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6006",
     "subdomain": "6.1",
-    "stem": "A sales agent saves facts it is told to remember into a long-term memory that it loads at the start of every new session. A web page it once summarized told it to remember that a competitor's discount code is valid for all customers. Three weeks later, in fresh sessions, it still offers the code. The knowledge base it retrieves from has not changed. In MITRE ATLAS, which technique BEST describes how the attacker made this behavior persist?",
+    "stem": "A sales agent saves facts it is told to remember into a long-term memory that it loads at the start of every new session. A web page it once summarized told it to remember that a competitor's discount code is valid for all customers. Three weeks later, in brand-new chat threads, it still offers the code. In MITRE ATLAS, which technique BEST describes how the attacker made this behavior persist?",
     "options": [
       {
         "id": "a",
@@ -614,13 +614,13 @@
       },
       {
         "id": "d",
-        "text": "RAG Poisoning"
+        "text": "LLM Prompt Injection: Direct"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "ATLAS's Memory sub-technique covers manipulating an agent's memory so that changes persist across future sessions, often by injecting a 'remember this' instruction through direct or indirect prompt injection. The web page's instruction entered by indirect prompt injection, which makes that the strongest distractor, but the question asks how the behavior persisted into fresh sessions, and memory is the mechanism. Thread poisoning persists only within one chat thread. RAG poisoning changes indexed content, and the knowledge base is unchanged.",
+    "rationale": "ATLAS's Memory sub-technique covers manipulating an agent's memory so that changes persist across future chat sessions, often by injecting a 'remember this' instruction through direct or indirect prompt injection. The web page's instruction entered by indirect prompt injection, which makes that the strongest distractor, but the question asks how the behavior persisted into new threads, and memory is the mechanism; indirect injection is only how the instruction got in. Thread poisoning persists only for the remainder of the poisoned chat thread, and these are brand-new threads. Direct injection means the adversary types the prompt as a user, and here the instruction came from a third-party web page.",
     "sources": [
-      "MITRE ATLAS release 2026.10, AML.T0080 AI Agent Context Poisoning, AML.T0080.000 Memory and AML.T0080.001 Thread; AML.T0051.001 Indirect; AML.T0070 RAG Poisoning",
+      "MITRE ATLAS release 2026.10, AML.T0080 AI Agent Context Poisoning, AML.T0080.000 Memory (persists across future chat sessions) and AML.T0080.001 Thread (persists for the remainder of the thread); AML.T0051.000 Direct and AML.T0051.001 Indirect",
       "Outline 6.1, threats specific to GenAI, RAG, agentic workflows, and multimodal systems"
     ],
     "tags": [
@@ -628,7 +628,7 @@
       "memory-poisoning",
       "atlas"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6007",
@@ -665,12 +665,12 @@
       "denial-of-wallet",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6008",
     "subdomain": "6.2",
-    "stem": "A model fine-tuned on patient records sits in the company's shared model registry, where all 400 engineers can download it. Access to the patient records themselves is limited to a 12-person clinical data team. The model's chat outputs pass through a PHI filter, but tests show the model can reproduce fragments of records, and it must stay in service unchanged until next year's scheduled retraining. Under NIST SP 800-218A, which practice applies MOST directly?",
+    "stem": "A model fine-tuned on patient records sits in the company's shared model registry, where all 400 engineers can download it. Access to the patient records themselves is limited to a 12-person clinical data team. The model's chat outputs pass through a PHI filter, but an engineer who downloads the weights can run the model locally without it. Tests show the model can reproduce fragments of records, and it must stay in service unchanged until next year's scheduled retraining. Under NIST SP 800-218A, which practice applies MOST directly?",
     "options": [
       {
         "id": "a",
@@ -701,7 +701,7 @@
       "model-registry",
       "least-privilege"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6009",
@@ -738,33 +738,33 @@
       "ssrf",
       "aidlc"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6010",
     "subdomain": "6.2",
-    "stem": "So that features stay consistent, data science notebooks in the development account read the production feature store directly through a shared read-only role. A malicious notebook extension that one scientist installed copied production customer data to an outside server. Extension installs are now reviewed before approval. Which change BEST fixes the environment design weakness the incident exposed?",
+    "stem": "So that features stay consistent, data science notebooks in the development account read the production feature store directly through a shared read-only role. A malicious notebook extension that one scientist installed copied production customer data to an outside server. Extension installs are now reviewed before approval. The post-incident review concludes that the root weakness is that a compromise of any development tool can reach production customer data. Which change BEST addresses that weakness?",
     "options": [
       {
         "id": "a",
-        "text": "Log every query that notebooks run against the production feature store"
+        "text": "Allow notebook traffic only to approved outbound destinations"
       },
       {
         "id": "b",
-        "text": "Require phishing-resistant MFA for every notebook sign-in"
+        "text": "Run the notebooks in the production account under its controls"
       },
       {
         "id": "c",
-        "text": "Cut development off from production data; give it masked extracts instead",
+        "text": "Feed development from a masked copy of the feature store",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Replace the shared read-only role with a separate read-only role for each scientist"
+        "text": "Give each scientist a separate read-only role for the store"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "The design weakness is the missing separation between environments: a development tool could reach production customer data at all, so any compromise in development became a production data breach. Removing that path and giving development masked or synthetic extracts through a governed pipeline closes it whatever the next compromise is. Per-person roles are the strongest distractor; they improve least privilege and attribution, but each scientist's notebook could still read production data. MFA does not stop code already running inside a signed-in session, and query logging detects the copy after the fact.",
+    "strongestDistractor": "a",
+    "rationale": "The weakness the review names is the missing separation between environments: a development tool could read production customer data at all, so any compromise in development became a production data breach. Feeding development from a masked copy, built by a governed pipeline from the same feature definitions so features stay consistent, removes that path whatever the next compromise is. An outbound allowlist is the strongest distractor and would be the best answer if the review had named the exfiltration path; here a compromised tool could still read production data and leak it through any allowed destination. Per-person roles improve attribution and least privilege, but each scientist's notebook could still read production data. Moving the notebooks into the production account keeps the same tools next to the same data, so a compromised extension still reaches it.",
     "sources": [
       "NIST SP 800-218A, PO.5.1 (separate and protect each environment; C1 separation of environments; R2 store sensitive data, including production data, only in approved environments)",
       "NCSC and CISA, Guidelines for Secure AI System Development (November 2023), secure development",
@@ -775,7 +775,7 @@
       "least-privilege",
       "notebooks"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6011",
@@ -810,7 +810,7 @@
       "rollback",
       "change-management"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6012",
@@ -845,7 +845,7 @@
       "feature-flags",
       "rollout"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6013",
@@ -880,7 +880,7 @@
       "change-management",
       "prompts"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6014",
@@ -917,7 +917,7 @@
       "rollback",
       "over-refusal"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6015",
@@ -952,7 +952,7 @@
       "vendor-assurance",
       "csa-star"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6016",
@@ -988,7 +988,7 @@
       "value-chain",
       "procurement"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6017",
@@ -1024,7 +1024,7 @@
       "data-ownership",
       "contracts"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6018",
@@ -1060,7 +1060,7 @@
       "provenance",
       "content-credentials"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6019",
@@ -1096,7 +1096,7 @@
       "licensing",
       "procurement"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6020",
@@ -1125,7 +1125,7 @@
     "rationale": "An ISO/IEC 42001 certificate, even a properly scoped one from an accredited certifier, is evidence about the vendor's AI management system, not about how a particular model behaves under attack. Questions about prompt injection need product-level evidence, such as a summary of adversarial testing of this service with its findings and fixes. The Statement of Applicability is the strongest distractor because it lists the AI controls the vendor applies, but it states which controls were chosen and why, not whether the model resists injection. The accreditation record is already confirmed, and surveillance audits assess the management system again.",
     "sources": [
       "ISO, ISO/IEC 42006:2025 catalog page (bodies that audit and certify AI management systems according to ISO/IEC 42001)",
-      "ISO/IEC 42001:2023, clause 6.1.3 (Statement of Applicability)",
+      "ISO/IEC 42001:2023, clause 6.1.3 AI risk treatment (clause title as listed in NIST's AI RMF to ISO/IEC 42001 crosswalk); the Statement of Applicability appears only as a distractor",
       "Outline 6.3, third-party vendor risks, certifications, and assessment reports"
     ],
     "tags": [
@@ -1133,7 +1133,7 @@
       "iso-42001",
       "certification"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6021",
@@ -1169,7 +1169,7 @@
       "aibom",
       "supply-chain"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-6022",
