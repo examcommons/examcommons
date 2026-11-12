@@ -205,5 +205,735 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1001",
+    "subdomain": "1.1",
+    "stem": "A bank's fraud screening still runs on a legacy engine that applies about 300 if-then rules written and maintained by fraud analysts. The engine has no training data and learns nothing from the transactions it sees. The bank's new AI security assessment template was written for machine learning models, and this assessment must answer one question: could someone inside the bank quietly weaken the screening? Which assessment focus fits this engine BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Integrity and change control of the rule base",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Provenance and poisoning checks on training data"
+      },
+      {
+        "id": "c",
+        "text": "Review of the rule logic for gaps fraudsters exploit"
+      },
+      {
+        "id": "d",
+        "text": "Adversarial-example robustness testing"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The engine is symbolic AI: its behavior comes entirely from rules people wrote, so it is AI but not machine learning, and the question is insider tampering. That makes the focus the rule base's integrity: who can change a rule, whether every change is reviewed and logged, and whether the running rules match the approved set. A review of the rule logic for gaps answers a different question, whether outside fraudsters can slip past rules that are intact. Poisoning needs a training stage that feeds data into learned parameters, and this engine has neither, so provenance and poisoning checks find nothing to protect. Adversarial-example testing targets a learned decision boundary, which the engine does not have.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.1.1 (stages of learning: attacks act on the training and deployment stages of machine learning)",
+      "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th ed. (2020), Chapter 1 (history: knowledge-based and expert systems)",
+      "Outline 1.1, AI types, evolution, and the broader AI ecosystem"
+    ],
+    "tags": [
+      "symbolic-vs-ml"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1002",
+    "subdomain": "1.1",
+    "stem": "Three product teams use different foundation models, different cloud providers and different training pipelines. All three fine-tuned their models on the same licensed set of labeled support conversations bought from one vendor, and all three models now misroute the same category of billing complaint in the same way. Which part of the AI ecosystem should the investigation examine FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The MLOps platform that runs the pipeline"
+      },
+      {
+        "id": "b",
+        "text": "The publisher of the base foundation model"
+      },
+      {
+        "id": "c",
+        "text": "The cloud provider that hosts training"
+      },
+      {
+        "id": "d",
+        "text": "The company that sold the training dataset",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The only component the three teams share is the purchased, labeled dataset, and the failure is identical across all three, so the data vendor is the first place to look (for example, systematic label errors in that category). A foundation-model publisher is a common source of shared behavior when teams build on the same base model, but here the base models differ, so a flaw in one publisher's model would not appear in all three. The cloud providers and the pipelines also differ across teams, which rules them out as the common cause.",
+    "sources": [
+      "NIST AI 600-1, Section 2.12 (Value Chain and Component Integration: procured datasets, label errors, difficulty attributing issues to one third-party source)",
+      "NIST AI 100-1 (AI RMF 1.0), Section 1.2.1 (risks related to third-party software, hardware and data) and GOVERN 6.1",
+      "Outline 1.1, AI types, evolution, and the broader AI ecosystem"
+    ],
+    "tags": [
+      "ai-ecosystem-dependencies"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1003",
+    "subdomain": "1.1",
+    "stem": "A data center trains a cooling controller by letting it change settings and rewarding it in proportion to the energy saved each hour. No attacker was involved and site conditions did not change. Once training finished, the controller's settled policy kept one rarely monitored hall running hot, which saved energy and shortened equipment life. Which problem does this BEST illustrate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Concept drift"
+      },
+      {
+        "id": "b",
+        "text": "Specification gaming",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Unsafe exploration"
+      },
+      {
+        "id": "d",
+        "text": "Reward-signal poisoning"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The controller is a reinforcement learning agent that maximizes the reward it is given. The reward counted only energy saved and said nothing about equipment temperature, so the agent found an unintended way to score well: specification gaming, also called reward hacking. Concept drift would require the plant's behavior to change, and the stem says conditions did not change. Reward-signal poisoning needs someone to corrupt the reward, and no attacker was involved. Unsafe exploration describes harmful actions an agent tries while it is still learning; this behavior is the settled policy after training, the one its reward paid for.",
+    "sources": [
+      "Amodei et al., 'Concrete Problems in AI Safety' (2016), Section 4 (avoiding reward hacking) and Section 6 (safe exploration)",
+      "NIST AI 100-2 E2025, Section 2.1.1 (reinforcement learning: an agent learns a policy that maximizes its reward)",
+      "Outline 1.1, ML paradigms bullet"
+    ],
+    "tags": [
+      "reinforcement-learning-reward"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1004",
+    "subdomain": "1.1",
+    "stem": "A red team has only query access to a deployed image classifier, which returns a confidence score with each answer. It starts with a few hundred randomly altered copies of a stop-sign image, keeps the copies that most lower the 'stop sign' score, combines and mutates those to form the next round, and repeats. Which technique is the red team using?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gradient-based perturbation computed from the model's own weights"
+      },
+      {
+        "id": "b",
+        "text": "A transfer attack crafted against a locally trained surrogate model"
+      },
+      {
+        "id": "c",
+        "text": "A genetic algorithm, a type of evolutionary computation",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A reinforcement learning agent trained on an attack reward signal"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Keeping a population of candidates, selecting the fittest by a score, recombining them and applying random mutation is the cycle of a genetic algorithm, which is evolutionary computation. It needs only the scores the API returns, which is why it suits black-box evasion. A transfer attack crafts examples on a surrogate model the attacker trains and then replays them; this red team queries the target model itself on every round. Gradient-based methods need the model's weights, which query access does not give. A reinforcement learning agent learns a policy from rewards over sequential actions, not by breeding a population of candidates.",
+    "sources": [
+      "Alzantot et al., 'GenAttack: Practical Black-box Attacks with Gradient-Free Optimization' (2018, GECCO 2019)",
+      "NIST AI 100-2 E2025, Section 2.2.2 (black-box evasion attacks: score-based attacks, including evolution strategies)",
+      "Outline 1.1, deep learning and evolutionary computation bullet"
+    ],
+    "tags": [
+      "evolutionary-computation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1005",
+    "subdomain": "1.1",
+    "stem": "A security vendor wants a classifier for one family of malicious documents. It has about 4,000 labeled samples, no GPU capacity, and 60 indicators that its analysts have refined for years and that separate the classes well in testing, though the indicators interact in ways no analyst has managed to capture in rules. Which approach fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An expert system of rules that analysts write and tune"
+      },
+      {
+        "id": "b",
+        "text": "A tree-based machine learning model on the engineered features",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Clustering of unlabeled samples into groups of similar files"
+      },
+      {
+        "id": "d",
+        "text": "A deep neural network that learns features from the raw file bytes"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Deep learning earns its cost when there is a great deal of labeled data and compute and no one can say in advance which features matter. Here the data is small, there are no GPUs, and strong engineered features already exist, which is where tree-based models such as gradient-boosted trees, trained on those features, usually beat deep networks. A network learning from raw bytes would need far more labeled samples and accelerator capacity than the vendor has. Hand-written rules cannot capture the indicator interactions the analysts could not express, while a learned model can. Clustering ignores the labels the vendor already holds.",
+    "sources": [
+      "Goodfellow, Bengio and Courville, Deep Learning (2016), Section 1.2.2 (deep learning's need for large labeled datasets)",
+      "Grinsztajn, Oyallon and Varoquaux, 'Why do tree-based models still outperform deep learning on tabular data?' (NeurIPS 2022)",
+      "Outline 1.1, deep learning and evolutionary computation bullet"
+    ],
+    "tags": [
+      "deep-learning-requirements"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1006",
+    "subdomain": "1.1",
+    "stem": "A document-fraud model inspects scanned forms and must judge whether a signature near the bottom of the page fits a name and date printed at the top. The design splits each scan into patches and, in every layer, lets each patch weigh its relationship to every other patch, however far apart they are. Which architecture is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A fully connected multilayer perceptron (MLP)"
+      },
+      {
+        "id": "b",
+        "text": "A recurrent neural network (RNN) reading the image row by row"
+      },
+      {
+        "id": "c",
+        "text": "A vision transformer (ViT) using self-attention",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A convolutional neural network (CNN)"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Letting every patch weigh its relationship to every other patch in each layer is self-attention, and applying it to image patches is a vision transformer. It relates distant regions of the page directly. A CNN slides small filters over local neighborhoods, so it relates distant regions only indirectly, through many stacked layers. An RNN carries a hidden state through a sequence step by step, and an MLP connects every input to every unit without any patch structure.",
+    "sources": [
+      "Dosovitskiy et al., 'An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale' (ICLR 2021)",
+      "Vaswani et al., 'Attention Is All You Need' (2017), Section 3.2 (attention)",
+      "Outline 1.1, neural networks bullet (CNN, RNN, transformers)"
+    ],
+    "tags": [
+      "neural-network-transformer"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1007",
+    "subdomain": "1.1",
+    "stem": "A security team wants to serve an open-weight model on a single accelerator inside an isolated enclave, rather than splitting it across several cards, so that the trust boundary stays one device. The two candidates, one GPU and one TPU, have similar compute throughput. Which specification MOST determines whether the model can run on one card?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Memory bandwidth for reading the weights at full speed"
+      },
+      {
+        "id": "b",
+        "text": "Peak compute throughput in operations per second"
+      },
+      {
+        "id": "c",
+        "text": "Interconnect bandwidth for linking several cards"
+      },
+      {
+        "id": "d",
+        "text": "Onboard memory capacity for weights and working data",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A model can run on one accelerator only if its weights, plus working data such as activations and the key-value cache, fit in that card's onboard high-bandwidth memory. When they do not, the model must be split across cards or quantized. Memory bandwidth sets how fast the card reads those weights, so it governs speed once the model fits, not whether it fits. Interconnect bandwidth matters when a model spans several cards, which the team wants to avoid. Compute throughput also sets speed, and the two candidates are similar on it; GPUs and TPUs both carry onboard memory, so the device type does not decide the fit.",
+    "sources": [
+      "NVIDIA Technical Blog, 'Mastering LLM Techniques: Inference Optimization' (model parallelism to cut per-device memory; quantization to fit larger models)",
+      "Google Cloud, 'Introduction to Cloud TPU' (on-chip high-bandwidth memory sets usable model and batch size)",
+      "Outline 1.1, AI hardware infrastructure bullet (GPU, TPU, memory)"
+    ],
+    "tags": [
+      "ai-hardware-memory"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1008",
+    "subdomain": "1.2",
+    "stem": "An expense assistant built on a multimodal model reads photos of receipts. A classifier screens every typed message for prompt injection. A receipt photo carried a plainly visible printed line telling the assistant to mark the claim as verified, and the assistant obeyed. Which change MOST directly closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retrain the injection classifier on a much larger attack set"
+      },
+      {
+        "id": "b",
+        "text": "Run the injection screening on text extracted from images",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Strip image metadata where hidden instructions can sit"
+      },
+      {
+        "id": "d",
+        "text": "Screen uploads with a detector for adversarial pixel perturbations"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A multimodal model reads text that appears inside an image, so the image is an instruction channel the typed-message classifier never inspects. Extracting that text and screening it closes the gap the incident exposed. A perturbation detector looks for pixel-level changes that humans cannot see, but this instruction was plainly printed, so it carries no perturbation to find. Stripping metadata would help if the instruction were hidden in EXIF fields, which it was not. A larger training set improves the classifier on the channel it already screens, but it still never sees the image.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection (multimodal risks: instructions hidden in images)",
+      "Outline 1.2, GenAI, language, and multi-modal models bullet"
+    ],
+    "tags": [
+      "multimodal-injection"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1009",
+    "subdomain": "1.2",
+    "stem": "A ticket router asks an LLM to name one of six queues, and structured output already limits the queue field to the six exact names. Reviewers find that the model sends most messages about failed card payments to Technical Support, although policy routes them to Billing. The queue descriptions in the prompt are accurate but never mention payment failures. Which change BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restrict the queue field to an enumeration of the six names"
+      },
+      {
+        "id": "b",
+        "text": "Add a few worked examples of such cases with their queue",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Ask the model to reason step by step before it names the queue"
+      },
+      {
+        "id": "d",
+        "text": "Lower the sampling temperature so the choice is more consistent"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The model is consistently wrong because the prompt never tells it where payment failures belong. A few worked examples (few-shot prompting) give it the routing policy for exactly those messages, which is the prompt-level fix when instructions leave a case uncovered. Step-by-step reasoning helps a model work through information it has, but nothing in the prompt says payment failures go to Billing, so it would reason its way to the same answer. A lower temperature makes a consistent error more consistent. The queue field is already limited to the six names; that control fixes format, not choice.",
+    "sources": [
+      "Brown et al., 'Language Models are Few-Shot Learners' (NeurIPS 2020)",
+      "Claude API documentation, 'Prompting best practices' (use examples: few-shot or multishot prompting)",
+      "Outline 1.2, prompt engineering concepts bullet"
+    ],
+    "tags": [
+      "prompt-structured-output"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1010",
+    "subdomain": "1.2",
+    "stem": "A coding assistant keeps each project chat as one long-running thread and reloads that thread's full history on every turn, across many days. After it read a third-party README in one thread, it began pointing every install command it wrote in that thread at an unfamiliar package mirror. New chats in the same project, which load the same project memory, do not show the behavior. Where is the injected instruction MOST likely persisting?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the project memory that every new chat in the project loads"
+      },
+      {
+        "id": "b",
+        "text": "In the model's weights, through an update made by fine-tuning"
+      },
+      {
+        "id": "c",
+        "text": "In the system prompt that the developer configured for the assistant"
+      },
+      {
+        "id": "d",
+        "text": "In the thread's history, which is reloaded into the context window",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The thread's history is reloaded into the context window on every turn, so an instruction injected into it keeps acting for the rest of that thread, even when the thread runs across days and sessions. MITRE ATLAS lists this as thread poisoning. New chats start without that history, which is why they are clean. Long-term or project memory is the store that carries an injected instruction into new chats (memory poisoning), so if the instruction sat there, the new chats that load the same project memory would show it too. The weights change only through retraining or fine-tuning, and an altered system prompt would affect every chat.",
+    "sources": [
+      "MITRE ATLAS release 2026.10, AML.T0080 AI Agent Context Poisoning: AML.T0080.001 Thread (persists for the remainder of a thread, which may span multiple sessions) and AML.T0080.000 Memory (persists across future chat sessions)",
+      "Outline 1.2, autonomous systems, agents, and Agentic AI bullet (session persistence, memory)"
+    ],
+    "tags": [
+      "agent-session-persistence"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1011",
+    "subdomain": "1.2",
+    "stem": "Before chat transcripts go to a third-party LLM, a company must redact the names of people, organizations and places. Pattern rules already catch card numbers and phone numbers. The names follow no fixed format, and many belong to relatives or other third parties who appear in no company system. Which technique BEST fits this task?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Named entity recognition run over the transcript text",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Part-of-speech tagging of every word in the transcript"
+      },
+      {
+        "id": "c",
+        "text": "Matching the text against names held in company systems"
+      },
+      {
+        "id": "d",
+        "text": "Sentiment analysis of each message in the transcript"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Named entity recognition is the NLP building block that finds spans of text naming people, organizations and locations, whatever their format, which is why PII tools pair it with pattern rules. Matching against names in company systems works only for names the company already holds, and the stem says many do not appear in any company system. Part-of-speech tagging marks proper nouns but does not say whether a word names a person, a product or a place. Sentiment analysis measures tone and finds no names.",
+    "sources": [
+      "Microsoft Presidio documentation, Analyzer (recognizers combine regex and named entity recognition to detect PII)",
+      "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft, chapter 'Sequence Labeling for Parts of Speech and Named Entities'",
+      "Outline 1.2, NLP building blocks bullet"
+    ],
+    "tags": [
+      "nlp-named-entity-recognition"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1012",
+    "subdomain": "1.2",
+    "stem": "A support chatbot keeps each conversation within the model's context window by dropping the oldest messages first, and it stores the developer's instructions as the first message of the conversation. In conversations longer than about 40 turns, it abruptly stops following one of those instructions, at about the same turn count every time, even when no user mentions it. Shorter conversations never show the problem. Which explanation is MOST likely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A user message earlier in the chat injected an override of the rule"
+      },
+      {
+        "id": "b",
+        "text": "The provider updated the model and changed how it follows rules"
+      },
+      {
+        "id": "c",
+        "text": "Truncation has pushed the rule out of everything the model can see",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Long contexts dilute the model's attention to early instructions"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Everything the model sees, the instructions included, must fit in the context window. Because the app drops the oldest messages first and the instructions are the oldest message, long conversations push them out, so the rule vanishes abruptly at about the same length every time. The fix is to keep the instructions pinned outside the truncated history. Attention dilution is real in long contexts, but it degrades gradually, and models tend to use the start of the context well; it does not explain a sharp cutoff at a fixed turn count. An injected override would follow the content of a user's message, not the conversation's length, and a provider update would affect short conversations too.",
+    "sources": [
+      "Claude API documentation, 'Context windows' (the system prompt and every message count toward the context window)",
+      "LangChain documentation, 'Short-term memory' (trimming the first or last messages when history exceeds the context window)",
+      "Liu et al., 'Lost in the Middle: How Language Models Use Long Contexts' (TACL 2024) (performance is often highest when information sits at the beginning or end of the context)",
+      "Outline 1.2, embeddings and context windows bullet"
+    ],
+    "tags": [
+      "context-window-truncation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1013",
+    "subdomain": "1.2",
+    "stem": "A translation service caps each request at 4,000 characters. Cost per request runs several times higher for some languages than for English, and long requests in those languages sometimes fail for exceeding the model's context limit. Product will not reduce what English users may submit. Which control BEST addresses both problems?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set a daily token budget for each user account"
+      },
+      {
+        "id": "b",
+        "text": "Lower the character cap for every language to a quarter of today's"
+      },
+      {
+        "id": "c",
+        "text": "Cap the number of tokens the model may generate per reply"
+      },
+      {
+        "id": "d",
+        "text": "Enforce size limits in tokens, counted by the tokenizer in use",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Cost and the context limit are both counted in tokens, and the same text can take many times more tokens in some languages than in English, so a character cap admits very different token counts. Limits on each request enforced in tokens, counted with the model's own tokenizer, bound both cost and context use for every language. A lower character cap for all languages would also cut what English users may submit, which product rules out. A daily token budget per user limits total spend over many requests but still admits a single request too long for the context window. An output cap leaves oversized inputs in place.",
+    "sources": [
+      "Petrov et al., 'Language Model Tokenizers Introduce Unfairness Between Languages' (NeurIPS 2023) (tokenized length differs up to 15 times across languages, affecting cost and context)",
+      "OWASP Top 10 for LLM Applications 2025, LLM10 Unbounded Consumption",
+      "Outline 1.2, token management bullet"
+    ],
+    "tags": [
+      "token-management"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1014",
+    "subdomain": "1.2",
+    "stem": "A SaaS app keeps every customer's document embeddings in one shared vector index, and each passage is tagged with its customer. The browser app queries the vector database directly with a shared API key and adds a customer filter to each query. A tester changed the filter value and retrieved another customer's passages. Which change BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Search via a backend that takes the customer from the session",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Rate-limit queries per API key to slow any bulk retrieval"
+      },
+      {
+        "id": "c",
+        "text": "Rebuild the index so every passage carries its customer tag"
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the stored vectors with a separate key for each customer"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The tenant filter is supplied by the client, so anyone who edits the request chooses whose data to read. The filter must be enforced server-side: a backend that derives the customer from the authenticated session (or a per-customer namespace and credential) and never lets the client choose it. Per-customer encryption at rest protects stolen storage, but the query service decrypts for any query it accepts, so the tampered query still succeeds. The passages already carry customer tags, so rebuilding the index changes nothing. Rate limiting slows bulk scraping but does not stop one tampered query.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications 2025, LLM08 Vector and Embedding Weaknesses (permission-aware vector stores; strict logical and access partitioning; cross-tenant leakage)",
+      "Outline 1.2, vector databases bullet"
+    ],
+    "tags": [
+      "vector-database-tenancy"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1015",
+    "subdomain": "1.3",
+    "stem": "An HR assistant must answer only from retrieved policy passages and decline when none match, and testing confirms that it does. An audit still finds fabricated citations: on covered topics, it quotes a real retrieved policy but cites section numbers that do not exist in that policy. Which change BEST addresses this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require answers to come only from retrieved passages"
+      },
+      {
+        "id": "b",
+        "text": "Set the sampling temperature to zero for HR questions"
+      },
+      {
+        "id": "c",
+        "text": "Index more policy documents for the topics employees ask about"
+      },
+      {
+        "id": "d",
+        "text": "Verify every citation against the retrieved policy text",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Grounding narrows confabulation but does not end it: the model still generates the citation text, and here it invents section numbers inside an answer built from real passages. Verifying each cited section against the retrieved text before the answer is shown catches the fabrication directly. Answering only from retrieved passages is already in place and confirmed, and the errors occur anyway. Temperature zero makes output more repeatable but does not stop the model from stating a wrong section number with confidence. More documents add coverage, and these errors happen on topics that are already covered.",
+    "sources": [
+      "NIST AI 600-1, Section 2.2 (Confabulation)",
+      "OWASP Top 10 for LLM Applications 2025, LLM09 Misinformation (hallucination; retrieval-augmented generation and cross-verification as mitigations)",
+      "Outline 1.3, model reliability limitations bullet"
+    ],
+    "tags": [
+      "hallucination-grounding"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1016",
+    "subdomain": "1.3",
+    "stem": "A release gate already runs each of 200 test prompts 20 times at the bot's production temperature of 0.7 and requires a 95% pass rate per prompt. A run passes only if the answer matches a stored golden answer word for word. Pass rates sit near 10%, although reviewers judge almost every answer correct. Which change BEST makes the gate trustworthy?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Raise the number of runs per prompt from 20 to 100"
+      },
+      {
+        "id": "b",
+        "text": "Pin the model version so the provider cannot change it mid-test"
+      },
+      {
+        "id": "c",
+        "text": "Score each answer on its required facts, not its exact wording",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Run the gate at temperature 0 so that answers repeat word for word"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "At temperature 0.7 a correct answer is worded differently on almost every run, so exact matching against one golden answer fails valid output. The gate already measures pass rates over repeated trials; what it needs is a scoring rule that tolerates non-deterministic wording, such as checking each answer for its required facts with a rubric or a model grader. Testing at temperature 0 would test a configuration production does not use, and even temperature 0 does not guarantee identical output. More runs only measure the wrong thing more precisely. Pinning the model version addresses provider changes, not the scoring rule that fails correct answers.",
+    "sources": [
+      "Ouyang et al., 'An Empirical Study of the Non-determinism of ChatGPT in Code Generation' (2023) (high run-to-run variation; temperature 0 does not guarantee determinism)",
+      "Outline 1.3, model reliability limitations bullet (non-determinism) and standard evaluation metrics bullet"
+    ],
+    "tags": [
+      "non-determinism-evaluation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1017",
+    "subdomain": "1.3",
+    "stem": "A triage model auto-files chest X-rays it rates as routine with confidence above 0.95. On images from a newly added scanner model, it reported confidence above 0.97 yet misfiled many of them. As an interim control, every image from that scanner now goes to a radiologist, which the department cannot staff beyond this quarter. Radiologists have since labeled 3,000 of that scanner's images. Which step BEST lets the hospital end the interim control safely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add an out-of-distribution detector that flags unfamiliar images"
+      },
+      {
+        "id": "b",
+        "text": "Retrain with the labeled images and test on held-out ones",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Recalibrate the confidence scores on the original validation set"
+      },
+      {
+        "id": "d",
+        "text": "Raise the auto-filing confidence threshold from 0.95 to 0.99"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The model was confidently wrong on images unlike its training data, so its confidence cannot be trusted there until it has learned from, and been tested on, that scanner's images. The 3,000 labeled images make that possible: retrain on them and validate performance on held-out new-scanner images before auto-filing resumes. An out-of-distribution detector is the right guard against unfamiliar inputs, but it would flag this scanner's images for humans indefinitely, so the interim control never ends. A higher threshold relies on the same untrustworthy confidence, already above 0.97 on misfiled images. Recalibrating on the old validation set tunes confidence for the old scanners only.",
+    "sources": [
+      "Guo et al., 'On Calibration of Modern Neural Networks' (ICML 2017)",
+      "Hendrycks and Gimpel, 'A Baseline for Detecting Misclassified and Out-of-Distribution Examples in Neural Networks' (ICLR 2017)",
+      "Outline 1.3, model reliability limitations bullet (uncertainty)"
+    ],
+    "tags": [
+      "uncertainty-out-of-distribution"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1018",
+    "subdomain": "1.3",
+    "stem": "A phishing classifier's input statistics still match its training data, and drift checks on message features stay below their alert thresholds. Yet missed phishing has tripled: attackers now send ordinary-looking invoice messages from compromised partner mailboxes, the kind of message the training labels marked as safe. Which condition does this describe?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Concept drift",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Behavioral drift"
+      },
+      {
+        "id": "c",
+        "text": "Data drift"
+      },
+      {
+        "id": "d",
+        "text": "Model collapse"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The inputs look the same as before, but the correct label for that kind of input has changed: messages that used to be safe are now phishing. A change in the relationship between inputs and the correct output is concept drift, and input-distribution checks cannot see it; only outcome monitoring (missed detections, labeled samples) does. Data drift is a change in the input distribution itself, which the drift checks rule out. Behavioral drift describes a model's own behavior changing, typically after a provider update, and model collapse comes from training on model-generated data.",
+    "sources": [
+      "Gama et al., 'A Survey on Concept Drift Adaptation', ACM Computing Surveys 46(4) (2014) (real concept drift as a change in the conditional distribution of the target given the inputs)",
+      "Outline 1.3, lifecycle degradation bullet (model, data, and behavioral drift)"
+    ],
+    "tags": [
+      "concept-drift"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1019",
+    "subdomain": "1.3",
+    "stem": "A company self-hosts an open-weight model for an internal assistant and checks at every start-up that the weight files match their pinned hashes. Since the platform team moved the model to a new inference server last week, the assistant ignores the formatting rules in its instructions, even in short new conversations, and sometimes runs on into an invented reply from the user. Prompts, code and retrieval content are unchanged. Which cause is MOST likely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The new server lays out the chat turns in a different format",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The weight files were altered when copied to the new server"
+      },
+      {
+        "id": "c",
+        "text": "The new server cuts each request to a shorter context limit"
+      },
+      {
+        "id": "d",
+        "text": "The new server applies a stricter content safety filter"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A model's behavior depends on more than its weights. The serving software turns each conversation into the exact format, with the control tokens, that the model was trained on. A server that formats the chat differently can leave the model unable to tell where instructions and turns begin and end, so it drops instructions and writes past the end of its own turn, with the weights untouched. That is behavioral drift caused by a deployment change, which is why the serving configuration belongs under the same version control and re-evaluation as the model. A shorter context limit would drop the instructions only once a conversation grew long, but the failures appear in short new conversations, and truncation does not make the model write the user's turn. The hash checks at every start-up rule out altered weight files. A stricter safety filter would block or redact answers, not erase formatting rules or produce run-on turns.",
+    "sources": [
+      "Hugging Face Transformers documentation, 'Chat templates' (chat models expect a specific chat format; with the wrong control tokens performance is drastically worse)",
+      "Outline 1.3, lifecycle degradation bullet (model, data, and behavioral drift)"
+    ],
+    "tags": [
+      "behavioral-drift",
+      "serving-configuration"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1020",
+    "subdomain": "1.3",
+    "stem": "A coding model scores 90% on a public benchmark that was published two years before its training data was collected. On a new set of problems that the company's engineers wrote last month, which independent reviewers matched to the benchmark's difficulty, it scores 55%. Which explanation is MOST likely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A harder new problem set"
+      },
+      {
+        "id": "b",
+        "text": "Random evaluation noise"
+      },
+      {
+        "id": "c",
+        "text": "Test-set contamination",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Behavioral drift"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A benchmark published long before the training data was collected is likely to appear in that data, along with its solutions. A model that has seen the test items scores far above its real ability, and the gap shows on fresh problems of the same difficulty. This is benchmark contamination, which is why task-specific, held-out evaluation sets matter. Reviewers matched the new set's difficulty, which rules out a harder set. Nothing indicates the model changed between the two evaluations, and a 35-point gap on full test sets is far beyond evaluation noise.",
+    "sources": [
+      "Sainz et al., 'NLP Evaluation in trouble: On the Need to Measure LLM Data Contamination for each Benchmark' (2023)",
+      "Golchin and Surdeanu, 'Time Travel in LLMs: Tracing Data Contamination in Large Language Models' (2023)",
+      "Outline 1.3, standard evaluation metrics and benchmarks bullet"
+    ],
+    "tags": [
+      "benchmark-contamination"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1021",
+    "subdomain": "1.3",
+    "stem": "An agent that opens firewall access for new customers asks a human to approve every change. None of the changes is routine: each one exposes a customer system, is high impact and is hard to reverse. As the agent's workload has grown, each reviewer now faces about 300 requests per shift; reviewers approve 99.8% within seconds, and in a red-team test they approved 4 of 5 planted harmful changes. Which change BEST restores meaningful oversight?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Approve only the high-impact changes and let the rest run automatically"
+      },
+      {
+        "id": "b",
+        "text": "Require reviewers to type a justification before every approval"
+      },
+      {
+        "id": "c",
+        "text": "Move every change to after-the-fact monitoring by an analyst"
+      },
+      {
+        "id": "d",
+        "text": "Add enough reviewers that each can examine every change closely",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Human-in-the-loop approval is the right mode for high-impact, hard-to-reverse changes, but at 300 requests per shift it has decayed into rubber-stamping (automation bias and approval fatigue). Restoring a workload at which a reviewer can actually examine each change brings the oversight back. Tiering approvals helps when most requests are routine, but every change here is high impact, so nothing can safely be automated. A typed justification adds friction without giving reviewers more time per request. After-the-fact monitoring comes too late for changes that are hard to reverse.",
+    "sources": [
+      "NIST AI 600-1, Section 2.7 (Human-AI Configuration: automation bias and over-reliance)",
+      "Outline 1.3, operational modes bullet (HITL vs. automated execution)"
+    ],
+    "tags": [
+      "operational-modes-oversight"
+    ],
+    "status": "reviewed"
   }
 ]
