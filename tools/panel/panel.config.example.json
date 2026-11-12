@@ -30,14 +30,14 @@
     {
       "name": "gemini",
       "family": "Google (Antigravity CLI)",
-      "description": "agy takes the prompt as a command-line argument. The answer sits in its JSON envelope under structured_output, or as text under response.",
+      "description": "agy takes the prompt as a command-line argument. The answer sits in its JSON envelope under structured_output, or as text under response. A leak probe has taken this model close to 15 minutes, so the limit is 30.",
       "argv": [
         "agy", "-p", "{promptText}", "--model", "gemini-4-carbon", "--effort", "high",
         "--output-format", "json", "--json-schema", "{schemaFile}", "--print-timeout", "{cliTimeoutSeconds}s"
       ],
       "prompt": "argument",
       "answer": { "from": "envelope", "fields": ["structured_output", "result", "response", "text"], "statusField": "status", "successValues": ["SUCCESS"] },
-      "timeoutSeconds": 900,
+      "timeoutSeconds": 1800,
       "retries": 1,
       "retryDelaySeconds": 60
     },
@@ -51,7 +51,7 @@
       ],
       "prompt": "argument",
       "answer": { "from": "envelope", "fields": ["structured_output", "result", "response", "text"], "statusField": "status", "successValues": ["SUCCESS"] },
-      "timeoutSeconds": 900,
+      "timeoutSeconds": 1800,
       "retries": 1,
       "retryDelaySeconds": 60
     }

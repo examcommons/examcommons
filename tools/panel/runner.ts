@@ -14,6 +14,8 @@ export interface PanelistResult {
   exitCode: number | null;
   seconds: number;
   attempts: number;
+  /** Why each earlier attempt dropped out, when the panelist was retried. The logs keep only the last attempt. */
+  retriedAfter?: string[];
   answers?: Answer[];
   /** The command as run, with paths expanded and a prompt argument shown as <prompt>. */
   argv: string[];
@@ -153,17 +155,20 @@ export async function runPanelist(p: Panelist, opts: RunOptions): Promise<Paneli
   };
 
   const base = { name: p.name, family: p.family };
+  const retriedAfter: string[] = [];
+  const extra = () => (retriedAfter.length ? { retriedAfter } : {});
   try {
     for (;;) {
       attempts++;
       try {
         const answers = await attempt();
-        return { ...base, ok: true, exitCode, seconds: Math.round((Date.now() - t0) / 1000), attempts, answers, argv: argvShown };
+        return { ...base, ok: true, exitCode, seconds: Math.round((Date.now() - t0) / 1000), attempts, ...extra(), answers, argv: argvShown };
       } catch (e) {
         const d = e instanceof Dropout ? e : new Dropout((e as Error).message);
         if (d.final || attempts > p.retries) {
-          return { ...base, ok: false, error: d.message, exitCode, seconds: Math.round((Date.now() - t0) / 1000), attempts, argv: argvShown };
+          return { ...base, ok: false, error: d.message, exitCode, seconds: Math.round((Date.now() - t0) / 1000), attempts, ...extra(), argv: argvShown };
         }
+        retriedAfter.push(d.message);
         await sleep(p.retryDelaySeconds * 1000);
       }
     }

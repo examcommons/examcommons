@@ -99,11 +99,13 @@ export async function cmdRun(a: RunArgs): Promise<{ runDir: string; results: Pan
     runPanelist(p, { prompt: prompts.get(p.name)!, schema, runDir, timeoutSeconds: a.timeoutSeconds })));
   for (const r of results) {
     fs.writeFileSync(path.join(runDir, `${r.name}.result.json`), JSON.stringify(r, null, 1));
-    log(`${r.name}: ${r.ok ? `answered ${r.answers!.length}` : `dropped out: ${r.error}`} (${r.seconds}s${r.attempts > 1 ? `, ${r.attempts} attempts` : ""})`);
+    const retried = r.retriedAfter?.length ? `; retried after: ${r.retriedAfter.join("; ")}` : "";
+    log(`${r.name}: ${r.ok ? `answered ${r.answers!.length}` : `dropped out: ${r.error}`} (${r.seconds}s${r.attempts > 1 ? `, ${r.attempts} attempts` : ""}${retried})`);
   }
   meta.finished = stamp();
   fs.writeFileSync(path.join(runDir, "meta.json"), JSON.stringify(meta, null, 1));
-  log(`Run folder: ${runDir}\nNext: npm run panel -- score ${path.relative(process.cwd(), runDir) || runDir}`);
+  const rel = path.relative(process.cwd(), runDir);
+  log(`Run folder: ${runDir}\nNext: npm run panel -- score ${rel && !rel.startsWith("..") ? rel : runDir}`);
   return { runDir, results };
 }
 

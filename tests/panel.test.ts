@@ -287,7 +287,8 @@ describe("end-to-end run against the example pack with stub panelists", () => {
 
     expect(by.stdout).toMatchObject({ ok: true, exitCode: 0, attempts: 1 });
     expect(by.stdout!.answers!.length).toBe(12);
-    expect(by.envelope).toMatchObject({ ok: true, attempts: 2 });
+    expect(by.envelope).toMatchObject({ ok: true, attempts: 2, retriedAfter: ["exit code 3; stderr: stub: starting | stub: capacity exceeded | stub: giving up"] });
+    expect(by.stdout!.retriedAfter).toBeUndefined();
     expect(by.argtext).toMatchObject({ ok: true, attempts: 1 });
     expect(by.argtext!.answers![0]!.why).toContain("stub\npicked");
     expect(by.argtext!.argv).toContain("<prompt>");
@@ -321,6 +322,7 @@ describe("end-to-end run against the example pack with stub panelists", () => {
     expect(report).toContain("| envelope | Stub (envelope) | 12 of 12 | 12 | 100% |");
     expect(report).toContain("| argtext | Stub (argument) | 12 of 12 | 12 | 100% |");
     expect(report).toContain("crash (Stub (crash)): dropped out, exit code 3; stderr:");
+    expect(report).toMatch(/envelope \(Stub \(envelope\)\): scored, \d+s \(retried after: exit code 3; stderr: stub: starting/);
     expect(report).toContain("| file | Stub (file) | 11 of 12 | 10 | 91% |");
     expect(report).toContain("## Flagged items: 3 of 12");
     expect(report).toMatch(/### ex-0001: 1 of 4 disagree\n- file \(disagrees\): chose [A-D] \(pack option [a-d]/);

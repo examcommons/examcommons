@@ -83,7 +83,8 @@ export function renderReport(meta: RunMeta, keys: RunKeys, results: PanelistResu
   const ran = meta.panel.map(({ name, family }) => {
     const r = results.find((x) => x.name === name);
     const d = s.dropouts.find((x) => x.name === name);
-    return d ? `${name} (${family}): dropped out, ${d.reason}` : `${name} (${family}): scored${r ? `, ${r.seconds}s` : ""}`;
+    const retried = r?.retriedAfter?.length ? ` (retried after: ${r.retriedAfter.join("; ")})` : "";
+    return d ? `${name} (${family}): dropped out, ${d.reason}${retried}` : `${name} (${family}): scored${r ? `, ${r.seconds}s` : ""}${retried}`;
   });
   lines.push(`- Panelists run: ${ran.join("; ")}.`, "");
   if (s.dropouts.length) {
