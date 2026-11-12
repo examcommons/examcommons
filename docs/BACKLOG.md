@@ -143,12 +143,6 @@ Found by the independent review of the Domain 2 batch (November 11, 2026). Each 
 - **A recurring single dissent.** isc2ai-2048 drew Sonnet's wrong answer in 2 of 4 runs while the other three families answered correctly; watch it after the next edit.
 - **ISO/IEC 42001 clause citations** now point to the catalog page or the outline bullet, because the standard's text is not public; no key depends on a clause number.
 
-### Link checking treats bot-blocking sites as broken (MEDIUM)
-
-- **What:** iso.org (and some other publishers) answer automated clients with 403, so `check-links` reports their links as failed even though the pages work in a browser. As of November 11, 2026, ten iso.org resource links in the ISC2 packs fail this way. The weekly `links.yml` job will therefore go red every week for links that are fine, which trains maintainers to ignore it.
-- **Where:** `server/check-links.ts`, `.github/workflows/links.yml`.
-- **Suggested fix:** report a 403 or 429 from a host on a short, documented list of known bot-blocking hosts as "unverified" (a warning, with the host named), not a failure, and keep hard failures for 404, 410, DNS errors and timeouts. Document the list in DESIGN.md.
-
 ### Debt remaining from the ISC2 certification profiles
 
 Found by the independent review of the six ISC2 profiles (November 11, 2026). Each is LOW.
