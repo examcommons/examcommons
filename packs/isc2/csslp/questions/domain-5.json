@@ -23,16 +23,16 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The duplicates are one request delivered twice after a timeout, and POST requests are not idempotent, so the server treats the retry as a new purchase. The IETF Idempotency-Key draft describes exactly this case: a client whose request timed out cannot tell whether it can safely retry, and a key that identifies the request lets the server return the first result instead of acting again. An atomic check and debit is the strongest distractor and is the right fix for two different purchases racing for the same balance (CWE-362), but here both debits are valid on their own, so atomicity still charges twice. A one-second rate limit misses a retry sent after a timeout, and an amount recheck addresses tampering, not duplicates.",
+    "rationale": "The duplicates are one request delivered twice after a timeout. RFC 9110 explains that only idempotent requests can safely be repeated after a communication failure, because repeating them has the same intended effect even if the first one succeeded, and that a client should not automatically retry a non-idempotent request unless it knows the request semantics are idempotent or can detect that the original was never applied. A purchase is not idempotent until the server makes it so: a unique key sent with each purchase, and reused on its retry, lets the server recognize the repeat and return the first result instead of charging again. An atomic check and debit is the strongest distractor and is the right fix for two different purchases racing for the same balance (CWE-362), but here both debits are valid on their own, so atomicity still charges twice. A one-second rate limit misses a retry sent after a timeout, and an amount recheck addresses tampering, not duplicates.",
     "sources": [
-      "IETF Internet-Draft draft-ietf-httpapi-idempotency-key-header-08 (work in progress), The Idempotency-Key HTTP Header Field, Section 1 (Introduction)",
+      "IETF RFC 9110, HTTP Semantics, Section 9.2.2 (Idempotent Methods)",
       "MITRE CWE-362, Concurrent Execution using Shared Resource with Improper Synchronization",
       "CSSLP Exam Outline (effective September 15, 2023), 5.1 (concurrency: database concurrency controls; session management)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0054",
@@ -66,7 +66,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0055",
@@ -100,7 +100,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0056",
@@ -135,7 +135,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0057",
@@ -169,7 +169,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0058",
@@ -204,7 +204,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0059",
@@ -238,12 +238,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0060",
     "subdomain": "5.4",
-    "stem": "Two days before a contractual go-live, a test finds an injection flaw in the main order API. A proper fix needs a three-week redesign. The team cannot find a WAF rule that blocks the attack without also blocking real orders, and the contract lets go-live slip for a fixed daily penalty that the business can afford. What is the BEST course of action?",
+    "stem": "Two days before a contractual go-live, a test finds an injection flaw in the main order API. A proper fix needs a three-week redesign. The only WAF rule the team found that blocks the attack also blocks about a tenth of real orders, and the risk owner will not accept the injection flaw without a control that works. The contract lets go-live slip for a fixed daily penalty that the business can afford. What is the BEST course of action?",
     "options": [
       {
         "id": "a",
@@ -264,7 +264,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "SP 800-39 describes risk mitigation as the response for risk that cannot be accepted, and SP 800-40 Rev. 4 treats temporary mitigation as a bridge only when one actually works. Here no WAF rule both blocks the attack and lets orders through, so there is no compensating control to go live behind, and the contract makes a delay affordable. Going live under a signed exception is the strongest distractor and is the right course when a tested compensating control blocks the path, but without one the exception would accept a live injection flaw in the main order API. Removing the API leaves nothing to launch, and closing the finding assumes a rule that does not exist.",
+    "rationale": "SP 800-39 describes risk mitigation as the response for risk that cannot be accepted, and SP 800-40 Rev. 4 treats temporary mitigation as a bridge only when one actually works. Here the only WAF rule that blocks the attack also blocks a tenth of real orders, so there is no workable compensating control to go live behind, the risk owner has refused to accept the flaw without one, and the contract makes a delay affordable. Going live under a signed exception is the strongest distractor and is the right course when a tested compensating control blocks the path without breaking the service, but here it would turn away real orders and asks the risk owner to sign what the owner has already refused. Removing the API leaves nothing to launch, and closing the finding treats a rule that breaks orders as a fix.",
     "sources": [
       "NIST SP 800-39, Section 3.3, Task 3-1 (risk responses; time-phased courses of action)",
       "NIST SP 800-40 Rev. 4, Section 3.3 (emergency mitigation)",
@@ -273,7 +273,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0061",
@@ -307,7 +307,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0062",
@@ -342,7 +342,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0063",
@@ -376,7 +376,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0064",
@@ -402,7 +402,7 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The OpenSSF hardening guide recommends a blanket -Werror during development to enforce a zero-warning policy, and for new code it says to enable warnings from day one and keep the build warning-free. Its caution against blanket -Werror applies to source that is distributed and built with other toolchains, which this service never is. Recording a baseline is the strongest distractor and is the guide's staged approach for existing code bases with many warnings, but a new project has no backlog to baseline. Pragmas would hide warnings in a project that has none yet, and promoting one warning leaves the rest free to accumulate.",
+    "rationale": "The OpenSSF hardening guide recommends a blanket -Werror during development to enforce a zero-warning policy, and for green-field projects it says to enable a warning from day one and keep the build warning-free. Its caution against blanket -Werror applies to source that is distributed and built with other toolchains, which this service never is. Recording a baseline is the strongest distractor and is the guide's staged rollout for existing code that already has warnings, but a new project has no backlog to baseline. Pragmas would hide warnings in a project that has none yet, and promoting one warning leaves the rest free to accumulate.",
     "sources": [
       "OpenSSF, Compiler Options Hardening Guide for C and C++, sections on -Werror and on enabling -Wconversion for new code",
       "CSSLP Exam Outline (effective September 15, 2023), 5.6 (address compiler warnings)"
@@ -410,6 +410,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

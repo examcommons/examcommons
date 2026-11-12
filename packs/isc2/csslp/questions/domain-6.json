@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0066",
@@ -66,7 +66,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0067",
@@ -101,12 +101,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0068",
     "subdomain": "6.2",
-    "stem": "A requirement says that an attacker who has seen many earlier password-reset tokens must not be able to predict the next one. The test lead must choose the test case that BEST validates this requirement. Which one should the lead choose?",
+    "stem": "A requirement says that an attacker who has seen many earlier password-reset tokens must not be able to predict the next one. The test lead must choose the one verification step whose result BEST shows that this requirement is met. Which one should the lead choose?",
     "options": [
       {
         "id": "a",
@@ -127,7 +127,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Unpredictability depends on how the generator works. CWE-338 notes that non-cryptographic generators such as rand() and Random.nextInt() can be predicted by an attacker even though their output looks random, so the test must confirm a cryptographically secure generator with a proper seed. The SP 800-22 suite is the strongest distractor and is useful for spotting statistical defects, but SP 800-22 itself says no set of statistical tests can certify a generator for a particular application and cannot substitute for cryptanalysis. Uniqueness and length are necessary but are also met by predictable generators, and expiry limits the window without making tokens unpredictable.",
+    "rationale": "Unpredictability depends on how the generator works. SP 800-22 says a generator for cryptographic use must produce output that cannot be predicted without knowledge of its inputs, and that this is a question for cryptanalysis, which its statistical tests cannot replace. CWE-338 notes that non-cryptographic generators such as rand() and Random.nextInt() can be predicted by an attacker even though their output looks random, so the test must confirm a cryptographically secure generator with a proper seed. The SP 800-22 suite is the strongest distractor and is useful for spotting statistical defects, but SP 800-22 itself says no set of statistical tests can certify a generator for a particular application and cannot substitute for cryptanalysis. Uniqueness and length are necessary but are also met by predictable generators, and expiry limits the window without making tokens unpredictable.",
     "sources": [
       "NIST SP 800-22 Rev. 1a, Section 1 (statistical testing cannot substitute for cryptanalysis)",
       "MITRE CWE-338, Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)",
@@ -136,7 +136,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0069",
@@ -170,7 +170,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0070",
@@ -204,7 +204,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0071",
@@ -239,7 +239,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0072",
@@ -273,16 +273,16 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0073",
     "subdomain": "6.5",
-    "stem": "A penetration test reports 34 findings of many different types, such as cross-site scripting, broken access control and weak session settings, spread across unrelated modules. Root cause analysis finds no shared cause. The team already requires its parameterized data-access library and runs SAST in CI. What is the BEST response to these results?",
+    "stem": "A penetration test reports 34 findings of many different types, such as cross-site scripting, broken access control and weak session settings, spread across unrelated modules. Root cause analysis finds no shared cause. The team already requires its parameterized data-access library and runs SAST in CI, and the release is due next month. What is the BEST response to these results?",
     "options": [
       {
         "id": "a",
-        "text": "Fix the 34 findings one at a time, in order of their CVSS scores, before the release",
+        "text": "Fix each of the 34 findings before the release, starting with the highest-risk ones",
         "correct": true
       },
       {
@@ -307,7 +307,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0074",
@@ -341,7 +341,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0075",
@@ -375,7 +375,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0076",
@@ -410,7 +410,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0077",
@@ -444,7 +444,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0078",
@@ -478,7 +478,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0079",
@@ -512,7 +512,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0080",
@@ -546,6 +546,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

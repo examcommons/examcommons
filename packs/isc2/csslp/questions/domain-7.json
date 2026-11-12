@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0082",
@@ -66,12 +66,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0083",
     "subdomain": "7.2",
-    "stem": "An approved baseline configuration exists for the application servers. During last quarter's incidents, administrators changed several settings by hand; each change was approved through the emergency change process and recorded in its ticket, but nobody updated the baseline. An audit now finds that the servers no longer match it. What should the operations manager do?",
+    "stem": "An approved baseline configuration exists for the application servers. During last quarter's incidents, administrators changed several settings by hand; each change was approved through the emergency change process and recorded in its ticket, but nobody updated the baseline. An audit now finds that the servers no longer match it, and every difference it lists is one of those approved changes. What should the operations manager do?",
     "options": [
       {
         "id": "a",
@@ -100,7 +100,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0084",
@@ -134,7 +134,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0085",
@@ -168,7 +168,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0086",
@@ -203,7 +203,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0087",
@@ -237,7 +237,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0088",
@@ -271,7 +271,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0089",
@@ -305,7 +305,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0090",
@@ -340,7 +340,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0091",
@@ -375,7 +375,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0092",
@@ -409,7 +409,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0093",
@@ -443,7 +443,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0094",
@@ -477,7 +477,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0095",
@@ -511,7 +511,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0096",
@@ -545,7 +545,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0097",
@@ -579,7 +579,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0098",
@@ -613,7 +613,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0099",
@@ -647,7 +647,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0100",
@@ -682,7 +682,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0101",
@@ -716,7 +716,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0102",
@@ -750,7 +750,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0103",
@@ -784,12 +784,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0104",
     "subdomain": "7.12",
-    "stem": "A document describes how call-center staff will keep taking customer orders by phone and on paper forms while the ordering application is down, and how those orders will be entered once it returns. Under NIST SP 800-34, which type of plan is this?",
+    "stem": "A plan is written for a company's customer service department as a whole. It describes how the department will keep serving customers during and after a major disruption, whichever of its several supporting systems or facilities is lost, and its authors coordinated it with the owners of those systems. Under NIST SP 800-34 Rev. 1, which type of plan is this?",
     "options": [
       {
         "id": "a",
@@ -810,15 +810,15 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "SP 800-34 Rev. 1 says a business continuity plan focuses on sustaining an organization's mission and business processes, such as customer service, during and after a disruption. Taking orders by hand is exactly that. The information system contingency plan is the strongest distractor; it covers assessing and recovering the system itself, which the same team would also need, but this document is about the business process while the system is down. A disaster recovery plan restores systems at an alternate site after a major disruption, and an incident response plan handles cyber incidents.",
+    "rationale": "SP 800-34 Rev. 1 says a business continuity plan focuses on sustaining an organization's mission and business processes, such as customer service, during and after a disruption; it may be written for a single business unit, and its planner must coordinate with the information system owners. This plan is scoped to a department's process across all of its systems, which is that. The information system contingency plan is the strongest distractor; it is written for one system, covers that system's assessment and recovery, and its template even includes manual alternate processing for that system's users, but it is not organized around a business process that spans several systems and facilities. A disaster recovery plan is a site-specific plan for relocating systems to an alternate site after a major disruption, and an incident response plan handles cyber incidents.",
     "sources": [
-      "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, Sections 2.2.1 (BCP), 2.2.6 (DRP) and 2.2.7 (ISCP)",
+      "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems, Sections 2.2.1 (BCP), 2.2.6 (DRP) and 2.2.7 (ISCP), and Appendix A (sample ISCP templates, including their alternate processing procedures appendix)",
       "CSSLP Exam Outline (effective September 15, 2023), 7.12 (business continuity plan; disaster recovery plan)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0105",
@@ -853,7 +853,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0106",
@@ -887,6 +887,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
