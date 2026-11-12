@@ -92,7 +92,7 @@
     },
     "stats": {
       "format": {
-        "value": "Computerized adaptive (CAT) for every exam: 100 to 150 items in up to 3 hours, multiple choice and advanced item types.",
+        "value": "Computerized adaptive (CAT): 100 to 150 items in up to 3 hours, multiple choice and advanced item types.",
         "source": "https://www.isc2.org/certifications/ccsp/ccsp-certification-exam-outline",
         "lastChecked": "2026-11-12"
       },

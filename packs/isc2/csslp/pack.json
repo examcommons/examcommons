@@ -77,7 +77,7 @@
     },
     "stats": {
       "format": {
-        "value": "Linear, fixed form. ISC2 delivers only the CC, CISSP, CCSP and SSCP exams in its adaptive (CAT) format.",
+        "value": "Linear, fixed form (ISC2's adaptive format covers only CC, CISSP, CCSP and SSCP).",
         "source": "https://www.isc2.org/certifications/computerized-adaptive-testing",
         "lastChecked": "2026-11-12"
       },

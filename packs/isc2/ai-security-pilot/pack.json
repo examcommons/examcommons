@@ -77,7 +77,7 @@
     },
     "stats": {
       "format": {
-        "value": "Linear, standard fixed form: 160 multiple-choice items in a 3-hour maximum that includes breaks. Items cannot be skipped and revisited.",
+        "value": "Linear, fixed form: 160 multiple-choice items, 3-hour maximum including breaks, no skipping items to return later.",
         "source": "https://www.isc2.org/new-ai-certification",
         "lastChecked": "2026-11-12"
       },
