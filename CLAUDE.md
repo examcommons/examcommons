@@ -19,6 +19,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
 - `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
 - `docs/BACKLOG.md`: known issues and checks still to run. Remove an entry in the change that fixes it.
+- `docs/HOW-PACKS-ARE-BUILT.md`: how questions are written, reviewed and checked (the blind multi-model check and the leak rate), for contributors and learners. Keep it in step with CONTRIBUTING.md's question standard.
 - `packs/<provider>/<exam>/`: the community catalog of exam packs.
 - `packs/example/`: a small fictional pack, used as the demo and the test fixture.
 - `Dockerfile`, `docker-compose.yml`: the optional container (multi-stage, non-root). Compose mounts `./packs-local` and keeps attempts in a named volume at `/data`.

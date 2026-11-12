@@ -25,6 +25,8 @@ The questions are original. Nothing in this project comes from confidential exam
 
 This is best-effort study material. Coverage follows each public outline closely, but there is no guarantee that it matches the exam's actual focus or weighting.
 
+[How packs are built](docs/HOW-PACKS-ARE-BUILT.md) explains how the questions are written, reviewed and checked by several AI model families before they are marked reviewed.
+
 ## Features
 
 - **Practice exams under exam conditions:** a countdown timer, one question at a time, no going back (linear), one best answer, and a flag to mark a guess. Use a fixed form, such as a baseline diagnostic, or a mock exam drawn from the bank by domain weight.
@@ -207,7 +209,7 @@ The `--` matters: without it npm keeps `--update` for itself, and the script nev
 
 It checks every resource URL and every profile `source` URL (each distinct URL once). It sends a HEAD request (a GET if the server refuses HEAD), four at a time, with a timeout and the user agent `examcommons-link-check`. `--update` changes only the `lastChecked` values, on resources and profile facts, and keeps the rest of the file as written. It never removes a resource; a failed link is reported and left for you to fix. The exit code is 1 when any link failed.
 
-The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md).
+The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md). How questions are reviewed and tested for answers that the options give away is in [docs/HOW-PACKS-ARE-BUILT.md](docs/HOW-PACKS-ARE-BUILT.md).
 
 ### Writing good questions
 

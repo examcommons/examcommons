@@ -72,6 +72,8 @@ Add them to the pack's `questions/` folder with new, unique ids and `"status": "
 
 ## Review: from draft to reviewed
 
+[docs/HOW-PACKS-ARE-BUILT.md](docs/HOW-PACKS-ARE-BUILT.md) explains the review, the blind multi-model check and the leak rate behind the rules above.
+
 Someone other than the question's author reviews it before it becomes `reviewed`. The reviewer:
 1. answers the question cold, before reading the key;
 2. confirms the key and every fact against the cited sources;
