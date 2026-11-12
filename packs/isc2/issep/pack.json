@@ -1,0 +1,843 @@
+{
+  "schemaVersion": 1,
+  "id": "isc2-issep",
+  "title": "ISC2 ISSEP (unofficial practice)",
+  "description": "Practice material written to the ISC2 ISSEP Certification Exam Outline effective August 1, 2025, the current outline; ISC2 has announced no newer one as of November 2026. The real exam is a linear, fixed-form exam: 125 items in 3 hours, with a passing grade of 700 out of 1000. Mock exams here are linear too, 125 items in 3 hours, with no going back. ISC2's outline page lists multiple choice and advanced item types; this pack uses single-answer multiple choice that tests the same skills. ISC2 gives two eligibility paths: a CISSP in good standing plus two years' cumulative, full-time experience in one or more of the five ISSEP domains, or, without the CISSP, seven years' cumulative, full-time experience in two or more of them.",
+  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: ISC2's published ISSEP exam outline, its public exam pages, suggested-reference list and FAQ, public standards and frameworks, and the general format of ISC2-style questions. The questions are original and are not ISC2 exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by ISC2. Coverage follows the public outline closely but may not match the exam's actual focus.",
+  "provider": {
+    "id": "isc2",
+    "name": "ISC2",
+    "url": "https://www.isc2.org"
+  },
+  "exam": {
+    "itemCount": 125,
+    "timeLimitMinutes": 180,
+    "linear": true,
+    "code": "ISSEP",
+    "name": "Information Systems Security Engineering Professional",
+    "outlineVersion": "2025-08-01",
+    "officialUrl": "https://www.isc2.org/certifications/issep"
+  },
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Systems Security Engineering Foundations",
+      "weight": 24,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Apply systems security engineering fundamentals"
+        },
+        {
+          "id": "1.2",
+          "title": "Execute systems security engineering processes (e.g., hardware, software, data)"
+        },
+        {
+          "id": "1.3",
+          "title": "Integrate with system development methodology"
+        },
+        {
+          "id": "1.4",
+          "title": "Perform technical management"
+        },
+        {
+          "id": "1.5",
+          "title": "Participate in the technology procurement management"
+        },
+        {
+          "id": "1.6",
+          "title": "Resource Analysis (e.g., Cost estimation, personnel costs, probabilities and statistics (Monte Carlo))"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Risk Management",
+      "weight": 20,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Apply security risk management principles"
+        },
+        {
+          "id": "2.2",
+          "title": "Manage risk to system"
+        },
+        {
+          "id": "2.3",
+          "title": "Manage risk to operations"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Security Planning and Engineering",
+      "weight": 22,
+      "subdomains": [
+        {
+          "id": "3.1",
+          "title": "Analyze organizational and operational environment"
+        },
+        {
+          "id": "3.2",
+          "title": "Apply system security principles"
+        },
+        {
+          "id": "3.3",
+          "title": "Develop system requirements"
+        },
+        {
+          "id": "3.4",
+          "title": "Create system security design"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Systems Security Implementation, Verification and Validation",
+      "weight": 20,
+      "subdomains": [
+        {
+          "id": "4.1",
+          "title": "Implement and integrate security solutions"
+        },
+        {
+          "id": "4.2",
+          "title": "Verify successful implementation"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Secure Operations, Change Management and Disposal",
+      "weight": 14,
+      "subdomains": [
+        {
+          "id": "5.1",
+          "title": "Develop secure operations plan"
+        },
+        {
+          "id": "5.2",
+          "title": "Support secure operations"
+        },
+        {
+          "id": "5.3",
+          "title": "Participate in change management"
+        },
+        {
+          "id": "5.4",
+          "title": "Participate in the disposal process"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "ISSEP Certification Exam Outline, effective August 1, 2025 (PDF)",
+      "url": "https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/certifications/Certs/ISSEP/ISSEP-Exam-Outline-2025.pdf",
+      "category": "official",
+      "cost": "free",
+      "note": "The source of truth this pack follows: the five domains, their weights and every subdomain bullet.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISSEP Certification Exam Outline summary page",
+      "url": "https://www.isc2.org/certifications/issep/issep-certification-exam-outline",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's web version of the outline, with the exam facts, the weights and a section on how AI security runs through each domain.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 ISSEP certification page",
+      "url": "https://www.isc2.org/certifications/issep",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's overview of the certification, the two experience pathways and links to official training and study aids.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 CISSP certification page",
+      "url": "https://www.isc2.org/certifications/cissp",
+      "category": "official",
+      "cost": "free",
+      "note": "One of ISSEP's two eligibility paths starts from a CISSP in good standing; the other needs seven years of experience and no CISSP.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "New Exam Outlines for ISC2 Advanced Security Certifications (ISC2 Insights, July 1, 2025)",
+      "url": "https://www.isc2.org/Insights/2025/07/new-exam-outlines-for-isc2-advanced-certifications",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's announcement that the current ISSEP outline took effect August 1, 2025, with its domains and weights.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 suggested references: ISSEP",
+      "url": "https://www.isc2.org/certifications/references#ISSEP",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's public reading list for this exam; several NIST publications and books below come from it.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 ISSEP self-study resources",
+      "url": "https://www.isc2.org/certifications/issep/issep-self-study-resources",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's hub for its official ISSEP study aids: the self-paced course, the outline and the flash cards.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Official ISC2 ISSEP flash cards",
+      "url": "https://cloud.connect.isc2.org/issep-flashcards",
+      "category": "official",
+      "cost": "free",
+      "note": "ISC2's free flash cards for the ISSEP terms, useful for drilling vocabulary between study sessions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 Computerized Adaptive Testing (CAT) FAQ",
+      "url": "https://www.isc2.org/certifications/computerized-adaptive-testing",
+      "category": "official",
+      "cost": "free",
+      "note": "Names the exams ISC2 delivers as CAT (CC, CISSP, CCSP and SSCP); ISSEP is not among them, so it is a fixed-form linear exam. Also gives the retake rules.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 Code of Ethics",
+      "url": "https://www.isc2.org/ethics",
+      "category": "official",
+      "cost": "free",
+      "note": "On ISC2's ISSEP reference list; every candidate agrees to it, and it frames professional judgment in engineering decisions.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 Code of Professional Conduct",
+      "url": "https://www.isc2.org/about/Code-of-Professional-Conduct",
+      "category": "official",
+      "cost": "free",
+      "note": "On ISC2's ISSEP reference list; the conduct expected of members alongside the Code of Ethics.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Register for an ISC2 exam",
+      "url": "https://www.isc2.org/register-for-exam",
+      "category": "official",
+      "cost": "free",
+      "note": "The page the outline cites for exam policies and procedures, with registration and test-center information.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISC2 ISSEP Online Self-Paced Training",
+      "url": "https://www.isc2.org/training/online-self-paced/issep-online-self-paced",
+      "category": "course",
+      "cost": "paid",
+      "note": "ISC2's official adaptive self-paced course for the current outline, with the official eTextbook.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "4.1",
+        "4.2"
+      ],
+      "note": "The backbone of this exam: security engineering principles and security activities mapped onto the ISO/IEC/IEEE 15288 life cycle processes. On ISC2's ISSEP list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-160 Vol. 2 Rev. 1, Developing Cyber-Resilient Systems (December 2021)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/160/v2/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2",
+        "3.4"
+      ],
+      "note": "Cyber resiliency goals, objectives and techniques such as diversity and redundancy, for the resiliency methods in 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-37 Rev. 2, Risk Management Framework (December 2018)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/37/r2/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2",
+        "2.3",
+        "4.2",
+        "5.2"
+      ],
+      "note": "The RMF steps from prepare through authorize and monitor, and how they fit the system life cycle. On ISC2's ISSEP list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-53 Rev. 5, Security and Privacy Controls (Release 5.2.0, August 2025)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.5",
+        "3.2",
+        "3.3",
+        "3.4"
+      ],
+      "note": "The control catalog that system security requirements and designs draw from; the SA family covers acquisition and engineering. On ISC2's ISSEP list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls (January 2022)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/a/r5/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2",
+        "5.3"
+      ],
+      "note": "Assessment procedures (examine, interview, test) for building security test plans and verifying controls.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-53B, Control Baselines (September 2020, updated December 2020)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/b/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.3"
+      ],
+      "note": "The low, moderate and high control baselines and how to tailor them, the start of a requirements baseline.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-30 Rev. 1, Guide for Conducting Risk Assessments (September 2012)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/30/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.2",
+        "2.3",
+        "5.3"
+      ],
+      "note": "How to frame, conduct and maintain a risk assessment: threats, vulnerabilities, likelihood and impact. On ISC2's ISSEP list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-39, Managing Information Security Risk (March 2011)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/39/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.3"
+      ],
+      "note": "The three-tier view of risk (organization, mission and business process, system) and the frame, assess, respond and monitor cycle. On ISC2's ISSEP list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST IR 8286 Rev. 1, Integrating Cybersecurity and Enterprise Risk Management (December 2025)",
+      "url": "https://csrc.nist.gov/pubs/ir/8286/r1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1"
+      ],
+      "note": "How system-level cybersecurity risk rolls up into enterprise risk management, the alignment named in 2.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices (updated November 2024)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.5"
+      ],
+      "note": "C-SCRM practices for acquirers, including supplier assessment and contract requirements.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-171 Rev. 3, Protecting Controlled Unclassified Information in Nonfederal Systems (May 2024)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/171/r3/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.2",
+        "1.5"
+      ],
+      "note": "The security requirements that federal contracts pass to contractor systems that handle CUI.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-218, Secure Software Development Framework (SSDF) v1.1 (February 2022)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.5",
+        "3.2",
+        "4.1"
+      ],
+      "note": "Secure development practices to require of suppliers and to build into the development process, for software assurance.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-204D, Software Supply Chain Security in DevSecOps CI/CD Pipelines (February 2024)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/204/d/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.1"
+      ],
+      "note": "How to build supply chain security into CI/CD pipelines, the on-going activities named in 4.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-207, Zero Trust Architecture (August 2020)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2"
+      ],
+      "note": "Zero trust tenets and deployment models, one of the layered security concepts in 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-128, Security-Focused Configuration Management (updated October 2019)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/128/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.4",
+        "5.3"
+      ],
+      "note": "Configuration management planning, baselines, change control and security impact analysis. On ISC2's ISSEP list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-137, Information Security Continuous Monitoring (September 2011)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/137/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.2"
+      ],
+      "note": "How to define, establish and run a continuous monitoring program, for designing monitoring functionality in 5.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-61 Rev. 3, Incident Response Recommendations (April 2025)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.1",
+        "5.2"
+      ],
+      "note": "Incident response as part of cybersecurity risk management, organized around CSF 2.0, for event reporting and incident support.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (September 2025)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.4"
+      ],
+      "note": "How to set up a media sanitization program, the core of secure disposal planning and its verification.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-34 Rev. 1, Contingency Planning Guide for Federal Information Systems (updated November 2010)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.6",
+        "3.2"
+      ],
+      "note": "Business impact analysis terms such as maximum tolerable downtime and recovery objectives, and contingency strategies such as redundancy.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-55 Vol. 1, Measurement Guide for Information Security (December 2024)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/55/v1/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.4"
+      ],
+      "note": "How to identify and select security measures, for the measurement processes in technical management.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment (September 2008)",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2"
+      ],
+      "note": "Planning and running technical security tests, useful when writing a security test plan.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FIPS 199, Standards for Security Categorization (February 2004)",
+      "url": "https://csrc.nist.gov/pubs/fips/199/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.2",
+        "3.3"
+      ],
+      "note": "Security categorization by potential impact on confidentiality, integrity and availability, the first input to system requirements.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FIPS 200, Minimum Security Requirements (March 2006)",
+      "url": "https://csrc.nist.gov/pubs/fips/200/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.3"
+      ],
+      "note": "The minimum security requirement areas for federal systems and the link from categorization to control baselines.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST AI Risk Management Framework",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2"
+      ],
+      "note": "NIST's framework for AI risk, relevant to ISC2's note that the outline now expects AI components to be engineered and assessed like any other.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods, Chapter 8: Assessing Product Reliability",
+      "url": "https://www.itl.nist.gov/div898/handbook/apr/apr.htm",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.6"
+      ],
+      "note": "Free reference on reliability measures and failure models, for the MTBF, MTTF and MTTR arithmetic in 1.6.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST CSRC Glossary",
+      "url": "https://csrc.nist.gov/glossary",
+      "category": "free",
+      "cost": "free",
+      "note": "Definitions as NIST and CNSS publications use them; settles what terms like assurance and trustworthiness mean.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Federal Information Security Modernization Act of 2014 (Public Law 113-283)",
+      "url": "https://www.govinfo.gov/app/details/PLAW-113publ283",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.2"
+      ],
+      "note": "The statute behind federal agency information security programs, one of the laws behind system security governance and compliance.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OMB Circular A-130, Managing Information as a Strategic Resource (2016)",
+      "url": "https://www.whitehouse.gov/wp-content/uploads/legacy_drupal_files/omb/circulars/A130/a130revised.pdf",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.2",
+        "2.1"
+      ],
+      "note": "Federal policy that requires agencies to manage information security and privacy risk across the system life cycle.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "FAR Subpart 39.1, Acquisition of Information Technology: General",
+      "url": "https://www.acquisition.gov/far/subpart-39.1",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.5"
+      ],
+      "note": "The federal acquisition rules that put security requirements and supply chain prohibitions into IT purchases.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "DFARS 252.204-7012, Safeguarding Covered Defense Information and Cyber Incident Reporting",
+      "url": "https://www.acquisition.gov/dfars/252.204-7012-safeguarding-covered-defense-information-and-cyber-incident-reporting.",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.5",
+        "5.1"
+      ],
+      "note": "A real example of security requirements and incident reporting duties written into a defense contract clause.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISO/IEC/IEEE 15288:2023, System life cycle processes (catalog page)",
+      "url": "https://www.iso.org/standard/81702.html",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "1.1",
+        "1.3",
+        "1.4"
+      ],
+      "note": "The systems engineering process standard that NIST SP 800-160 Vol. 1 builds on; the catalog page gives its scope, and the standard itself is paid.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISO/IEC/IEEE 24641:2023, Methods and tools for model-based systems and software engineering (catalog page)",
+      "url": "https://www.iso.org/standard/79111.html",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "1.3"
+      ],
+      "note": "Named in outline 1.3; the catalog page summarizes its reference model for MBSSE processes and tools; the standard itself is paid.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "ISO/IEC 27001:2022, Information security management systems (catalog page)",
+      "url": "https://www.iso.org/standard/27001",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "1.1",
+        "1.2"
+      ],
+      "note": "Named in outline 1.1 as a structural design reference; the catalog page explains what an ISMS requires; the standard itself is paid.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "SEBoK: Guide to the Systems Engineering Body of Knowledge",
+      "url": "https://sebokwiki.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "1.3",
+        "1.4",
+        "3.1",
+        "3.3",
+        "3.4",
+        "4.2"
+      ],
+      "note": "A free, editor-curated wiki on systems engineering life cycles, requirements, architecture, trade studies, verification and technical management.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Common Criteria portal",
+      "url": "https://www.commoncriteriaportal.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.3",
+        "1.5"
+      ],
+      "note": "The international product security evaluation scheme on ISC2's ISSEP list; shows how assurance is specified and evaluated.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CISA Secure by Design",
+      "url": "https://www.cisa.gov/securebydesign",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2"
+      ],
+      "note": "CISA's principles for secure-by-design and secure-by-default products, named among the layered security concepts in 3.2.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "CIS Critical Security Controls v8.1",
+      "url": "https://www.cisecurity.org/controls/v8-1",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2",
+        "5.2"
+      ],
+      "note": "A prioritized set of safeguards; ISC2's ISSEP list cites v8, and v8.1 is CIS's iterative update to it.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Advancing Risk Management Capability Using the OCTAVE FORTE Process (SEI, 2020)",
+      "url": "https://www.sei.cmu.edu/library/advancing-risk-management-capability-using-the-octave-forte-process/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.3"
+      ],
+      "note": "SEI's free report on the OCTAVE FORTE enterprise risk process, on ISC2's ISSEP list.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "INCOSE Systems Engineering Handbook, 5th Edition (Wiley, 2023)",
+      "url": "https://www.wiley.com/en-us/INCOSE+Systems+Engineering+Handbook%2C+5th+Edition-p-9781119814290",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "1.1",
+        "1.3",
+        "1.4",
+        "3.3",
+        "3.4",
+        "4.2"
+      ],
+      "note": "The standard systems engineering process reference, elaborating the ISO/IEC/IEEE 15288:2023 life cycle processes. ISC2's list cites the 4th edition (2015); this is the current one.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Security Engineering, 3rd Edition (Ross Anderson, Wiley, 2020)",
+      "url": "https://www.wiley.com/en-us/Security+Engineering%3A+A+Guide+to+Building+Dependable+Distributed+Systems%2C+3rd+Edition-p-9781119642817",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "1.1",
+        "3.2",
+        "3.4"
+      ],
+      "note": "A broad, case-driven account of how real systems fail and how to design them to resist attack.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Cost and Value Management in Projects, 2nd Edition (Venkataraman and Pinto, Wiley, 2023)",
+      "url": "https://www.wiley.com/en-us/Cost+and+Value+Management+in+Projects%2C+2nd+Edition-p-9781119933540",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "1.4",
+        "1.6"
+      ],
+      "note": "On ISC2's ISSEP list; cost estimation, budgeting and value management for the resource analysis in 1.6.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Continuous Integration (CI) and Continuous Delivery (CD) (Henry van Merode, Apress, 2023)",
+      "url": "https://link.springer.com/book/10.1007/978-1-4842-9228-0",
+      "category": "book",
+      "cost": "paid",
+      "subdomains": [
+        "4.1"
+      ],
+      "note": "On ISC2's ISSEP list; a practical guide to designing pipelines, for the CI/CD activities in 4.1.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "NIST OSCAL (Open Security Controls Assessment Language)",
+      "url": "https://pages.nist.gov/OSCAL/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "1.4",
+        "3.3",
+        "4.2"
+      ],
+      "note": "Machine-readable formats for control catalogs, system security plans and assessment results, a concrete case of security process automation.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "OMG SysML (Systems Modeling Language)",
+      "url": "https://www.omg.org/sysml/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "1.3",
+        "3.4"
+      ],
+      "note": "The modeling language most model-based systems engineering work uses, for the MBSE model named in 1.3.",
+      "lastChecked": "2026-11-11"
+    },
+    {
+      "title": "Eclipse Capella",
+      "url": "https://mbse-capella.org/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "1.3",
+        "3.4"
+      ],
+      "note": "A free, open-source MBSE tool for practicing functional analysis, allocation and traceability on a real model.",
+      "lastChecked": "2026-11-11"
+    }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "38 items, two per subdomain across all five domains, interleaved by domain, at the real exam's pace of 180 minutes for 125 items. Take it before studying to see which domains and subdomains need the most work.",
+      "questionIds": [
+        "issep-0001",
+        "issep-0013",
+        "issep-0019",
+        "issep-0027",
+        "issep-0031",
+        "issep-0002",
+        "issep-0014",
+        "issep-0020",
+        "issep-0028",
+        "issep-0032",
+        "issep-0003",
+        "issep-0015",
+        "issep-0021",
+        "issep-0029",
+        "issep-0033",
+        "issep-0004",
+        "issep-0016",
+        "issep-0022",
+        "issep-0030",
+        "issep-0034",
+        "issep-0005",
+        "issep-0017",
+        "issep-0023",
+        "issep-0035",
+        "issep-0006",
+        "issep-0018",
+        "issep-0024",
+        "issep-0036",
+        "issep-0007",
+        "issep-0025",
+        "issep-0037",
+        "issep-0008",
+        "issep-0026",
+        "issep-0038",
+        "issep-0009",
+        "issep-0010",
+        "issep-0011",
+        "issep-0012"
+      ],
+      "timeLimitMinutes": 55,
+      "linear": true
+    }
+  ]
+}
