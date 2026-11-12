@@ -9,6 +9,136 @@
     "name": "CompTIA",
     "url": "https://www.comptia.org"
   },
+  "profile": {
+    "audience": {
+      "value": "People starting or growing a cybersecurity career who carry out core security work: protecting systems and data and responding to threats.",
+      "source": "https://www.comptia.org/en-us/certifications/security/v8/",
+      "lastChecked": "2026-11-11"
+    },
+    "level": {
+      "value": "entry",
+      "source": "https://www.comptia.org/en-us/blog/what-is-on-the-comptia-security-exam/",
+      "lastChecked": "2026-11-11"
+    },
+    "validates": {
+      "value": "Practical, hands-on security skills: layered controls, Zero Trust and cryptography; threats, vulnerabilities and AI-related risks; securing cloud, hybrid and on-premises environments; monitoring, identity and incident response; and governance, risk and compliance.",
+      "source": "https://www.comptia.org/en-us/certifications/security/v8/",
+      "lastChecked": "2026-11-11"
+    },
+    "eligibility": {
+      "experience": {
+        "value": "CompTIA lists two years of hands-on experience as a security administrator as recommended experience.",
+        "source": "https://www.comptia.org/en-us/certifications/security/v8/",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "stats": {
+      "format": {
+        "value": "Up to 90 questions, a mix of multiple-choice and performance-based items",
+        "source": "https://www.comptia.org/en-us/certifications/security/v8/",
+        "lastChecked": "2026-11-11"
+      },
+      "passingScore": {
+        "value": "750 on a scale of 100 to 900",
+        "source": "https://www.comptia.org/en-us/certifications/security/v8/",
+        "lastChecked": "2026-11-11"
+      },
+      "languages": {
+        "value": [
+          "English"
+        ],
+        "source": "https://www.comptia.org/en-us/certifications/security/v8/",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "keeping": {
+      "validity": {
+        "value": "Three years. Security+ is part of CompTIA's Continuing Education program, and each renewal runs for another three years.",
+        "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+        "lastChecked": "2026-11-11"
+      },
+      "continuingEducation": {
+        "value": "Earn 50 continuing education units (CEUs) in each three-year cycle, or renew with one qualifying activity, such as a CertMaster CE course or earning a qualifying higher-level certification.",
+        "source": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+        "lastChecked": "2026-11-11"
+      },
+      "maintenanceFee": {
+        "value": {
+          "amount": 150,
+          "currency": "USD",
+          "note": "per three-year cycle, only when renewing by uploading CEUs"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "careers": {
+      "roles": [
+        {
+          "value": "Security analyst",
+          "source": "https://www.comptia.org/en-us/certifications/security/",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Security engineer",
+          "source": "https://www.comptia.org/en-us/certifications/security/",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Systems administrator",
+          "source": "https://www.comptia.org/en-us/certifications/security/",
+          "lastChecked": "2026-11-11"
+        }
+      ]
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "prerequisite",
+          "packId": "comptia-network-plus",
+          "name": "CompTIA Network+"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "name": "CompTIA Cybersecurity Analyst (CySA+)",
+          "url": "https://www.comptia.org/en-us/certifications/cybersecurity-analyst/"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "name": "CompTIA PenTest+",
+          "url": "https://www.comptia.org/en-us/certifications/pentest/"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "name": "CompTIA SecurityX",
+          "url": "https://www.comptia.org/en-us/certifications/securityx/"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "isc2-cissp",
+          "name": "ISC2 CISSP"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/renew-options/renewing-security-single/",
+        "lastChecked": "2026-11-11"
+      }
+    ]
+  },
   "exam": {
     "itemCount": 90,
     "timeLimitMinutes": 90,

@@ -9,6 +9,156 @@
     "name": "CompTIA",
     "url": "https://www.comptia.org"
   },
+  "profile": {
+    "audience": {
+      "value": "People preparing for jobs in technical support, network operations and system administration.",
+      "source": "https://www.comptia.org/en-us/certifications/network/",
+      "lastChecked": "2026-11-11"
+    },
+    "level": {
+      "value": "entry",
+      "source": "https://www.comptia.org/en-us/certifications/network/",
+      "lastChecked": "2026-11-11"
+    },
+    "validates": {
+      "value": "Knowledge of core networking tools and concepts, assessed across connectivity, documentation, configuring network services, data centers, cloud and virtual networking, monitoring, troubleshooting and security hardening.",
+      "source": "https://www.comptia.org/en-us/certifications/network/",
+      "lastChecked": "2026-11-11"
+    },
+    "eligibility": {
+      "experience": {
+        "value": "CompTIA lists A+ certification plus 9 to 12 months of hands-on work as a junior network administrator or network support technician as recommended experience.",
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "stats": {
+      "format": {
+        "value": "Up to 90 questions, a mix of multiple-choice and performance-based items",
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-11"
+      },
+      "passingScore": {
+        "value": "720 on a scale of 100 to 900",
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-11"
+      },
+      "languages": {
+        "value": [
+          "English",
+          "German",
+          "Japanese",
+          "Portuguese",
+          "Spanish"
+        ],
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-11"
+      },
+      "delivery": {
+        "value": [
+          "Pearson VUE test center",
+          "Online with a remote proctor"
+        ],
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-11"
+      },
+      "fee": {
+        "value": {
+          "amount": 399,
+          "currency": "USD",
+          "note": "U.S. list price of a single-use exam voucher"
+        },
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "keeping": {
+      "validity": {
+        "value": "Three years.",
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-11"
+      },
+      "continuingEducation": {
+        "value": "Earn 30 continuing education units (CEUs) in each three-year cycle, or renew with one qualifying activity, such as a CertMaster CE course or earning a qualifying higher-level certification.",
+        "source": "https://www.comptia.org/en-us/resources/ce/learn/earn-continuing-education-units-ceus/",
+        "lastChecked": "2026-11-11"
+      },
+      "maintenanceFee": {
+        "value": {
+          "amount": 150,
+          "currency": "USD",
+          "note": "per three-year cycle, only when renewing by uploading CEUs"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/learn/continuing-education-renewal-fees/",
+        "lastChecked": "2026-11-11"
+      }
+    },
+    "careers": {
+      "roles": [
+        {
+          "value": "Network administrator",
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Network engineer",
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": "Help desk technician",
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-11"
+        }
+      ],
+      "niceRoles": [
+        {
+          "value": {
+            "id": "IO-WRL-007",
+            "title": "Technical Support"
+          },
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": {
+            "id": "IO-WRL-004",
+            "title": "Network Operations"
+          },
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-11"
+        },
+        {
+          "value": {
+            "id": "IO-WRL-005",
+            "title": "Systems Administration"
+          },
+          "source": "https://www.comptia.org/en-us/certifications/network/",
+          "lastChecked": "2026-11-11"
+        }
+      ]
+    },
+    "related": [
+      {
+        "value": {
+          "relation": "prerequisite",
+          "name": "CompTIA A+",
+          "url": "https://www.comptia.org/en-us/certifications/a/"
+        },
+        "source": "https://www.comptia.org/en-us/certifications/network/",
+        "lastChecked": "2026-11-11"
+      },
+      {
+        "value": {
+          "relation": "next-step",
+          "packId": "comptia-security-plus",
+          "name": "CompTIA Security+"
+        },
+        "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
+        "lastChecked": "2026-11-11"
+      }
+    ]
+  },
   "exam": {
     "itemCount": 90,
     "timeLimitMinutes": 90,
