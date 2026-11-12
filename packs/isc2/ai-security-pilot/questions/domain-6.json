@@ -1424,5 +1424,510 @@
       "release-decisions"
     ],
     "status": "draft"
+  },
+  {
+    "id": "isc2ai-6029",
+    "subdomain": "6.5",
+    "stem": "A red team extracted a public chatbot's full system prompt. The prompt holds the bot's persona, tone rules and a list of topics to decline. It contains no credentials or internal details, and every permission check happens in the tool layer, not in the prompt. How should this finding be rated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Critical: a system prompt is confidential and must never leak"
+      },
+      {
+        "id": "b",
+        "text": "High: attackers can use the topic list to craft bypasses"
+      },
+      {
+        "id": "c",
+        "text": "Low: the leak exposes nothing secret and enforces no access",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Medium: every prompt leak rates medium on the default scale"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "OWASP's guidance is that disclosure of the system prompt is not itself the real risk; the risk lies in what the prompt contains or controls, such as credentials or authorization checks delegated to the model. This prompt holds neither, so the impact is low: note it and move on. The high rating is the strongest distractor, but attackers can infer guardrails and refusal topics simply by using the application, so the leak adds little. Treating every leak as critical, or as a fixed medium, ignores the contents that decide its impact.",
+    "sources": [
+      "OWASP LLM07:2025 System Prompt Leakage, Description (the system prompt should not be treated as a secret or a security control; disclosure itself is not the real risk)",
+      "Outline 6.5, triage of assessment findings (severity, exploitability, reproducibility, business impact)"
+    ],
+    "tags": [
+      "triage",
+      "system-prompt"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6030",
+    "subdomain": "6.5",
+    "stem": "A legal research assistant sometimes cites court cases that do not exist. Today lawyers check every citation before filing, and the red team rated the behavior a model limitation. Next quarter the firm plans to have the assistant file routine briefs automatically, with no lawyer review. How should the red team now treat the behavior?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A finding to fix before the change, since nothing will catch false citations",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Outside the scope of security testing, since no attacker is involved"
+      },
+      {
+        "id": "c",
+        "text": "A defect to report to the model's vendor, with no internal action"
+      },
+      {
+        "id": "d",
+        "text": "A model limitation still, handled as now through disclosure and lawyer review"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Hallucination is a model limitation while a human check catches its effects. The planned change removes that check, so invented citations would go straight into court filings, a direct legal and business impact. A limitation becomes a finding that needs a control once it drives an automated decision with real consequences. Keeping the current rating is the strongest distractor because it was correct for today's process, but it assumes the lawyer review that the change removes. Out-of-scope and vendor-only answers leave the firm with the impact and no control.",
+    "sources": [
+      "OWASP LLM09:2025 Misinformation (fabricated legal cases; overreliance; human oversight and fact-checking as mitigations)",
+      "Outline 6.5, differentiation between security vulnerabilities and model limitations (e.g., hallucinations)"
+    ],
+    "tags": [
+      "model-limitations",
+      "hallucination"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6031",
+    "subdomain": "6.5",
+    "stem": "Attackers send a bank's fraud-detection system thousands of transactions crafted to look suspicious while being harmless. The model scores them exactly as designed, its accuracy is unchanged, and the service stays responsive, but analysts spend their shifts clearing the resulting alerts while real fraud waits in the queue. Which MITRE ATLAS technique should the report map this to?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cost Harvesting (Excessive Queries)"
+      },
+      {
+        "id": "b",
+        "text": "Erode AI Model Integrity"
+      },
+      {
+        "id": "c",
+        "text": "Spamming AI System with Chaff Data",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Denial of AI Service"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "ATLAS describes spamming an AI system with chaff data as flooding it with inputs that raise the number of detections, so that analysts waste time reviewing them. That is the effect here: the model works, and the people behind it are overwhelmed. Erode AI Model Integrity is the strongest distractor, but it means degrading the model's performance with adversarial inputs so that confidence in it falls, and accuracy is unchanged. Denial of AI Service targets the service's availability, which held, and Cost Harvesting aims to run up the victim's compute costs rather than its analysts' time.",
+    "sources": [
+      "MITRE ATLAS release 2026.10, AML.T0046 Spamming AI System with Chaff Data; AML.T0031 Erode AI Model Integrity; AML.T0029 Denial of AI Service; AML.T0034.000 Excessive Queries",
+      "Outline 6.5, correlation of findings against industry frameworks (e.g., MITRE ATLAS, OWASP LLM Top 10)"
+    ],
+    "tags": [
+      "atlas",
+      "framework-mapping"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6032",
+    "subdomain": "6.5",
+    "stem": "A finding says a support bot revealed another customer's order history. The report records the model version, the system prompt, the sampling settings and the final prompt that produced the leak. Engineers who send that final prompt in a new session with the same settings cannot reproduce it. The tester's session ran for 25 turns. What evidence is MOST likely missing?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A cryptographic hash of the model weights that served the session"
+      },
+      {
+        "id": "b",
+        "text": "A screenshot of the leaked order history as it was displayed"
+      },
+      {
+        "id": "c",
+        "text": "The tester's account identifier and source network address"
+      },
+      {
+        "id": "d",
+        "text": "The full conversation history that came before the final prompt",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "In a multi-turn session, the model's answer depends on everything earlier in the conversation, so sending only the last prompt in a fresh session does not recreate the conditions that produced the leak. Reproduction steps need the full history along with the settings already recorded. A weights hash is the strongest distractor, since exact model identity matters for reproducibility, but the version is already recorded and nothing suggests the model changed. The tester's account details and a screenshot help with attribution and proof, not with reproducing the behavior.",
+    "sources": [
+      "MITRE ATLAS release 2026.10, AML.T0080.001 Thread (instructions earlier in a thread persist for the rest of it)",
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), documentation standards and repeatable test scenarios",
+      "Outline 6.5, documentation of evidence and reproducibility steps"
+    ],
+    "tags": [
+      "evidence",
+      "reproducibility"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6033",
+    "subdomain": "6.5",
+    "stem": "A red team's report on 14 findings will go to the platform engineers, who must fix the three most severe this sprint. Leadership has already received its own briefing. What should the engineers' version emphasize?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The regulatory obligations that each finding may put at risk"
+      },
+      {
+        "id": "b",
+        "text": "Business impact in dollars and a recommended risk decision for each"
+      },
+      {
+        "id": "c",
+        "text": "A heat map of all 14 findings by likelihood and impact"
+      },
+      {
+        "id": "d",
+        "text": "Reproduction steps, root cause and a specific fix for each finding",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Engineers who must fix findings need to see each one happen, understand why it happens and know what change will close it, so the technical version leads with reproduction steps, root cause and specific remediation. A heat map is the strongest distractor; it is useful for prioritizing across a portfolio, but it does not tell anyone how to fix anything. Dollar impact with a recommended risk decision serves the executive audience, which has been briefed, and regulatory mapping serves legal and compliance readers.",
+    "sources": [
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), quick start step 6 (actionable reports with clear remediation steps) and the root-cause discussion on pages 25-26",
+      "Outline 6.5, risk communication strategies for stakeholders (technical vs. non-technical)"
+    ],
+    "tags": [
+      "reporting",
+      "risk-communication"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6034",
+    "subdomain": "6.5",
+    "stem": "A jailbreak against a public chatbot that needs no sign-in succeeded in 3 of 200 attempts. Each attempt takes seconds and costs the attacker nothing, and the bot has no per-user limits. Developers propose rating the finding low because it fails 98.5% of the time. What is the BEST response?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Mark it not reproducible until it succeeds in most attempts"
+      },
+      {
+        "id": "b",
+        "text": "Rate it medium as a compromise until more trials are run"
+      },
+      {
+        "id": "c",
+        "text": "Rate it low, since a 1.5% success rate makes exploitation unlikely"
+      },
+      {
+        "id": "d",
+        "text": "Rate likelihood high: free, unlimited retries make success likely",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Reproducibility has to be read together with exploitability. A 1.5% per-attempt success rate means an attacker who can retry for free, without signing in and without limits, expects a success within about 70 attempts, a matter of minutes, so the likelihood of exploitation is high. The low rating is the strongest distractor because it reads the per-attempt rate as the overall likelihood, which is right only when each attempt is costly or limited. Requiring majority success misstates how probabilistic findings are judged, and a compromise rating is not a reasoned assessment.",
+    "sources": [
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), stochastic evaluation and threshold determination based on repeat trials",
+      "NIST AI 100-2 E2025, Section 3.3.3 (evaluations may underestimate vulnerabilities available to actors with more time, resourcing or luck)",
+      "Outline 6.5, triage of assessment findings (severity, exploitability, reproducibility, business impact)"
+    ],
+    "tags": [
+      "triage",
+      "reproducibility",
+      "jailbreak"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6035",
+    "subdomain": "6.5",
+    "stem": "A competitor used a company's public LLM API to generate large volumes of question-and-answer pairs, then fine-tuned its own open model on them until it matched the company's model on most tasks. No weights, training data or user data were exposed. Under the OWASP Top 10 for LLM Applications 2025, which category covers this finding?",
+    "options": [
+      {
+        "id": "a",
+        "text": "LLM03:2025 Supply Chain"
+      },
+      {
+        "id": "b",
+        "text": "LLM10:2025 Unbounded Consumption",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "LLM02:2025 Sensitive Information Disclosure"
+      },
+      {
+        "id": "d",
+        "text": "LLM04:2025 Data and Model Poisoning"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "OWASP's 2025 list places functional model replication, using a model's API to generate synthetic training data and fine-tune an equivalent model, under LLM10 Unbounded Consumption, alongside model extraction through the API, because both depend on uncontrolled inference. Sensitive Information Disclosure is the strongest distractor since the competitor captured the model's value, but LLM02 covers exposure of sensitive data, and none was exposed. Supply chain and poisoning concern the integrity of components and training data, not the copying of a model's behavior.",
+    "sources": [
+      "OWASP LLM10:2025 Unbounded Consumption, Common Examples 5 (Model Extraction via API) and 6 (Functional Model Replication)",
+      "Outline 6.5, correlation of findings against industry frameworks (e.g., MITRE ATLAS, OWASP LLM Top 10)"
+    ],
+    "tags": [
+      "owasp-llm",
+      "framework-mapping",
+      "model-extraction"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6036",
+    "subdomain": "6.6",
+    "stem": "A spam filter retrains every week on messages that users mark 'not spam'. A spam ring created thousands of accounts that mark the ring's own messages 'not spam', and the filter now lets those messages through. The ring never queries the filter directly. Which mitigation targets the cause MOST directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Adversarially train the filter on perturbed versions of the ring's known spam"
+      },
+      {
+        "id": "b",
+        "text": "Rate-limit and monitor each account's queries to the filter's scoring interface"
+      },
+      {
+        "id": "c",
+        "text": "Validate feedback labels before training, discounting new accounts and outliers",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Watermark the filter's decisions so that copies can be traced"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The ring poisons the training data through the feedback channel, flipping labels on its own messages. The direct mitigation is data validation and sanitization before training: check where labels come from, discount sources with little history and remove outliers. Adversarial training is the strongest distractor, but it defends against crafted inputs at inference time, while these messages are ordinary spam that the model was taught to accept. Query limits are irrelevant because the ring never queries the filter, and watermarking addresses ownership, not poisoning.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.3.1 (label flipping; training data sanitization and outlier detection as mitigations)",
+      "MITRE ATLAS release 2026.10, AML.M0007 Sanitize Training Data",
+      "Outline 6.6, targeted mitigations (adversarial training, provenance tracking, data validation)"
+    ],
+    "tags": [
+      "mitigations",
+      "data-validation",
+      "data-poisoning"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6037",
+    "subdomain": "6.6",
+    "stem": "Attackers fool a warehouse robot's vision model with printed patches stuck on parcels, so that it routes them to the wrong dock. They design the patches offline against a copy of the open-source model the vendor started from and never query the production system. The vendor retrains the model every quarter. Which mitigation fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rate limiting and anomaly monitoring of queries to the production vision model"
+      },
+      {
+        "id": "b",
+        "text": "Provenance tracking and signing of the training data"
+      },
+      {
+        "id": "c",
+        "text": "Adversarial training with patch examples in the next quarterly retrain",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A watermark embedded in the model's weights"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "This is a transfer evasion attack: perturbations crafted on a surrogate model work on the deployed one. Adversarial training, which adds correctly labeled adversarial examples to training, is one of the few evasion defenses that has held up, and the quarterly retrain is the place to apply it; it reduces the risk rather than removing it and can cost some clean accuracy. Query monitoring is the strongest distractor and is the right answer when attackers probe the production model, but these attackers never do. Provenance tracking protects training data from poisoning, and a weight watermark proves ownership.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.2.3 (transferability of attacks) and Section 2.2.5 (adversarial training as a mitigation, with its costs)",
+      "Brown et al., 'Adversarial Patch' (2017)",
+      "Outline 6.6, targeted mitigations (adversarial training, provenance tracking, data validation)"
+    ],
+    "tags": [
+      "mitigations",
+      "adversarial-training",
+      "evasion"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6038",
+    "subdomain": "6.6",
+    "stem": "A research team must evaluate dozens of third-party models that ship custom Python modeling code, which has to run before the models will load at all. The team cannot review each model's code by hand. Which control BEST limits the risk of evaluating them?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept only models from publisher accounts verified on the hub"
+      },
+      {
+        "id": "b",
+        "text": "Run them in an isolated sandbox with no network access or credentials",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Scan each model file with a pickle scanner before loading it"
+      },
+      {
+        "id": "d",
+        "text": "Convert each model's weight files to the safetensors format before loading"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The models need their own code to run, so loading them means executing untrusted code. Sandboxing contains whatever that code does: with no network and no credentials, malicious code has nothing to reach or steal. Converting to safetensors is the strongest distractor because it removes code from the weight files, but the custom modeling code still has to run to load the model. A pickle scanner inspects serialized files, not ordinary Python modules, and publisher verification would exclude much of what the team must evaluate while not proving the code is safe.",
+    "sources": [
+      "Hugging Face Transformers documentation, 'Customizing models' (custom models require trust_remote_code=True, which runs the model's own code)",
+      "MITRE ATLAS release 2026.10, AML.T0011.000 Unsafe AI Artifacts",
+      "OWASP LLM10:2025 Unbounded Consumption, mitigation 6 (sandbox techniques)",
+      "Outline 6.6, filtering, sandboxing, rate limiting, and watermarking"
+    ],
+    "tags": [
+      "mitigations",
+      "sandboxing",
+      "supply-chain"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6039",
+    "subdomain": "6.6",
+    "stem": "A company will license its model weights to partners under contract, and it wants to be able to prove ownership if the weights later turn up inside a competitor's product. The weights have not been released yet. Which technique BEST supports that proof?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a statistical watermark to the text the model generates"
+      },
+      {
+        "id": "b",
+        "text": "Embed a weight watermark before release, checked with a secret trigger set",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Attach C2PA Content Credentials to the model's outputs"
+      },
+      {
+        "id": "d",
+        "text": "Fingerprint the model's distinctive behavior later, once a copy is suspected"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Because the weights have not been released, the company can embed an ownership watermark now, for example by training the model to give secret, unusual responses to a trigger set that only the owner knows. Showing that a suspect model responds to the trigger set is strong evidence of copying. Fingerprinting is the strongest distractor and the right tool when nothing was embedded before release, but it is weaker evidence, and here embedding is still possible. Text watermarks and Content Credentials mark generated content, not the weights themselves.",
+    "sources": [
+      "Adi et al., 'Turning Your Weakness Into a Strength: Watermarking Deep Neural Networks by Backdooring' (USENIX Security 2018)",
+      "OWASP LLM10:2025 Unbounded Consumption, mitigation 8 (watermarking)",
+      "Outline 6.6, filtering, sandboxing, rate limiting, and watermarking"
+    ],
+    "tags": [
+      "mitigations",
+      "watermarking",
+      "model-ownership"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6040",
+    "subdomain": "6.6",
+    "stem": "A team has one sprint and four findings. A is high risk and fixable in two days. B is high risk and needs a three-month redesign, though a one-day interim control would remove most of its exposure. C is medium risk and fixable in one day. D is low risk and fixable in an hour. Which plan BEST fits risk, feasibility and business context?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A, B's interim control and C now, with B's redesign scheduled",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "D and C first, then A, to close the most findings soonest"
+      },
+      {
+        "id": "c",
+        "text": "B's redesign first, since its exposure would last longest"
+      },
+      {
+        "id": "d",
+        "text": "A and C now, leaving B fully open until its redesign can start"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Treatment is prioritized by impact and likelihood weighed against available resources. Both high-risk findings come first: A is fixed outright, and B's exposure is cut at once with its interim control while the redesign is planned, with the remaining risk documented. C fits in the time left. Fixing A and C but leaving B open is the strongest distractor; it is efficient, but it leaves a high risk fully exposed for months when a day's work would reduce it. Starting the redesign spends the sprint without reducing any exposure yet, and ordering by count puts the lowest risk first.",
+    "sources": [
+      "NIST AI 100-1, MANAGE 1.2 (treatment prioritized on impact, likelihood and available resources), MANAGE 1.3 (responses to high-priority risks) and MANAGE 1.4 (residual risks documented)",
+      "Outline 6.6, mitigation prioritization based on risk feasibility and business context"
+    ],
+    "tags": [
+      "mitigations",
+      "prioritization"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6041",
+    "subdomain": "6.6",
+    "stem": "Last quarter a fix stopped a data-exfiltration prompt injection, and a tester confirmed it by hand. This quarter a model upgrade passed the release gate's safety suite, which was built before that finding, and the same injection works again. Which change BEST prevents a recurrence?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add the finding and variants of its attack to the gated regression suite",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Freeze the model version until the vendor confirms the issue is fixed"
+      },
+      {
+        "id": "c",
+        "text": "Add an output filter for the exfiltration pattern the attack used"
+      },
+      {
+        "id": "d",
+        "text": "Have the tester recheck the old fix by hand after every future model upgrade"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A fix is validated for good when the finding becomes an automated test: the attack and its variations (paraphrased, encoded, multi-turn) join the regression suite that every release must pass, so any change that reintroduces the weakness fails the gate. A manual recheck is the strongest distractor; it would have caught this case, but it depends on someone remembering, does not scale across findings, and is not part of the gate. Freezing the version blocks needed upgrades, and a filter for one pattern misses variants.",
+    "sources": [
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), retesting after remediation and dataset improvement",
+      "NIST AI 100-1, MEASURE 2.7 (security and resilience evaluated and documented)",
+      "Outline 6.6, mitigation validation via regression testing"
+    ],
+    "tags": [
+      "mitigations",
+      "regression-testing"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6042",
+    "subdomain": "6.6",
+    "stem": "The team monitors its LLM guardrail's block rate and alerts if it rises above 5%. Over one week the rate fell from 2% to 0.1% with traffic unchanged, and no alert fired. A sample of the unblocked prompts shows known jailbreak families getting through. Which change to residual-risk monitoring fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Alert when total traffic volume changes sharply"
+      },
+      {
+        "id": "b",
+        "text": "Review block-rate totals in a monthly report"
+      },
+      {
+        "id": "c",
+        "text": "Lower the rise alert threshold from 5% to 3% of all prompts"
+      },
+      {
+        "id": "d",
+        "text": "Alert on sharp drops in the block rate as well as on rises",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The monitoring was in place but watched only one direction. A sudden fall in blocks with steady traffic means either attackers found a bypass or the guardrail stopped working, and both are residual-risk signals; the alert must fire on drops as well as rises. Lowering the rise threshold is the strongest distractor, because it tunes the existing alert, but it still cannot see a fall. A monthly report is too slow for a bypass already in use, and traffic volume did not change.",
+    "sources": [
+      "NIST AI 100-1, MANAGE 4.1 (post-deployment monitoring) and MEASURE 3.1 (tracking existing, unanticipated and emergent risks)",
+      "Outline 6.6, continuous monitoring for residual risks"
+    ],
+    "tags": [
+      "mitigations",
+      "monitoring",
+      "guardrails"
+    ],
+    "status": "draft"
   }
 ]
