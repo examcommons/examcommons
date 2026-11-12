@@ -131,6 +131,12 @@ Found while writing and reviewing the CompTIA profiles (November 11, 2026). Each
 - **"Where it fits" flash.** On a direct page load the related-certifications list briefly shows "(no pack installed)" for installed packs until the catalog loads. Render a neutral placeholder until the catalog arrives.
 - **Catalog format chip wraps on phones.** A long format value wraps inside its pill at 390 px. Shorten the chip text or let the pill grow.
 
+### Debt remaining from the ISC2 AI Domain 4 growth batch
+
+Found by the independent review of the Domain 4 batch (November 11, 2026). Each is LOW.
+- **A citation that reads as an enhancement.** isc2ai-0048 cites "AC-2(j)"; the NIST SP 800-53 item is AC-2 j (a lettered part, not an enhancement).
+- **Fire suppression guide page.** The guide page for physical and environmental protection should say that many codes still require sprinklers alongside a clean-agent system, and that server rooms take single-interlock pre-action systems (per the San Francisco Fire Department's Administrative Bulletin 4.21 and UFC 3-600-01, which isc2ai-4012 now cites).
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
