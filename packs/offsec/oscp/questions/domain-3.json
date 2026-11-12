@@ -1,0 +1,335 @@
+[
+  {
+    "id": "oscp-0017",
+    "subdomain": "3.1",
+    "stem": "A Windows lab shell runs under a service identity. Before choosing an escalation technique, the tester needs the current token user, group SIDs and privileges in one output. Which command BEST provides that inventory?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run whoami /user in the current shell."
+      },
+      {
+        "id": "b",
+        "text": "Run whoami /groups in the current shell."
+      },
+      {
+        "id": "c",
+        "text": "Run whoami /all in the current shell.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Run whoami /priv in the current shell."
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "/all returns the current token user, groups and privileges. /priv is the strongest distractor when investigating token privileges, but omits the requested user and group inventory. /user and /groups similarly narrow the output.",
+    "sources": [
+      "Microsoft Learn, whoami, Parameters: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0018",
+    "subdomain": "3.1",
+    "stem": "On a Linux lab host, a set-user-ID helper may have changed process credentials. The tester needs the effective numeric user ID of the current shell, rather than the account database entry for a named user. Which command BEST answers this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run id -ru without a user argument."
+      },
+      {
+        "id": "b",
+        "text": "Run id -g without a user argument."
+      },
+      {
+        "id": "c",
+        "text": "Run id -G without a user argument."
+      },
+      {
+        "id": "d",
+        "text": "Run id -u without a user argument.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "id without a user argument examines the current process; -u selects its effective user ID. -ru is the strongest distractor because it reports the real user ID, which can differ after set-user-ID execution. -g and -G report group information.",
+    "sources": [
+      "GNU coreutils id(1), DESCRIPTION, current process and effective user ID: https://man7.org/linux/man-pages/man1/id.1.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0019",
+    "subdomain": "3.2",
+    "stem": "A Linux lab host may expose a management service only on loopback. The tester wants local listening TCP addresses and numeric port numbers, rather than established sessions. Which command BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Run ss -nt to list non-listening TCP sockets numerically."
+      },
+      {
+        "id": "b",
+        "text": "Run ss -lnt to list listening TCP sockets numerically.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Run ss -lnu to list listening UDP sockets numerically."
+      },
+      {
+        "id": "d",
+        "text": "Run ss -x to list Unix-domain socket connections."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "-l selects listeners, -n numeric addresses and ports, and -t TCP. ss -nt is the strongest distractor because it shows TCP connections but excludes listeners by default. UDP and Unix-domain sockets are different transports.",
+    "sources": [
+      "iproute2 ss(8), OPTIONS: https://man7.org/linux/man-pages/man8/ss.8.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0020",
+    "subdomain": "3.2",
+    "stem": "A Windows lab process is linked to a service, and the tester needs both its executable command line and the account used to start it. Which Win32_Service property pair BEST answers that question?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PathName and StartName.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "PathName and ProcessId."
+      },
+      {
+        "id": "c",
+        "text": "StartMode and State."
+      },
+      {
+        "id": "d",
+        "text": "DisplayName and Description."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "PathName identifies the service executable path and StartName its start account. PathName with ProcessId is the strongest distractor for correlating a service with a process, but does not supply its account. Startup mode, state and descriptive labels answer different questions.",
+    "sources": [
+      "Microsoft Learn, Win32_Service class, PathName, ProcessId, StartName, and State properties: https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-service"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0021",
+    "subdomain": "3.3",
+    "stem": "A low-privileged lab user has SERVICE_CHANGE_CONFIG on a LocalSystem service. Its executable file is not writable. Why is this still a potential escalation finding?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The user can overwrite the existing protected executable directly."
+      },
+      {
+        "id": "b",
+        "text": "The user can change which executable the service will run.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The user can read the password of the LocalSystem account."
+      },
+      {
+        "id": "d",
+        "text": "The user can create a new service through this permission alone."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SERVICE_CHANGE_CONFIG can allow changing the executable used by that service, independently of write access to the existing binary. Direct binary replacement is the strongest distractor, but the file permissions rule it out. This service right does not reveal a LocalSystem password or grant SCM create-service access.",
+    "sources": [
+      "Microsoft Learn, Service Security and Access Rights, Access Rights for a Service: https://learn.microsoft.com/en-us/windows/win32/services/service-security-and-access-rights"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0022",
+    "subdomain": "3.3",
+    "stem": "A LocalSystem service uses the unquoted path C:\\Program Files\\Lab Agent\\agent.exe. Before claiming the usual unquoted-path escalation, which additional condition is MOST relevant?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The tester can place an executable at a path Windows may try first.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "The tester can read the existing executable and its version details."
+      },
+      {
+        "id": "c",
+        "text": "The tester can query the current service state and startup mode."
+      },
+      {
+        "id": "d",
+        "text": "The tester can list the process identifier of the running service."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "An unquoted path with spaces can be interpreted using earlier executable candidates, but an attacker must be able to place a file at a usable candidate for that route. Reading the real binary is the strongest distractor for investigating the service, but does not establish that placement capability. Querying state or a PID also grants no file write.",
+    "sources": [
+      "Microsoft Learn, CreateServiceA, lpBinaryPathName: https://learn.microsoft.com/en-us/windows/win32/api/winsvc/nf-winsvc-createservicea",
+      "Microsoft Learn, CreateProcessA, lpApplicationName (how an unquoted path with spaces is interpreted): https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-createprocessa"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0023",
+    "subdomain": "3.4",
+    "stem": "A Linux lab job in /etc/cron.d runs an absolute script path as root every minute. The tester can modify that script, but cannot write the cron file. Which path BEST explains a possible escalation?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change the user field in the protected system cron entry."
+      },
+      {
+        "id": "b",
+        "text": "Add a root job through the tester account personal crontab."
+      },
+      {
+        "id": "c",
+        "text": "Change the script content that the scheduled root job executes.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Change the tester shell PATH to redirect the absolute script path."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A privileged job consuming attacker-writable script content crosses the permission boundary even when its schedule is protected. Editing the cron user field is the strongest distractor for a writable system cron file, but this one is not writable. A personal crontab runs as its owner, and an absolute path does not depend on the tester shell PATH.",
+    "sources": [
+      "Cronie crontab(5), DESCRIPTION and Jobs in /etc/cron.d/: https://man7.org/linux/man-pages/man5/crontab.5.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0024",
+    "subdomain": "3.4",
+    "stem": "A lab search finds a root-owned set-user-ID ELF helper on a filesystem mounted nosuid. The tester has no way to change the mount and wants to assess this execution path. Which conclusion is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The owner and mode guarantee a root transition through this file."
+      },
+      {
+        "id": "b",
+        "text": "The mount makes the helper execute as the filesystem owner."
+      },
+      {
+        "id": "c",
+        "text": "The owner and mode grant write access to the helper executable."
+      },
+      {
+        "id": "d",
+        "text": "The mount blocks the set-user-ID transition through this file.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Linux execve ignores set-user-ID and set-group-ID mode bits on a nosuid mount. The apparent root transition is the strongest distractor because the mode can elevate effective identity on a suitable mount, but not under this stated condition. Ownership and set-user-ID mode do not imply writable content.",
+    "sources": [
+      "Linux man-pages, execve(2), DESCRIPTION, set-user-ID and nosuid: https://man7.org/linux/man-pages/man2/execve.2.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0025",
+    "subdomain": "3.5",
+    "stem": "A Linux lab interpreter has CAP_DAC_READ_SEARCH but no CAP_SETUID. A test reads a protected file, then setuid(0) fails with EPERM. Which conclusion BEST describes the result?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The protected read proves a root identity despite the failed identity change."
+      },
+      {
+        "id": "b",
+        "text": "The capability permits identity changes but not access to protected files."
+      },
+      {
+        "id": "c",
+        "text": "The failed identity change shows that the earlier file read was unsuccessful."
+      },
+      {
+        "id": "d",
+        "text": "The capability enabled protected reads without establishing a root identity.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "CAP_DAC_READ_SEARCH bypasses specified read and directory-search checks; CAP_SETUID controls arbitrary user-ID changes. Reading a protected file is therefore not proof of becoming root. The strongest distractor confuses access to data with identity. The reported EPERM and successful read are consistent with distinct capabilities.",
+    "sources": [
+      "Linux man-pages, capabilities(7), CAP_DAC_READ_SEARCH and CAP_SETUID: https://man7.org/linux/man-pages/man7/capabilities.7.html",
+      "Linux man-pages, setuid(2), DESCRIPTION and RETURN VALUE: https://man7.org/linux/man-pages/man2/setuid.2.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0026",
+    "subdomain": "3.5",
+    "stem": "A lab escalation PoC prints success, but its helper process terminates before returning to the original Linux shell. The tester wants to know whether that shell itself is now running as root. Which check is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Check the helper executable owner with ls -l."
+      },
+      {
+        "id": "b",
+        "text": "Check the helper exit status with echo $?."
+      },
+      {
+        "id": "c",
+        "text": "Check the shell effective user ID with id -u.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Check the configured login name with echo $USER."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The current shell effective user ID directly checks its execution identity; 0 is root in the stated host context. A helper exit status is the strongest distractor because it indicates program completion, not the credentials of the parent shell. File ownership and an environment variable also do not establish current effective identity.",
+    "sources": [
+      "GNU coreutils id(1), DESCRIPTION, current process and effective user ID: https://man7.org/linux/man-pages/man1/id.1.html",
+      "Linux man-pages, capabilities(7), CAP_DAC_READ_SEARCH and CAP_SETUID: https://man7.org/linux/man-pages/man7/capabilities.7.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

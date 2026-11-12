@@ -1,0 +1,337 @@
+[
+  {
+    "id": "oscp-0027",
+    "subdomain": "4.1",
+    "stem": "In an authorized AD lab, an operator with the ActiveDirectory module needs the DNS root, distinguished name and domain SID for the logged-on user domain. Which query is MOST appropriate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use Get-ADDomain -Current LoggedOnUser.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Use Get-ADUser -Identity for the current account."
+      },
+      {
+        "id": "c",
+        "text": "Use Get-ADGroupMember -Identity for a domain group."
+      },
+      {
+        "id": "d",
+        "text": "Use whoami /all in the current Windows process."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Get-ADDomain returns the domain object and its identifying properties. Get-ADUser is the strongest distractor because it returns an account object, not the requested domain metadata. Group membership and token inventory also answer different questions.",
+    "sources": [
+      "Microsoft Learn, Get-ADDomain, Description and Examples: https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-addomain?view=windowsserver2025-ps",
+      "Microsoft Learn, Get-ADUser, Description, Properties, and SearchBase: https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser?view=windowsserver2025-ps"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0028",
+    "subdomain": "4.1",
+    "stem": "An AD lab has separate Sales and Engineering OUs. The rules permit enumerating user objects only below Engineering, including its child OUs. Which query boundary BEST matches that scope?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set SearchBase to the domain root and SearchScope to Subtree."
+      },
+      {
+        "id": "b",
+        "text": "Set SearchBase to the Engineering OU and SearchScope to Subtree.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Set SearchBase to the Engineering OU and SearchScope to Base."
+      },
+      {
+        "id": "d",
+        "text": "Set SearchBase to the Engineering OU and SearchScope to OneLevel."
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "SearchBase restricts the starting container and Subtree includes its descendants. OneLevel is the strongest distractor because it stays near the correct container, but misses user objects in child OUs. Base searches only the specified object, while the domain root would broaden the stated scope.",
+    "sources": [
+      "Microsoft Learn, Get-ADUser, Description, Properties, and SearchBase: https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser?view=windowsserver2025-ps"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0029",
+    "subdomain": "4.2",
+    "stem": "A tester queries an AD user and sees only the default properties. The next task is to inspect that user servicePrincipalName values. Which change BEST retrieves the needed account data?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Request servicePrincipalName through Get-ADUser -Properties.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Request a larger page through Get-ADUser -ResultPageSize."
+      },
+      {
+        "id": "c",
+        "text": "Request a larger result limit through Get-ADUser -ResultSetSize."
+      },
+      {
+        "id": "d",
+        "text": "Request a broader container through Get-ADUser -SearchBase."
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "-Properties requests attributes outside the default returned set. SearchBase is the strongest distractor when an account is missing from results, but this account is present and its attribute was not requested. Page size and result limits change how many objects are returned, not their requested attributes.",
+    "sources": [
+      "Microsoft Learn, Get-ADUser, Description, Properties, and SearchBase: https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-aduser?view=windowsserver2025-ps"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0030",
+    "subdomain": "4.2",
+    "stem": "An AD lab group contains a user and a nested group. The operator needs the user accounts throughout that membership hierarchy, rather than just the direct member objects. Which query BEST meets the need?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use Get-ADGroupMember for the group without -Recursive."
+      },
+      {
+        "id": "b",
+        "text": "Use Get-ADGroupMember for the group with -Recursive.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Use Get-ADUser for the directly listed user identity."
+      },
+      {
+        "id": "d",
+        "text": "Use whoami /groups for the operator current process."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "-Recursive expands the group hierarchy to its members that have no child objects. Direct membership is the strongest distractor because it includes the nested group object, but does not expand its users. Querying one user or the operator token cannot enumerate the requested hierarchy.",
+    "sources": [
+      "Microsoft Learn, Get-ADGroupMember, Description and Recursive: https://learn.microsoft.com/en-us/powershell/module/activedirectory/get-adgroupmember?view=windowsserver2025-ps"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0031",
+    "subdomain": "4.3",
+    "stem": "An authorized AD lab test has recovered a domain account NT password hash, but no plaintext password. A reachable target accepts NTLM and grants that account the required remote logon rights. Which technique BEST uses the available credential directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Relay a new NTLM authentication from a separate client."
+      },
+      {
+        "id": "b",
+        "text": "Request service tickets for offline Kerberoasting."
+      },
+      {
+        "id": "c",
+        "text": "Reuse a Kerberos service ticket from a ticket cache."
+      },
+      {
+        "id": "d",
+        "text": "Authenticate with pass-the-hash using that account hash.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Pass-the-hash authenticates using a recovered password hash without needing its plaintext password. Relaying is the strongest distractor because it also concerns NTLM, but forwards a live authentication exchange from another client. Kerberoasting obtains crackable service-ticket material; ticket reuse requires a ticket not provided here.",
+    "sources": [
+      "MITRE ATT&CK, T1550.002 Pass the Hash, Description: https://attack.mitre.org/techniques/T1550/002/"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0032",
+    "subdomain": "4.3",
+    "stem": "A lab workstation can SSH to a pivot host that can reach an internal TCP database. Only that database connection is needed. Which SSH mode BEST exposes one local port that forwards through the pivot to the database?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use -D with a local port for application-selected SOCKS destinations."
+      },
+      {
+        "id": "b",
+        "text": "Use -R with a pivot-side port forwarding back toward the workstation."
+      },
+      {
+        "id": "c",
+        "text": "Use -L with a local port and the internal database host and port.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Use -tt to force a remote terminal for the SSH connection."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "-L listens locally and opens the destination connection from the remote side. -D is the strongest distractor for a SOCKS-aware application needing multiple destinations, but is not the requested fixed local port forward. -R reverses the listening side, while -tt controls terminal allocation.",
+    "sources": [
+      "OpenSSH ssh(1), -L and -D: https://man.openbsd.org/ssh"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0033",
+    "subdomain": "4.4",
+    "stem": "A lab domain user has a valid TGT and identifies a service account with an SPN and a weak password. The account requires preauthentication. Which attack BEST targets its password through an offline test?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Request an AS-REP without preauthentication and crack that response."
+      },
+      {
+        "id": "b",
+        "text": "Replicate its password data using delegated directory replication rights."
+      },
+      {
+        "id": "c",
+        "text": "Request its service ticket and attempt Kerberoasting.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Reset its password through full control of the user object."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Kerberoasting obtains service-ticket material that can be tested offline against service account password guesses. AS-REP roasting is the strongest distractor, but requires preauthentication to be disabled, contrary to the stem. Replication and password reset need additional rights that are not established.",
+    "sources": [
+      "MITRE ATT&CK, T1558.003 Kerberoasting, Description: https://attack.mitre.org/techniques/T1558/003/",
+      "MITRE ATT&CK, T1558.004 AS-REP Roasting, Description: https://attack.mitre.org/techniques/T1558/004/"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0034",
+    "subdomain": "4.4",
+    "stem": "In an AD lab, an enabled account does not require Kerberos preauthentication and has no SPN. The tester knows its username but not its password. Which route BEST obtains material for an offline password attack on that account?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Request a service ticket for an SPN registered to that account."
+      },
+      {
+        "id": "b",
+        "text": "Request an AS-REP for the account without preauthentication.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Pass the account NT hash directly to a remote NTLM service."
+      },
+      {
+        "id": "d",
+        "text": "Use an existing cached service ticket for that account."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Disabling preauthentication allows an AS request to return password-derived encrypted material without first proving knowledge of the password. Kerberoasting is the strongest distractor for offline service-account password testing, but this account has no SPN. Hash authentication and cached-ticket reuse require credentials that are not available.",
+    "sources": [
+      "MITRE ATT&CK, T1558.004 AS-REP Roasting, Description: https://attack.mitre.org/techniques/T1558/004/",
+      "MITRE ATT&CK, T1558.003 Kerberoasting, Description: https://attack.mitre.org/techniques/T1558/003/"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0035",
+    "subdomain": "4.5",
+    "stem": "Current lab ACL checks confirm that a controlled account has GenericAll over a privileged security group. The task permits a reversible membership change. Which action MOST directly uses that right to obtain the group privileges?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add the controlled account to the target group and obtain a fresh logon.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Reset an unrelated administrator password through its user object."
+      },
+      {
+        "id": "c",
+        "text": "Change a domain controller service executable through its service object."
+      },
+      {
+        "id": "d",
+        "text": "Request replication of account secrets through the domain object."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "GenericAll on a group permits modifying that group membership; a fresh logon can incorporate the membership into a token. Password reset is the strongest distractor for GenericAll over a user, but the controlled object here is a group. Service configuration and domain replication require rights on different objects.",
+    "sources": [
+      "SpecterOps BloodHound, GenericAll, With GenericAll Over a Group: https://bloodhound.specterops.io/resources/edges/generic-all",
+      "Microsoft Learn, whoami, Parameters: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/whoami",
+      "Microsoft Learn, Access tokens (the system produces an access token at logon): https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0036",
+    "subdomain": "4.5",
+    "stem": "A controlled lab account has effective GetChanges and GetChangesAll rights over the domain. The tester wants to demonstrate the domain-wide credential impact without changing privileged group membership. Which capability is MOST directly supported?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change privileged group membership through group object control."
+      },
+      {
+        "id": "b",
+        "text": "Reset a privileged password through user object control."
+      },
+      {
+        "id": "c",
+        "text": "Reconfigure a domain controller service through service control."
+      },
+      {
+        "id": "d",
+        "text": "Request account password data through directory replication.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The combination supports DCSync, which can obtain account password hashes through replication. Password reset is the strongest distractor because it also affects privileged credentials, but requires rights over the user object rather than these replication rights. Group and service changes need different permissions.",
+    "sources": [
+      "SpecterOps BloodHound, DCSync, Abuse Info: https://bloodhound.specterops.io/resources/edges/dc-sync"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "id": "oscp-0009",
+    "subdomain": "2.1",
+    "stem": "A lab search page returns an error after a quote is added to an input. The tester wants to distinguish SQL injection from generic input rejection without modifying stored data. Which follow-up is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Compare script markup in two fields while watching browser execution."
+      },
+      {
+        "id": "b",
+        "text": "Compare traversal paths while requesting a known server-side file."
+      },
+      {
+        "id": "c",
+        "text": "Compare shell separators while requesting a fixed command output."
+      },
+      {
+        "id": "d",
+        "text": "Compare paired true and false SQL conditions against the same baseline.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Paired SQL conditions test whether SQL logic controls the response, strengthening evidence beyond a single error. Shell-separator testing is the strongest distractor because it also tests server-side injection, but targets command interpretation rather than database query logic. The other tests address browser execution and file paths.",
+    "sources": [
+      "PortSwigger Web Security Academy, SQL injection, How to detect SQL injection vulnerabilities: https://portswigger.net/web-security/sql-injection"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0010",
+    "subdomain": "2.1",
+    "stem": "An upload endpoint accepts a script when its multipart Content-Type claims it is an image. Requesting the stored file returns source text rather than running it. Which conclusion is BEST supported?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Type validation is weak, and server-side execution is demonstrated there."
+      },
+      {
+        "id": "b",
+        "text": "Type validation is weak, but execution at that location is not demonstrated.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The upload demonstrates a traversal outside the intended storage directory."
+      },
+      {
+        "id": "d",
+        "text": "The upload demonstrates that the file replaced an existing application file."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A client-controlled type claim bypassing validation shows a validation weakness. Serving source text does not demonstrate execution, making the execution claim the strongest distractor. Traversal and overwriting require evidence about paths or existing files that this scenario does not provide.",
+    "sources": [
+      "PortSwigger Web Security Academy, File upload vulnerabilities, Flawed file type validation and Preventing file execution in user-accessible directories: https://portswigger.net/web-security/file-upload"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0011",
+    "subdomain": "2.2",
+    "stem": "A reviewed lab PoC sends its injection request to /lookup, but the authorized target exposes the equivalent handler under /portal/lookup. A captured baseline request confirms that the parameter and authentication remain the same. Which modification BEST addresses this mismatch?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change the callback address to the VPN interface."
+      },
+      {
+        "id": "b",
+        "text": "Change the payload architecture to match the host."
+      },
+      {
+        "id": "c",
+        "text": "Change the request path to the target handler.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Change the session cookie to a fresh authenticated value."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The observed mismatch is the HTTP handler path, so adapting that path addresses the evidence. Updating a session cookie is the strongest distractor for an authentication failure, but the stem establishes that authentication remains valid. Callback routing and binary architecture concern different failure modes.",
+    "sources": [
+      "PortSwigger Web Security Academy, SQL injection, How to detect SQL injection vulnerabilities: https://portswigger.net/web-security/sql-injection"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0012",
+    "subdomain": "2.2",
+    "stem": "A Python lab PoC chooses a native payload using platform.machine() on the tester laptop. The laptop and vulnerable remote process use different CPU architectures. Which change BEST corrects the selection logic?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Match the payload to the remote process architecture.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Select a payload from the laptop Python interpreter bitness."
+      },
+      {
+        "id": "c",
+        "text": "Select a payload from the laptop operating system release."
+      },
+      {
+        "id": "d",
+        "text": "Select a payload from the laptop processor model string."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The native payload must suit the process that will execute it. platform functions inspect the environment where Python runs; local interpreter bitness is therefore the strongest distractor when the target is remote. Local release and processor details also describe the wrong system.",
+    "sources": [
+      "Python standard library, platform.architecture and platform.machine: https://docs.python.org/3/library/platform.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0013",
+    "subdomain": "2.3",
+    "stem": "An authorized lab application executes an injected command, but its HTTP response omits command output. Outbound traffic is blocked, and a temporary directory served by the application is writable by its service account. Which approach BEST retrieves output through the available channel?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Redirect a harmless command result into a temporary web-accessible file.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Send a DNS lookup containing the result to an external listener."
+      },
+      {
+        "id": "c",
+        "text": "Connect a reverse shell to an external TCP listener."
+      },
+      {
+        "id": "d",
+        "text": "Add a time delay and infer success from the response duration."
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Redirecting output into a retrievable file uses the permitted local write and HTTP retrieval path. A delay is the strongest distractor because it can confirm blind execution, but does not retrieve the requested output. The DNS and reverse-shell channels depend on blocked outbound connectivity.",
+    "sources": [
+      "PortSwigger Web Security Academy, OS command injection, Blind OS command injection vulnerabilities: https://portswigger.net/web-security/os-command-injection"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0014",
+    "subdomain": "2.3",
+    "stem": "In a lab, an uploaded diagnostic script executes through a configured server-side handler. The result identifies the executing account as the unprivileged web service user. Which access level has the tester demonstrated?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Code execution with the operating system administrator permissions."
+      },
+      {
+        "id": "b",
+        "text": "Code execution with the authenticated browser user permissions."
+      },
+      {
+        "id": "c",
+        "text": "Code execution with the web service account permissions.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Code execution with the backend database owner permissions."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Server-side code runs in the demonstrated service context. Administrator access is the strongest distractor because server compromise can lead to escalation, but that requires further evidence. Browser identity and database ownership do not determine the operating system execution identity shown here.",
+    "sources": [
+      "PortSwigger Web Security Academy, File upload vulnerabilities, Flawed file type validation and Preventing file execution in user-accessible directories: https://portswigger.net/web-security/file-upload"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0015",
+    "subdomain": "2.4",
+    "stem": "A Linux lab shell transports input and output, but a program fails because it requires a controlling terminal. Python 3 is available. Which action BEST addresses that specific failure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Change the terminal type in the TERM variable."
+      },
+      {
+        "id": "b",
+        "text": "Spawn the shell through Python pty.spawn.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Change the displayed shell prompt in PS1."
+      },
+      {
+        "id": "d",
+        "text": "Reconnect the same shell over a different TCP port."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "pty.spawn starts a process attached to a pseudo-terminal. TERM is the strongest distractor because it describes terminal capabilities but does not allocate a controlling terminal. Prompt customization and a different transport port do not create the terminal the program needs.",
+    "sources": [
+      "Python standard library, pty.spawn: https://docs.python.org/3/library/pty.html"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0016",
+    "subdomain": "2.4",
+    "stem": "A tester has valid lab SSH credentials and can execute one command per connection. A terminal-dependent program fails because the client was configured with -T. Which client change BEST requests a terminal even when local standard input is not a terminal?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Use -N to omit execution of a remote command."
+      },
+      {
+        "id": "b",
+        "text": "Use -D to create a local SOCKS listener."
+      },
+      {
+        "id": "c",
+        "text": "Use -L to create a local TCP forward."
+      },
+      {
+        "id": "d",
+        "text": "Use -tt to force pseudo-terminal allocation.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Repeated -t forces terminal allocation even without a local terminal; -T disables it. -N is the strongest distractor for connections intended solely for forwarding, but prevents the requested remote command. -D and -L provide forwarding rather than terminal allocation.",
+    "sources": [
+      "OpenSSH ssh(1), -t, -T, -N, -L and -D: https://man.openbsd.org/ssh"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

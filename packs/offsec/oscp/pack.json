@@ -1,0 +1,761 @@
+{
+  "schemaVersion": 1,
+  "id": "offsec-oscp",
+  "title": "OffSec OSCP / OSCP+ knowledge pack (unofficial)",
+  "description": "A knowledge pack for the OffSec OSCP and OSCP+ certification, written to OffSec's public OSCP+ domains, weights and tasks (Authoritative References List, updated October 14, 2026) and the PEN-200 Body of Knowledge. The real exam is hands-on, with no multiple-choice items: 23 hours and 45 minutes in a proctored VPN lab with three standalone machines and one Active Directory set, then 24 more hours to submit a penetration test report. This pack does not simulate that exam. It builds the knowledge behind it, and its mock is a timed knowledge quiz: 50 single-answer items in 60 minutes, drawn by OffSec's domain weights. Exams starting before December 1, 2026 at 08:00 GMT pass at 70 of 100 points; from then on OSCP+ uses equated scaled scoring, 100 to 500 with a pass at 400. One pass earns both credentials: OSCP never expires, and the OSCP+ designation lasts three years unless renewed.",
+  "disclaimer": "Unofficial, best-effort study material built only from publicly available information: OffSec's public OSCP+ exam guide, FAQs, candidate handbook, body of knowledge and authoritative references list, the public PEN-200 syllabus, public documentation for tools and protocols, and the general, publicly known format of the exam. The questions are original. Nothing here comes from confidential exam content, exam machines, or anyone's exam experience. Not affiliated with or endorsed by OffSec. This pack tests knowledge only; passing its quizzes is no evidence of the hands-on skill the OSCP+ exam measures. Practice attacks only on systems you own or are authorized to test.",
+  "provider": {
+    "id": "offsec",
+    "name": "OffSec",
+    "url": "https://www.offsec.com"
+  },
+  "exam": {
+    "itemCount": 50,
+    "timeLimitMinutes": 60,
+    "linear": true,
+    "code": "OSCP+",
+    "name": "OffSec Certified Professional (OSCP and OSCP+)",
+    "outlineVersion": "2026-10-14",
+    "officialUrl": "https://www.offsec.com/products/oscp-plus/"
+  },
+  "rating": {
+    "thresholds": [
+      0.5,
+      0.85
+    ],
+    "guessCredit": 0.5
+  },
+  "domains": [
+    {
+      "id": "1",
+      "title": "Identifying Vulnerabilities",
+      "weight": 12,
+      "subdomains": [
+        {
+          "id": "1.1",
+          "title": "Remote System Enumeration"
+        },
+        {
+          "id": "1.2",
+          "title": "Remote Services Enumeration"
+        },
+        {
+          "id": "1.3",
+          "title": "Map to a Vulnerability Database"
+        },
+        {
+          "id": "1.4",
+          "title": "Identify Common Vulnerabilities"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Exploiting Systems",
+      "weight": 11,
+      "subdomains": [
+        {
+          "id": "2.1",
+          "title": "Locate Vulnerability/Misconfiguration"
+        },
+        {
+          "id": "2.2",
+          "title": "Modify Proof of Concept (PoC) or Execute Attack Path"
+        },
+        {
+          "id": "2.3",
+          "title": "Achieve Low-Privileged Access"
+        },
+        {
+          "id": "2.4",
+          "title": "Upgrade to Interactive Shell"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Escalating Privileges",
+      "weight": 18,
+      "subdomains": [
+        {
+          "id": "3.1",
+          "title": "Local System Enumeration"
+        },
+        {
+          "id": "3.2",
+          "title": "Local Services Enumeration"
+        },
+        {
+          "id": "3.3",
+          "title": "Locate Vulnerability/Misconfiguration"
+        },
+        {
+          "id": "3.4",
+          "title": "Identify Privilege Escalation Path"
+        },
+        {
+          "id": "3.5",
+          "title": "Achieve High-Privileged Access"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Active Directory",
+      "weight": 26,
+      "subdomains": [
+        {
+          "id": "4.1",
+          "title": "Domain Enumeration"
+        },
+        {
+          "id": "4.2",
+          "title": "Account Enumeration"
+        },
+        {
+          "id": "4.3",
+          "title": "Lateral Movement"
+        },
+        {
+          "id": "4.4",
+          "title": "Identify and Exploit Common AD Vulnerabilities"
+        },
+        {
+          "id": "4.5",
+          "title": "Achieve High-Privileged Domain Access"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Documenting Findings",
+      "weight": 33,
+      "subdomains": [
+        {
+          "id": "5.1",
+          "title": "Document Root Cause"
+        },
+        {
+          "id": "5.2",
+          "title": "Document Steps to Reproduce"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "title": "Authoritative References List: OSCP+",
+      "url": "https://help.offsec.com/hc/en-us/articles/37192004980628-Authoritative-References-List-OSCP",
+      "category": "official",
+      "cost": "free",
+      "note": "The source of truth for this pack's five domains, their weights and the 20 tasks, each mapped to PEN-200 chapters.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OSCP+ Body of Knowledge",
+      "url": "https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge",
+      "category": "official",
+      "cost": "free",
+      "note": "Every PEN-200 learning module, unit and objective in the OSCP+ scope; use it as the checklist behind each task.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "PEN-200 syllabus (PDF, February 2026)",
+      "url": "https://cdn.sanity.io/files/t7y0tkf4/production/7b2930618d2d091960bdf990c5a9ff4dc14a20a8.pdf",
+      "category": "official",
+      "cost": "free",
+      "note": "OffSec's two-page module list for the course, linked from the PEN-200 page.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OSCP+ Exam Guide",
+      "url": "https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide",
+      "category": "official",
+      "cost": "free",
+      "subdomains": [
+        "5.1",
+        "5.2",
+        "2.4"
+      ],
+      "note": "Exam structure, points, proof and screenshot rules, restricted tools, the Metasploit limit and report submission. Read it in full before the exam.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OSCP+ Exam FAQ",
+      "url": "https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ",
+      "category": "official",
+      "cost": "free",
+      "note": "Passing point combinations under fixed scoring, allowed tools, open-book rules and the statement that anything in the course may appear.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OSCP+ Equated Scaled Scoring FAQ",
+      "url": "https://help.offsec.com/hc/en-us/articles/54589877508884-OSCP-Equated-Scaled-Scoring-FAQ",
+      "category": "official",
+      "cost": "free",
+      "note": "Explains the move from a fixed 70-point pass to a 100 to 500 scaled score with a pass at 400, for exams starting on or after December 1, 2026.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OSCP+ Candidate Handbook",
+      "url": "https://help.offsec.com/hc/en-us/articles/40393367449108-OSCP-Candidate-Handbook",
+      "category": "official",
+      "cost": "free",
+      "note": "OffSec's index of every OSCP+ policy page: registration, proctoring, results, retakes, expiry and recertification.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OffSec OSCP+ Exam with AD Preparation",
+      "url": "https://help.offsec.com/hc/en-us/articles/4547917816468-OffSec-OSCP-Exam-with-AD-Preparation",
+      "category": "official",
+      "cost": "free",
+      "subdomains": [
+        "4.1",
+        "4.3",
+        "4.5"
+      ],
+      "note": "OffSec's own preparation advice, the exam structure table and the domain weight table.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OSCP+ Standalone Exam",
+      "url": "https://www.offsec.com/products/oscp-plus/",
+      "category": "official",
+      "cost": "paid",
+      "note": "The exam-only purchase page; it describes the hands-on format and the extra 24 hours for the report.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OffSec Recertification Exam FAQ",
+      "url": "https://help.offsec.com/hc/en-us/articles/31628469995412-OffSec-Recertification-Exam-FAQ",
+      "category": "official",
+      "cost": "free",
+      "note": "How to keep or regain the OSCP+ designation by exam, including when the recertification exam can be taken.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OffSec CPE Program and Annual Maintenance Handbook",
+      "url": "https://help.offsec.com/hc/en-us/articles/35366391096596-OffSec-CPE-Program-and-Annual-Maintenance-Handbook",
+      "category": "official",
+      "cost": "free",
+      "note": "The CPE route to renewing OSCP+: 120 credits over three years plus annual maintenance coverage, and the qualifying exams.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "What is the Exam Retake Policy?",
+      "url": "https://help.offsec.com/hc/en-us/articles/4406830092564-What-is-the-Exam-Retake-Policy",
+      "category": "official",
+      "cost": "free",
+      "note": "The cooling-off periods between failed attempts (4, 8, then 12 weeks).",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "AI Usage Policy in OffSec Exams",
+      "url": "https://help.offsec.com/hc/en-us/articles/35549468971156-AI-Usage-Policy-in-OffSec-Exams",
+      "category": "official",
+      "cost": "free",
+      "note": "Why chatbots and LLMs are prohibited during the exam and the reporting phase.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OSCP exam report template (Word)",
+      "url": "https://www.offsec.com/pwk-online/OSCP-Exam-Report.docx",
+      "category": "official",
+      "cost": "free",
+      "subdomains": [
+        "5.1",
+        "5.2"
+      ],
+      "note": "OffSec's example report layout; an OpenOffice version is linked from the Exam Guide. Practice writing lab findings into it.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "PEN-200: Penetration Testing with Kali Linux (course and labs)",
+      "url": "https://www.offsec.com/courses/pen-200/",
+      "category": "course",
+      "cost": "paid",
+      "subdomains": [
+        "1.1",
+        "1.2",
+        "2.3",
+        "3.5",
+        "4.4",
+        "5.1"
+      ],
+      "note": "OffSec's course: module labs for each topic and challenge labs, three of which OffSec says closely replicate the exam environment.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OffSec Proving Grounds (Play and Practice)",
+      "url": "https://www.offsec.com/products/proving-grounds/",
+      "category": "lab",
+      "cost": "mixed",
+      "subdomains": [
+        "1.1",
+        "2.3",
+        "3.1",
+        "3.5"
+      ],
+      "note": "Play is free with a 3-hour limit and Linux-only VulnHub machines; Practice is paid, adds Windows and OffSec-built machines and includes retired OSCP+ exam labs published by OffSec itself.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "PortSwigger Web Security Academy",
+      "url": "https://portswigger.net/web-security",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ],
+      "note": "Free interactive labs for SQL injection, XSS, path traversal, file upload, command injection and API testing.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OWASP Juice Shop",
+      "url": "https://owasp.org/www-project-juice-shop/",
+      "category": "lab",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.3"
+      ],
+      "note": "A deliberately insecure modern web app you run locally, for practicing web enumeration and injection without touching anyone else's system.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "DVWA (Damn Vulnerable Web Application)",
+      "url": "https://github.com/digininja/DVWA",
+      "category": "lab",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2",
+        "2.3"
+      ],
+      "note": "A small PHP app with adjustable difficulty for command injection, file inclusion, upload and SQL injection; keep it off any internet-facing host.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Metasploitable 2 (setup guide)",
+      "url": "https://docs.rapid7.com/metasploit/metasploitable-2/",
+      "category": "lab",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "2.3"
+      ],
+      "note": "Rapid7's intentionally vulnerable Linux VM; a first target for port scanning, service enumeration and public exploits.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Metasploitable3",
+      "url": "https://github.com/rapid7/metasploitable3",
+      "category": "lab",
+      "cost": "free",
+      "subdomains": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.5"
+      ],
+      "note": "Rapid7's build scripts for vulnerable Windows and Linux VMs, useful for Windows service and privilege escalation practice.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "VulnHub",
+      "url": "https://www.vulnhub.com/",
+      "category": "lab",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "2.3",
+        "3.4",
+        "3.5"
+      ],
+      "note": "A library of free, downloadable vulnerable VMs to run offline in your own lab, from easy boot-to-root boxes upward.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "GOAD (Game of Active Directory)",
+      "url": "https://github.com/Orange-Cyberdefense/GOAD",
+      "category": "lab",
+      "cost": "free",
+      "subdomains": [
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5"
+      ],
+      "note": "Builds a multi-domain AD lab on your own hardware using 180-day Windows evaluation images, for enumeration, Kerberos attacks and lateral movement.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Hack The Box Academy",
+      "url": "https://academy.hackthebox.com/",
+      "category": "course",
+      "cost": "mixed",
+      "subdomains": [
+        "1.1",
+        "2.3",
+        "3.1",
+        "4.4"
+      ],
+      "note": "Guided modules with in-browser targets; some content is free and the rest needs cubes or a paid subscription.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Hack The Box Labs",
+      "url": "https://www.hackthebox.com/hacker/hacking-labs",
+      "category": "lab",
+      "cost": "mixed",
+      "subdomains": [
+        "1.1",
+        "2.3",
+        "3.5",
+        "4.5"
+      ],
+      "note": "Hundreds of hackable machines; a new free machine each week, with VIP plans unlocking the retired catalog and walkthroughs.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "TryHackMe",
+      "url": "https://tryhackme.com/pricing",
+      "category": "lab",
+      "cost": "mixed",
+      "subdomains": [
+        "1.1",
+        "2.3",
+        "3.1",
+        "4.1"
+      ],
+      "note": "Browser-based rooms and learning paths; the free plan limits rooms and AttackBox time, and Premium or Max unlock the full paths and networks.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Kali Linux documentation",
+      "url": "https://www.kali.org/docs/",
+      "category": "free",
+      "cost": "free",
+      "note": "Installing Kali as a VM, networking it safely and keeping it updated; the exam requires connecting from Kali over OpenVPN.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Kali Linux tools",
+      "url": "https://www.kali.org/tools/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "1.2",
+        "2.4",
+        "4.3"
+      ],
+      "note": "Reference pages for each packaged tool, with usage examples.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Oracle VirtualBox",
+      "url": "https://www.virtualbox.org/",
+      "category": "tool",
+      "cost": "free",
+      "note": "Free hypervisor for a home lab; host-only or internal networks keep vulnerable VMs off your real network.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Nmap Reference Guide",
+      "url": "https://nmap.org/book/man.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.1",
+        "1.2",
+        "1.4"
+      ],
+      "note": "The authoritative description of Nmap's scan types, timing, service detection and the scripting engine.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Exploit Database",
+      "url": "https://www.exploit-db.com/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "1.3",
+        "2.2"
+      ],
+      "note": "OffSec's public archive of exploits and proofs of concept, searchable by product, version and CVE.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "SearchSploit manual",
+      "url": "https://www.exploit-db.com/searchsploit",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "1.3"
+      ],
+      "note": "Offline command-line search of the Exploit Database, shipped with Kali.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Tenable Nessus Essentials",
+      "url": "https://www.tenable.com/products/nessus/nessus-essentials",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "1.4"
+      ],
+      "note": "Free 30-day, five-IP license for learning authenticated and unauthenticated scanning in your lab. Mass vulnerability scanners are banned on the exam.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Burp Suite Community Edition",
+      "url": "https://portswigger.net/burp/communitydownload",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2"
+      ],
+      "note": "The free intercepting proxy; Burp Free is allowed on the exam, Burp Pro is not.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OWASP Web Security Testing Guide",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1",
+        "2.2",
+        "5.1"
+      ],
+      "note": "Test cases and methodology for each web vulnerability class, a good structure for web findings.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.1"
+      ],
+      "note": "The most common web application risk categories, which PEN-200's web assessment methodology refers to.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Metasploit documentation",
+      "url": "https://docs.metasploit.com/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.4"
+      ],
+      "note": "Modules, payloads, msfvenom and handlers. On the exam, Metasploit modules and Meterpreter are limited to one target.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "GTFOBins",
+      "url": "https://gtfobins.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.3",
+        "3.4",
+        "3.5"
+      ],
+      "note": "Unix executables that can be abused to escalate privileges when sudo rules, SUID bits or capabilities are misconfigured.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "LOLBAS",
+      "url": "https://lolbas-project.github.io/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.3",
+        "4.3"
+      ],
+      "note": "Windows binaries, scripts and libraries that attackers abuse for execution, download and bypass.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "BloodHound documentation",
+      "url": "https://bloodhound.specterops.io/home",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.1",
+        "4.2",
+        "4.5"
+      ],
+      "note": "How to collect AD data with SharpHound and read attack paths; legacy and Community Edition BloodHound are allowed on the exam.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Impacket",
+      "url": "https://github.com/fortra/impacket",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.2",
+        "4.3",
+        "4.4"
+      ],
+      "note": "Python tools for SMB, Kerberos, LDAP and remote execution, used for Kerberoasting, AS-REP roasting and lateral movement.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Kerberos authentication overview (Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.4",
+        "4.5"
+      ],
+      "note": "Microsoft's description of Kerberos in Windows, the protocol behind ticket attacks such as Kerberoasting and golden tickets.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "NTLM overview (Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/ntlm-overview",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.3",
+        "4.4"
+      ],
+      "note": "Microsoft's description of NTLM, the basis for pass-the-hash and Net-NTLMv2 cracking and relay.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "hashcat",
+      "url": "https://hashcat.net/hashcat/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "2.3",
+        "4.4"
+      ],
+      "note": "GPU password cracker; know its hash modes for NTLM, Net-NTLMv2, Kerberos tickets and SSH key passphrases.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "John the Ripper",
+      "url": "https://www.openwall.com/john/",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "2.3",
+        "3.4"
+      ],
+      "note": "CPU password cracker whose helper scripts turn key files and archives into crackable hashes.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Chisel",
+      "url": "https://github.com/jpillora/chisel",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.3"
+      ],
+      "note": "TCP and UDP tunneling over HTTP, the PEN-200 example for getting through deep packet inspection.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Ligolo-ng",
+      "url": "https://github.com/nicocha30/ligolo-ng",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "4.3"
+      ],
+      "note": "A TUN-interface pivoting tool that routes traffic into an internal network without SOCKS proxying.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment",
+      "url": "https://csrc.nist.gov/pubs/sp/800/115/final",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.1",
+        "5.2",
+        "1.1"
+      ],
+      "note": "NIST's guide to planning, running and reporting technical tests, a neutral reference for test phases and findings.",
+      "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.1",
+        "4.3"
+      ],
+      "note": "A shared vocabulary for attacker tactics and techniques, useful for naming what each finding demonstrates.",
+      "lastChecked": "2026-11-12"
+    }
+  ],
+  "forms": [
+    {
+      "id": "baseline",
+      "title": "Baseline diagnostic",
+      "description": "Two questions per subdomain, a quick read of where you stand.",
+      "questionIds": [
+        "oscp-0001",
+        "oscp-0009",
+        "oscp-0017",
+        "oscp-0027",
+        "oscp-0037",
+        "oscp-0002",
+        "oscp-0010",
+        "oscp-0018",
+        "oscp-0028",
+        "oscp-0038",
+        "oscp-0003",
+        "oscp-0011",
+        "oscp-0019",
+        "oscp-0029",
+        "oscp-0039",
+        "oscp-0004",
+        "oscp-0012",
+        "oscp-0020",
+        "oscp-0030",
+        "oscp-0040",
+        "oscp-0005",
+        "oscp-0013",
+        "oscp-0021",
+        "oscp-0031",
+        "oscp-0006",
+        "oscp-0014",
+        "oscp-0022",
+        "oscp-0032",
+        "oscp-0007",
+        "oscp-0015",
+        "oscp-0023",
+        "oscp-0033",
+        "oscp-0008",
+        "oscp-0016",
+        "oscp-0024",
+        "oscp-0034",
+        "oscp-0025",
+        "oscp-0035",
+        "oscp-0026",
+        "oscp-0036"
+      ],
+      "timeLimitMinutes": 60,
+      "linear": true
+    }
+  ]
+}

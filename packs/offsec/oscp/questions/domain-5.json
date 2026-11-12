@@ -1,0 +1,135 @@
+[
+  {
+    "id": "oscp-0037",
+    "subdomain": "5.1",
+    "stem": "A lab report shows that adding SQL syntax to a request changes the database query and exposes another customer record. Which statement BEST documents the root cause rather than an effect or a reproduction detail?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The response exposes a record belonging to another customer."
+      },
+      {
+        "id": "b",
+        "text": "The handler concatenates untrusted input into SQL query text.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "The tester changed the search parameter in a captured request."
+      },
+      {
+        "id": "d",
+        "text": "The database returned an additional row during the test."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Constructing query text from untrusted input explains the trust-boundary failure. Exposed customer data is the strongest distractor because it describes impact, which belongs in the report but does not explain the cause. Request edits and returned rows are reproduction and observation details.",
+    "sources": [
+      "PortSwigger Web Security Academy, SQL injection, How to detect SQL injection vulnerabilities: https://portswigger.net/web-security/sql-injection"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0038",
+    "subdomain": "5.1",
+    "stem": "A lab report describes a root scheduled job executing a script writable by a standard user. The reviewer needs a remediation that addresses the demonstrated cause. Which recommendation is BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Alert when the job launches a process with an unusual command line."
+      },
+      {
+        "id": "b",
+        "text": "Reduce the job frequency from every minute to once per day."
+      },
+      {
+        "id": "c",
+        "text": "Restrict script and parent-directory modification to trusted administrators.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Capture the job output in a central logging service for review."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Preventing untrusted modification removes the demonstrated path into privileged execution; parent directory control matters because it can allow replacement. Process alerting is the strongest distractor because it improves detection, but leaves the vulnerable permission boundary in place. Scheduling and logging also do not remove that boundary.",
+    "sources": [
+      "Cronie crontab(5), DESCRIPTION and Jobs in /etc/cron.d/: https://man7.org/linux/man-pages/man5/crontab.5.html",
+      "NIST SP 800-115, sections 4.3 (Vulnerability Scanning), 7.3 (Analysis), and 8.2 (Reporting): https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0039",
+    "subdomain": "5.2",
+    "stem": "An OSCP+ report has the attack commands and outputs. The tester modified a public exploit and generated replacement shellcode. Which exploit appendix BEST meets OffSec requirements for this case?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Original code, original URL, shellcode command, highlighted output and results."
+      },
+      {
+        "id": "b",
+        "text": "Modified code, original URL, payload hash, compiler version and build command."
+      },
+      {
+        "id": "c",
+        "text": "Original code, original URL, payload hash, vulnerability identifier and impact."
+      },
+      {
+        "id": "d",
+        "text": "Modified code, original URL, shellcode command, highlighted edits and reasons.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "OffSec requires modified exploit code, the original URL, the applicable shellcode generation command, and highlighted changes with reasons. The strongest distractor preserves the modified code and its source, but substitutes build metadata for the shellcode command and explained changes. An original-source listing does not document the code actually used.",
+    "sources": [
+      "OffSec OSCP+ Exam Guide, Documentation Requirements, Exploit Code, Exam Proofs, and Screenshot Requirements: https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "oscp-0040",
+    "subdomain": "5.2",
+    "stem": "During an OSCP+ attempt, a tester reads a proof file through a web shell and saves a screenshot. There is still time to collect evidence. Which replacement BEST meets the proof screenshot requirements?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Show cat or type in the target shell at the original path, with its IP.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Show the same web-shell response beside a browser tab containing the target IP."
+      },
+      {
+        "id": "c",
+        "text": "Show a downloaded copy in a local terminal beside the VPN interface address."
+      },
+      {
+        "id": "d",
+        "text": "Show the control-panel submission beside a scan result for the target address."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "OffSec requires reading the original proof file with cat or type in an interactive shell on the target, with the target IP visible. The web-shell option is the strongest distractor because it adds the address but retains a disallowed proof retrieval method. Downloaded copies and submission records do not replace the required target-shell evidence.",
+    "sources": [
+      "OffSec OSCP+ Exam Guide, Documentation Requirements, Exploit Code, Exam Proofs, and Screenshot Requirements: https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]
