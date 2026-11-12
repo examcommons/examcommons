@@ -357,7 +357,7 @@
       },
       {
         "id": "b",
-        "text": "Gradient-boosted trees trained on the engineered features",
+        "text": "A tree-based machine learning model on the engineered features",
         "correct": true
       },
       {
@@ -370,7 +370,7 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Deep learning earns its cost when there is a great deal of labeled data and compute and no one can say in advance which features matter. Here the data is small, there are no GPUs, and strong engineered features already exist, which is where tree-based models on those features usually beat deep networks. A network learning from raw bytes would need far more labeled samples and accelerator capacity than the vendor has. Hand-written rules cannot capture the indicator interactions the analysts could not express, while a learned model can. Clustering ignores the labels the vendor already holds.",
+    "rationale": "Deep learning earns its cost when there is a great deal of labeled data and compute and no one can say in advance which features matter. Here the data is small, there are no GPUs, and strong engineered features already exist, which is where tree-based models such as gradient-boosted trees, trained on those features, usually beat deep networks. A network learning from raw bytes would need far more labeled samples and accelerator capacity than the vendor has. Hand-written rules cannot capture the indicator interactions the analysts could not express, while a learned model can. Clustering ignores the labels the vendor already holds.",
     "sources": [
       "Goodfellow, Bengio and Courville, Deep Learning (2016), Section 1.2.2 (deep learning's need for large labeled datasets)",
       "Grinsztajn, Oyallon and Varoquaux, 'Why do tree-based models still outperform deep learning on tabular data?' (NeurIPS 2022)",
@@ -523,11 +523,11 @@
   {
     "id": "isc2ai-1010",
     "subdomain": "1.2",
-    "stem": "An email assistant summarized a malicious newsletter once, three weeks ago. That conversation was closed and the newsletter deleted, yet in brand-new sessions the assistant still adds a link to an unknown site whenever it drafts replies about invoices. The model has not been retrained, and the system prompt is unchanged. Where is the injected instruction MOST likely persisting?",
+    "stem": "A coding assistant keeps each project chat as one long-running thread and reloads that thread's full history on every turn, across many days. After it read a third-party README in one thread, it began pointing every install command it wrote in that thread at an unfamiliar package mirror. New chats in the same project, which load the same project memory, do not show the behavior. Where is the injected instruction MOST likely persisting?",
     "options": [
       {
         "id": "a",
-        "text": "In the conversation thread that is carried in its context window"
+        "text": "In the project memory that every new chat in the project loads"
       },
       {
         "id": "b",
@@ -535,22 +535,22 @@
       },
       {
         "id": "c",
-        "text": "In the system prompt that the developer configured for the agent"
+        "text": "In the system prompt that the developer configured for the assistant"
       },
       {
         "id": "d",
-        "text": "In the agent's long-term memory store, which new chats draw on",
+        "text": "In the thread's history, which is reloaded into the context window",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "Long-term memory is the store an agent recalls into new sessions, so an instruction written into it during one conversation keeps acting after that conversation ends. MITRE ATLAS lists this as memory poisoning. A conversation thread persists only while that thread continues, and the original conversation is closed while the behavior appears in brand-new sessions. The weights could carry the behavior only through retraining, which did not happen, and the system prompt is unchanged.",
+    "rationale": "The thread's history is reloaded into the context window on every turn, so an instruction injected into it keeps acting for the rest of that thread, even when the thread runs across days and sessions. MITRE ATLAS lists this as thread poisoning. New chats start without that history, which is why they are clean. Long-term or project memory is the store that carries an injected instruction into new chats (memory poisoning), so if the instruction sat there, the new chats that load the same project memory would show it too. The weights change only through retraining or fine-tuning, and an altered system prompt would affect every chat.",
     "sources": [
-      "MITRE ATLAS release 2026.10, AML.T0080 AI Agent Context Poisoning: AML.T0080.000 Memory and AML.T0080.001 Thread",
+      "MITRE ATLAS release 2026.10, AML.T0080 AI Agent Context Poisoning: AML.T0080.001 Thread (persists for the remainder of a thread, which may span multiple sessions) and AML.T0080.000 Memory (persists across future chat sessions)",
       "Outline 1.2, autonomous systems, agents, and Agentic AI bullet (session persistence, memory)"
     ],
     "tags": [
-      "agent-memory"
+      "agent-session-persistence"
     ],
     "status": "draft"
   },
@@ -835,16 +835,16 @@
   {
     "id": "isc2ai-1019",
     "subdomain": "1.3",
-    "stem": "An internal assistant calls a hosted LLM by an alias that the provider repoints whenever it releases a new model. Overnight, the assistant's refusal rate doubled and its summaries changed format. The team changed no prompts, code or retrieval content, and the questions users ask look the same as last week's. Which cause is MOST likely?",
+    "stem": "A company self-hosts an open-weight model for an internal assistant and checks at every start-up that the weight files match their pinned hashes. Since the platform team moved the model to a new inference server last week, the assistant ignores the formatting rules in its instructions and sometimes runs on into an invented reply from the user. Prompts, code and retrieval content are unchanged, and users ask the same kinds of questions as before. Which cause is MOST likely?",
     "options": [
       {
         "id": "a",
-        "text": "The model being served was replaced by a newer version",
+        "text": "The new server formats prompts or applies sampling differently",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Users began asking about topics the usage policy restricts"
+        "text": "The weight files were altered when copied to the new server"
       },
       {
         "id": "c",
@@ -852,17 +852,18 @@
       },
       {
         "id": "d",
-        "text": "New documents in the index changed the retrieved context"
+        "text": "Users began asking about topics the usage policy restricts"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "When an application calls a model through an alias that the provider moves to new releases, the provider can change the model underneath it without notice, and a sudden, lasting shift in refusals and format with nothing changed on the team's side is the sign of that behavioral drift. Pinning a dated version and re-evaluating before moving prevents it. A shift in what users ask would show in the questions, which look the same. Retrieval content did not change. Sampling randomness varies individual answers but does not double a rate overnight and hold it.",
+    "rationale": "A model's behavior depends on more than its weights. The serving software turns each conversation into the exact format, with the control tokens, that the model was trained on, and it sets decoding defaults such as temperature. A server that formats the chat differently can leave the model unable to tell where instructions and turns begin and end, so it drops instructions and writes past the end of its own turn, with the weights untouched. That is behavioral drift caused by a deployment change, which is why the serving configuration belongs under the same version control and re-evaluation as the model. The hash checks at every start-up rule out altered weight files. Sampling randomness varies single answers but does not produce a steady change for a week, and user questions are unchanged.",
     "sources": [
-      "Chen, Zaharia and Zou, 'How is ChatGPT's behavior changing over time?' (2023) (same-named models changed behavior between March and June 2023 releases)",
-      "Outline 1.3, lifecycle degradation bullet (behavioral drift)"
+      "Hugging Face Transformers documentation, 'Chat templates' (chat models expect a specific chat format; with the wrong control tokens performance is drastically worse)",
+      "Outline 1.3, lifecycle degradation bullet (model, data, and behavioral drift)"
     ],
     "tags": [
-      "behavioral-drift"
+      "behavioral-drift",
+      "serving-configuration"
     ],
     "status": "draft"
   },
