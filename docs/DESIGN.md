@@ -189,6 +189,8 @@ Every page shows the notice's first sentence in the footer with a "Read the full
 - It uses a HEAD request and falls back to GET when the server does not support HEAD.
 - It sends the user agent `examcommons-link-check`, runs at most four requests at a time, and treats a timeout as a failure.
 - With `--update` it writes today's date to `lastChecked` for the resources and profile facts whose link succeeded, and changes nothing else in the file. It never removes a resource on its own.
+- **Bot-blocking hosts.** Some publishers answer automated clients with HTTP 403 or 429 while the page works in a browser. `BOT_BLOCKING_HOSTS` in `server/check-links.ts` lists them (today `www.iso.org` and `iso.org`, matched by exact hostname). A 403 or 429 from a listed host is **unverified**: a warning that names the host and status, not a failure. A 403 or 429 from any other host is a failure, and 404, 410, DNS errors, TLS errors and timeouts fail everywhere. `--update` never stamps `lastChecked` on an unverified link, because a date means someone confirmed it works; this holds for profile sources too.
+- **Output and exit code.** Unverified links print in their own section with a count, and the last line reads `N of M links ok, F failed, U unverified.` The exit code is non-zero only when at least one link failed. Open unverified links in a browser to confirm them.
 
 ## Running in Docker
 

@@ -4,19 +4,47 @@ import path from "node:path";
 export const USER_AGENT = "examcommons-link-check";
 export const CONCURRENCY = 4;
 
+/**
+ * Hosts known to answer automated clients with 403 or 429 while the page works in a browser.
+ * A 403 or 429 from one of these is "unverified", not a failure. Matching is by exact hostname.
+ * Add a host only after confirming in a browser that its pages load.
+ */
+export const BOT_BLOCKING_HOSTS: readonly string[] = [
+  "www.iso.org", // answers non-browser clients with 403
+  "iso.org", // the bare domain redirects to www.iso.org and is blocked the same way
+];
+/** The statuses a bot-blocking host uses to refuse an automated client. */
+export const BOT_BLOCK_STATUSES: readonly number[] = [403, 429];
+
 export interface LinkResult {
   url: string;
   ok: boolean;
+  /** True when a known bot-blocking host refused the request: neither confirmed working nor shown broken. */
+  unverified: boolean;
   status: number | null;
   /** The final URL, when the request was redirected. */
   redirectedTo: string | null;
   error: string | null;
 }
 
-export interface CheckOptions { timeoutMs?: number; concurrency?: number; fetchImpl?: typeof fetch }
+export interface CheckOptions {
+  timeoutMs?: number;
+  concurrency?: number;
+  fetchImpl?: typeof fetch;
+  /** Overrides BOT_BLOCKING_HOSTS; tests use it to name a local server. */
+  botBlockingHosts?: readonly string[];
+}
+
+function isListedHost(url: string, hosts: readonly string[]): boolean {
+  try {
+    return hosts.includes(new URL(url).hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
 
 /** HEAD first; a server that rejects or mishandles HEAD gets one GET. A timeout counts as a failure. */
-export async function checkUrl(url: string, { timeoutMs = 10_000, fetchImpl = fetch }: CheckOptions = {}): Promise<LinkResult> {
+export async function checkUrl(url: string, { timeoutMs = 10_000, fetchImpl = fetch, botBlockingHosts = BOT_BLOCKING_HOSTS }: CheckOptions = {}): Promise<LinkResult> {
   const attempt = async (method: "HEAD" | "GET") => {
     const res = await fetchImpl(url, {
       method,
@@ -49,13 +77,15 @@ export async function checkUrl(url: string, { timeoutMs = 10_000, fetchImpl = fe
       error = describe(e);
     }
   }
-  if (!res) return { url, ok: false, status: null, redirectedTo: null, error };
+  if (!res) return { url, ok: false, unverified: false, status: null, redirectedTo: null, error };
+  const unverified = !res.ok && BOT_BLOCK_STATUSES.includes(res.status) && isListedHost(url, botBlockingHosts);
   return {
     url,
     ok: res.ok,
+    unverified,
     status: res.status,
     redirectedTo: res.redirected && res.url !== url ? res.url : null,
-    error: res.ok ? null : `HTTP ${res.status}`,
+    error: res.ok ? null : `HTTP ${res.status}${unverified ? " (host blocks automated clients)" : ""}`,
   };
 }
 
@@ -249,4 +279,36 @@ export async function checkPack(
     }
   }
   return { file, urls, results, resourceCount: resourceUrls.length, updated };
+}
+
+export interface Summary {
+  lines: string[];
+  failed: number;
+  unverified: number;
+  /** Non-zero only when at least one link really failed; unverified links never fail the run. */
+  exitCode: number;
+}
+
+/** Formats a report for the terminal. Each distinct URL appears once. */
+export function summarize(report: PackLinkReport, update: boolean): Summary {
+  const seen = new Set<string>();
+  const shown = report.results.filter((r) => !seen.has(r.url) && !!seen.add(r.url));
+  const lines: string[] = [];
+  const unverifiedLines: string[] = [];
+  let failed = 0;
+  for (const r of shown) {
+    if (r.ok) lines.push(`ok     ${r.status}  ${r.url}${r.redirectedTo ? `  (redirects to ${r.redirectedTo})` : ""}`);
+    else if (r.unverified) unverifiedLines.push(`UNVERIFIED ${r.status}  ${new URL(r.url).hostname}  ${r.url}`);
+    else {
+      failed++;
+      lines.push(`FAILED ${r.status ?? "---"}  ${r.url}  (${r.error})`);
+    }
+  }
+  const unverified = unverifiedLines.length;
+  if (unverified) {
+    lines.push("", `Unverified (${unverified}): the host refuses automated clients, so these links were neither confirmed nor shown broken. Open them in a browser.`, ...unverifiedLines, "");
+  }
+  lines.push(`${shown.length - failed - unverified} of ${shown.length} links ok, ${failed} failed, ${unverified} unverified.`);
+  if (update) lines.push(`Updated lastChecked on ${report.updated} resource and profile entries. Nothing was removed.`);
+  return { lines, failed, unverified, exitCode: failed ? 1 : 0 };
 }

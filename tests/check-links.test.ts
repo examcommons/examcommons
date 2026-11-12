@@ -3,7 +3,7 @@ import http from "node:http";
 import path from "node:path";
 import type { AddressInfo } from "node:net";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { checkPack, checkUrl, checkUrls, setLastChecked, USER_AGENT } from "../server/check-links";
+import { BOT_BLOCKING_HOSTS, checkPack, checkUrl, checkUrls, setLastChecked, summarize, USER_AGENT } from "../server/check-links";
 import { tmpDir } from "./helpers";
 
 let server: http.Server;
@@ -20,6 +20,8 @@ beforeAll(async () => {
     const url = req.url ?? "";
     if (url === "/ok") return res.writeHead(200).end("ok");
     if (url === "/nohead") return req.method === "HEAD" ? res.writeHead(405).end() : res.writeHead(200).end("ok");
+    if (url === "/blocked") return res.writeHead(403).end();
+    if (url === "/throttled") return res.writeHead(429).end();
     if (url === "/gone") return res.writeHead(404).end();
     if (url === "/redirect") return res.writeHead(302, { Location: "/ok" }).end();
     if (url === "/hang") return; // never answers
@@ -142,5 +144,58 @@ describe("checkPack", () => {
     const restored = after.replace(/(\/redirect"),\n\s+"lastChecked": "2026-11-11"/, "$1").replace(/"2026-11-11"/g, '"2020-01-01"');
     expect(restored).toBe(before);
     expect(fs.readdirSync(dir)).toEqual(["pack.json"]);
+  });
+});
+
+describe("bot-blocking hosts", () => {
+  const listed = { botBlockingHosts: ["127.0.0.1"] };
+  it("lists the known hosts in one place", () => {
+    expect(BOT_BLOCKING_HOSTS).toContain("www.iso.org");
+    expect(BOT_BLOCKING_HOSTS).toContain("iso.org");
+  });
+  it("reports a 403 or 429 on a listed host as unverified, not failed", async () => {
+    expect(await checkUrl(`${base}/blocked`, listed)).toMatchObject({ ok: false, unverified: true, status: 403 });
+    expect(await checkUrl(`${base}/throttled`, listed)).toMatchObject({ ok: false, unverified: true, status: 429 });
+  });
+  it("applies the default list to iso.org", async () => {
+    const fetchImpl = (async () => new Response(null, { status: 403 })) as typeof fetch;
+    expect(await checkUrl("https://www.iso.org/standard/1.html", { fetchImpl })).toMatchObject({ unverified: true });
+    expect(await checkUrl("https://example.org/x", { fetchImpl })).toMatchObject({ unverified: false, ok: false });
+  });
+  it("keeps a 403 on an unlisted host a failure", async () => {
+    expect(await checkUrl(`${base}/blocked`, { botBlockingHosts: [] })).toMatchObject({ ok: false, unverified: false, status: 403 });
+  });
+  it("keeps 404, a refused connection and a timeout failures on a listed host", async () => {
+    expect(await checkUrl(`${base}/gone`, listed)).toMatchObject({ ok: false, unverified: false, status: 404 });
+    expect(await checkUrl("http://127.0.0.1:1/x", listed)).toMatchObject({ ok: false, unverified: false, status: null });
+    expect(await checkUrl(`${base}/hang`, { ...listed, timeoutMs: 150 })).toMatchObject({ ok: false, unverified: false });
+  });
+  const pack = (urls: string[]) => {
+    const dir = tmpDir();
+    const file = path.join(dir, "pack.json");
+    fs.writeFileSync(file, JSON.stringify({ id: "p", resources: urls.map((url) => ({ title: "T", url, lastChecked: "2020-01-01" })) }, null, 2));
+    return { dir, file };
+  };
+  it("with update, never stamps an unverified link", async () => {
+    const { dir, file } = pack([`${base}/ok`, `${base}/blocked`]);
+    const r = await checkPack(dir, { update: true, now: new Date("2026-11-11T12:00:00Z"), ...listed });
+    expect(r.updated).toBe(1);
+    expect(JSON.parse(fs.readFileSync(file, "utf8")).resources.map((x: any) => x.lastChecked)).toEqual(["2026-11-11", "2020-01-01"]);
+  });
+  it("does not stamp an unverified profile source", async () => {
+    const dir = tmpDir();
+    const file = path.join(dir, "pack.json");
+    fs.writeFileSync(file, JSON.stringify({ id: "p", profile: { a: { text: "x", source: `${base}/blocked`, lastChecked: "2020-01-01" } } }, null, 2));
+    const r = await checkPack(dir, { update: true, now: new Date("2026-11-11T12:00:00Z"), ...listed });
+    expect(r.updated).toBe(0);
+    expect(JSON.parse(fs.readFileSync(file, "utf8")).profile.a.lastChecked).toBe("2020-01-01");
+  });
+  it("exits zero with only unverified links, non-zero with a real failure, and lists unverified separately", async () => {
+    const onlyUnverified = summarize(await checkPack(pack([`${base}/ok`, `${base}/blocked`]).dir, listed), false);
+    expect(onlyUnverified).toMatchObject({ failed: 0, unverified: 1, exitCode: 0 });
+    expect(onlyUnverified.lines.join("\n")).toContain("Unverified (1)");
+    expect(onlyUnverified.lines.at(-1)).toBe("1 of 2 links ok, 0 failed, 1 unverified.");
+    const withFailure = summarize(await checkPack(pack([`${base}/blocked`, `${base}/gone`]).dir, listed), false);
+    expect(withFailure).toMatchObject({ failed: 1, unverified: 1, exitCode: 1 });
   });
 });
