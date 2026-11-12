@@ -137,6 +137,13 @@ Found by the independent review of the Domain 4 batch (November 11, 2026). Each 
 - **A citation that reads as an enhancement.** isc2ai-0048 cites "AC-2(j)"; the NIST SP 800-53 item is AC-2 j (a lettered part, not an enhancement).
 - **Fire suppression guide page.** The guide page for physical and environmental protection should say that many codes still require sprinklers alongside a clean-agent system, and that server rooms take single-interlock pre-action systems (per the San Francisco Fire Department's Administrative Bulletin 4.21 and UFC 3-600-01, which isc2ai-4012 now cites).
 
+### Debt remaining from the ISC2 AI Domain 2 growth batch
+
+Found by the independent review of the Domain 2 batch (November 11, 2026). Each is LOW.
+- **Two items await a second model family.** isc2ai-2022 (rewritten from an ITAR detail to the manager-level decision) and isc2ai-2031 (re-keyed to the in-place notice clause) stay `draft` until a non-Anthropic panelist answers both correctly with the stem.
+- **A recurring single dissent.** isc2ai-2048 drew Sonnet's wrong answer in 2 of 4 runs while the other three families answered correctly; watch it after the next edit.
+- **ISO/IEC 42001 clause citations** now point to the catalog page or the outline bullet, because the standard's text is not public; no key depends on a clause number.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
