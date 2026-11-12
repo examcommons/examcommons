@@ -1,10 +1,13 @@
 node_modules/
 dist/
 .env
-.env.local
+.env.*
+!.env.example
 # Real content packs and attempt data live outside the repo (see docs/DESIGN.md).
 packs-local/
 data/
+# docker compose cp examcommons:/data ./data-export (see README) copies attempt records here.
+data-export/
 *.log
 .DS_Store
 coverage/
