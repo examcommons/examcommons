@@ -10,13 +10,16 @@
     "url": "https://www.isc2.org"
   },
   "exam": {
-    "itemCount": 150,
-    "timeLimitMinutes": 180,
     "linear": true,
+    "summary": "Computerized adaptive: 100 to 150 items in up to 3 hours, with no going back.",
     "code": "CISSP",
     "name": "Certified Information Systems Security Professional",
     "outlineVersion": "2027-04-15",
     "officialUrl": "https://www.isc2.org/certifications/cissp"
+  },
+  "mock": {
+    "itemCount": 150,
+    "timeLimitMinutes": 180
   },
   "profile": {
     "audience": {

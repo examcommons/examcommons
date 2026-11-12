@@ -53,7 +53,7 @@ export function allocate(total: number, weights: number[]): number[] {
  * When the whole bank is smaller than `itemCount`, every question is used and `short` is set.
  */
 export function mockExam(pack: Pack, includeDrafts: boolean, rng: Rng): MockSelection {
-  const requested = pack.def.exam.itemCount;
+  const requested = mockSize(pack).itemCount;
   const eligible = pack.questions.filter((q) => includeDrafts || q.status === "reviewed");
   if (eligible.length <= requested) {
     return { questions: shuffle(eligible, rng), requested, short: eligible.length < requested };
@@ -86,15 +86,22 @@ export function quizSelection(pack: Pack, subdomains: string[], count: number, i
   return spread(pool, count, rng);
 }
 
-/** A mock exam's time limit: the real exam's limit, scaled down when the bank holds fewer questions. */
+/** The size a full mock exam has: the pack's `mock` block when present, else its `exam` block (the schema guarantees one of them). */
+export function mockSize(pack: Pack): { itemCount: number; timeLimitMinutes: number } {
+  const { mock, exam } = pack.def;
+  return mock ?? { itemCount: exam.itemCount as number, timeLimitMinutes: exam.timeLimitMinutes as number };
+}
+
+/** A mock exam's time limit: the full mock's limit, scaled down when the bank holds fewer questions. */
 export function mockTimeLimit(pack: Pack, count: number): number {
-  const { itemCount, timeLimitMinutes } = pack.def.exam;
+  const { itemCount, timeLimitMinutes } = mockSize(pack);
   return count < itemCount ? Math.max(1, Math.ceil((timeLimitMinutes * count) / itemCount)) : timeLimitMinutes;
 }
 
 /** What a mock exam drawn now would hold, so the UI can state the real count and time before it starts. */
 export function mockPlan(pack: Pack, includeDrafts: boolean): { itemCount: number; timeLimitMinutes: number; short: boolean } {
   const eligible = pack.questions.filter((q) => includeDrafts || q.status === "reviewed").length;
-  const itemCount = Math.min(eligible, pack.def.exam.itemCount);
-  return { itemCount, timeLimitMinutes: mockTimeLimit(pack, itemCount), short: itemCount < pack.def.exam.itemCount };
+  const full = mockSize(pack).itemCount;
+  const itemCount = Math.min(eligible, full);
+  return { itemCount, timeLimitMinutes: mockTimeLimit(pack, itemCount), short: itemCount < full };
 }

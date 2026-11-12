@@ -132,7 +132,7 @@ A pack may also name its certifying body and exam, and list study resources. All
 ```json
 {
   "provider": { "id": "example-body", "name": "Example Certification Body", "url": "https://example.org" },
-  "exam": { "itemCount": 100, "timeLimitMinutes": 120, "code": "EX-101", "name": "Example Certified Practitioner",
+  "exam": { "itemCount": 100, "timeLimitMinutes": 120, "summary": "One sentence about the real exam's format.", "code": "EX-101", "name": "Example Certified Practitioner",
             "outlineVersion": "2026-01-01", "officialUrl": "https://example.org/exams/ex-101" },
   "resources": [
     { "title": "Official exam outline", "url": "https://example.org/ex-101-outline.pdf",

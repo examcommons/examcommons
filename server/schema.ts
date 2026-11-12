@@ -149,14 +149,16 @@ export const packSchema = z.object({
   description: z.string().default(""),
   disclaimer: z.string().default(""),
   exam: z.object({
-    itemCount: z.number().int().positive(),
-    timeLimitMinutes: z.number().positive(),
+    itemCount: z.number().int().positive().optional(),
+    timeLimitMinutes: z.number().positive().optional(),
+    summary: z.string().min(1).optional(),
     linear: z.boolean().default(true),
     code: z.string().min(1).optional(),
     name: z.string().min(1).optional(),
     outlineVersion: z.string().min(1).optional(),
     officialUrl: httpsUrl.optional(),
   }),
+  mock: z.object({ itemCount: z.number().int().positive(), timeLimitMinutes: z.number().positive() }).optional(),
   provider: providerSchema.optional(),
   profile: profileSchema.optional(),
   resources: z.array(resourceSchema).default([]),
@@ -168,6 +170,16 @@ export const packSchema = z.object({
     .default({ thresholds: [0.5, 0.85], guessCredit: 0.5 }),
   domains: z.array(domainSchema).min(1),
   forms: z.array(formSchema).default([]),
+}).superRefine((p, ctx) => {
+  const { itemCount, timeLimitMinutes } = p.exam;
+  if (!p.mock) {
+    // Without a mock block the mock exam is sized from the exam block, so both numbers are required.
+    if (itemCount === undefined) ctx.addIssue({ code: "custom", path: ["exam", "itemCount"], message: "required when the pack has no mock block" });
+    if (timeLimitMinutes === undefined) ctx.addIssue({ code: "custom", path: ["exam", "timeLimitMinutes"], message: "required when the pack has no mock block" });
+  }
+  if ((itemCount === undefined) !== (timeLimitMinutes === undefined) && p.mock) {
+    ctx.addIssue({ code: "custom", path: ["exam", itemCount === undefined ? "itemCount" : "timeLimitMinutes"], message: "give both exam.itemCount and exam.timeLimitMinutes, or neither" });
+  }
 });
 export type PackDef = z.infer<typeof packSchema>;
 

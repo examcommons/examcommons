@@ -10,13 +10,16 @@
     "url": "https://www.offsec.com"
   },
   "exam": {
-    "itemCount": 50,
-    "timeLimitMinutes": 60,
     "linear": true,
+    "summary": "Hands-on practical: 23 hours 45 minutes in a proctored VPN lab, then 24 hours to submit a penetration test report. No multiple-choice items.",
     "code": "OSCP+",
     "name": "OffSec Certified Professional (OSCP and OSCP+)",
     "outlineVersion": "2026-10-14",
     "officialUrl": "https://www.offsec.com/products/oscp-plus/"
+  },
+  "mock": {
+    "itemCount": 50,
+    "timeLimitMinutes": 60
   },
   "rating": {
     "thresholds": [

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { StartRequest } from "../../../shared/types";
+import { realExamText } from "../../../shared/examFacts";
 import ProfileSection from "../ProfileSection";
 import { EmptyState, Loading, coverage, fmtDate, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
 
@@ -39,6 +40,7 @@ export default function Home() {
   const latest = finished.find((a) => a.kind !== "quiz");
   const latestQuiz = finished.find((a) => a.kind === "quiz");
   const quizIsNewer = latestQuiz && (!latest || latestQuiz.finishedAt! > latest.finishedAt!);
+  const realText = realExamText(p.exam);
   const mock = drafts ? p.mock.withDrafts : p.mock.reviewed;
   const draftCount = p.domains.reduce((n, d) => n + d.subdomains.reduce((m, s) => m + s.draft, 0), 0);
 
@@ -149,8 +151,9 @@ export default function Home() {
         )}
         <p className="muted">
           <small>
-            The mock exam draws questions across domains by weight. {p.questionCount} questions in the bank.
-            {mock.short && ` The real exam has ${p.exam.itemCount} items in ${p.exam.timeLimitMinutes} minutes; the bank is smaller, so the mock uses every question with a proportional time limit.`}
+            The mock exam is a practice format of this app: it draws questions across domains by weight. {p.questionCount} questions in the bank.
+            {mock.short && ` A full mock exam has ${p.mockSize.itemCount} items in ${p.mockSize.timeLimitMinutes} minutes; the bank is smaller, so this mock uses every question with a proportional time limit.`}
+            {realText && ` The real exam: ${realText}.`}
           </small>
         </p>
       </section>
