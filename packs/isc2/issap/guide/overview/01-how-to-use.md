@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *ISSAP Certification Exam Outline* (effective August 1, 2025, 10 pages). It is the current outline: ISC2's outline page and certification page announce no newer one as of November 11, 2026. The guide follows the outline subdomain by subdomain. Facts about frameworks, protocols, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 ISSAP Certification Exam Outline, effective August 1, 2025](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/certifications/Certs/ISSAP/ISSAP-Exam-Outline-2025.pdf), and every question in it is original.
+
 ## What this pack follows, and what it does not
 
 - **It follows the full public outline.** Every bullet of all 11 subdomains is in scope, weighted by the outline's domain weights, and the questions are written as architecture and design-judgment scenarios: choosing an approach, weighing trade-offs, placing a control, validating a design.
@@ -30,7 +32,7 @@ Written November 11, 2026, from the ISC2 *ISSAP Certification Exam Outline* (eff
 | Linear (fixed form) | ISC2's CAT FAQ lists only CC, CISSP, CCSP and SSCP as adaptive, so ISSAP is a fixed-form exam | isc2.org/certifications/cissp/cissp-cat |
 | Item review, unscored items | Not stated on the outline or the ISSAP pages (unverified) | Check the exam policies when registering |
 
-**How the mocks here differ.** Mock exams in this pack are linear: 125 single-answer items in 3 hours, with no going back. That is stricter than a fixed-form exam may be, since whether the real ISSAP exam lets you review items is unverified. The real exam may also use advanced item types; this pack writes single-best-answer items that test the same skills.
+**How the mocks here differ.** A full mock exam in this pack is linear: 125 single-answer items in 3 hours, with no going back. Until the bank holds 125 reviewed questions, a mock uses every reviewed question with the time scaled down in proportion, and the pack's Home page says so. That is stricter than a fixed-form exam may be, since whether the real ISSAP exam lets you review items is unverified. The real exam may also use advanced item types; this pack writes single-best-answer items that test the same skills.
 
 **Experience requirement (outline p. 2).** ISC2 presents ISSAP as a next-level certification for CISSPs, but since the 2025 outline the CISSP is one of two paths, not a prerequisite:
 

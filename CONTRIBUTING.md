@@ -72,6 +72,8 @@ Add them to the pack's `questions/` folder with new, unique ids and `"status": "
 
 ## Review: from draft to reviewed
 
+[docs/HOW-PACKS-ARE-BUILT.md](docs/HOW-PACKS-ARE-BUILT.md) explains the review, the blind multi-model check and the leak rate behind the rules above.
+
 Someone other than the question's author reviews it before it becomes `reviewed`. The reviewer:
 1. answers the question cold, before reading the key;
 2. confirms the key and every fact against the cited sources;
@@ -88,13 +90,17 @@ npm run check-links packs/<provider>/<exam>
 
 Then run the app (`./start.sh`), open your pack, and take its baseline. In the pull request description, say which outline version you wrote to, how many questions are `draft` and how many `reviewed`, and confirm that everything comes from public sources.
 
+## Where to open your pull request
+
+Fork the repository, branch from `develop`, and open the pull request against `develop`, the default branch. A maintainer squash-merges it once the required checks (`test`, `audit`, `docker` and `review-gate`) pass and a maintainer has approved it. `main` holds released code; only a maintainer moves it forward from `develop`, by fast-forward.
+
 ## Automated checks on your pull request
 
 Every pull request runs the same checks. Each one reports on the pull request, so you can see what to fix.
 
 - **CI.** Typecheck, lint, the unit tests, the build, validation of every pack in `packs/` and a check that no machine-specific paths are committed all run on Node 22. A separate job audits dependencies, and another builds the Docker image. They run on every push to a branch, so you can see results before you open the pull request. Run the same commands locally first (above) and CI should pass.
-- **Semgrep.** A static scan of the JavaScript, TypeScript, React, Docker and workflow files, and of secrets, posts its findings as one comment on your pull request. Findings are advice for you and the reviewer; read them and fix real problems.
-- **The Claude review and its gate.** A Claude review of the diff is posted as a comment, followed by a "Review Gate" comment with a verdict. The `review-gate` check must pass before a pull request can merge. A finding rated HIGH or CRITICAL turns the gate red: fix it and push, and the review runs again on every push. If the gate says it could not complete, push a new commit to run it again. A maintainer can override the gate when a finding does not apply. On a pull request from a fork the review cannot run, because GitHub gives a fork's runs no secrets and no write access. The gate then says "fork PR" and stays red until a maintainer has reviewed your change and acknowledged it. That is expected and not a comment on your change. The review checks that code changes come with tests, that no answer can reach the client early, that the core stays exam-agnostic, and that pack content is original and links to public sources. Pack-only and docs-only changes do not need new tests, but packs must still validate.
+- **Semgrep.** A static scan of the JavaScript, TypeScript, React, Docker and workflow files, and of secrets, posts its findings as one comment on your pull request (on a pull request from a fork, in the job's summary instead, because a fork's run cannot comment). Findings are advice for you and the reviewer; read them and fix real problems.
+- **The Claude review and its gate.** A Claude review of the diff is posted as one comment, with inline comments on specific lines, followed by a "Review Gate" comment with a verdict. The `review-gate` check must pass before a pull request can merge. A finding rated HIGH or CRITICAL turns the gate red: fix it and push, and the review runs again on every push. If the gate says it could not complete, push a new commit to run it again. A maintainer can override the gate when a finding does not apply. On a pull request from a fork the review cannot run, because GitHub gives a fork's runs no secrets and no write access. The gate then says "fork PR" and stays red until a maintainer has reviewed your change and acknowledged it. That is expected and not a comment on your change. The review checks that code changes come with tests, that no answer can reach the client early, that the core stays exam-agnostic, and that pack content is original and links to public sources. Pack-only and docs-only changes do not need new tests, but packs must still validate.
 - **Dependency review.** A pull request that adds or upgrades a dependency is checked for known vulnerabilities, and a high-severity one fails the check. Choose a patched version, or discuss it on the pull request.
 
 Contributors work from a fork of the repository; only maintainers have write access to it (see [SECURITY.md](SECURITY.md) for why). Pull requests from outside the project wait for a maintainer to approve the automated runs before they start. That is normal and not a comment on your change. Pack links are also re-checked on a weekly schedule, so a link that breaks later is reported to the maintainers without blocking your pull request.
@@ -118,7 +124,7 @@ Do not open a public issue or pull request for a vulnerability, including an ans
 
 ## Trademarks and disclaimer
 
-Certification names are trademarks of their owners and are used only to identify which exam a pack covers. Do not use providers' logos or branding. The app shows an app-wide notice on every page that the material is unofficial, built from public information, and best effort.
+Certification names are trademarks of their owners and are used only to identify which exam a pack covers; see [Trademarks and affiliation](README.md#trademarks-and-affiliation) in the README. Do not use providers' logos or branding. Write each mark the way its owner does, and say in the pack's description and how-to-use page that the pack is unofficial and not affiliated with the certifying body, with a link to the outline it follows. The app shows an app-wide notice on every page that the material is unofficial, built from public information, and best effort.
 
 ## License
 

@@ -2,13 +2,15 @@
 
 Written November 11, 2026, from OffSec's public *Authoritative References List: OSCP+* (updated October 14, 2026), the *OSCP+ Body of Knowledge*, the *OSCP+ Exam Guide* and *Exam FAQ*, and the PEN-200 syllabus (February 2026). Links to all of them are on the Resources page. Anything that could not be checked against an OffSec page is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by OffSec. It is written to the [OffSec's Authoritative References List: OSCP+ (its public domains, weights and tasks)](https://help.offsec.com/hc/en-us/articles/37192004980628-Authoritative-References-List-OSCP), and every question in it is original.
+
 ## What this pack is, and what it is not
 
 The OSCP+ exam is a practical test. You attack live machines in a proctored lab and then write a penetration test report. It has no multiple-choice questions.
 
 This pack is a **knowledge pack**. It checks that you know the methods, tools, rules and reasoning behind each exam task: which enumeration step comes next, why an exploit fails, what a privilege escalation path needs, what a report must show. It **does not simulate the exam**, and a good score here says nothing about whether you can compromise a machine in 24 hours. Treat it as a companion to hands-on practice in the labs listed on the Resources page, never as a substitute.
 
-**The mock exam is a timed knowledge quiz:** 50 single-answer items in 60 minutes, drawn across the five domains by OffSec's weights. The 50 and the 60 are our choices for a study session; they are not exam facts.
+**The mock exam is a timed knowledge quiz:** 50 single-answer items in 60 minutes, drawn across the five domains by OffSec's weights. The 50 and the 60 are our choices for a study session; they are not exam facts. Until the bank holds 50 reviewed questions, a mock uses every reviewed question with the time scaled down in proportion, and the pack's Home page says so.
 
 ## The outline this pack follows
 

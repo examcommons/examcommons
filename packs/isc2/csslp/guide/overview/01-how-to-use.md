@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *CSSLP Certification Exam Outline* effective September 15, 2023 (the English PDF ISC2 links from its outline page, 16 pages, marked v8/2025). The guide follows the outline subdomain by subdomain. Facts about frameworks, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 CSSLP Certification Exam Outline, effective September 15, 2023](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CSSLP-Exam-Outline-November-2023-English.pdf), and every question in it is original.
+
 ## Which outline applies to you
 
 One CSSLP outline is public, and it is in force: the one effective **September 15, 2023**. ISC2 has announced no newer one. As of November 11, 2026, its outline page carries only that effective date and links only that PDF.
@@ -34,7 +36,7 @@ One CSSLP outline is public, and it is in force: the one effective **September 1
 | Scoring | Compensatory: one pass or fail result on all scored items, so strength in one domain can offset weakness in another, with no guarantee | ISC2 CAT FAQ (stated for ISC2 exams in general) |
 | Unscored items, item review | Not stated in the outline or on the CSSLP pages; confirm in the exam tutorial (unverified) | |
 
-**How this pack's mock exams differ.** A mock here draws items across domains by the outline weights. Once the bank holds 125 reviewed questions, a mock matches the real exam's 125 items in 3 hours; until then it uses every reviewed question, with the time scaled to the real exam's pace, and the start screen says so. The app runs it with no Back button. Every item is single-answer multiple choice, which tests the same skills as ISC2's advanced item types in a different form.
+**How this pack's mock exams differ.** A mock here draws items across domains by the outline weights. Once the bank holds 125 reviewed questions, a mock matches the real exam's 125 items in 3 hours; until then it uses every reviewed question, with the time scaled to the real exam's pace, and the pack's Home page says so. The app runs it with no Back button. Every item is single-answer multiple choice, which tests the same skills as ISC2's advanced item types in a different form.
 
 **Experience requirement (outline p. 2).** Four years cumulative, full-time experience in one or more of the eight domains. A bachelor's or master's degree in computer science, IT or a related field can satisfy one year (one year maximum). Part-time work and internships can count. If you pass without the experience, you become an Associate of ISC2 and have five years to earn it.
 

@@ -5,12 +5,12 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 ## Layout
 
 - `server/`: Express API, Node 22, TypeScript run through `tsx`.
-  - `app.ts`: the routes, all under `/api`. They cover packs, pack meta, guide pages, starting an attempt, the current question, answering, finishing, results and the attempt list.
+  - `app.ts`: the routes, all under `/api`. They cover the app notice, packs, pack meta, guide pages, starting an attempt, an attempt's progress, the current question, answering, finishing, results and the attempt list.
   - `packs.ts`: finds and loads packs from `EXAMCOMMONS_PACKS_DIR`.
   - `schema.ts`: zod schemas for packs (including the optional certification `profile`), questions and attempts.
   - `scoring.ts`: scores, 1 to 3 ratings, readiness and the study-next list.
   - `sampling.ts`: weighted mock-exam draws.
-  - `attempts.ts`: atomic JSON attempt store.
+  - `attempts.ts`: atomic JSON attempt store. Listing skips, with a warning, a file whose name is not a valid attempt id (a sync tool's `<id> (1).json`) and a record whose `id` differs from its file name.
   - `config.ts`: environment settings.
   - `validate-cli.ts`: `npm run validate-pack`.
   - `check-links.ts` and `check-links-cli.ts`: `npm run check-links -- <pack-dir> [--update]`, which checks resource and profile source URLs and rewrites only `lastChecked` values in place.
@@ -19,6 +19,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
 - `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
 - `docs/BACKLOG.md`: known issues and checks still to run. Remove an entry in the change that fixes it.
+- `docs/HOW-PACKS-ARE-BUILT.md`: how questions are written, reviewed and checked (the blind multi-model check and the leak rate), for contributors and learners. Keep it in step with CONTRIBUTING.md's question standard.
 - `packs/<provider>/<exam>/`: the community catalog of exam packs.
 - `packs/example/`: a small fictional pack, used as the demo and the test fixture.
 - `Dockerfile`, `docker-compose.yml`: the optional container (multi-stage, non-root). Compose mounts `./packs-local` and keeps attempts in a named volume at `/data`.
@@ -27,7 +28,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 ## Commands
 
 ```sh
-npm install
+npm ci --ignore-scripts             # dependency install scripts never run, as in CI and Docker
 npm run dev                         # API on 5317, Vite on 5318 (proxies /api)
 ./start.sh                          # production build, served on 5317
 npm test && npm run typecheck && npm run lint
@@ -45,7 +46,7 @@ Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAMCOMMON
 3. **Packs in the repo meet the contribution bar.** Exam packs live in `packs/<provider>/<exam>/`, and fictional packs live only in `packs/example` and `tests/fixtures/`. A pack in the repo must:
    - be built from public information only (rule 7);
    - contain original questions;
-   - pass `validate-pack` and `check-links`;
+   - pass `validate-pack` and `check-links` (the fictional `packs/example` uses placeholder links, so it is exempt from `check-links`);
    - carry a `disclaimer`.
 
    New questions arrive as `draft` and become `reviewed` only after someone other than their author reviews them. Never copy an official outline PDF, a copyrighted question bank or a book excerpt into the repo; link to it instead.
@@ -88,7 +89,7 @@ CI lives in `.github/workflows/`: `ci.yml` (typecheck, lint, tests, build, valid
 
 ## Workflow
 
-- Work on a branch and commit at each natural boundary. `main` stays releasable.
+- Work on a branch from `develop` and commit at each natural boundary. Pull requests go to `develop` (the default branch, squash merge); `main` holds released code and moves only by a maintainer's fast-forward from `develop`.
 - Commit messages are plain and declarative. Each says what changed and why, and stands on its own without the conversation that produced it. Do not use em dashes in prose; use commas, colons, parentheses or separate sentences.
 - Code comments state constraints and reasons ("why this must stay atomic"), not history.
 - Keep it small: a few clear modules beat layers of abstraction. Dependencies are added deliberately.

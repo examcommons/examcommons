@@ -28,7 +28,7 @@ These items were found by the independent v0.2 verify (November 11, 2026). Each 
 - **Confirm dialogs.** Escape does not cancel "Leave exam" or "End early". Initial focus lands on the irreversible "Yes" button; it should land on the safe choice. The two buttons differ in width.
 - **Times.** Home's latest-exam card shows the finish time; the Results subtitle shows the start time. Pick one, or label both.
 - **Unknown pack URL.** At `/p/<unknown>` the header shows another pack and highlights Home. Show no pack context on that error.
-- **History table at 390 px.** It needs a sideways scroll inside its card (the Overall column is cut off). Stack the rows or drop columns at narrow widths.
+- **History table at 390 px.** The attempts table sits in a sideways scroll region (`.table-scroll`, `web/src/pages/History.tsx`), but nothing shows that it scrolls, so the Overall and Readiness columns, the score, are cut off at the right edge. On narrow screens drop the Questions column, or add an edge fade that hints at sideways scrolling.
 - **Titles and labels.**
   - The guide index page title repeats the pack name.
   - The pack picker truncates long titles.
@@ -67,7 +67,7 @@ Found by the independent verify of the CI and repository-controls branch (Novemb
 - **LOW: dependency review is not a required check.** Decide whether to require it at publish time.
 - **LOW: the hygiene check misses Windows paths** (`C:\Users\`). Extend the pattern in both CLAUDE.md rule 4 and `ci.yml`.
 
-- **MEDIUM, needs a maintainer to invoke the bot on a mixed thread: outsider comments reach the bot.** The `@claude` gate checks the commenter and the thread author, but the bot reads every comment in the thread, so an outsider's comment on a trusted thread can carry injected instructions. Impact is bounded: the bot's tools are read and search only, its job token is read-only for contents, and it cannot push. Fix by a pre-step that lists the thread's comments and reviews (`gh api`, paginated) and skips the run if any author is not OWNER, MEMBER or COLLABORATOR, or by the action's comment-filtering option if a pinned version offers one. SECURITY.md tells maintainers not to invoke the bot on threads with unread outside comments meanwhile.
+- **MEDIUM, needs a maintainer to invoke the bot on a mixed thread: outsider comments reach the bot.** The `@claude` gate checks the commenter, the thread author and the account that triggered the event, but the bot reads every comment in the thread, so an outsider's comment on a trusted thread can carry injected instructions. Impact is bounded: the bot's tools are read and search only, its job token is read-only for contents, and it cannot push. Fix by a pre-step that lists the thread's comments and reviews (`gh api`, paginated) and skips the run if any author is not OWNER, MEMBER or COLLABORATOR, or by the action's comment-filtering option if a pinned version offers one. SECURITY.md tells maintainers not to invoke the bot on threads with unread outside comments meanwhile.
 
 Checks that can only run once the repository exists on GitHub:
 - the gate's five states on real pull requests: PASS, a deliberate BLOCK, INCONCLUSIVE, FORK, and the dependabot skip;
@@ -102,8 +102,6 @@ Found by the independent verify of the fixes for the pre-publication review (Nov
 - **MEDIUM, needs a maintainer slip: fork acks are bound to time, not intent.** A `review-ack` applied after a fork's push but meant for the earlier commit counts. The gate prints the head SHA and the required approving review is dismissed on push. Stronger option: also require an APPROVED review by the labeler whose `commit_id` is the head.
 - **LOW, needs GitHub: confirm where the review lands.** On the first real pull request, confirm the review's findings appear in the action's tracking comment and as inline comments now that `gh pr comment` is denied, and that the code-review plugin's summary step does not end the run early.
 - **LOW, needs GitHub:** confirm on the action's pinned Claude Code version that `Bash(gh pr comment:*)` refuses variable expansion, command substitution and chaining (confirmed locally on a newer version).
-- **LOW: repeated damaged-record warning.** The warning repeats on every listing, while DESIGN.md says one warning per file; keep a once-per-file set or reword DESIGN.md.
-- **LOW: Results blocked after a pack drops a question.** An exam finished after its pack dropped a referenced question returns 409 on Results for good. Dropping ids is already off-contract; say so in DESIGN.md.
 - **LOW: misleading gate refusal.** When the permission or events API call fails, the gate says the maintainer lacks write access (or names `@unknown`). It fails closed, but the message should say the lookup failed.
 - **LOW: inline review comments now post.** Listing the inline-comment tool starts the action's inline-comment server; mention it in the first pull request's body.
 - **LOW: possibly closed.** "The repository-settings steps do not prove the maintainer is a direct collaborator" looks covered by the settings script's permission read-back; close it once confirmed.

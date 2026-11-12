@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *ISSEP Certification Exam Outline* effective August 1, 2025 (the 10-page English PDF that ISC2 links from its ISSEP outline page). The guide follows the outline subdomain by subdomain. Facts about frameworks, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 ISSEP Certification Exam Outline, effective August 1, 2025](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/certifications/Certs/ISSEP/ISSEP-Exam-Outline-2025.pdf), and every question in it is original.
+
 ## Which outline applies to you
 
 One ISSEP outline is in force: the one **effective August 1, 2025**. ISC2 announced it on July 1, 2025, alongside new outlines for ISSAP and ISSMP. As of November 11, 2026, the ISSEP outline page and certification page link only this outline, and a search of ISC2's news pages finds no newer one announced. If you test much later, check the outline page for a new effective date before you rely on this pack.
@@ -40,7 +42,7 @@ Two features of the outline are worth knowing before you start:
 | Going back | ISC2's public pages do not say whether you can review or change answers on this exam (unverified) | Confirm when you register |
 | Pace | About 86 seconds per item | Arithmetic |
 
-**How this pack's mock exams differ.** A mock here is linear: 125 items in 3 hours, drawn across domains by the outline weights, with no going back. If the real exam lets you review answers, the mock is stricter than the exam on that point. Every item is single-answer multiple choice, which tests the same skills as any advanced item types in a different form.
+**How this pack's mock exams differ.** A full mock here is linear: 125 items in 3 hours, drawn across domains by the outline weights, with no going back. Until the bank holds 125 reviewed questions, a mock uses every reviewed question with the time scaled down in proportion, and the pack's Home page says so. If the real exam lets you review answers, the mock is stricter than the exam on that point. Every item is single-answer multiple choice, which tests the same skills as any advanced item types in a different form.
 
 **Experience requirement (outline p. 2 and the outline web page).** ISC2 calls ISSEP one of its advanced security certifications, and a CISSP is not required. ISC2 gives two pathways:
 

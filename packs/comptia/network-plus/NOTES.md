@@ -2,10 +2,10 @@
 
 Maintenance notes for this pack: open debt and upkeep dates. Not shown in the app.
 
-## Debt remaining from the Network+ pack review
+## Debt remaining from the CompTIA Network+ pack review
 
-These were found by the independent review of the Network+ baseline (November 11, 2026). Each is LOW.
-- **Untagged objectives.** Five Network+ objectives have no tagged resource. `validate-pack` could warn about subdomains with no resource.
+These were found by the independent review of the CompTIA Network+ baseline (November 11, 2026). Each is LOW.
+- **Untagged objectives.** Five CompTIA Network+ objectives have no tagged resource. `validate-pack` could warn about subdomains with no resource.
 
 ## Pack upkeep
 
@@ -13,5 +13,5 @@ These were found by the independent review of the Network+ baseline (November 11
 
 ## Debt remaining from the mock-versus-real-exam fix
 
-- **CompTIA counts (pre-existing).** Network+ says "90 items" where CompTIA says "up to 90".
+- **CompTIA counts (pre-existing).** CompTIA Network+ says "90 items" where CompTIA says "up to 90".
 - **Going back.** CompTIA describes Next and Previous buttons on its exams, which bears on the `exam.linear` item in `docs/BACKLOG.md`.

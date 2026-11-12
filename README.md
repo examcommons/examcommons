@@ -25,6 +25,8 @@ The questions are original. Nothing in this project comes from confidential exam
 
 This is best-effort study material. Coverage follows each public outline closely, but there is no guarantee that it matches the exam's actual focus or weighting.
 
+[How packs are built](docs/HOW-PACKS-ARE-BUILT.md) explains how the questions are written, reviewed and checked by several AI model families before they are marked reviewed.
+
 ## Features
 
 - **Practice exams under exam conditions:** a countdown timer, one question at a time, no going back (linear), one best answer, and a flag to mark a guess. Use a fixed form, such as a baseline diagnostic, or a mock exam drawn from the bank by domain weight.
@@ -40,7 +42,7 @@ This is best-effort study material. Coverage follows each public outline closely
 
 ## Screenshots
 
-These use the ISC2 AI Security pilot pack and practice data.
+These use one of the catalog's exam packs and practice data.
 
 **The catalog** lists every pack by provider, with its level, format and fee.
 
@@ -48,7 +50,7 @@ These use the ISC2 AI Security pilot pack and practice data.
 
 **A pack's Home page** opens with its certification profile: who the exam is for, eligibility and vital stats, each fact with its source and the date it was checked.
 
-<img src="docs/assets/screenshots/pack-profile.png" alt="The ISC2 AI Security pilot pack's Home page with its certification profile open" width="800">
+<img src="docs/assets/screenshots/pack-profile.png" alt="A pack's Home page with its certification profile open" width="800">
 
 **A practice exam** shows one question at a time with a countdown, and a box to mark a guess.
 
@@ -80,7 +82,7 @@ cd examcommons
 ./start.sh          # installs if needed, builds, serves on http://localhost:5317
 ```
 
-Or step by step: `npm install && npm run build && npm start`.
+Or step by step: `npm ci --ignore-scripts && npm run build && npm start`. `--ignore-scripts` keeps dependency install scripts from running, as `start.sh`, CI and the Docker image do.
 
 ### With Docker (optional)
 
@@ -128,7 +130,7 @@ my-pack/
   guide/subdomains/<id>.md  one study page per subdomain
 ```
 
-A question has a subdomain, a stem, exactly four options with one marked correct, a rationale, sources, and a status of `reviewed` or `draft`:
+A question has a subdomain, a stem, two to six options (the packs here use four) with exactly one marked correct, a rationale, sources, and a status of `reviewed` or `draft`:
 
 ```json
 {
@@ -207,7 +209,7 @@ The `--` matters: without it npm keeps `--update` for itself, and the script nev
 
 It checks every resource URL and every profile `source` URL (each distinct URL once). It sends a HEAD request (a GET if the server refuses HEAD), four at a time, with a timeout and the user agent `examcommons-link-check`. `--update` changes only the `lastChecked` values, on resources and profile facts, and keeps the rest of the file as written. It never removes a resource; a failed link is reported and left for you to fix. The exit code is 1 when any link failed.
 
-The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md).
+The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md). How questions are reviewed and tested for answers that the options give away is in [docs/HOW-PACKS-ARE-BUILT.md](docs/HOW-PACKS-ARE-BUILT.md).
 
 ### Writing good questions
 
@@ -223,12 +225,12 @@ Each subdomain gets a score and a 1 to 3 rating. The score is correct answers ov
 
 ## Your data
 
-Attempts are saved after every answer to `EXAMCOMMONS_DATA_DIR`, one JSON file each, so reloading the page resumes an exam in progress. Nothing is sent anywhere else.
+Attempts are saved after every answer to the `attempts/` folder in `EXAMCOMMONS_DATA_DIR`, one JSON file each, so reloading the page resumes an exam in progress. Nothing is sent anywhere else. If a sync tool leaves a copy of a record (such as `<id> (1).json`), the app skips the copy with a warning in the server log.
 
 ## Development
 
 ```sh
-npm test            # Vitest: scoring, pack validation, sampling, API
+npm test            # Vitest: scoring, sampling, pack and profile validation, the link checker, the attempt store, the API and leak tests
 npm run typecheck
 npm run lint
 ```
@@ -254,7 +256,11 @@ Exam Commons is a study tool, and every page of the app shows this notice:
 
 > Built only from publicly available information: published exam outlines, public reference lists and FAQs, public standards and documentation, and the general, publicly known format of certification exam questions. All questions are original. Nothing here comes from confidential exam content or represents knowledge contributors should not have. Not affiliated with or endorsed by any certification body. Best effort: coverage follows the public outlines closely but is not guaranteed to match any exam's actual focus or weighting.
 
-A pack can add its own disclaimer, but it cannot replace this one. Certification names are trademarks of their owners and are used only to say which exam a pack covers.
+A pack can add its own disclaimer, but it cannot replace this one.
+
+## Trademarks and affiliation
+
+Exam Commons is an independent project. It is not affiliated with, sponsored by or endorsed by any certifying body. Certification names appear only to identify the exam a pack prepares for, and the marks belong to their owners. The questions are original, written from the public outlines and sources that each pack links.
 
 ## License
 

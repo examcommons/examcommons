@@ -18,7 +18,6 @@ Found by the two independent reviews of the CISSP baseline (November 11, 2026). 
 
 Found by the independent review of the six ISC2 profiles (November 11, 2026). Each is LOW.
 - **Language detail.** CISSP and CCSP list Simplified Chinese without ISC2's note that it is offered only in certain appointment windows; add the qualifier or link the windows page.
-- **Two item counts side by side.** For CISSP and CCSP the profile's "Items and time" row shows the mock's 150 items next to ISC2's adaptive 100 to 150; label which is which, or show only the real exam's figure in the profile.
 
 ## Debt remaining from the mock-versus-real-exam fix
 

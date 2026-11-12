@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *CCSP Certification Exam Outline* effective August 1, 2026 (the English PDF ISC2 links from its outline page, 15 pages, marked v1/2026). The guide follows the outline subdomain by subdomain. Facts about frameworks, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 CCSP Certification Exam Outline, effective August 1, 2026](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/EXAMS-CCSP-Exam-Outline-English-01-2026-V2.pdf), and every question in it is original.
+
 ## Which outline applies to you
 
 The August 1, 2026 outline is the one in force. Every CCSP exam taken today is built to it, and as of November 11, 2026 ISC2 has not announced a newer one. ISC2's outline page and CCSP pages link only this outline.
@@ -37,7 +39,7 @@ Quirks of the outline itself, and how this pack handles them:
 | When it ends | After item 100, as soon as your ability estimate is above or below the pass point with 95% confidence; otherwise at item 150 or at the time limit, judged on the final estimate. Fewer than 100 items answered in the time is an automatic fail | ISC2 CAT FAQ |
 | Pace | 72 seconds per item if you reach 150; plan for that | Arithmetic |
 
-**How this pack's mock exams differ.** The app does not run an adaptive exam. A mock here is linear: a fixed 150 items in 3 hours, with no going back, drawn across domains by the outline's weights. That is the longest real exam you could face, so it trains pace and stamina. It does not adapt difficulty to you, and every item is single-answer multiple choice, which tests the same skills as ISC2's advanced item types in a different form.
+**How this pack's mock exams differ.** The app does not run an adaptive exam. A full mock here is linear: a fixed 150 items in 3 hours, with no going back, drawn across domains by the outline's weights. That is the longest real exam you could face, so it trains pace and stamina. Until the bank holds 150 reviewed questions, a mock uses every reviewed question with the time scaled down in proportion, and the pack's Home page says so. It does not adapt difficulty to you, and every item is single-answer multiple choice, which tests the same skills as ISC2's advanced item types in a different form.
 
 **Experience requirement (outline p. 2).** Five years cumulative, full-time experience in IT, of which three years must be in cybersecurity and one year in one or more of the six domains. A bachelor's or master's degree in computer science, IT or a related field, or the CSA CCSK certificate, can waive one year (one year maximum). An active CISSP substitutes for the entire requirement. Part-time work and internships can count. If you pass without the experience, you become an Associate of ISC2 and have six years to earn it.
 
