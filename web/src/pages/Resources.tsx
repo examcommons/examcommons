@@ -9,6 +9,7 @@ const CATEGORIES: { id: ResourceCategory; heading: string; blurb: string }[] = [
   { id: "free", heading: "Free", blurb: "Open standards, documentation and free courses." },
   { id: "book", heading: "Books", blurb: "Books with a public listing." },
   { id: "course", heading: "Courses", blurb: "Instructor-led and self-paced courses." },
+  { id: "lab", heading: "Labs", blurb: "Hands-on practice environments: free ranges, paid lab platforms and build-your-own labs." },
   { id: "community", heading: "Community", blurb: "Forums, study groups and discussions." },
   { id: "tool", heading: "Tools", blurb: "Software for practice and review." },
 ];

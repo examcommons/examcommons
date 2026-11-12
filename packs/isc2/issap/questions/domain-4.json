@@ -1,0 +1,266 @@
+[
+  {
+    "id": "issap-0015",
+    "subdomain": "4.1",
+    "stem": "An online lender's remote account opening checks each applicant's driver's license image for security features and compares a live selfie with the license photo. Fraud analysis shows a wave of accounts opened with well-made licenses that carry the fraudsters' own photos, along with names and license numbers never issued to any real person. Which addition BEST counters this pattern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Validate each license's data against the issuing source or an authoritative service.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Add liveness detection to the selfie step to defeat printed photos, replays and masks."
+      },
+      {
+        "id": "c",
+        "text": "Check each applicant's identity against death records to catch identities of the deceased."
+      },
+      {
+        "id": "d",
+        "text": "Send a confirmation code to the applicant's phone number and require it to be returned."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "This is synthetic identity fraud: evidence for an identity that belongs to no real person (NIST SP 800-63A-4 Section 6, Table 2). Under Section 2.4.2, validation confirms that evidence is genuine and accurate, and core attributes must be checked with an authoritative or credible source, such as the issuing source of a driver's license. That check fails for license numbers that were never issued. The selfie comparison passes because the photo on each license is the fraudster's own, and liveness detection only confirms that a live person is present, which these applicants are. Death-record checks (also in Table 3) catch identities borrowed from people who have died, not numbers that were never issued. A confirmation code proves control of a phone, not that the identity is real.",
+    "sources": [
+      "NIST SP 800-63A-4, Section 2.4.2 Identity Evidence and Attribute Validation, and Section 6 Tables 2 and 3"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0016",
+    "subdomain": "4.1",
+    "stem": "An audit of a bank's identity program finds that staff who transfer between departments keep their old entitlements for months. HR records each transfer in the HR system on the day it happens, and departments need about two weeks of overlap so that transferred staff can hand over their work. Managers complete their quarterly access reviews on time but approve almost everything. Which change should the identity architect recommend?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Remove a transferred employee's old entitlements automatically on the transfer date."
+      },
+      {
+        "id": "b",
+        "text": "Remove the old role's entitlements automatically two weeks after the HR transfer event.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Run a targeted access review of each transferred employee 30 days after the move."
+      },
+      {
+        "id": "d",
+        "text": "Make entitlements expire after 90 days unless the employee's manager reapproves them."
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "NIST SP 800-53 PS-5 calls for reviewing and modifying access when people are transferred, within a defined time after the formal transfer action. The HR event is reliable and same-day, so it can drive removal automatically, and a two-week delay matches the handover the departments need. Removing access on the transfer date would be right if no handover were needed, but it breaks the overlap here. A targeted review 30 days after the move depends on the same managers who approve almost everything. Expiry with reapproval relies on those managers too, and still leaves old access for up to 90 days.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, PS-5 Personnel Transfer"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0017",
+    "subdomain": "4.2",
+    "stem": "Staff at a payments firm sign in with synced passkeys, which meet AAL2. A risk assessment says that releasing any single payment above $1 million requires AAL3. Finance leaders insist that ordinary sign-ins must not get any harder. Which design BEST meets the requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require step-up with a hardware-bound security key to release any payment over the threshold.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Replace synced passkeys with hardware-bound security keys for every sign-in by every staff member."
+      },
+      {
+        "id": "c",
+        "text": "Require a second staff member to approve any payment over the threshold before it is released."
+      },
+      {
+        "id": "d",
+        "text": "Cut the reauthentication timeout for finance staff to 12 hours, matching the AAL3 limit."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "NIST SP 800-63B-4 says syncable authenticators shall not be used at AAL3 because their keys are exportable (Section 2.3.2), and that a session authenticated at one AAL can be raised by step-up authentication when a higher AAL is required (Section 1). Stepping up with a hardware-bound key only at the high-value release meets AAL3 where it is needed and leaves ordinary sign-ins alone. Replacing every authenticator also meets AAL3, but it makes every sign-in harder, which the stem rules out. Dual approval is a useful fraud control but does not change the assurance level of either user's authentication. A 12-hour timeout is one AAL3 requirement (Section 2.3.3), but it cannot make a synced passkey an AAL3 authenticator.",
+    "sources": [
+      "NIST SP 800-63B-4, Section 1 (step-up authentication), Section 2.3.2 Authenticator and Verifier Requirements, Section 2.3.3 Reauthentication"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0018",
+    "subdomain": "4.2",
+    "stem": "A company is building a native mobile app that will call its API on behalf of customers who sign in at the company's own authorization server. The app is distributed through public app stores, and the API must receive only the scopes each customer approves. Which design BEST follows current OAuth guidance for this client?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Authorization code flow with a client secret built into the app and presented at the token endpoint."
+      },
+      {
+        "id": "b",
+        "text": "Authorization code flow with PKCE, with the sign-in page opened in the device's system browser.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Authorization code flow with PKCE, with the sign-in page shown in a web view embedded in the app."
+      },
+      {
+        "id": "d",
+        "text": "SAML 2.0 browser SSO, with the app passing the returned assertion to the API as its credential."
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "RFC 8252, OAuth 2.0 for Native Apps, says public native app clients must implement PKCE (Section 6) and must not use embedded user-agents for authorization requests (Section 8.12), because the app hosting a web view can capture the user's full credentials. The system browser keeps the credentials away from the app, and the authorization code flow carries the scopes the customer approved. The embedded web view still uses PKCE, but it breaks the second rule. A secret built into an app that is distributed to many users cannot be treated as confidential (Section 8.5); that design fits a server-side web client. SAML browser SSO is designed for web single sign-on, not for delegated, scoped API access.",
+    "sources": [
+      "RFC 8252, OAuth 2.0 for Native Apps (BCP 212), Sections 6, 8.5 and 8.12"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0019",
+    "subdomain": "4.3",
+    "stem": "A regulator requires an insurer to produce each quarter, in advance of any access, a list of exactly which people can approve claim payments. The insurer's entitlements follow about 30 job functions that rarely change, and no access decision depends on time, location or device. Which authorization approach BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Attribute-based access control, with policies evaluated at request time on subject and resource attributes."
+      },
+      {
+        "id": "b",
+        "text": "Mandatory access control, with clearances and sensitivity labels assigned by a central authority."
+      },
+      {
+        "id": "c",
+        "text": "Discretionary access control, with each data owner granting access to the records they own."
+      },
+      {
+        "id": "d",
+        "text": "Role-based access control, with permissions assigned to job-function roles and people assigned to roles.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "With stable job functions and no contextual conditions, roles express the policy directly, and listing who can approve payments means reading the members of the roles that hold that permission. NIST SP 800-162 Section 3.1.2.3 notes that some regulations require knowing each person's access before requests are made (before-the-fact audit), and that ABAC may not lend itself to such audits efficiently, because finding who can reach an object may require simulating requests for every subject. ABAC is the better fit when decisions depend on attributes like location or time, which would cause role explosion in RBAC, but neither applies here. MAC suits clearance-based classified environments, and DAC leaves the answer scattered across owners' choices.",
+    "sources": [
+      "NIST SP 800-162, Section 2.1 The Benefit of ABAC (RBAC limits and role explosion) and Section 3.1.2.3 Need to Review Privilege and Monitor Authorizations"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0020",
+    "subdomain": "4.3",
+    "stem": "An outsourcing provider's engineers patch 30 network appliances during a two-hour window each month. Each appliance supports exactly one local administrator account, accepts only password logons, and is managed through a vendor desktop client that the organization's PAM gateway cannot proxy. The provider's staff turn over often. The organization must show which engineer held admin access at any moment, and no password an engineer has seen may stay valid after the window. Which design BEST meets these needs?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Proxy each session through the PAM gateway, which injects the password after the engineer's own MFA."
+      },
+      {
+        "id": "b",
+        "text": "Vault each admin password, release it only after each engineer's own MFA, and rotate it after use.",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Create named accounts for each engineer, given admin rights just in time and revoked automatically."
+      },
+      {
+        "id": "d",
+        "text": "Issue each engineer a short-lived SSH certificate per window, mapped to the appliance's admin account."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-53 IA-2(5) says that when shared accounts are used, users must be individually authenticated before they get access to them. A vault does this by releasing the password only after each engineer's own MFA sign-in, its checkout records show who held access when, and rotating after use means no password an engineer saw stays valid. A gateway that injects the password would be better still, because engineers would never see it, but the stem says the gateway cannot proxy the vendor client. Just-in-time named accounts would be the best design on systems that support them, but these appliances hold one account. SSH certificates fail because the appliances accept only password logons.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, IA-2(5) Individual Authentication with Group Authentication, and AC-2(6) Dynamic Privilege Management"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0021",
+    "subdomain": "4.4",
+    "stem": "Fraudsters changed the bank account on 40 supplier records in an accounts payable system. Payee changes made in the web interface are logged in detail, with the source address, old and new values and outcome, and sent to the SIEM. The fraudsters made their changes through the system's supplier API, and investigators found no audit records of those changes at all. Which change to the logging design BEST addresses this failure?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add the source address and the old and new values to every payee-change record."
+      },
+      {
+        "id": "b",
+        "text": "Add the API client identifier and token scope to every audit record written."
+      },
+      {
+        "id": "c",
+        "text": "Add a SIEM alert for bursts of payee changes made by any single user account."
+      },
+      {
+        "id": "d",
+        "text": "Log payee changes as audit events on every interface that is able to make them.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Payee-change logging was in place but covered only one of the two paths that can make the change. NIST SP 800-53 AU-2 has the organization identify the event types the system can log and specify which are logged, with a rationale for why the selection is adequate. A payee change is the event that matters, whatever interface makes it. Richer record content is what AU-3 requires, and it would be the fix if records existed but lacked detail, but the web records already have it and the API path wrote none. Client identifiers enrich records that do not exist, and a burst alert depends on events the system never wrote.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AU-2 Event Logging and AU-3 Content of Audit Records"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0022",
+    "subdomain": "4.4",
+    "stem": "Application servers ship their logs nightly to a central write-once store, run by a separate team, which keeps them for seven years. In a recent intrusion the attacker gained root on a server in the afternoon and deleted that day's local logs before the nightly transfer. Which change BEST protects this evidence in future?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Stream log events to the central store continuously instead of in a nightly batch.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Move the central store under its own administrators with hardware write-once media."
+      },
+      {
+        "id": "c",
+        "text": "Sign each local log batch with a key in a hardware module the server cannot export."
+      },
+      {
+        "id": "d",
+        "text": "Add file integrity monitoring to each server's log directory, alerting the SOC."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The central store already protects records once they arrive, and it is already run by a separate team. The gap is the hours that records spend only on the server, where an attacker with root can delete them. NIST SP 800-53 AU-4(1) has the organization set how often records are off-loaded to a different system, and AU-9(2) explains that a separate repository keeps a compromise of the audited system from also compromising its records. Streaming shrinks the window from hours to seconds. Hardware write-once media and separate administrators protect against tampering at the store, which was not where the loss happened. Signing batches proves the integrity of records that survive but does not stop deletion, and file integrity monitoring may alert on the deletion while the records are still lost.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, AU-4(1) Transfer to Alternate Storage, AU-9(1) Hardware Write-once Media and AU-9(2) Store on Separate Physical Systems or Components"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

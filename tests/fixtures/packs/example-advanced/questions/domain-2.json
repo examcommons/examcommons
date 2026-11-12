@@ -1,0 +1,126 @@
+[
+  {
+    "id": "sk-05",
+    "subdomain": "2.1",
+    "stem": "Fictional question 5: when should glass rain be tended?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At noon, by fictional rule 5 for glass rain",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "At dusk, by fictional rule 5 for glass rain"
+      },
+      {
+        "id": "c",
+        "text": "At midnight, by fictional rule 5 for glass rain"
+      },
+      {
+        "id": "d",
+        "text": "At sunrise, by fictional rule 5 for glass rain"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fictional rationale 5: by the invented rule, at noon is best, and at dusk is the strongest distractor because it is close but too early or late.",
+    "sources": [
+      "Fictional source"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "sk-06",
+    "subdomain": "2.1",
+    "stem": "Fictional question 6: when should glass rain be tended?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At dusk, by fictional rule 6 for glass rain",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "At midnight, by fictional rule 6 for glass rain"
+      },
+      {
+        "id": "c",
+        "text": "At sunrise, by fictional rule 6 for glass rain"
+      },
+      {
+        "id": "d",
+        "text": "At noon, by fictional rule 6 for glass rain"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fictional rationale 6: by the invented rule, at dusk is best, and at midnight is the strongest distractor because it is close but too early or late.",
+    "sources": [
+      "Fictional source"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "sk-07",
+    "subdomain": "2.2",
+    "stem": "Fictional question 7: when should paper wind be tended?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At midnight, by fictional rule 7 for paper wind",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "At sunrise, by fictional rule 7 for paper wind"
+      },
+      {
+        "id": "c",
+        "text": "At noon, by fictional rule 7 for paper wind"
+      },
+      {
+        "id": "d",
+        "text": "At dusk, by fictional rule 7 for paper wind"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fictional rationale 7: by the invented rule, at midnight is best, and at sunrise is the strongest distractor because it is close but too early or late.",
+    "sources": [
+      "Fictional source"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  },
+  {
+    "id": "sk-08",
+    "subdomain": "2.2",
+    "stem": "Fictional question 8: when should paper wind be tended?",
+    "options": [
+      {
+        "id": "a",
+        "text": "At sunrise, by fictional rule 8 for paper wind",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "At noon, by fictional rule 8 for paper wind"
+      },
+      {
+        "id": "c",
+        "text": "At dusk, by fictional rule 8 for paper wind"
+      },
+      {
+        "id": "d",
+        "text": "At midnight, by fictional rule 8 for paper wind"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Fictional rationale 8: by the invented rule, at sunrise is best, and at noon is the strongest distractor because it is close but too early or late.",
+    "sources": [
+      "Fictional source"
+    ],
+    "tags": [],
+    "status": "reviewed"
+  }
+]

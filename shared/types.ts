@@ -1,5 +1,12 @@
 // Types shared by the server (which produces them) and the web app (which consumes them).
 
+import type { Profile } from "../server/schema";
+
+/** The optional certification profile of a pack: sourced facts, each with a URL and a checked date. */
+export type PackProfile = Profile;
+/** One-line facts a catalog card shows for a pack that has a profile. Absent fields are omitted. */
+export interface CardFacts { level?: "entry" | "intermediate" | "advanced" | "expert"; format?: string; fee?: { amount: number; currency: string } }
+
 export type Rating = 1 | 2 | 3;
 export type Mode = "exam" | "quiz";
 export type AttemptKind = "form" | "mock" | "quiz";
@@ -12,7 +19,7 @@ export interface GuideIndex {
   domains: string[];
   subdomains: string[];
 }
-export type ResourceCategory = "official" | "free" | "book" | "course" | "community" | "tool";
+export type ResourceCategory = "official" | "free" | "book" | "course" | "community" | "tool" | "lab";
 export type ResourceCost = "free" | "paid" | "mixed";
 export interface ProviderInfo { id: string; name: string; url?: string }
 export interface ResourceItem {
@@ -33,11 +40,14 @@ export interface PackSummary {
   provider: ProviderInfo | null;
   examCode: string | null;
   examName: string | null;
+  /** Set when the pack carries a profile. */
+  card: CardFacts | null;
 }
 export interface PackListResponse { packs: PackSummary[]; invalid: { dir: string; errors: string[] }[] }
 export interface PackMeta extends PackSummary {
   exam: { itemCount: number; timeLimitMinutes: number; linear: boolean; code?: string; name?: string; outlineVersion?: string; officialUrl?: string };
   resources: ResourceItem[];
+  profile: PackProfile | null;
   rating: { thresholds: [number, number]; guessCredit: number };
   domains: DomainMeta[];
   /** What a mock exam drawn now would hold, with reviewed questions only and with drafts too. */

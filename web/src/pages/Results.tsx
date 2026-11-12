@@ -60,7 +60,7 @@ export default function Results() {
             return (
               <li key={d.id}>
                 <div className="bar-label"><span>{d.id}. {d.title} <span className="muted nowrap">(weight {d.weight}%)</span></span><strong className="nowrap">{pct(r.score)}</strong></div>
-                <div className="bar-track" role="img" aria-label={`${pct(r.score)}, ${r.correct} of ${r.asked} correct`}><div className="bar-fill" style={{ width: pct(r.score) }} /></div>
+                <div className="bar-track" role="img" aria-label={`${pct(r.score)}, ${r.correct} of ${r.answered ?? r.asked} correct${note ? `, ${note}` : ""}`}><div className="bar-fill" style={{ width: pct(r.score) }} /></div>
                 <small className="muted">{r.correct} of {r.answered ?? r.asked} correct{note ? ` (${note})` : ""}</small>
               </li>
             );

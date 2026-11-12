@@ -1,0 +1,204 @@
+[
+  {
+    "id": "issap-0009",
+    "subdomain": "3.1",
+    "stem": "A chemical plant is adopting the corporate rule that accounts lock after five failed logons. The plant's operator consoles run the process around the clock, operators must act within seconds during a process upset, and the control room is badge-controlled and always staffed. Contractors use engineering workstations in the same zone for weekly logic changes. Which requirement BEST fits this environment?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Apply the five-attempt lockout to every account in the zone, with a 24x7 help desk to unlock operators quickly."
+      },
+      {
+        "id": "b",
+        "text": "Exempt every account in the zone from lockout and rely on the isolation of the control network instead."
+      },
+      {
+        "id": "c",
+        "text": "Exempt operator consoles from lockout, alarm on repeated failures, and keep it on engineering workstations.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Keep lockout on operator consoles but replace their passwords with smart cards so failed logons are rare."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-82r3 warns that password controls on control consoles for critical processes can create safety problems if operators are locked out or delayed during critical events (Section 6.2.1.4.5). Its OT overlay for AC-7 gives the pattern: log unsuccessful attempts and alarm when a threshold is passed, and enforce lockout on accounts and systems not needed for continuous operation, such as administrator accounts and engineering workstations. A help desk unlock still delays an operator during an upset, which is the hazard 800-82r3 describes. Exempting the whole zone drops lockout where it is practical. Smart cards with a lockout still leave a locked-out operator in a critical event.",
+    "sources": [
+      "NIST SP 800-82r3, Section 6.2.1.4.5 Password Authentication",
+      "NIST SP 800-82r3, Appendix F OT Overlay, AC-7 Unsuccessful Logon Attempts (OT Discussion)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0010",
+    "subdomain": "3.1",
+    "stem": "Midway through development of a claims system, a change request proposes removing the document-signing component. Before the change is approved, the architect must show which of the threats identified for the system would be left without any mitigation. Which artifact BEST answers this question?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The requirements traceability matrix, which links each requirement to components and test cases."
+      },
+      {
+        "id": "b",
+        "text": "The security architecture document, which describes each component and the controls it provides."
+      },
+      {
+        "id": "c",
+        "text": "The security test plan, which lists the planned security tests with their scope and pass criteria."
+      },
+      {
+        "id": "d",
+        "text": "The threat model, which records each identified threat and the mitigations the team chose for it.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The question is about threats, and the threat model is where each threat's response and mitigations are documented (OWASP Threat Modeling Cheat Sheet, Response and Mitigations). Finding the mitigations the signing component provides shows which threats would be left uncovered. The requirements traceability matrix is the strongest distractor: it records links between requirements, design elements and verifications (NIST SP 800-160v1r1 glossary), so it would show which requirements and tests are affected, but it does not record threats. The architecture document describes controls by component without mapping them to threats, and the test plan lists tests.",
+    "sources": [
+      "OWASP Cheat Sheet Series, Threat Modeling Cheat Sheet, Response and Mitigations (https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)",
+      "NIST SP 800-160v1r1, Appendix B Glossary: traceability matrix"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0011",
+    "subdomain": "3.2",
+    "stem": "An organization moving to a zero trust architecture must give staff of a partner firm access to one internal web application for a joint project. The partner manages its own laptops, and the organization cannot install any software on them. Which NIST SP 800-207 deployment model BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enclave-based, with a gateway at the edge of the data center enclave that holds the application."
+      },
+      {
+        "id": "b",
+        "text": "Device agent/gateway, with an agent on each laptop sending its requests to a gateway in front of the application."
+      },
+      {
+        "id": "c",
+        "text": "Resource portal, with a gateway portal that partner users reach without installing anything on their laptops.",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Device application sandboxing, with a vetted client running in an isolated compartment on each laptop."
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-207 Section 3.2.3 says the main benefit of the resource portal model is that no software component has to be installed on client devices, which makes it more flexible for BYOD and for collaboration between organizations. Its cost is limited visibility into the device, which can be offset with measures such as browser isolation. The enclave-based model (Section 3.2.2) is a variation of the device agent/gateway model, so it still relies on agents on the devices. Agent/gateway and application sandboxing both need software on the laptop, which the organization cannot install.",
+    "sources": [
+      "NIST SP 800-207, Sections 3.2.1 to 3.2.4 (deployment variations of the abstract architecture)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0012",
+    "subdomain": "3.2",
+    "stem": "A company runs its customer database on virtual machines in an IaaS cloud. It plans to move the database to the same provider's managed relational database service, a PaaS offering. Which task in the company's current run book can the architect MOST reasonably hand over to the provider after the move?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rotating the customer-managed key that encrypts the database storage."
+      },
+      {
+        "id": "b",
+        "text": "Reviewing each quarter which staff accounts can query customer tables."
+      },
+      {
+        "id": "c",
+        "text": "Monitoring the queries that privileged database users run each day."
+      },
+      {
+        "id": "d",
+        "text": "Patching the operating system and the database engine on the servers.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "NIST SP 800-145 defines the split. An IaaS consumer controls the operating systems, storage and deployed applications, while a PaaS consumer does not manage or control the underlying infrastructure, including servers and operating systems. Moving to the managed service therefore hands OS and engine patching to the provider. A customer-managed key stays with the customer by definition, which is why customers choose it. Deciding who may query customer data and watching what privileged users do are uses of the service, and they stay with the company under every service model.",
+    "sources": [
+      "NIST SP 800-145, Section 2, service models: Platform as a Service and Infrastructure as a Service"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0013",
+    "subdomain": "3.3",
+    "stem": "Two data centers exchange records that must stay confidential for 25 years. The link uses TLS with ECDHE key exchange, ECDSA certificates and AES-256-GCM. Threat intelligence indicates that an adversary is recording the traffic. Both endpoints are servers the organization can update at will. Which change should the architect make FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Move the key exchange to a hybrid of ECDHE and ML-KEM.",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Replace the ECDSA certificates with ML-DSA certificates."
+      },
+      {
+        "id": "c",
+        "text": "Increase the ECDHE curve to the largest size supported."
+      },
+      {
+        "id": "d",
+        "text": "Shorten TLS sessions and rotate ECDHE keys more often."
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Recorded traffic can be decrypted later if the key establishment is ever broken. NIST SP 800-57 Part 1 Section 5.6.5 notes that an adversary may save encrypted material for later decryption, and FIPS 203 Section 1.1 says elliptic-curve key establishment is vulnerable to a sufficiently capable quantum computer, while ML-KEM is the approved alternative believed to resist one. Protecting the key exchange is therefore what keeps today's recordings safe for 25 years. Signatures only have to resist forgery during the handshake, and a signature forged in the future cannot reopen a session that already happened, so replacing the certificates can come second. Larger curves and more frequent rotation do not help against a quantum attack on ECDHE.",
+    "sources": [
+      "NIST FIPS 203, Module-Lattice-Based Key-Encapsulation Mechanism Standard (August 13, 2024), Sections 1.1 and 1.2",
+      "NIST SP 800-57 Part 1 Rev. 5, Section 5.6.5 Decrease of Security Strength Over Time",
+      "NIST FIPS 204, Module-Lattice-Based Digital Signature Standard (ML-DSA), August 13, 2024"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "issap-0014",
+    "subdomain": "3.3",
+    "stem": "A storage platform uses envelope encryption. Each object has its own data encryption key (DEK), wrapped by a symmetric key-wrapping key (KEK) held in the key management service. The KEK reaches the end of its originator-usage period this month, and there is no sign of compromise. The platform holds two billion objects, retention rules delete every object within two years of writing, and the key policy follows NIST SP 800-57 with a recipient-usage period of up to three years. What should the rotation procedure do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Rewrap the existing DEKs under a new KEK, then destroy the old KEK once that is verified."
+      },
+      {
+        "id": "b",
+        "text": "Re-encrypt the objects under new DEKs wrapped by a new KEK, then destroy the old KEK."
+      },
+      {
+        "id": "c",
+        "text": "Extend the old KEK's originator-usage period by exception, since it stays inside the KMS."
+      },
+      {
+        "id": "d",
+        "text": "Wrap new DEKs under a new KEK, and keep the old KEK only for unwrapping existing DEKs.",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-57 Part 1 Section 5.3.6 says a wrapping operation shall not be performed with a key-wrapping key whose originator-usage period has expired, but the key may stay available to unwrap the keys it already protects during its recipient-usage period, recommended to end no more than three years later. Every existing object is deleted within two years, well inside that period, so the old KEK can unwrap until its last object is gone and then be destroyed. Rewrapping every DEK is also compliant and is the right move when the recipient-usage period is ending, but here it means two billion KMS operations for no security gain. Re-encrypting the data is the response to a compromised DEK. Extending the originator-usage period contradicts both the policy and 800-57.",
+    "sources": [
+      "NIST SP 800-57 Part 1 Rev. 5, Section 5.3.6 Cryptoperiod Recommendations for Specific Key Types, item 7 Symmetric key-wrapping key"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "reviewed"
+  }
+]

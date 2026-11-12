@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { StartRequest } from "../../../shared/types";
+import ProfileSection from "../ProfileSection";
 import { EmptyState, Loading, coverage, fmtDate, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
 
 export default function Home() {
@@ -9,6 +10,7 @@ export default function Home() {
   const nav = useNavigate();
   const pack = useLoad(() => api.pack(packId), packId);
   const attempts = useLoad(() => api.attempts(packId), packId);
+  const catalog = useLoad(api.packs, "packs");
   const [error, setError] = useState<string | null>(null);
   const [drafts, setDrafts] = useState(false);
   const [starting, setStarting] = useState(false);
@@ -52,6 +54,8 @@ export default function Home() {
         {p.description && <p className="lede">{p.description}</p>}
       </header>
       {error && <p role="alert" className="error">{error}</p>}
+
+      <ProfileSection pack={p} catalog={catalog.data} />
 
       {inProgress.length > 0 && (
         <section aria-labelledby="resume">

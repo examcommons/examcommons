@@ -1,5 +1,6 @@
 import path from "node:path";
-import { loadPack } from "./packs";
+import { loadConfig } from "./config";
+import { loadPack, relatedWarnings, scanPackDirs } from "./packs";
 
 const dir = process.argv[2];
 if (!dir) {
@@ -7,6 +8,11 @@ if (!dir) {
   process.exit(2);
 }
 const r = loadPack(path.resolve(dir));
+if (r.pack) {
+  const known = new Set(scanPackDirs(loadConfig().packsDirs).packs.keys());
+  known.add(r.pack.def.id);
+  r.warnings.push(...relatedWarnings(r.pack.def, known));
+}
 for (const w of r.warnings) console.log(`warning: ${w}`);
 for (const e of r.errors) console.log(`error: ${e}`);
 if (r.pack) {

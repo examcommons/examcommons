@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { PackSummary } from "../../../shared/types";
+import { LEVEL_LABEL, money } from "../ProfileSection";
 import { EmptyState, ExternalLink, Loading, usePageTitle } from "../util";
 
 const OTHER = "other";
@@ -52,7 +53,12 @@ export default function Catalog() {
                   </p>
                 )}
                 {p.description && <p className="muted">{p.description}</p>}
-                <p className="card-foot"><span className="badge meta">{p.questionCount} questions</span></p>
+                <p className="card-foot">
+                  <span className="badge meta">{p.questionCount} questions</span>
+                  {p.card?.level && <span className="badge meta">Level: {LEVEL_LABEL[p.card.level]}</span>}
+                  {p.card?.format && <span className="badge meta">Format: {p.card.format}</span>}
+                  {p.card?.fee && <span className="badge meta">Fee: {money(p.card.fee)}</span>}
+                </p>
               </li>
             ))}
           </ul>
