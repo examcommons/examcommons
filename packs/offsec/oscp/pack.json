@@ -99,7 +99,7 @@
         "value": {
           "amount": 145,
           "currency": "USD",
-          "note": "per year for OSCP+ (the Annual Maintenance Fee); an Annual Membership Program subscription also covers it. OSCP alone needs no fee"
+          "note": "Annual Maintenance Fee, per year for OSCP+; an Annual Membership Program subscription also covers it. OSCP alone needs no fee"
         },
         "source": "https://help.offsec.com/hc/en-us/articles/47648267491476-OffSec-Annual-Maintenance-Fee-AMF-FAQ",
         "lastChecked": "2026-11-12"
