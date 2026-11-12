@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { PackListResponse, PackMeta, PackProfile } from "../../shared/types";
+import { realExamText } from "../../shared/examFacts";
 import { ExternalLink } from "./util";
 
 type Sourced = { source: string; lastChecked: string };
@@ -79,6 +80,7 @@ export default function ProfileSection({ pack, catalog }: { pack: PackMeta; cata
   const k = p.keeping;
   const c = p.careers;
   const examPage = pack.exam.officialUrl;
+  const realText = realExamText(pack.exam);
 
   const who = p.audience || p.level || p.validates;
   const elig = e && (e.experience || e.paths.length || e.waivers.length || e.entryRoute);
@@ -111,10 +113,10 @@ export default function ProfileSection({ pack, catalog }: { pack: PackMeta; cata
         )}
 
         <Section id="stats" title="Vital stats">
-          <Row label="Items and time">
-            {pack.exam.itemCount} items in {pack.exam.timeLimitMinutes} minutes
+          {realText && <Row label={pack.exam.itemCount !== undefined && pack.exam.timeLimitMinutes !== undefined ? "Items and time" : "Real exam"}>
+            {realText}
             {examPage && <> <span className="fact-src"><ExternalLink href={examPage}>Exam page<span className="sr-only"> for items and time</span></ExternalLink></span></>}
-          </Row>
+          </Row>}
           {s?.format && <Row label="Format">{s.format.value} <Cite f={s.format} what="format" /></Row>}
           {s?.passingScore && <Row label="Passing score">{s.passingScore.value} <Cite f={s.passingScore} what="passing score" /></Row>}
           {s?.languages && <Row label="Languages">{s.languages.value.join(", ")} <Cite f={s.languages} what="languages" /></Row>}

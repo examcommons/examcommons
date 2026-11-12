@@ -72,3 +72,22 @@ describe("mockPlan", () => {
     expect(mockPlan(pack, false)).toEqual({ itemCount: 10, timeLimitMinutes: 12, short: false });
   });
 });
+
+describe("mock block", () => {
+  it("sizes the mock from mock, not from the real exam facts", () => {
+    const pack = examplePack();
+    pack.def.exam.itemCount = undefined;
+    pack.def.exam.timeLimitMinutes = undefined;
+    pack.def.mock = { itemCount: 8, timeLimitMinutes: 10 };
+    expect(mockPlan(pack, false)).toEqual({ itemCount: 8, timeLimitMinutes: 10, short: false });
+    expect(mockExam(pack, false, mulberry32(1)).questions).toHaveLength(8);
+  });
+  it("prefers mock over exam when both are present and scales time when short", () => {
+    const pack = examplePack();
+    pack.def.exam.itemCount = 3;
+    pack.def.exam.timeLimitMinutes = 3;
+    pack.def.mock = { itemCount: 160, timeLimitMinutes: 180 };
+    const reviewed = pack.questions.filter((q) => q.status === "reviewed").length;
+    expect(mockPlan(pack, false)).toEqual({ itemCount: reviewed, timeLimitMinutes: Math.ceil((180 * reviewed) / 160), short: true });
+  });
+});
