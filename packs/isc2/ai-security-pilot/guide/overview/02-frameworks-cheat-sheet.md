@@ -159,6 +159,6 @@ The 2026 list was checked against three independent secondary summaries; OWASP's
 - **OECD AI Principles** (2019, updated 2024): basis for many national policies and for the EU AI Act definition of an AI system.
 - **Guidelines for Secure AI System Development** (UK NCSC and US CISA with partners, November 2023): four areas: secure design, secure development, secure deployment, secure operation and maintenance.
 - **Google Secure AI Framework (SAIF)**, **OMB M-25-21** (April 2025; US federal agencies: Chief AI Officers, annual public AI use-case inventories, minimum risk practices for "high-impact AI").
-- **ISC2 Code of Ethics** (four canons: protect society, the common good, necessary public trust and confidence, and the infrastructure; act honorably, honestly, justly, responsibly, and legally; provide diligent and competent service to principals; advance and protect the profession). ISC2 launched a separate Code of Professional Conduct in March 2026 that expands on the canons and does not replace them.
+- **ISC2 Code of Ethics** ([isc2.org/ethics](https://www.isc2.org/ethics)): four canons, in short: protect society and the infrastructure; act honorably and legally; serve principals diligently and competently; advance and protect the profession. Read the exact wording on ISC2's page. ISC2 launched a separate Code of Professional Conduct in March 2026 that expands on the canons and does not replace them.
 
 ---
