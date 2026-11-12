@@ -63,7 +63,7 @@ Found by independent reviews of the first baseline packs (November 11, 2026). Ea
 ### Debt remaining from the CI baseline
 
 Found by the independent verify of the CI and repository-controls branch (November 11, 2026). The review gate has had two fix rounds, so these are filed rather than fixed.
-- **LOW: the publish runbook does not prove the maintainer is a direct collaborator,** which CODEOWNERS enforcement needs. Add a read-back of the collaborator permission.
+- **LOW: the repository-settings steps do not prove the maintainer is a direct collaborator,** which CODEOWNERS enforcement needs. The maintainers apply the settings in SECURITY.md ("For maintainers") with a script kept outside the repository; add a read-back of the collaborator permission to it.
 - **LOW: dependency review is not a required check.** Decide whether to require it at publish time.
 - **LOW: the hygiene check misses Windows paths** (`C:\Users\`). Extend the pattern in both CLAUDE.md rule 4 and `ci.yml`.
 
@@ -106,7 +106,7 @@ Found by the independent verify of the fixes for the pre-publication review (Nov
 - **LOW: Results blocked after a pack drops a question.** An exam finished after its pack dropped a referenced question returns 409 on Results for good. Dropping ids is already off-contract; say so in DESIGN.md.
 - **LOW: misleading gate refusal.** When the permission or events API call fails, the gate says the maintainer lacks write access (or names `@unknown`). It fails closed, but the message should say the lookup failed.
 - **LOW: inline review comments now post.** Listing the inline-comment tool starts the action's inline-comment server; mention it in the first pull request's body.
-- **LOW: possibly closed.** "The publish runbook does not prove the maintainer is a direct collaborator" looks covered by the runbook's permission read-back; close it once confirmed.
+- **LOW: possibly closed.** "The repository-settings steps do not prove the maintainer is a direct collaborator" looks covered by the settings script's permission read-back; close it once confirmed.
 
 ## Checks still to run
 
