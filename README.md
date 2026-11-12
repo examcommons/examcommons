@@ -209,7 +209,7 @@ The `--` matters: without it npm keeps `--update` for itself, and the script nev
 
 It checks every resource URL and every profile `source` URL (each distinct URL once). It sends a HEAD request (a GET if the server refuses HEAD), four at a time, with a timeout and the user agent `examcommons-link-check`. `--update` changes only the `lastChecked` values, on resources and profile facts, and keeps the rest of the file as written. It never removes a resource; a failed link is reported and left for you to fix. The exit code is 1 when any link failed.
 
-The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md). How questions are reviewed and tested for answers that the options give away is in [docs/HOW-PACKS-ARE-BUILT.md](docs/HOW-PACKS-ARE-BUILT.md).
+The full schema, the scoring and rating rules, and the attempt record format are in [docs/DESIGN.md](docs/DESIGN.md). How questions are reviewed and tested for answers that the options give away is in [docs/HOW-PACKS-ARE-BUILT.md](docs/HOW-PACKS-ARE-BUILT.md); the maintainers' tool for that check is the [model panel](tools/panel/README.md).
 
 ### Writing good questions
 

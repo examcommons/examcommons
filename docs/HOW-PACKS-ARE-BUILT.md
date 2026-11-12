@@ -30,11 +30,13 @@ Only then does the question become `reviewed`. A fact that cannot be confirmed a
 
 Before the reviewer signs off, four AI model families from different companies take each batch as if it were an exam. Each model gets only the questions, with the options reshuffled separately for each model, no key, no rationale and no sources. It works in an empty folder, so it cannot read anything else.
 
+The maintainers run this check with the [model panel](../tools/panel/README.md), a script in this repository that sends a batch to the model command-line tools they configure and writes a report of every disagreement. Contributors do not need to run it.
+
 With the question in front of them, the models agree almost completely. Every disagreement goes to the reviewer, who either confirms the key at its source or fixes the question. A lone dissent is worth reading: one found a real second reading of a question, and a rewrite left only one answer standing.
 
 ## The leak rate
 
-The harder test hides the question. Two models see only the four options of each question and pick one. A blind guess is right one time in four, so about 25 percent. If both models still pick the key, the options gave the answer away, and the question counts as **leaked**. A batch's leak rate is the share of its questions that leaked.
+The harder test hides the question. Two models see only the four options of each question and pick one. A blind guess is right one time in four, so about 25 percent. If both models still pick the key, the options gave the answer away, and the question counts as **leaked**. A batch's leak rate is the share of its questions that leaked. The model panel's `--no-stem` mode runs this probe and reports the count.
 
 **What caused leaks.** The first batches leaked 90 to 100 percent. The key was the one complete, careful-sounding option (documented, risk-based, verified, approved), and the distractors were visibly partial versions of it. A reader who knew nothing about the topic could pick it.
 
