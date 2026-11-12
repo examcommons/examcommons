@@ -4,9 +4,9 @@
     {
       "name": "codex",
       "family": "OpenAI (Codex CLI)",
-      "description": "Read-only sandbox, no saved session, structured output enforced with the answer schema. Add \"-m\", \"<model>\" to pin a model.",
+      "description": "Read-only sandbox, no saved session, none of your own config.toml (so none of your MCP servers), structured output enforced with the answer schema. Add \"-m\", \"<model>\" to pin a model.",
       "argv": [
-        "codex", "exec", "-s", "read-only", "--skip-git-repo-check", "--ephemeral",
+        "codex", "exec", "-s", "read-only", "--skip-git-repo-check", "--ephemeral", "--ignore-user-config",
         "-c", "model_reasoning_effort=high",
         "--output-schema", "{schemaFile}", "-o", "{outFile}", "-"
       ],

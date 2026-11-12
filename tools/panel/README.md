@@ -10,10 +10,10 @@ This project ran the panel with four model families: Claude (the Claude Code CLI
 
 ## How it keeps the check blind
 
-- Each panelist gets its own reshuffle of every question's options, from a seeded shuffle, so a run can be reproduced and no two panelists share letter positions.
+- Each panelist gets its own seeded shuffle of every question's options, so a run can be reproduced. The shuffles are independent, so two panelists can still land on the same key letter for some items.
 - The prompt holds the stem (unless `--no-stem`) and the option texts, labeled A, B, C, D. It never holds the key, the rationale, the sources, the strongest distractor or the pack's option ids.
-- The answer keys are written only to the run folder. Each panelist runs from its own new, empty working folder, and nothing it is given (its arguments, its prompt) points at the run folder.
-- Panelists are started with an argument array, never through a shell. The prompt goes in on stdin, in a prompt file, or (for a CLI that only takes it that way) as one whole argument; it is never spliced into another argument.
+- The answer keys are written only to the run folder. Each panelist runs from its own new, empty working folder, and nothing it is given (its arguments, its prompt, its environment) points at the run folder. The tool removes the variables npm and the shell set to the folder it was started from (`INIT_CWD`, `PWD`, `OLDPWD`, `_` and every `npm_*`), the repository's `node_modules/.bin` folders on `PATH`, and any other variable whose value names the repository or the run folder. `PWD` is set to the panelist's working folder.
+- Panelists are started with an argument array, never through a shell, and the config rejects a shell (`sh`, `bash`, `zsh`, `cmd`, `powershell` and the like, also behind `env`) as the program. The prompt goes in on stdin, in a prompt file, or (for a CLI that only takes it that way) as one whole argument; it is never spliced into another argument.
 
 ## Setup
 
@@ -39,7 +39,7 @@ This project ran the panel with four model families: Claude (the Claude Code CLI
 | `argv` | The command as an array: the program, then each argument. Never a shell string. |
 | `prompt` | How the prompt goes in: `stdin` (piped in), `file` (pass `{promptFile}` in `argv`) or `argument` (one element of `argv` is exactly `{promptText}`). |
 | `answer` | Where the answer comes from: `{ "from": "stdout" }`, `{ "from": "file" }` (pass `{outFile}` in `argv`), or `{ "from": "envelope", "fields": [...], "statusField": "...", "successValues": [...] }` for a CLI that prints a JSON object around its answer. The tool takes the first of `fields` that holds the answer: an object is used as is, and text is parsed like any other output. `statusField` and `successValues` are optional and go together; any other status is a dropout that names it. |
-| `timeoutSeconds` | Hard limit. When it is reached the process is killed and the panelist drops out with "timeout". |
+| `timeoutSeconds` | Hard limit. When it is reached the panelist and every process it started are killed, and it drops out with "timeout". |
 | `retries` | Optional, 0 (the default) or 1. One more attempt after any dropout except a missing program or an unset variable. |
 | `retryDelaySeconds` | Optional, default 60. The pause before the retry, which gives a provider's capacity error time to clear. |
 
@@ -62,7 +62,11 @@ The tool checks the whole config before it runs anything and lists every problem
 
 ## What the tool handles for you
 
-- **Timeouts.** A panelist past `timeoutSeconds` is killed (SIGTERM, then SIGKILL) and recorded as "timeout after N s".
+- **Timeouts.** Each panelist runs in a process group of its own. A panelist past `timeoutSeconds` is stopped with every process it started (SIGTERM to the group, then SIGKILL 5 seconds later) and recorded as "timeout after N s". On Windows, which has no process groups, only the panelist itself is stopped.
+- **Leftover processes.** A panelist is finished when it exits, even if a helper it started still holds its output open. Its answer is read, and anything it left running in its group is stopped.
+- **Results as they come.** Each panelist's `result.json` is written as soon as it finishes, so a run stopped later keeps every answer already in.
+- **Ctrl-C.** The first SIGINT or SIGTERM stops every running panelist the same way and records each as "interrupted". The run still writes its log lines and `meta.json`, then exits with status 130 (SIGINT) or 143 (SIGTERM). `score` works on the partial run.
+- **Scratch folders.** Each panelist's prompt, schema and working folder sit in a scratch folder under the system temp folder, removed when the panelist finishes, times out or is interrupted.
 - **Failures.** A nonzero exit, empty output, a missing answer file, a failed status or output with no JSON in it is a dropout, recorded with its reason and the last lines of stderr.
 - **One retry,** when `retries` is 1.
 - **Lenient parsing.** The panelist must answer with a JSON object `{"answers": [{"id", "answer", "confidence", "runner_up", "why"}]}`. Prose or a code fence around the JSON, lowercase letters and raw line breaks inside strings are all accepted. An entry without an id or a usable letter counts as unanswered, not as wrong.

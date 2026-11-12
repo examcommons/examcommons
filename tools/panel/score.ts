@@ -11,6 +11,8 @@ export interface RunMeta {
   panel: { name: string; family: string }[];
   started: string;
   finished?: string;
+  /** The signal that stopped the run early, when one did. */
+  interrupted?: string;
 }
 
 /** Panelist name to item id to that panelist's key. */

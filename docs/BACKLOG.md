@@ -113,6 +113,13 @@ Found by the Antigravity review of the pre-publication fix round (November 12, 2
 - **Empty "Vital stats" heading.** `web/src/ProfileSection.tsx` always renders the Vital stats section, so a profile with no real-exam text and no stats shows an empty heading. Render the section only when it has rows.
 - **Changed pack during an answer.** `/answer` checks only the chosen option; if a pack drops the keyed option mid-attempt it saves and returns 200 with an empty correct option, where DESIGN.md documents 409. Check the keyed option before saving.
 
+### Debt remaining from the model panel verify
+
+Found by the independent verify of the model panel (`tools/panel/`, November 12, 2026) and its fix round. Each is LOW.
+- **Braces in prose break parsing.** `extractJson` (`tools/panel/parse.ts`) parses from the first `{` to the last `}`, so a brace in prose before or after the JSON makes the panelist drop out with an unclear message such as "Unexpected non-whitespace character after JSON at position 1474". It happens when a model repeats the prompt's `{"answers": [...]}` line before its answer, or writes a brace after the code fence. It fails closed (a dropout, never a wrong score). Fix: try fenced blocks first, then a balanced-brace scan from each `{`.
+- **Windows stops only the panelist itself.** Windows has no process groups to signal, so a timeout or Ctrl-C there leaves any process the panelist started. Use `taskkill /T /F /PID <pid>` on Windows, and run the panel's process tests there.
+- **Checks not yet run.** The codex example entry's new `--ignore-user-config` has not been run against a real codex session (the flag is listed by codex-cli 0.167.2's `exec --help`). The Antigravity entries were not run in the verify. On Linux, an argument prompt for a large batch could exceed the 128 KB limit on one argument and drop out with E2BIG; try a full-size batch with `prompt: "argument"`.
+
 ### Quiz drafts toggle gives no count
 
 - **What:** on the focus quiz screen, "Include draft questions" does not say how many draft items exist in the selected subdomains, so a learner cannot tell whether the toggle changes anything. LOW.

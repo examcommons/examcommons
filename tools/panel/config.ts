@@ -10,6 +10,24 @@ export const PLACEHOLDERS = ["promptFile", "schemaFile", "workdir", "outFile", "
 const PLACEHOLDER_RE = /\{(env:[A-Za-z_][A-Za-z0-9_]*|[A-Za-z]+)\}/g;
 export const PROMPT_TEXT = "{promptText}";
 
+/**
+ * Programs that run their arguments as a script. A panelist is started without a shell so that no
+ * question text is ever parsed as a command; naming a shell as the program would undo that.
+ */
+const SHELLS = new Set(["sh", "bash", "zsh", "dash", "ksh", "fish", "csh", "tcsh", "cmd", "powershell", "pwsh"]);
+
+/** True when an argv element names a shell, with or without a folder or a .exe ending. */
+function isShell(arg: string): boolean {
+  const base = arg.split(/[\\/]/).pop()!.toLowerCase().replace(/\.exe$/, "");
+  return SHELLS.has(base);
+}
+
+/** The element `env` would run: the first one after argv[0] that is neither an option nor NAME=value. */
+function envTarget(argv: string[]): number {
+  for (let i = 1; i < argv.length; i++) if (!argv[i]!.startsWith("-") && !argv[i]!.includes("=")) return i;
+  return -1;
+}
+
 /** Seconds a CLI's own time limit stops short of the hard kill, so it can exit and report first. */
 export const CLI_TIMEOUT_MARGIN = 30;
 
@@ -41,6 +59,10 @@ const panelistSchema = z.object({
   retryDelaySeconds: z.number().min(0).default(60),
 }).strict().superRefine((p, ctx) => {
   if (p.argv[0] === "" || p.argv[0]?.includes("{")) ctx.addIssue({ code: "custom", path: ["argv", 0], message: "the first element must name the program" });
+  const program = p.argv[0] && /^env$/i.test(p.argv[0].split(/[\\/]/).pop()!.replace(/\.exe$/i, "")) ? envTarget(p.argv) : 0;
+  if (program >= 0 && isShell(p.argv[program] ?? "")) {
+    ctx.addIssue({ code: "custom", path: ["argv", program], message: `${p.argv[program]} is a shell; name the model CLI itself, so no question text is ever run as a command` });
+  }
   p.argv.forEach((arg, i) => {
     for (const m of arg.matchAll(PLACEHOLDER_RE)) {
       const name = m[1]!;

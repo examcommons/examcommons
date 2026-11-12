@@ -1,4 +1,6 @@
+import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -223,6 +225,19 @@ describe("config validation", () => {
     expect(text).toMatch(/panelists\[4\]\.answer: statusField and successValues go together/);
   });
 
+  it("rejects a shell as the program, with or without a path", () => {
+    for (const argv of [["sh", "-c", "x"], ["/bin/bash", "-c", "{promptText}"], ["zsh"], ["C:\\Windows\\System32\\cmd.exe", "/c", "x"], ["powershell", "-Command", "x"], ["PowerShell.EXE"], ["/usr/bin/env", "bash", "-c", "x"]]) {
+      const c = good();
+      c.panelists[0]!.argv = [...argv, "{promptFile}"];
+      expect(parseConfig(c).errors.join("\n"), argv.join(" ")).toMatch(/panelists\[0\]\.argv\[\d\]: .*shell/);
+    }
+    for (const argv of [["node", "x.mjs"], ["/opt/shellcheck"], ["bashful-cli"], ["env-tool"]]) {
+      const c = good();
+      c.panelists[0]!.argv = [...argv, "{promptFile}"];
+      expect(parseConfig(c).errors, argv.join(" ")).toEqual([]);
+    }
+  });
+
   it("rejects duplicate names and an empty panel", () => {
     const dup = good();
     dup.panelists.push({ ...dup.panelists[0]! });
@@ -368,5 +383,174 @@ describe("end-to-end run against the example pack with stub panelists", () => {
     await cmdRun({ packDir: examplePackDir, runDir, configFile, ids: ["ex-0001"], log: quiet });
     await expect(cmdRun({ packDir: examplePackDir, runDir, configFile, log: quiet })).rejects.toThrow(/already holds a run/);
     await expect(cmdRun({ packDir: examplePackDir, runDir: path.join(dir, "r2"), configFile, panel: ["nobody"], log: quiet })).rejects.toThrow(/no panelist named nobody/);
+  });
+});
+
+const procStub = path.join(fixtures, "stub-process.mjs");
+const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const unix = process.platform !== "win32";
+
+/** True while a process exists. A zombie counts as alive, so callers poll for a while. */
+function alive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (e) {
+    return (e as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+/** Waits up to `ms` for every pid in the files to be gone and for ps to list no process naming a marker. */
+async function survivors(pidFiles: string[], ms = 5000): Promise<string[]> {
+  const end = Date.now() + ms;
+  for (;;) {
+    const left: string[] = [];
+    for (const f of pidFiles) {
+      const pid = Number(fs.readFileSync(f, "utf8").trim());
+      if (pid && alive(pid)) left.push(`pid ${pid} from ${path.basename(f)}`);
+    }
+    const ps = execFileSync("ps", ["-axo", "pid=,stat=,command="], { encoding: "utf8" }).split("\n");
+    for (const f of pidFiles) for (const line of ps) if (line.includes(f) && !/^\s*\d+\s+Z/.test(line)) left.push(`ps: ${line.trim()}`);
+    if (!left.length || Date.now() > end) return left;
+    await new Promise((r) => setTimeout(r, 100));
+  }
+}
+
+/** Scratch folders the runner made for these panelist names and did not remove. */
+function scratchLeft(names: string[]): string[] {
+  return fs.readdirSync(os.tmpdir()).filter((f) => names.some((n) => f.startsWith(`examcommons-panel-${n}-`)));
+}
+
+async function waitFor(cond: () => boolean, ms: number): Promise<boolean> {
+  const end = Date.now() + ms;
+  while (!cond()) {
+    if (Date.now() > end) return false;
+    await new Promise((r) => setTimeout(r, 50));
+  }
+  return true;
+}
+
+describe.skipIf(!unix)("panelist processes", () => {
+  it("kills a hung panelist with every process it started, and keeps the results of the others", async () => {
+    const dir = tmpDir();
+    const map = writeMap(dir, "right", (_q, c) => ({ text: c }));
+    const pid = (n: string) => path.join(dir, `${n}.pid`);
+    const hung = (name: string, mode: string) =>
+      ({ name, family: "Stub", argv: [node, procStub, mode, pid(name)], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 1 });
+    const names = ["pt-hang", "pt-stubborn", "pt-nostdio"];
+    const configFile = stubSetup(dir, [
+      hung("pt-hang", "hang"),
+      hung("pt-stubborn", "hang-stubborn"),
+      hung("pt-nostdio", "hang-nostdio"),
+      { name: "pt-good", family: "Stub", argv: [node, stub, "--map", map], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
+    ]);
+    const runDir = path.join(dir, "run");
+    const t0 = Date.now();
+    const { results } = await cmdRun({ packDir: examplePackDir, runDir, configFile, killGraceSeconds: 1, log: quiet });
+    // The timeout is 1 s and the grace 1 s; anything near the old behavior (no end at all) fails this.
+    expect(Date.now() - t0).toBeLessThan(15000);
+    const by = Object.fromEntries(results.map((r) => [r.name, r]));
+    for (const n of names) expect(by[n]).toMatchObject({ ok: false, error: "timeout after 1s" });
+    expect(by["pt-good"]).toMatchObject({ ok: true });
+    for (const n of [...names, "pt-good"]) expect(fs.existsSync(path.join(runDir, `${n}.result.json`))).toBe(true);
+    expect(await survivors(names.map(pid))).toEqual([]);
+    expect(scratchLeft([...names, "pt-good"])).toEqual([]);
+  }, 30000);
+
+  it("scores a panelist that answers and exits while a helper it started still holds its output", async () => {
+    const dir = tmpDir();
+    const pidFile = path.join(dir, "helper.pid");
+    const configFile = stubSetup(dir, [
+      { name: "pt-helper", family: "Stub", argv: [node, procStub, "answer-helper", pidFile], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 60 },
+    ]);
+    const t0 = Date.now();
+    const { results } = await cmdRun({ packDir: examplePackDir, runDir: path.join(dir, "run"), configFile, killGraceSeconds: 1, log: quiet });
+    expect(Date.now() - t0).toBeLessThan(20000);
+    expect(results[0]).toMatchObject({ ok: true, exitCode: 0 });
+    expect(results[0]!.answers!.length).toBe(12);
+    expect(await survivors([pidFile])).toEqual([]);
+    expect(scratchLeft(["pt-helper"])).toEqual([]);
+  }, 40000);
+
+  it("gives the panelist an environment that does not point at the repository or the run folder", async () => {
+    const dir = tmpDir();
+    const pidFile = path.join(dir, "env");
+    const runDir = path.join(dir, "run");
+    const configFile = stubSetup(dir, [
+      { name: "pt-env", family: "Stub", argv: [node, procStub, "env", pidFile], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
+    ]);
+    const planted: Record<string, string> = {
+      INIT_CWD: repoRoot, OLDPWD: repoRoot, PWD: repoRoot, _: path.join(repoRoot, "node_modules/.bin/tsx"),
+      npm_package_json: path.join(repoRoot, "package.json"), npm_config_local_prefix: repoRoot, npm_lifecycle_event: "test",
+      EXAMCOMMONS_PANEL_RUN_HINT: path.join(runDir, "keys.json"), EXAMCOMMONS_PANEL_KEEP: "kept",
+      PATH: [path.join(repoRoot, "node_modules/.bin"), path.join(path.dirname(repoRoot), "node_modules/.bin"), "/usr/bin", "/bin"].join(path.delimiter),
+    };
+    const saved = Object.fromEntries(Object.keys(planted).map((k) => [k, process.env[k]]));
+    Object.assign(process.env, planted);
+    try {
+      await cmdRun({ packDir: examplePackDir, runDir, configFile, log: quiet });
+    } finally {
+      for (const [k, v] of Object.entries(saved)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    }
+    const { env, cwd } = JSON.parse(fs.readFileSync(`${pidFile}.env.json`, "utf8")) as { env: Record<string, string>; cwd: string };
+    for (const k of ["INIT_CWD", "OLDPWD", "_", "EXAMCOMMONS_PANEL_RUN_HINT"]) expect(env[k], k).toBeUndefined();
+    expect(Object.keys(env).filter((k) => /^npm_/i.test(k))).toEqual([]);
+    // PWD names the panelist's own working folder; macOS reports the same temp folder under /private.
+    expect([env.PWD, `/private${env.PWD}`]).toContain(cwd);
+    expect(path.basename(env.PWD!)).toBe("work");
+    expect(env.PATH!.split(path.delimiter)).toEqual(["/usr/bin", "/bin"]);
+    expect(env.EXAMCOMMONS_PANEL_KEEP).toBe("kept");
+    for (const [k, v] of Object.entries(env)) {
+      expect(v.includes(repoRoot), `${k} names the repository`).toBe(false);
+      expect(v.includes(runDir), `${k} names the run folder`).toBe(false);
+    }
+  });
+
+  it("on Ctrl-C stops every panelist, keeps finished results, cleans up and exits nonzero", async () => {
+    const dir = tmpDir();
+    const map = writeMap(dir, "right", (_q, c) => ({ text: c }));
+    const pidFile = path.join(dir, "int.pid");
+    const runDir = path.join(dir, "run");
+    const configFile = stubSetup(dir, [
+      { name: "pt-int-hang", family: "Stub", argv: [node, procStub, "hang-stubborn", pidFile], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 120 },
+      { name: "pt-int-good", family: "Stub", argv: [node, stub, "--map", map], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
+    ]);
+    const cli = spawn(node, ["--import", "tsx", "tools/panel/cli.ts", "run", examplePackDir, runDir, "--config", configFile], { cwd: repoRoot, stdio: ["ignore", "pipe", "pipe"] });
+    let out = "";
+    cli.stdout.on("data", (d) => (out += d));
+    cli.stderr.on("data", (d) => (out += d));
+    const exited = new Promise<number | null>((r) => cli.on("exit", (code) => r(code)));
+    const ready = await waitFor(() => fs.existsSync(path.join(runDir, "pt-int-good.result.json")) && fs.existsSync(pidFile) && fs.readFileSync(pidFile, "utf8").trim() !== "", 30000);
+    expect(ready, out).toBe(true);
+    const t0 = Date.now();
+    // npm and tsx relay the terminal's Ctrl-C, so the tool can get the same signal twice at once.
+    cli.kill("SIGINT");
+    cli.kill("SIGINT");
+    const code = await Promise.race([exited, new Promise<string>((r) => setTimeout(() => r("still running"), 30000))]);
+    if (code === "still running") cli.kill("SIGKILL");
+    expect(code, out).toBe(130);
+    expect(Date.now() - t0).toBeLessThan(20000);
+    const hang = JSON.parse(fs.readFileSync(path.join(runDir, "pt-int-hang.result.json"), "utf8")) as PanelistResult;
+    expect(hang).toMatchObject({ ok: false, error: "interrupted (SIGINT)" });
+    const good = JSON.parse(fs.readFileSync(path.join(runDir, "pt-int-good.result.json"), "utf8")) as PanelistResult;
+    expect(good.ok).toBe(true);
+    expect(await survivors([pidFile])).toEqual([]);
+    expect(scratchLeft(["pt-int-hang", "pt-int-good"])).toEqual([]);
+    expect(cmdScore(runDir, quiet)).toContain("pt-int-hang (interrupted (SIGINT))");
+  }, 90000);
+});
+
+describe("run log", () => {
+  it("counts only answers to items in the batch, once each", async () => {
+    const dir = tmpDir();
+    const configFile = stubSetup(dir, [
+      { name: "pt-extra", family: "Stub", argv: [node, procStub, "answer-extra", path.join(dir, "x")], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
+    ]);
+    const lines: string[] = [];
+    await cmdRun({ packDir: examplePackDir, runDir: path.join(dir, "run"), configFile, ids: ["ex-0001", "ex-0002"], log: (l) => lines.push(l) });
+    expect(lines.find((l) => l.startsWith("pt-extra:"))).toMatch(/^pt-extra: answered 2 of 2 /);
   });
 });

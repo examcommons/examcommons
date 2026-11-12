@@ -7,7 +7,7 @@ import type { Question } from "../../server/schema";
 import { answerSchema, blind, buildPrompt, examLabel } from "./blind";
 import { loadConfig } from "./config";
 import { parseAnswers } from "./parse";
-import { runPanelist, type PanelistResult } from "./runner";
+import { killAllPanelists, runPanelist, type PanelistResult } from "./runner";
 import { renderReport, scoreRun, type RunKeys, type RunMeta } from "./score";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -32,6 +32,12 @@ export interface RunArgs {
   noStem?: boolean;
   timeoutSeconds?: number;
   seed?: number;
+  /** Seconds between SIGTERM and SIGKILL when a panelist is stopped. */
+  killGraceSeconds?: number;
+  /** Aborting it stops every panelist; each unfinished one is recorded as interrupted. */
+  signal?: AbortSignal;
+  /** Stop the run on SIGINT or SIGTERM to this process. The command line turns this on. */
+  handleSignals?: boolean;
   log?: (line: string) => void;
 }
 
@@ -48,8 +54,31 @@ export function selectQuestions(all: Question[], a: Pick<RunArgs, "idsPrefix" | 
     (!a.idsPrefix || q.id.startsWith(a.idsPrefix)) && (!ids || ids.has(q.id)) && (!a.status || q.status === a.status));
 }
 
+/**
+ * Stops the run on SIGINT or SIGTERM. Panelists run in process groups of their own, so the
+ * terminal's Ctrl-C does not reach them. The first signal stops each one (SIGTERM, then SIGKILL
+ * after the grace) and records it as interrupted. Repeats are ignored: npm and tsx relay the
+ * terminal's signal, so one Ctrl-C can arrive more than once. If the process exits some other
+ * way mid-run, every panelist still running is killed on the way out.
+ */
+function onSignals(controller: AbortController, log: (line: string) => void): () => void {
+  const handler = (sig: NodeJS.Signals) => {
+    if (controller.signal.aborted) return;
+    log(`${sig}: stopping the panelists; finished results are kept.`);
+    controller.abort(sig);
+  };
+  process.on("SIGINT", handler);
+  process.on("SIGTERM", handler);
+  process.on("exit", killAllPanelists);
+  return () => {
+    process.off("SIGINT", handler);
+    process.off("SIGTERM", handler);
+    process.off("exit", killAllPanelists);
+  };
+}
+
 /** Blinds the selected questions, runs every chosen panelist in parallel and records results. Returns the run folder. */
-export async function cmdRun(a: RunArgs): Promise<{ runDir: string; results: PanelistResult[] }> {
+export async function cmdRun(a: RunArgs): Promise<{ runDir: string; results: PanelistResult[]; interrupted?: string }> {
   const log = a.log ?? ((l: string) => console.log(l));
   const packDir = path.resolve(a.packDir);
   const loaded = loadPack(packDir);
@@ -95,18 +124,39 @@ export async function cmdRun(a: RunArgs): Promise<{ runDir: string; results: Pan
   fs.writeFileSync(path.join(runDir, "meta.json"), JSON.stringify(meta, null, 1));
 
   log(`Running ${panelists.map((p) => p.name).join(", ")} on ${questions.length} item(s) from ${pack.def.id}${meta.noStem ? " with stems hidden" : ""}.`);
-  const results = await Promise.all(panelists.map((p) =>
-    runPanelist(p, { prompt: prompts.get(p.name)!, schema, runDir, timeoutSeconds: a.timeoutSeconds })));
-  for (const r of results) {
-    fs.writeFileSync(path.join(runDir, `${r.name}.result.json`), JSON.stringify(r, null, 1));
-    const retried = r.retriedAfter?.length ? `; retried after: ${r.retriedAfter.join("; ")}` : "";
-    log(`${r.name}: ${r.ok ? `answered ${r.answers!.length}` : `dropped out: ${r.error}`} (${r.seconds}s${r.attempts > 1 ? `, ${r.attempts} attempts` : ""}${retried})`);
+  const controller = new AbortController();
+  const forward = () => controller.abort(a.signal?.reason);
+  if (a.signal?.aborted) forward();
+  else a.signal?.addEventListener("abort", forward, { once: true });
+  const unhook = a.handleSignals ? onSignals(controller, log) : () => {};
+  const batch = new Set(meta.ids);
+  let results: PanelistResult[];
+  try {
+    // Each result is written as soon as its panelist settles, so a run stopped later keeps it.
+    results = await Promise.all(panelists.map(async (p) => {
+      const r = await runPanelist(p, {
+        prompt: prompts.get(p.name)!, schema, runDir, timeoutSeconds: a.timeoutSeconds,
+        killGraceSeconds: a.killGraceSeconds, signal: controller.signal,
+      });
+      fs.writeFileSync(path.join(runDir, `${r.name}.result.json`), JSON.stringify(r, null, 1));
+      const retried = r.retriedAfter?.length ? `; retried after: ${r.retriedAfter.join("; ")}` : "";
+      // Scoring ignores ids outside the batch and takes the first answer to an item, so count the same way.
+      const answered = r.ok ? new Set(r.answers!.map((x) => x.id).filter((id) => batch.has(id))).size : 0;
+      log(`${r.name}: ${r.ok ? `answered ${answered} of ${batch.size}` : `dropped out: ${r.error}`} (${r.seconds}s${r.attempts > 1 ? `, ${r.attempts} attempts` : ""}${retried})`);
+      return r;
+    }));
+  } finally {
+    unhook();
+    a.signal?.removeEventListener("abort", forward);
   }
+  const interrupted = controller.signal.aborted ? String(controller.signal.reason) : undefined;
   meta.finished = stamp();
+  if (interrupted) meta.interrupted = interrupted;
   fs.writeFileSync(path.join(runDir, "meta.json"), JSON.stringify(meta, null, 1));
   const rel = path.relative(process.cwd(), runDir);
+  if (interrupted) log(`Stopped by ${interrupted}. Panelists that had not finished are recorded as interrupted.`);
   log(`Run folder: ${runDir}\nNext: npm run panel -- score ${rel && !rel.startsWith("..") ? rel : runDir}`);
-  return { runDir, results };
+  return { runDir, results, ...(interrupted ? { interrupted } : {}) };
 }
 
 /** Scores a run folder and writes panel-report.md into it. Returns the report text. */
@@ -173,11 +223,12 @@ export async function main(argv: string[]): Promise<number> {
     if (values.status && values.status !== "draft" && values.status !== "reviewed") throw new Error("--status must be draft or reviewed");
     const timeoutSeconds = positiveInt(values.timeout, "--timeout");
     if (timeoutSeconds === 0) throw new Error("--timeout must be at least 1 second");
-    const { results } = await cmdRun({
+    const { results, interrupted } = await cmdRun({
       packDir: positionals[0]!, runDir: positionals[1], configFile: values.config, panel: list(values.panel),
       idsPrefix: values["ids-prefix"], ids: list(values.ids), status: values.status as RunArgs["status"],
-      noStem: values["no-stem"], timeoutSeconds, seed: positiveInt(values.seed, "--seed"),
+      noStem: values["no-stem"], timeoutSeconds, seed: positiveInt(values.seed, "--seed"), handleSignals: true,
     });
+    if (interrupted) return interrupted === "SIGINT" ? 130 : 143;
     return results.some((r) => r.ok) ? 0 : 1;
   }
   if (cmd === "score") {

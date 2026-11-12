@@ -14,7 +14,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
   - `config.ts`: environment settings.
   - `validate-cli.ts`: `npm run validate-pack`.
   - `check-links.ts` and `check-links-cli.ts`: `npm run check-links -- <pack-dir> [--update]`, which checks resource and profile source URLs and rewrites only `lastChecked` values in place.
-- `tools/panel/`: the model panel, `npm run panel -- run|score`. Maintainer tooling for the blind multi-model check and the leak probe (`--no-stem`); panelists come from a gitignored `tools/panel/panel.config.json` (copy the committed example). Tests use the stub in `tests/fixtures/panel/` and never call a model. See its README.
+- `tools/panel/`: the model panel, `npm run panel -- run|score`. Maintainer tooling for the blind multi-model check and the leak probe (`--no-stem`); panelists come from a gitignored `tools/panel/panel.config.json` (copy the committed example). Tests use the stubs in `tests/fixtures/panel/` and never call a model. See its README.
 - `shared/types.ts`: types shared by the server and the web app.
 - `shared/examFacts.ts`: the one sentence the app states about the real exam (from `exam.itemCount` and `exam.timeLimitMinutes`, else `exam.summary`), used by Home and the profile so neither presents the mock's size as the real exam's.
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
