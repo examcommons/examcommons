@@ -143,6 +143,18 @@ Found by the independent review of the Domain 2 batch (November 11, 2026). Each 
 - **A recurring single dissent.** isc2ai-2048 drew Sonnet's wrong answer in 2 of 4 runs while the other three families answered correctly; watch it after the next edit.
 - **ISO/IEC 42001 clause citations** now point to the catalog page or the outline bullet, because the standard's text is not public; no key depends on a clause number.
 
+### Link checking treats bot-blocking sites as broken (MEDIUM)
+
+- **What:** iso.org (and some other publishers) answer automated clients with 403, so `check-links` reports their links as failed even though the pages work in a browser. As of November 11, 2026, ten iso.org resource links in the ISC2 packs fail this way. The weekly `links.yml` job will therefore go red every week for links that are fine, which trains maintainers to ignore it.
+- **Where:** `server/check-links.ts`, `.github/workflows/links.yml`.
+- **Suggested fix:** report a 403 or 429 from a host on a short, documented list of known bot-blocking hosts as "unverified" (a warning, with the host named), not a failure, and keep hard failures for 404, 410, DNS errors and timeouts. Document the list in DESIGN.md.
+
+### Debt remaining from the ISC2 certification profiles
+
+Found by the independent review of the six ISC2 profiles (November 11, 2026). Each is LOW.
+- **Language detail.** CISSP and CCSP list Simplified Chinese without ISC2's note that it is offered only in certain appointment windows; add the qualifier or link the windows page.
+- **Two item counts side by side.** For CISSP and CCSP the profile's "Items and time" row shows the mock's 150 items next to ISC2's adaptive 100 to 150; label which is which, or show only the real exam's figure in the profile.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
@@ -151,6 +163,7 @@ Dates and versions to watch in the catalog's packs. Remove an entry when it is h
 - **CompTIA Security+ profile:** SY0-801 (V8) launches November 17, 2026; after launch, add its voucher price and delivery options from CompTIA's pages. The profile's level source is the V7 product page; move it when that page retires.
 - **CompTIA Security+:** the pack is written to SY0-801 (launches November 17, 2026; SY0-701 English retires June 11, 2027). Only two SY0-801 books had public listings in November 2026, and Professor Messer had no SY0-801 course yet. Refresh the book and course resources in early 2027.
 - **ISC2 CCSP:** the Wiley CCSP Study Guide 4th edition was a pre-order with a December 2026 publisher date in November 2026; confirm it shipped and update its note. ISO/IEC 27017:2026 and 27018:2025 are the editions linked.
+- **ISC2 CISSP profile:** the outline changes on April 15, 2027; recheck the profile's "what it validates" source then.
 - **ISC2 CISSP:** the pack is written to the outline effective April 15, 2027. Candidates who test before then sit the April 15, 2024 outline; the pack's how-to-use page gives its weights.
 
 ## Checks still to run
