@@ -520,7 +520,7 @@
       "privacy-by-design",
       "rag"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4002",
@@ -556,7 +556,7 @@
       "threat-modeling",
       "inference"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4003",
@@ -591,7 +591,7 @@
       "architecture-tradeoffs",
       "guardrails"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4004",
@@ -626,7 +626,7 @@
       "build-vs-buy",
       "model-versioning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4005",
@@ -661,7 +661,7 @@
       "mcp",
       "tool-integration"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4006",
@@ -696,7 +696,7 @@
       "a2a",
       "authentication"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4007",
@@ -732,7 +732,7 @@
       "defense-in-depth",
       "prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4008",
@@ -768,7 +768,7 @@
       "cloud-hardening",
       "preventive-guardrails"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4009",
@@ -804,7 +804,7 @@
       "sandboxing",
       "multi-tenant-training"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4010",
@@ -839,7 +839,7 @@
       "resource-exhaustion",
       "compute-throttling"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4011",
@@ -874,7 +874,7 @@
       "accelerator-capacity",
       "availability"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4012",
@@ -912,7 +912,7 @@
       "physical-security",
       "fire-suppression"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4013",
@@ -947,7 +947,7 @@
       "physical-security",
       "data-center-tiers"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4014",
@@ -982,7 +982,7 @@
       "on-premises-hardening",
       "bmc"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4015",
@@ -1018,7 +1018,7 @@
       "model-packaging",
       "serialization"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4016",
@@ -1053,7 +1053,7 @@
       "ci-cd",
       "supply-chain"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4017",
@@ -1088,7 +1088,7 @@
       "data-ingestion",
       "integrity"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4018",
@@ -1123,7 +1123,7 @@
       "data-ingestion",
       "confidentiality"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4019",
@@ -1158,7 +1158,7 @@
       "lineage",
       "fine-tuning"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4020",
@@ -1193,7 +1193,7 @@
       "pipeline-gating",
       "data-validation"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4021",
@@ -1228,7 +1228,7 @@
       "unlearning",
       "retraining"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4022",
@@ -1264,7 +1264,7 @@
       "input-sanitization",
       "prompt-injection"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4023",
@@ -1299,7 +1299,7 @@
       "context-boundary",
       "rag"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4024",
@@ -1334,7 +1334,7 @@
       "content-filtering",
       "streaming"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4025",
@@ -1369,7 +1369,7 @@
       "harness",
       "output-guardrails"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4026",
@@ -1404,7 +1404,7 @@
       "functional-testing",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4027",
@@ -1439,7 +1439,7 @@
       "stress-testing",
       "graceful-degradation"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4028",
@@ -1474,7 +1474,7 @@
       "exception-handling",
       "stress-testing"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4029",
@@ -1509,7 +1509,7 @@
       "non-human-identity",
       "mfa"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4030",
@@ -1544,7 +1544,7 @@
       "non-repudiation",
       "digital-signatures"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4031",
@@ -1580,7 +1580,7 @@
       "m2m-authentication",
       "sender-constrained-tokens"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4032",
@@ -1615,7 +1615,7 @@
       "workload-identity",
       "secrets"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4033",
@@ -1651,7 +1651,7 @@
       "oauth",
       "m2m-authentication"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4034",
@@ -1686,7 +1686,7 @@
       "mfa",
       "phishing-resistance"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4035",
@@ -1721,7 +1721,7 @@
       "secrets-management",
       "system-prompt"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4036",
@@ -1757,7 +1757,7 @@
       "separation-of-duties",
       "agents"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4037",
@@ -1792,7 +1792,7 @@
       "abac",
       "authorization-models"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4038",
@@ -1828,7 +1828,7 @@
       "pbac",
       "policy-as-code"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4039",
@@ -1863,7 +1863,7 @@
       "api-scope",
       "execution-boundaries"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4040",
@@ -1899,7 +1899,7 @@
       "lateral-movement",
       "service-mesh"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4041",
@@ -1933,7 +1933,7 @@
     "tags": [
       "excessive-agency"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4042",
@@ -1969,7 +1969,7 @@
       "human-in-the-loop",
       "excessive-agency"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4043",
@@ -2004,7 +2004,7 @@
       "identity-inventory",
       "non-human-identity"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4044",
@@ -2039,7 +2039,7 @@
       "provisioning",
       "mover-process"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4045",
@@ -2073,7 +2073,7 @@
     "tags": [
       "ispm"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4046",
@@ -2108,7 +2108,7 @@
       "access-reviews",
       "separation-of-duties"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4047",
@@ -2143,7 +2143,7 @@
       "token-accounting",
       "cost-attribution"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4048",
@@ -2178,7 +2178,7 @@
       "token-accounting",
       "credential-compromise"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "isc2ai-4049",
@@ -2214,6 +2214,6 @@
       "audit",
       "session-timeouts"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
