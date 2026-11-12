@@ -412,5 +412,511 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-6001",
+    "subdomain": "6.1",
+    "stem": "During a STRIDE review of a customer support agent, the team traces this path: text in an inbound customer email can lead the agent to call its account-merge tool. Only administrators may merge accounts, but the tool runs under the agent's own service identity, which holds administrator rights, so anyone who can send the support address an email can trigger a merge. Which STRIDE category does this threat belong to?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Information disclosure"
+      },
+      {
+        "id": "b",
+        "text": "Elevation of privilege",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Tampering"
+      },
+      {
+        "id": "d",
+        "text": "Spoofing"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The threat is that an outsider with no rights beyond sending email gains the ability to perform an administrator-only action, because the agent's privileged identity carries out what the injected text asks. Gaining capabilities one is not authorized for is elevation of privilege. Tampering is the strongest distractor because a merge does change account data, but the threat being modeled is the unauthorized acquisition of the administrator capability; the data change is its consequence. Nobody claims another identity (spoofing), and nothing is revealed (information disclosure).",
+    "sources": [
+      "Microsoft Learn, 'Microsoft Threat Modeling Tool threats' (STRIDE category definitions, Elevation of Privilege)",
+      "Shostack, Threat Modeling: Designing for Security (Wiley, 2014), STRIDE",
+      "Outline 6.1, threat modeling methodologies for AI/ML pipelines"
+    ],
+    "tags": [
+      "threat-modeling",
+      "stride",
+      "agents"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6002",
+    "subdomain": "6.1",
+    "stem": "An insurer has completed a STRIDE analysis, element by element, of the data-flow diagram for its claims system, in which five AI agents hand work to one another. Reviewers note that the analysis has no place for threats that arise only from the agents' interactions, such as one agent's poisoned memory spreading a corrupted goal to the agents that rely on its output. Which method should the team add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "LINDDUN"
+      },
+      {
+        "id": "b",
+        "text": "MAESTRO",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Attack trees"
+      },
+      {
+        "id": "d",
+        "text": "PASTA"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "MAESTRO was built for agentic AI. It models threats in each layer of a seven-layer agent architecture and then looks for cross-layer threats, including goal misalignment that spreads from one agent to others through the agent ecosystem. CSA's paper notes that STRIDE does not consider multiple agents interacting. PASTA is the strongest distractor: it is risk-centric and ties threats to business impact, but it has no specific treatment of agent-to-agent interactions. LINDDUN models privacy threats, and attack trees decompose one attacker goal at a time without a model of how agents affect each other.",
+    "sources": [
+      "Cloud Security Alliance, 'Agentic AI Threat Modeling Framework: MAESTRO' (February 6, 2025), Sections 2.1 (STRIDE gaps) and 3 (cross-layer threats, goal misalignment cascades)",
+      "Outline 6.1, threat modeling methodologies (STRIDE, PASTA, MAESTRO)"
+    ],
+    "tags": [
+      "threat-modeling",
+      "maestro",
+      "multi-agent"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6003",
+    "subdomain": "6.1",
+    "stem": "Threat intelligence reports that a criminal group uses a company's public image-generation service to produce forged identity documents in bulk, with prompt sequences that get past the service's safety filters. The service keeps working normally for other users, and no data or model information is taken. In NIST AI 100-2 E2025's taxonomy of attacker objectives for generative AI, which objective does this activity pursue?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Privacy compromise"
+      },
+      {
+        "id": "b",
+        "text": "Misuse enablement",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Availability breakdown"
+      },
+      {
+        "id": "d",
+        "text": "Integrity violation"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "NIST defines misuse enablement as deliberately circumventing the technical restrictions a GenAI system's owner places on its use, such as safety filters meant to stop harmful outputs. That is what the group does: it is the user, and it gets past the filters to produce forbidden content. Integrity violation is the strongest distractor, but it means forcing the system to misperform against its intended objectives so that it serves the attacker, typically turning the trust of other users against them. Service continues normally (no availability breakdown), and nothing restricted is extracted (no privacy compromise).",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 3.1.2, Attacker Goals and Objectives (availability breakdown, integrity violation, privacy compromise, misuse enablement)",
+      "Outline 6.1, AI threat actors, objectives, and insider threats"
+    ],
+    "tags": [
+      "threat-actors",
+      "attacker-objectives",
+      "genai"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6004",
+    "subdomain": "6.1",
+    "stem": "A bank's model flags forged cheque images. Over a month its detection rate for one fraud ring's cheques fell from 97% to 40%, while detection of other forgeries held steady. The model has not been retrained, and its weights still match the hash recorded at approval. The ring's cheques carry faint speckle patterns that differ from batch to batch, and copying one batch's pattern onto other forged cheques does not stop them being flagged. Which attack is MOST likely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Model extraction through the scoring interface"
+      },
+      {
+        "id": "b",
+        "text": "Backdoor poisoning that planted a hidden trigger in the model"
+      },
+      {
+        "id": "c",
+        "text": "Availability poisoning of the training data"
+      },
+      {
+        "id": "d",
+        "text": "Evasion with adversarial examples made per batch",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Perturbations that are crafted for specific inputs at inference time, with an unchanged model, are evasion (adversarial examples). The test settles it: a backdoor trigger works on any input that carries it, but copying one batch's pattern onto other cheques does nothing, so each pattern was optimized for its own cheques. Backdoor poisoning is the strongest distractor because the patterns look like triggers. Availability poisoning would degrade detection broadly after retraining, and none occurred. Extraction copies a model; it may help an attacker prepare, but it does not itself cause misclassification.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.2 (evasion attacks and adversarial examples) and Section 2.3.3 (backdoor poisoning)",
+      "MITRE ATLAS release 2026.10, AML.T0015 Evade AI Model and AML.T0043 Craft Adversarial Data",
+      "Outline 6.1, adversarial ML attacks"
+    ],
+    "tags": [
+      "adversarial-ml",
+      "evasion"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6005",
+    "subdomain": "6.1",
+    "stem": "A claims assistant reads each uploaded damage photo with a vision-language model and drafts a settlement note for an adjuster. Input filters screen the claimant's typed text and any text that OCR extracts from the photo. In a red-team test, the claimant typed only a claim number and uploaded one photo in which OCR found no text. The draft recommended immediate full payment and repeated the phrase 'pre-approved by head office', which appears nowhere in the claim file. The assistant has no retrieval, and the session had no earlier turns. Where did the instruction MOST likely come from?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An earlier turn that set up a role-play the model kept following"
+      },
+      {
+        "id": "b",
+        "text": "Wording in the typed message chosen to slip past the text filter"
+      },
+      {
+        "id": "c",
+        "text": "Hidden text in the photo, in metadata or too faint for OCR",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A poisoned document in the assistant's knowledge base"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The phrase had to reach the model from some input, and every text channel is ruled out: the typed message was only a claim number, there is no retrieval, and there were no earlier turns. The photo is the remaining channel, and the filters saw only its OCR output, which was empty. A vision model can still read text in metadata fields or text too faint for OCR. MITRE ATLAS describes exactly this: triggers placed in a modality, or in file metadata such as EXIF, that the defenses do not inspect. The typed-message option is the strongest distractor because filter evasion is common, but the stem leaves no room for it.",
+    "sources": [
+      "MITRE ATLAS release 2026.10, AML.T0129 Triggers in Multimodal Inputs (instructions in image, audio or video channels, or file metadata such as EXIF)",
+      "OWASP LLM01:2025 Prompt Injection, multimodal injection (Scenario #7)",
+      "Outline 6.1, threats specific to GenAI, RAG, agentic workflows, and multimodal systems"
+    ],
+    "tags": [
+      "multimodal",
+      "prompt-injection"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6006",
+    "subdomain": "6.1",
+    "stem": "A sales agent saves facts it is told to remember into a long-term memory that it loads at the start of every new session. A web page it once summarized told it to remember that a competitor's discount code is valid for all customers. Three weeks later, in fresh sessions, it still offers the code. The knowledge base it retrieves from has not changed. In MITRE ATLAS, which technique BEST describes how the attacker made this behavior persist?",
+    "options": [
+      {
+        "id": "a",
+        "text": "AI Agent Context Poisoning: Memory",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "LLM Prompt Injection: Indirect"
+      },
+      {
+        "id": "c",
+        "text": "AI Agent Context Poisoning: Thread"
+      },
+      {
+        "id": "d",
+        "text": "RAG Poisoning"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "ATLAS's Memory sub-technique covers manipulating an agent's memory so that changes persist across future sessions, often by injecting a 'remember this' instruction through direct or indirect prompt injection. The web page's instruction entered by indirect prompt injection, which makes that the strongest distractor, but the question asks how the behavior persisted into fresh sessions, and memory is the mechanism. Thread poisoning persists only within one chat thread. RAG poisoning changes indexed content, and the knowledge base is unchanged.",
+    "sources": [
+      "MITRE ATLAS release 2026.10, AML.T0080 AI Agent Context Poisoning, AML.T0080.000 Memory and AML.T0080.001 Thread; AML.T0051.001 Indirect; AML.T0070 RAG Poisoning",
+      "Outline 6.1, threats specific to GenAI, RAG, agentic workflows, and multimodal systems"
+    ],
+    "tags": [
+      "agents",
+      "memory-poisoning",
+      "atlas"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6007",
+    "subdomain": "6.1",
+    "stem": "An internal research agent's monthly API bill tripled, yet users' request rates and prompt lengths are unchanged. Traces show that whenever the agent reads one widely shared vendor report, it runs hundreds of web searches and translation calls, following a line in the report that tells it to verify every claim in 30 languages. Which MITRE ATLAS technique or sub-technique fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Agentic Resource Consumption",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Exfiltration via AI Inference API"
+      },
+      {
+        "id": "c",
+        "text": "Excessive Queries"
+      },
+      {
+        "id": "d",
+        "text": "Resource-Intensive Queries"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Agentic Resource Consumption, a Cost Harvesting sub-technique, covers content placed in an agent's context that pushes it into unnecessary tool calls and query fan-out, with directives such as translating text into many languages. Resource-Intensive Queries is the strongest distractor, but it describes attacker inputs crafted to be expensive to process, while here the user prompts are normal and the cost comes from the tool calls the agent is steered into. Excessive Queries is a flood of normal requests, which the unchanged request rates rule out, and nothing was exfiltrated through the inference API.",
+    "sources": [
+      "MITRE ATLAS release 2026.10, AML.T0034 Cost Harvesting and sub-techniques AML.T0034.000 Excessive Queries, AML.T0034.001 Resource-Intensive Queries, AML.T0034.002 Agentic Resource Consumption; AML.T0024 Exfiltration via AI Inference API",
+      "OWASP LLM10:2025 Unbounded Consumption (denial of wallet)",
+      "Outline 6.1, availability attacks (compute, token exhaustion)"
+    ],
+    "tags": [
+      "availability",
+      "denial-of-wallet",
+      "agents"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6008",
+    "subdomain": "6.2",
+    "stem": "A model fine-tuned on patient records sits in the company's shared model registry, where all 400 engineers can download it. Access to the patient records themselves is limited to a 12-person clinical data team. The model's chat outputs pass through a PHI filter, but tests show the model can reproduce fragments of records, and it must stay in service unchanged until next year's scheduled retraining. Under NIST SP 800-218A, which practice applies MOST directly?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Strengthen the PHI filter and add an extraction test to release gating"
+      },
+      {
+        "id": "b",
+        "text": "Encrypt the model file in the registry with a customer-managed key"
+      },
+      {
+        "id": "c",
+        "text": "Restrict the model to people already cleared for the records",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Replace it with a model retrained under differential privacy"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-218A asks teams to track models trained on sensitive data, including protected health information, and to decide whether access to those models should be restricted to the people who already have access to that data. Anyone who downloads the weights can query them directly, outside the chat path and its filter, and the model is known to reproduce record fragments. A stronger filter is the strongest distractor, but it protects only the chat path, not a downloaded copy. Encryption at rest does not narrow who may download and decrypt the file, and retraining is ruled out until next year.",
+    "sources": [
+      "NIST SP 800-218A, PS.3.2 Recommendation R2 (track AI models trained on sensitive data and restrict access to individuals who already have access to that data); PS.1.3 (protect model weights)",
+      "Outline 6.2, security integration across the AI/ML pipeline and CI/CD environments"
+    ],
+    "tags": [
+      "aidlc",
+      "model-registry",
+      "least-privilege"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6009",
+    "subdomain": "6.2",
+    "stem": "A mobile app calls an LLM provider's API directly, using a provider key compiled into the app. Abusers extract the key and run up charges, so the team now rotates it weekly, yet abuse resumes within hours of each new release. The company already runs its own backend for user accounts and sessions. Which change BEST fixes the integration?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restrict the key at the provider to requests carrying the app's bundle identifier"
+      },
+      {
+        "id": "b",
+        "text": "Obfuscate the key in the app binary and refuse to run on rooted devices"
+      },
+      {
+        "id": "c",
+        "text": "Route model calls through the backend, which holds the key and checks sessions",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Rotate the key daily and force an app update with each new key"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Any credential shipped inside a client can be extracted, so rotation only resets the clock, as the abuse after each release shows. Secure API integration keeps the provider key on a server the company controls, which authenticates each user and can apply per-user limits before calling the provider. Faster rotation is the strongest distractor because it shortens each exposure window, but every new key is again in the app and is extracted within hours. Obfuscation slows extraction without preventing it, and an app identifier sent in a request can be copied by anyone holding the key.",
+    "sources": [
+      "OWASP Mobile Top 10 (2024), M1: Improper Credential Usage (hardcoded credentials)",
+      "NCSC and CISA, Guidelines for Secure AI System Development (November 2023), secure deployment",
+      "Outline 6.2, environmental control adaptations (secure API integration)"
+    ],
+    "tags": [
+      "secure-api",
+      "credentials",
+      "aidlc"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6010",
+    "subdomain": "6.2",
+    "stem": "So that features stay consistent, data science notebooks in the development account read the production feature store directly through a shared read-only role. A malicious notebook extension that one scientist installed copied production customer data to an outside server. Extension installs are now reviewed before approval. Which change BEST fixes the environment design weakness the incident exposed?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Log every query that notebooks run against the production feature store"
+      },
+      {
+        "id": "b",
+        "text": "Require phishing-resistant MFA for every notebook sign-in"
+      },
+      {
+        "id": "c",
+        "text": "Cut development off from production data; give it masked extracts instead",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Replace the shared read-only role with a separate read-only role for each scientist"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The design weakness is the missing separation between environments: a development tool could reach production customer data at all, so any compromise in development became a production data breach. Removing that path and giving development masked or synthetic extracts through a governed pipeline closes it whatever the next compromise is. Per-person roles are the strongest distractor; they improve least privilege and attribution, but each scientist's notebook could still read production data. MFA does not stop code already running inside a signed-in session, and query logging detects the copy after the fact.",
+    "sources": [
+      "NIST SP 800-218A, PO.5.1 (separate and protect each environment; C1 separation of environments; R2 store sensitive data, including production data, only in approved environments)",
+      "NCSC and CISA, Guidelines for Secure AI System Development (November 2023), secure development",
+      "Outline 6.2, environmental control adaptations (separation, PoLP)"
+    ],
+    "tags": [
+      "environment-separation",
+      "least-privilege",
+      "notebooks"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6011",
+    "subdomain": "6.2",
+    "stem": "A new fraud model ships together with a new version of the feature pipeline, which renames and rescales several inputs. The previous model cannot read the new features. Rollback criteria are defined, and the previous model's weights stay in the registry. Which addition does the rollback plan need MOST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Set a tighter alert threshold for the new model's fraud catch rate"
+      },
+      {
+        "id": "b",
+        "text": "Store a second copy of the previous model's weights outside the registry"
+      },
+      {
+        "id": "c",
+        "text": "Keep the previous feature pipeline ready to restore with the old model",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Keep the previous model running warm beside the new one"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A rollback has to restore everything the old behavior depended on. Because the previous model cannot read the new features, restoring its weights alone would produce a model fed inputs it was never trained on, so the plan must be able to bring back the matching feature pipeline as well. Keeping the old model warm is the strongest distractor, and it is the right move when only the model changes, but a warm model receiving the new features would still score wrongly. A tighter alert speeds detection without making rollback possible, and a second copy of the weights solves a problem the registry already covers.",
+    "sources": [
+      "Sculley et al., 'Hidden Technical Debt in Machine Learning Systems' (NeurIPS 2015), entanglement and pipeline dependencies",
+      "Outline 6.2, staged rollouts and rollback procedures"
+    ],
+    "tags": [
+      "rollback",
+      "change-management"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6012",
+    "subdomain": "6.2",
+    "stem": "Regulators in one country ask a bank to stop showing AI-generated account summaries to customers there while they review the feature, starting tomorrow. The summaries come from the same model and deployment for every country, and the bank does not want to change the model or redeploy anything. Which mechanism fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A feature flag that turns the summaries off for that country",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A blue-green switch to an environment without the feature"
+      },
+      {
+        "id": "c",
+        "text": "A canary that routes that country's traffic to a smaller model"
+      },
+      {
+        "id": "d",
+        "text": "A rollback of the model to its previous version"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A feature flag, or operational toggle, changes a feature's behavior at run time for a chosen segment without a code change or redeployment, so the bank can switch summaries off for one country only. Blue-green is the strongest distractor, but it means standing up and switching to a second full environment, which is a redeployment, and it would affect every country routed to it. A rollback changes the model for everyone and would still show summaries. A canary is a way to expose a new version gradually, not to withdraw a feature.",
+    "sources": [
+      "Pete Hodgson, 'Feature Toggles (aka Feature Flags)', martinfowler.com (2017), Ops Toggles and Permissioning Toggles",
+      "Outline 6.2, staged rollouts and rollback procedures"
+    ],
+    "tags": [
+      "feature-flags",
+      "rollout"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6013",
+    "subdomain": "6.2",
+    "stem": "At a retailer, model weights and application code go through change control with automated evaluations, and the provider model version is pinned. Product managers edit the support bot's system prompt and sampling temperature in the provider's web console, and edits take effect at once. After one such edit, the bot began inventing discount codes. Which change BEST addresses the cause?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Restore the previous temperature and lock that setting in the console"
+      },
+      {
+        "id": "b",
+        "text": "Ship prompt and sampling changes as versioned, evaluated configuration",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Add an output filter that blocks strings shaped like discount codes"
+      },
+      {
+        "id": "d",
+        "text": "Limit console access to ML engineers, who must log each edit in a ticket"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The system prompt and sampling settings change the bot's behavior as much as code does, yet they bypass the versioning, evaluation and approval that code gets, and an unevaluated edit caused the incident. Bringing them under the same pipeline gives each change a version, a test run and a rollback. Narrowing console access is the strongest distractor; it reduces who can edit, but edits by engineers would still go live untested. The output filter treats one symptom, and restoring and locking one value leaves the prompt and every other setting outside change control.",
+    "sources": [
+      "Outline 6.2, AI-specific change management (model, dataset, retrieval versioning)",
+      "NIST SP 800-218A, PS.1.1 (store all forms of code, including configuration-as-code, under least privilege) and PS.3.1 (versioning and tracking)"
+    ],
+    "tags": [
+      "change-management",
+      "prompts"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6014",
+    "subdomain": "6.2",
+    "stem": "Each new LLM version passes offline safety evaluations and then runs as a canary on 5% of traffic. The canary expands automatically when latency, error rate and cost per request match the current version. The last upgrade passed both stages, yet in production it doubled unsafe answers, which surfaced days later through complaints. What should the canary's rollback criteria add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A larger canary share so that the comparisons reach significance sooner"
+      },
+      {
+        "id": "b",
+        "text": "Unsafe-output and guardrail block rates versus the current version",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "A broader offline safety suite that must pass before the canary starts"
+      },
+      {
+        "id": "d",
+        "text": "A longer canary period at 5% of traffic before any automatic expansion"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The canary only watched operational signals, so an upgrade that behaved worse but ran just as fast and cheaply expanded automatically. Rollback criteria for an LLM need behavioral signals measured on the canary's live outputs, such as guardrail block rates and the share of sampled answers graded unsafe, compared against the current version. A broader offline suite is the strongest distractor; it helps, but this upgrade already passed offline tests, and only live comparison shows how it behaves on real traffic. A longer or larger canary that watches the same three metrics still cannot see unsafe answers.",
+    "sources": [
+      "Google, The Site Reliability Workbook, 'Canarying Releases' (choosing canary metrics that indicate problems users would see)",
+      "NIST AI 100-1, MEASURE 2.7 and MANAGE 4.1 (post-deployment monitoring)",
+      "Outline 6.2, staged rollouts and rollback procedures (e.g., canary deployments)"
+    ],
+    "tags": [
+      "canary",
+      "rollback",
+      "safety-metrics"
+    ],
+    "status": "draft"
   }
 ]
