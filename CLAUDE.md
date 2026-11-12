@@ -88,7 +88,7 @@ CI lives in `.github/workflows/`: `ci.yml` (typecheck, lint, tests, build, valid
 
 ## Workflow
 
-- Work on a branch and commit at each natural boundary. `main` stays releasable.
+- Work on a branch from `develop` and commit at each natural boundary. Pull requests go to `develop` (the default branch, squash merge); `main` holds released code and moves only by a maintainer's fast-forward from `develop`.
 - Commit messages are plain and declarative. Each says what changed and why, and stands on its own without the conversation that produced it. Do not use em dashes in prose; use commas, colons, parentheses or separate sentences.
 - Code comments state constraints and reasons ("why this must stay atomic"), not history.
 - Keep it small: a few clear modules beat layers of abstraction. Dependencies are added deliberately.

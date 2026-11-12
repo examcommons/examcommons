@@ -88,6 +88,10 @@ npm run check-links packs/<provider>/<exam>
 
 Then run the app (`./start.sh`), open your pack, and take its baseline. In the pull request description, say which outline version you wrote to, how many questions are `draft` and how many `reviewed`, and confirm that everything comes from public sources.
 
+## Where to open your pull request
+
+Fork the repository, branch from `develop`, and open the pull request against `develop`, the default branch. A maintainer squash-merges it once the required checks (`test`, `audit`, `docker` and `review-gate`) pass and a maintainer has approved it. `main` holds released code; only a maintainer moves it forward from `develop`, by fast-forward.
+
 ## Automated checks on your pull request
 
 Every pull request runs the same checks. Each one reports on the pull request, so you can see what to fix.
