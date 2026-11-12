@@ -1,0 +1,415 @@
+[
+  {
+    "id": "csslp-0053",
+    "subdomain": "5.1",
+    "stem": "A mobile app automatically resends a gift card purchase when the network times out. When the first attempt had in fact succeeded on the server, the resend is charged too, so customers pay twice for one order. Logs show that both charges come from the same purchase request sent twice. Which change BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Make the balance check and the debit a single atomic database operation"
+      },
+      {
+        "id": "b",
+        "text": "Require an idempotency key on each purchase so that a retried request is processed only once",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Rate-limit purchases per card so that a second request within one second is rejected"
+      },
+      {
+        "id": "d",
+        "text": "Recheck the purchase amount on the server against the balance shown to the client"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The duplicates are one request delivered twice after a timeout, and POST requests are not idempotent, so the server treats the retry as a new purchase. The IETF Idempotency-Key draft describes exactly this case: a client whose request timed out cannot tell whether it can safely retry, and a key that identifies the request lets the server return the first result instead of acting again. An atomic check and debit is the strongest distractor and is the right fix for two different purchases racing for the same balance (CWE-362), but here both debits are valid on their own, so atomicity still charges twice. A one-second rate limit misses a retry sent after a timeout, and an amount recheck addresses tampering, not duplicates.",
+    "sources": [
+      "IETF Internet-Draft draft-ietf-httpapi-idempotency-key-header-07, The Idempotency-Key HTTP Header Field, Section 1 (Introduction)",
+      "MITRE CWE-362, Concurrent Execution using Shared Resource with Improper Synchronization",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.1 (concurrency: database concurrency controls; session management)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0054",
+    "subdomain": "5.1",
+    "stem": "A community site's posts are written in a rich-text editor that produces HTML, and members' formatting, such as bold text, lists and links, must display as formatted. A tester shows that a post with an onerror attribute on an image tag runs script in other members' browsers. What should the team do to fix the flaw?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Add a Content Security Policy header that blocks inline scripts on every page"
+      },
+      {
+        "id": "b",
+        "text": "Encode each post for the HTML context in which the page displays it as text"
+      },
+      {
+        "id": "c",
+        "text": "Reject any post that contains angle brackets or quotation marks when submitted"
+      },
+      {
+        "id": "d",
+        "text": "Pass each post through a maintained HTML sanitizer before it is displayed",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The OWASP XSS Prevention Cheat Sheet says that when users need to author HTML, output encoding would prevent XSS but break the intended functionality, because the formatting would not render; in that case it recommends HTML sanitization with a maintained library, such as DOMPurify, kept patched. Output encoding is the strongest distractor and is the right fix when content must display exactly as typed, as plain text, but here it would show members' formatting as raw tags. Rejecting angle brackets makes HTML posts impossible, and a Content Security Policy is an extra layer that the cheat sheet says should not be the primary defense.",
+    "sources": [
+      "OWASP Cross Site Scripting Prevention Cheat Sheet (HTML Sanitization; Output Encoding; Other Controls)",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.1 (input validation and sanitization; output sanitization)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0055",
+    "subdomain": "5.2",
+    "stem": "A contractor with commit rights left on bad terms, and a release manager hears that the contractor may have added code that deletes customer records on a date next month. Every one of the contractor's commits passed SAST and SCA scans. Which technique is MOST likely to find such code before that date?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Manual review of each of the contractor's changes for date or condition triggers",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Running DAST against a staging copy with the full regression test suite"
+      },
+      {
+        "id": "c",
+        "text": "Rerunning SAST over the whole code base with the vendor's newest and broadest rule set"
+      },
+      {
+        "id": "d",
+        "text": "Comparing the dependency manifest against the last approved SBOM"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A time bomb (CWE-511) is code designed to disrupt operation, for example by deleting data, when a date passes or a condition is met. It is ordinary, valid code that calls a legitimate function under a condition, so it matches no weakness pattern, which is why the contractor's commits passed SAST. A reviewer who reads each of the contractor's changes and asks what each condition does is the most direct way to find it. Rerunning SAST with newer rules is the strongest distractor and is the right step when the worry is a known weakness class the old rules missed, but intent is not a rule pattern. DAST will not see the deletion because the trigger date has not arrived, and an SBOM comparison covers third-party components, not first-party logic.",
+    "sources": [
+      "MITRE CWE-511, Logic/Time Bomb (description; common consequences)",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.2 (inspect for malicious code: backdoors, logic bombs; manual code review)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0056",
+    "subdomain": "5.2",
+    "stem": "A team building a customer-facing web application wants one short awareness document on the most critical security risks to web applications, to anchor the first week of its developers' onboarding. Which list BEST fits this purpose?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The CAPEC list of attack patterns"
+      },
+      {
+        "id": "b",
+        "text": "The CISA Known Exploited Vulnerabilities (KEV) catalog"
+      },
+      {
+        "id": "c",
+        "text": "The OWASP Top 10",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "The CWE Top 25 Most Dangerous Software Weaknesses"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "OWASP describes its Top 10 as a standard awareness document for developers and web application security, representing a broad consensus about the most critical security risks to web applications, which is exactly this team's purpose. The CWE Top 25 is the strongest distractor and is the better list for choosing coding rules across all kinds of software, such as firmware, but it ranks weakness types from CVE data rather than serving as a web-focused awareness document. The KEV catalog lists specific exploited vulnerabilities for patch priority, and CAPEC catalogs attack patterns for abuse cases and test design.",
+    "sources": [
+      "OWASP Top 10:2025, introduction",
+      "MITRE, CWE Top 25 Most Dangerous Software Weaknesses (2024), introduction",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.2 (vulnerability databases and lists: OWASP Top 10, CWE, Top 25)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0057",
+    "subdomain": "5.3",
+    "stem": "A payments team runs file integrity monitoring on its web servers. Each weekly deployment changes hundreds of files, so the tool raises hundreds of alerts a week, and operators now close them in bulk without reading them. An attacker's edited script would be lost in that noise. What should the security lead do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Send integrity alerts to the SIEM and correlate them with failed logins on the same servers"
+      },
+      {
+        "id": "b",
+        "text": "Replace integrity monitoring with anti-malware scanning of the web root after each deployment"
+      },
+      {
+        "id": "c",
+        "text": "Make baseline updates a step in each approved deployment so only unplanned changes alert",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Move the integrity scan from hourly to daily so that it runs after the deployment window"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "File integrity monitoring exists to detect unauthorized changes (SP 800-53 SI-7). It fails here because authorized changes look the same as unauthorized ones. Tying baseline updates to the approved deployment, which is the change control record, means an alert again signals a change nobody approved. SIEM correlation is the strongest distractor and is a good way to add context to alerts that are already meaningful, but correlating noise with failed logins still leaves every deployment alerting and misses an attacker who used valid credentials. Anti-malware finds known malicious code, not a custom edit to a legitimate script, and a daily scan still alerts on every deployed file.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5, SI-7 (detect unauthorized changes to software and information) and CM-3 (configuration change control)",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.3 (security controls: file integrity monitoring)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0058",
+    "subdomain": "5.3",
+    "stem": "A pump controller at an unstaffed remote station sometimes freezes when a sensor driver hangs, and it stays frozen until a technician drives out to power-cycle it, which can take a day. The requirement is that the controller return to a known state within seconds without anyone on site. Which control BEST meets this requirement?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A hardware watchdog timer that resets the controller whenever its software hangs",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Remote monitoring that pages the on-call technician when the controller stops reporting"
+      },
+      {
+        "id": "c",
+        "text": "An anti-malware agent that scans the controller's storage on a fixed schedule"
+      },
+      {
+        "id": "d",
+        "text": "File integrity monitoring of the controller's firmware image and configuration files"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "A watchdog timer is a hardware circuit that resets the system after a software fault: software must notify it at regular intervals, and if the notifications stop, the hardware resets the system once the timeout expires. That meets a recovery time of seconds with nobody present. Remote monitoring is the strongest distractor and is the right control when a human response time is acceptable, but it still needs the day-long drive. File integrity monitoring detects unauthorized changes, and anti-malware detects malicious code; neither recovers a hung driver.",
+    "sources": [
+      "Linux kernel documentation, The Linux Watchdog driver API (Introduction)",
+      "NIST SP 800-193, Platform Firmware Resiliency Guidelines, Section 4.3 (watchdog timers as a detection technique)",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.3 (security controls: watchdogs)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0059",
+    "subdomain": "5.4",
+    "stem": "A file-import feature has a deserialization flaw that would let an attacker run code on the server. Most enterprise customers use the feature daily, several contracts require it, and a safe redesign would cost a small fraction of the revenue the feature supports. The risk exceeds the company's tolerance. Which risk response BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Accept the risk for one year, with the product owner reviewing it each quarter"
+      },
+      {
+        "id": "b",
+        "text": "Mitigate the risk by funding the redesign and keeping the feature in the product",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Avoid the risk by retiring the feature and moving its few users to another path"
+      },
+      {
+        "id": "d",
+        "text": "Transfer the risk by covering the feature's possible losses under cyber insurance"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "SP 800-39 describes risk mitigation as the response for risk that cannot be accepted, avoided, shared or transferred, and avoidance as eliminating the activity that creates the risk. A feature that contracts require and most customers use cannot simply be removed, and the redesign is affordable, so the company reduces the risk by fixing the flaw. Avoidance is the strongest distractor and is the right response for a little-used, optional feature whose fix costs more than it is worth, but here retiring it would breach contracts. Acceptance fits risk within tolerance, which the stem rules out, and transfer, as SP 800-39 notes, reduces neither the likelihood nor the consequences.",
+    "sources": [
+      "NIST SP 800-39, Managing Information Security Risk, Section 3.3, Task 3-1 (risk acceptance, avoidance, mitigation, sharing and transfer)",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.4 (address the identified security risks: risk strategy)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0060",
+    "subdomain": "5.4",
+    "stem": "Two days before a contractual go-live, a test finds an injection flaw in the main order API. A proper fix needs a three-week redesign. The team cannot find a WAF rule that blocks the attack without also blocking real orders, and the contract lets go-live slip for a fixed daily penalty that the business can afford. What is the BEST course of action?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Go live with the WAF rule under a dated exception the risk owner signs"
+      },
+      {
+        "id": "b",
+        "text": "Go live with the WAF rule and close the finding, since the attack path is now blocked"
+      },
+      {
+        "id": "c",
+        "text": "Remove the order API from this release and go live with the remaining features"
+      },
+      {
+        "id": "d",
+        "text": "Delay go-live until the redesign is finished and the order API has been retested",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "SP 800-39 describes risk mitigation as the response for risk that cannot be accepted, and SP 800-40 Rev. 4 treats temporary mitigation as a bridge only when one actually works. Here no WAF rule both blocks the attack and lets orders through, so there is no compensating control to go live behind, and the contract makes a delay affordable. Going live under a signed exception is the strongest distractor and is the right course when a tested compensating control blocks the path, but without one the exception would accept a live injection flaw in the main order API. Removing the API leaves nothing to launch, and closing the finding assumes a rule that does not exist.",
+    "sources": [
+      "NIST SP 800-39, Section 3.3, Task 3-1 (risk responses; time-phased courses of action)",
+      "NIST SP 800-40 Rev. 4, Section 3.3 (emergency mitigation)",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.4 (address the identified security risks)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0061",
+    "subdomain": "5.5",
+    "stem": "Two years ago, a team approved an open-source image library for an internal tool that resizes photos taken by staff. The same library, at the same version, will now process images that anonymous internet users upload to a public site. SCA reports no known vulnerabilities in that version. What should the security lead require before release?",
+    "options": [
+      {
+        "id": "a",
+        "text": "No new review, since the version is unchanged and the earlier approval still covers it"
+      },
+      {
+        "id": "b",
+        "text": "An SCA check in every build so that any newly published flaw in the library is caught"
+      },
+      {
+        "id": "c",
+        "text": "An SBOM entry for the library so that customers can see it ships in the product"
+      },
+      {
+        "id": "d",
+        "text": "A new review of the library for untrusted input, such as fuzzing its parsers",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "SSDF PW.4.1 says to evaluate third-party components in the context of their expected use, and to evaluate them again if a component will be used in a substantially different way. Moving from staff photos to anonymous uploads makes the library's parsers part of the internet-facing attack surface, so it needs a review for that context before release. Continuous SCA is the strongest distractor and is a required ongoing practice (PW.4.4), but it finds only published vulnerabilities, and the stem says there are none; it says nothing about how the parser handles hostile input. Relying on the old approval is right only when the use is unchanged, and an SBOM entry adds transparency, not assurance.",
+    "sources": [
+      "NIST SP 800-218 (SSDF 1.1), PW.4.1 Example 1 and PW.4.4 Examples 1 and 2",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.5 (reusing third-party code or open-source libraries securely)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0062",
+    "subdomain": "5.5",
+    "stem": "A hospital's scheduling system receives appointment records from a partner's referral system. Under a signed interconnection agreement, the partner must validate each record before sending it, and the scheduling service already validates every record at its own boundary and rejects bad ones; that validation is working as designed. Over the past month, a fifth of the partner's records have been rejected, so patients' referrals are being lost. What should the scheduling team do?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the partner to fix its validation and show evidence of the fix under the agreement",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Rate-limit records from the partner so that a burst of traffic cannot overload the service"
+      },
+      {
+        "id": "c",
+        "text": "Move the interface to mutually authenticated TLS so that only the partner can connect"
+      },
+      {
+        "id": "d",
+        "text": "Validate every record from the partner at its own boundary, whatever the agreement says"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The scheduling team's own boundary validation is working: it is rejecting bad records, as the OWASP Input Validation Cheat Sheet says data from partner feeds should be checked. The problem now is that the partner is not meeting its obligation under the interconnection agreement, which is what such agreements exist to document and enforce (SP 800-47 Rev. 1), and only the partner can fix the records at their source. Boundary validation is the strongest distractor and is the right answer when bad records are reaching and harming the service, but it is already in place and cannot recover the lost referrals. Mutual TLS proves the sender, which is not in doubt, and rate limiting addresses volume.",
+    "sources": [
+      "NIST SP 800-47 Rev. 1, Managing the Security of Information Exchanges (interconnection security agreements)",
+      "OWASP Input Validation Cheat Sheet (common mistakes: trusting internal sources and partner feeds)",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.5 (systems-of-systems integration: trust contracts)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0063",
+    "subdomain": "5.6",
+    "stem": "A C service has had several stack-based buffer overflows. The team cannot rewrite it soon and wants a compiler option that adds run-time checks so that an overwrite of a function's stack frame is detected and the process stops before the function returns. Which option BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "-fPIE -pie"
+      },
+      {
+        "id": "b",
+        "text": "-Wl,-z,relro -Wl,-z,now"
+      },
+      {
+        "id": "c",
+        "text": "-fstack-protector-strong",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "-D_FORTIFY_SOURCE=3"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The OpenSSF hardening guide lists -fstack-protector-strong as enabling run-time checks for stack-based buffer overflows: the compiler places a guard value in protected frames and checks it before the function returns. _FORTIFY_SOURCE is the strongest distractor; it adds checks to unsafe libc calls where buffer sizes are known, which catches some overflows, but it does not guard the stack frame against overwrites in the program's own code. -fPIE -pie builds a position-independent executable so ASLR can move it, and relro with now makes relocation entries read-only after load. Both are worth enabling, but neither detects a stack overwrite.",
+    "sources": [
+      "OpenSSF, Compiler Options Hardening Guide for C and C++, Table 2 (options that enable run-time protection)",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.6 (compiler switches)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "csslp-0064",
+    "subdomain": "5.6",
+    "stem": "A team is starting a new C service this month, and its few files compile with no warnings today. It will be built only with the company's own pinned toolchain and will never be shipped as source code. The team lead wants compiler warnings to stay at zero for the life of the project. Which approach BEST fits?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Promote only -Wformat-security to an error and leave every other warning as it is"
+      },
+      {
+        "id": "b",
+        "text": "Turn on -Werror for the whole code base from the very first commit",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Record today's warnings as a baseline, fail CI on any new one, and work down the rest"
+      },
+      {
+        "id": "d",
+        "text": "Suppress all existing warnings with pragmas so that any new warning stands out at once"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The OpenSSF hardening guide recommends a blanket -Werror during development to enforce a zero-warning policy, and for new code it says to enable warnings from day one and keep the build warning-free. Its caution against blanket -Werror applies to source that is distributed and built with other toolchains, which this service never is. Recording a baseline is the strongest distractor and is the guide's staged approach for existing code bases with many warnings, but a new project has no backlog to baseline. Pragmas would hide warnings in a project that has none yet, and promoting one warning leaves the rest free to accumulate.",
+    "sources": [
+      "OpenSSF, Compiler Options Hardening Guide for C and C++, sections on -Werror and on enabling -Wconversion for new code",
+      "CSSLP Exam Outline (effective September 15, 2023), 5.6 (address compiler warnings)"
+    ],
+    "tags": [
+      "baseline"
+    ],
+    "status": "draft"
+  }
+]
