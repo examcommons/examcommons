@@ -6,7 +6,7 @@ import { AttemptStore } from "./attempts";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
 import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, type Rng } from "./sampling";
 import { summarize } from "./scoring";
-import type { Attempt, AttemptItem } from "./schema";
+import type { Attempt, AttemptItem, Question } from "./schema";
 import { APP_NOTICE } from "../shared/notice";
 import type {
   AboutResponse, AnswerResponse, CardFacts, AttemptListItem, AttemptProgress, CurrentResponse, PackListResponse, PackMeta,
@@ -67,6 +67,18 @@ export function createApp(opts: AppOptions) {
     return a;
   };
 
+  /** The pack may have changed since the attempt started; a missing question or option is a 409, not a crash. */
+  const questionOf = (a: Attempt, item: AttemptItem) => {
+    const q = packOf(a.packId).byId.get(item.questionId);
+    if (!q) throw new HttpError(409, `this attempt refers to question "${item.questionId}", which its pack no longer has`);
+    return q;
+  };
+  const optionOf = (q: Question, optionId: string, a: Attempt) => {
+    const o = q.options.find((x) => x.id === optionId);
+    if (!o) throw new HttpError(409, `this attempt refers to an option of question "${q.id}" that its pack no longer has (attempt ${a.id})`);
+    return o;
+  };
+
   const deadlineOf = (a: Attempt): Date | null =>
     a.timeLimitMinutes ? new Date(new Date(a.startedAt).getTime() + a.timeLimitMinutes * 60_000) : null;
   const firstUnanswered = (a: Attempt) => {
@@ -78,8 +90,12 @@ export function createApp(opts: AppOptions) {
   const checkExpiry = (a: Attempt): void => {
     const dl = deadlineOf(a);
     if (dl && a.timerExpiredAtIndex === null && !a.finishedAt && now() >= dl) {
-      a.timerExpiredAtIndex = firstUnanswered(a);
-      store.save(a);
+      const reached = firstUnanswered(a);
+      // A fully answered attempt reached the end in time; there is nothing to mark.
+      if (reached < a.items.length) {
+        a.timerExpiredAtIndex = reached;
+        store.save(a);
+      }
     }
   };
 
@@ -200,7 +216,10 @@ export function createApp(opts: AppOptions) {
       if (sel.short) note = `The question bank has ${questionIds.length} of the ${sel.requested} questions a full mock exam has, so this mock uses all of them with a proportional time limit.`;
     } else if (b.mode === "quiz") {
       const count = Math.max(1, Math.min(500, Math.floor(Number(b.count) || 10)));
-      const subs = Array.isArray(b.subdomains) ? b.subdomains.map(String) : [];
+      if (b.subdomains !== undefined && (!Array.isArray(b.subdomains) || b.subdomains.some((s) => typeof s !== "string"))) {
+        throw new HttpError(400, "subdomains must be an array of subdomain id strings");
+      }
+      const subs = b.subdomains ?? [];
       for (const s of subs) if (!p.subdomainDomain.has(s)) throw new HttpError(400, `unknown subdomain "${s}"`);
       const qs = quizSelection(p, subs, count, includeDrafts, rng);
       if (!qs.length) throw new HttpError(400, "no questions match that selection");
@@ -258,7 +277,7 @@ export function createApp(opts: AppOptions) {
     const index = firstUnanswered(a);
     const item = a.items[index];
     if (!item) throw new HttpError(409, "every question is answered; finish the attempt");
-    const q = packOf(a.packId).byId.get(item.questionId)!;
+    const q = questionOf(a, item);
     // Only a per-attempt token and the text leave the server: no pack option id, correct flag,
     // rationale or sources.
     const tokens = tokensOf(item);
@@ -266,7 +285,7 @@ export function createApp(opts: AppOptions) {
       attempt: progress(a), index,
       question: {
         id: q.id, stem: q.stem,
-        options: item.optionOrder.map((oid, i) => ({ id: tokens[i]!, text: q.options.find((o) => o.id === oid)!.text })),
+        options: item.optionOrder.map((oid, i) => ({ id: tokens[i]!, text: optionOf(q, oid, a).text })),
       },
     };
     res.json(body);
@@ -279,14 +298,15 @@ export function createApp(opts: AppOptions) {
     const index = firstUnanswered(a);
     const item = a.items[index];
     if (!item) throw new HttpError(409, "every question is answered");
+    const q = questionOf(a, item);
     const tokens = tokensOf(item);
     const pos = tokens.indexOf(String(req.body?.answer));
     if (pos < 0) throw new HttpError(400, "answer is not an option of this question");
     const answer = item.optionOrder[pos]!;
-    const q = packOf(a.packId).byId.get(item.questionId)!;
+    const keyed = optionOf(q, answer, a);
     item.answer = answer;
     item.guess = req.body?.guess === true;
-    item.correct = q.options.find((o) => o.id === answer)?.correct === true;
+    item.correct = keyed.correct === true;
     const secs = Number(req.body?.secondsSpent);
     item.secondsSpent = Number.isFinite(secs) ? Math.min(Math.max(Math.round(secs), 0), 86_400) : 0;
     store.save(a);
@@ -295,7 +315,7 @@ export function createApp(opts: AppOptions) {
     if (a.mode === "quiz") {
       body.feedback = {
         correct: item.correct,
-        correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)!.id)]!,
+        correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)?.id ?? "")] ?? "",
         rationale: q.rationale, sources: q.sources, subdomain: q.subdomain,
       };
     }
@@ -320,7 +340,7 @@ export function createApp(opts: AppOptions) {
     if (!a.finishedAt) throw new HttpError(409, "attempt is not finished");
     const p = packOf(a.packId);
     const review: ReviewItem[] = a.items.map((it, index) => {
-      const q = p.byId.get(it.questionId)!;
+      const q = questionOf(a, it);
       const letterOf = (oid: string | null | undefined) => {
         const i = oid == null ? -1 : it.optionOrder.indexOf(oid);
         return i < 0 ? null : letter(i);
@@ -328,7 +348,7 @@ export function createApp(opts: AppOptions) {
       return {
         index, questionId: q.id, subdomain: q.subdomain, stem: q.stem,
         options: it.optionOrder.map((oid, i) => {
-          const o = q.options.find((x) => x.id === oid)!;
+          const o = optionOf(q, oid, a);
           return { letter: letter(i), text: o.text, correct: o.correct === true };
         }),
         answer: letterOf(it.answer), guess: it.guess, correct: it.correct, secondsSpent: it.secondsSpent,
