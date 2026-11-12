@@ -153,7 +153,7 @@ export default function Home() {
           <small>
             The mock exam is a practice format of this app: it draws questions across domains by weight. {p.questionCount} questions in the bank.
             {mock.short && ` A full mock exam has ${p.mockSize.itemCount} items in ${p.mockSize.timeLimitMinutes} minutes; the bank is smaller, so this mock uses every question with a proportional time limit.`}
-            {realText && ` The real exam: ${realText}.`}
+            {realText && ` The real exam: ${realText.replace(/\.$/, "")}.`}
           </small>
         </p>
       </section>
