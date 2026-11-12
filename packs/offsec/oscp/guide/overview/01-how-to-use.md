@@ -8,7 +8,7 @@ The OSCP+ exam is a practical test. You attack live machines in a proctored lab 
 
 This pack is a **knowledge pack**. It checks that you know the methods, tools, rules and reasoning behind each exam task: which enumeration step comes next, why an exploit fails, what a privilege escalation path needs, what a report must show. It **does not simulate the exam**, and a good score here says nothing about whether you can compromise a machine in 24 hours. Treat it as a companion to hands-on practice in the labs listed on the Resources page, never as a substitute.
 
-**The mock exam is a timed knowledge quiz:** 50 single-answer items in 60 minutes, drawn across the five domains by OffSec's weights. The 50 and the 60 are our choices for a study session; they are not exam facts.
+**The mock exam is a timed knowledge quiz:** 50 single-answer items in 60 minutes, drawn across the five domains by OffSec's weights. The 50 and the 60 are our choices for a study session; they are not exam facts. Until the bank holds 50 reviewed questions, a mock uses every reviewed question with the time scaled down in proportion, and the pack's Home page says so.
 
 ## The outline this pack follows
 

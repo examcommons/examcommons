@@ -30,7 +30,7 @@ Written November 11, 2026, from the ISC2 *ISSAP Certification Exam Outline* (eff
 | Linear (fixed form) | ISC2's CAT FAQ lists only CC, CISSP, CCSP and SSCP as adaptive, so ISSAP is a fixed-form exam | isc2.org/certifications/cissp/cissp-cat |
 | Item review, unscored items | Not stated on the outline or the ISSAP pages (unverified) | Check the exam policies when registering |
 
-**How the mocks here differ.** Mock exams in this pack are linear: 125 single-answer items in 3 hours, with no going back. That is stricter than a fixed-form exam may be, since whether the real ISSAP exam lets you review items is unverified. The real exam may also use advanced item types; this pack writes single-best-answer items that test the same skills.
+**How the mocks here differ.** A full mock exam in this pack is linear: 125 single-answer items in 3 hours, with no going back. Until the bank holds 125 reviewed questions, a mock uses every reviewed question with the time scaled down in proportion, and the pack's Home page says so. That is stricter than a fixed-form exam may be, since whether the real ISSAP exam lets you review items is unverified. The real exam may also use advanced item types; this pack writes single-best-answer items that test the same skills.
 
 **Experience requirement (outline p. 2).** ISC2 presents ISSAP as a next-level certification for CISSPs, but since the 2025 outline the CISSP is one of two paths, not a prerequisite:
 

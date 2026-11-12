@@ -40,7 +40,7 @@ Two features of the outline are worth knowing before you start:
 | Going back | ISC2's public pages do not say whether you can review or change answers on this exam (unverified) | Confirm when you register |
 | Pace | About 86 seconds per item | Arithmetic |
 
-**How this pack's mock exams differ.** A mock here is linear: 125 items in 3 hours, drawn across domains by the outline weights, with no going back. If the real exam lets you review answers, the mock is stricter than the exam on that point. Every item is single-answer multiple choice, which tests the same skills as any advanced item types in a different form.
+**How this pack's mock exams differ.** A full mock here is linear: 125 items in 3 hours, drawn across domains by the outline weights, with no going back. Until the bank holds 125 reviewed questions, a mock uses every reviewed question with the time scaled down in proportion, and the pack's Home page says so. If the real exam lets you review answers, the mock is stricter than the exam on that point. Every item is single-answer multiple choice, which tests the same skills as any advanced item types in a different form.
 
 **Experience requirement (outline p. 2 and the outline web page).** ISC2 calls ISSEP one of its advanced security certifications, and a CISSP is not required. ISC2 gives two pathways:
 

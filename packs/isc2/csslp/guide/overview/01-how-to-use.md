@@ -34,7 +34,7 @@ One CSSLP outline is public, and it is in force: the one effective **September 1
 | Scoring | Compensatory: one pass or fail result on all scored items, so strength in one domain can offset weakness in another, with no guarantee | ISC2 CAT FAQ (stated for ISC2 exams in general) |
 | Unscored items, item review | Not stated in the outline or on the CSSLP pages; confirm in the exam tutorial (unverified) | |
 
-**How this pack's mock exams differ.** A mock here draws items across domains by the outline weights. Once the bank holds 125 reviewed questions, a mock matches the real exam's 125 items in 3 hours; until then it uses every reviewed question, with the time scaled to the real exam's pace, and the start screen says so. The app runs it with no Back button. Every item is single-answer multiple choice, which tests the same skills as ISC2's advanced item types in a different form.
+**How this pack's mock exams differ.** A mock here draws items across domains by the outline weights. Once the bank holds 125 reviewed questions, a mock matches the real exam's 125 items in 3 hours; until then it uses every reviewed question, with the time scaled to the real exam's pace, and the pack's Home page says so. The app runs it with no Back button. Every item is single-answer multiple choice, which tests the same skills as ISC2's advanced item types in a different form.
 
 **Experience requirement (outline p. 2).** Four years cumulative, full-time experience in one or more of the eight domains. A bachelor's or master's degree in computer science, IT or a related field can satisfy one year (one year maximum). Part-time work and internships can count. If you pass without the experience, you become an Associate of ISC2 and have five years to earn it.
 
