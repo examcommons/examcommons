@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0024",
@@ -65,7 +65,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0025",
@@ -100,7 +100,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0026",
@@ -133,7 +133,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0027",
@@ -167,7 +167,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0028",
@@ -176,7 +176,7 @@
     "options": [
       {
         "id": "a",
-        "text": "Moderate, for each security objective listed"
+        "text": "Moderate, high and low, one value for each security objective"
       },
       {
         "id": "b",
@@ -193,7 +193,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "FIPS 200 uses the high water mark: the system's impact level is the highest value among its security objectives, so one high objective makes the system high-impact for control selection. Moderate, high and low listed for each objective is the strongest distractor; that is the FIPS 199 security category, which keeps the three values separately, but FIPS 200 reduces them to one level for choosing a baseline. Moderate looks like an average, and FIPS 200 does not average. Low ignores both higher values.",
+    "rationale": "FIPS 200 uses the high water mark: the system's impact level is the highest value among its security objectives, so one high objective makes the system high-impact for control selection. Keeping moderate, high and low, one value for each objective, is the strongest distractor; that is the FIPS 199 security category, which keeps the three values separately, but FIPS 200 reduces them to one level for choosing a baseline. Moderate looks like an average, and FIPS 200 does not average. Low ignores both higher values.",
     "sources": [
       "NIST FIPS 199, Section 3 (security categories)",
       "NIST FIPS 200, Section 2 (information system impact levels, high water mark)"
@@ -201,7 +201,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0029",
@@ -234,7 +234,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0030",
@@ -267,7 +267,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0031",
@@ -301,7 +301,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0032",
@@ -335,7 +335,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0033",
@@ -369,7 +369,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0034",
@@ -402,7 +402,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0035",
@@ -435,7 +435,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0036",
@@ -469,7 +469,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0037",
@@ -503,7 +503,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0038",
@@ -537,6 +537,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

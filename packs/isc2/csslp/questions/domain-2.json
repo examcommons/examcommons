@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0006",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0007",
@@ -98,7 +98,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0008",
@@ -131,12 +131,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0009",
     "subdomain": "2.3",
-    "stem": "A team is adding a static analysis tool to its pipeline for the first time. No one has tuned its rules yet, and a trial run on one service flagged 400 high-severity items, many of which look like false positives. The team wants developers to trust the gate before it blocks anyone. Which break/build criterion BEST fits the first month?",
+    "stem": "A team is adding a static analysis tool to its pipeline for the first time. No one has tuned its rules yet, and a trial run on one service flagged 400 high-severity items, many of which look like false positives. The team wants developers to trust the tool's findings before the gate fails any build. Which break/build criterion BEST fits the first month?",
     "options": [
       {
         "id": "a",
@@ -165,7 +165,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0010",
@@ -198,7 +198,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0011",
@@ -232,7 +232,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0012",
@@ -265,7 +265,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0013",
@@ -299,7 +299,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0014",
@@ -333,7 +333,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0015",
@@ -367,7 +367,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0016",
@@ -401,7 +401,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0017",
@@ -435,7 +435,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0018",
@@ -469,7 +469,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0019",
@@ -503,7 +503,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0020",
@@ -536,7 +536,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0021",
@@ -569,7 +569,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "csslp-0022",
@@ -602,6 +602,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
