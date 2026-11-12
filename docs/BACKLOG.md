@@ -140,7 +140,6 @@ Found by the independent review of the Domain 4 batch (November 11, 2026). Each 
 ### Debt remaining from the ISC2 AI Domain 2 growth batch
 
 Found by the independent review of the Domain 2 batch (November 11, 2026). Each is LOW.
-- **Two items await a second model family.** isc2ai-2022 (rewritten from an ITAR detail to the manager-level decision) and isc2ai-2031 (re-keyed to the in-place notice clause) stay `draft` until a non-Anthropic panelist answers both correctly with the stem.
 - **A recurring single dissent.** isc2ai-2048 drew Sonnet's wrong answer in 2 of 4 runs while the other three families answered correctly; watch it after the next edit.
 - **ISO/IEC 42001 clause citations** now point to the catalog page or the outline bullet, because the standard's text is not public; no key depends on a clause number.
 
