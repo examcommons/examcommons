@@ -117,6 +117,13 @@ Found by the independent review of the ISSEP baseline (November 11, 2026). Each 
 - **Thin evidence reads as strong.** A subdomain with one answered item that is correct rates "3, solid" on Results. With a single item that is thin evidence; consider showing "1 answered" beside the rating, or capping the rating until at least two items are answered.
 - **Coverage gaps.** Outline 1.6's MTBF, MTTF and MTTR have no item (no readable primary source for the availability formula was found), and issep-0014, 0030 and 0038 lean toward recall. Add decision items in the next round.
 
+### Debt remaining from the OSCP pack review
+
+Found by the independent review of the OSCP baseline (November 11, 2026). Each is LOW unless marked.
+- **No options-only probe.** This pack's 40 questions were answered blind by three model families with stems, but the options-only probe was not run. Run it before growth items are added.
+- **Domain 5 depth (MEDIUM for mock exams).** Documenting Findings carries 33% of the exam weight but has 4 of the 40 baseline items, so a weighted mock cannot be balanced until its two tasks grow.
+- **A length tell.** oscp-0038's key is the longest option by a clear margin.
+
 ## Pack upkeep
 
 Dates and versions to watch in the catalog's packs. Remove an entry when it is handled.
