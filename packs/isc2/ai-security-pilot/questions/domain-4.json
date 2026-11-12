@@ -561,31 +561,31 @@
   {
     "id": "isc2ai-4003",
     "subdomain": "4.1",
-    "stem": "A retail chatbot has a 2-second response budget, and harmful answers must be stopped before customers see them. A large LLM judge that reviews every answer would add about 1.5 seconds and double the cost per answer. A small classifier adds 50 ms, catches most harmful answers and flags the ones it is unsure of. Which design BEST balances latency, cost and safety?",
+    "stem": "An internal assistant for support staff has a 2-second response budget, and model generation already uses all of it, so any check before display breaks the budget. Its risk policy allows a flagged answer to be withdrawn from the screen within seconds, with the event logged. A large LLM judge would add 1.5 seconds per answer, and a small classifier would add 50 ms. Which design BEST balances latency, cost and safety?",
     "options": [
       {
         "id": "a",
-        "text": "Run the LLM judge on every answer and raise the response budget to 3.5 seconds"
+        "text": "Run the small classifier on every answer and the judge only on flagged ones"
       },
       {
         "id": "b",
-        "text": "Deliver answers at once and run the LLM judge afterward to retract harmful ones"
+        "text": "Run the LLM judge on every answer and raise the response budget to 3.5 seconds"
       },
       {
         "id": "c",
-        "text": "Run the small classifier alone and review a weekly sample of the answers it passed"
+        "text": "Run the small classifier alone, before display, and review a weekly sample"
       },
       {
         "id": "d",
-        "text": "Run the small classifier on every answer and the judge only on flagged ones",
+        "text": "Deliver answers at once and run the LLM judge afterward to withdraw harmful ones",
         "correct": true
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "A cascade keeps the common case fast and cheap while still applying the stronger judge, before display, to the answers the classifier cannot settle. Judging every answer is the right call when the risk justifies the extra latency and cost, but this stem fixes a 2-second budget. Judging after delivery suits a use where retraction is acceptable, and here harmful answers must never reach customers. The classifier alone, with a weekly sample, accepts misses that the requirement does not allow.",
+    "rationale": "With no room before display and a policy that accepts withdrawal after display, checking asynchronously keeps the budget and still applies the strongest judge to every answer. A classifier-then-judge cascade is the better design when harmful answers must be stopped before display and a small delay fits, but here any pre-display step breaks the budget. Judging every answer first needs a budget change the stem rules out, and the classifier alone, before display, both breaks the budget and lets its misses through.",
     "sources": [
       "Outline 4.1, architectural trade-offs (latency vs. explainability vs. cost)",
-      "Microsoft Learn, Azure OpenAI content streaming (filtering before display versus asynchronous filtering, and the latency trade-off)"
+      "Microsoft Learn, Azure OpenAI content streaming (Asynchronous Filter: lower latency, with delayed filtering signals and content withdrawn after display)"
     ],
     "tags": [
       "architecture-tradeoffs",
