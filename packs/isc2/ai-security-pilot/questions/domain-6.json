@@ -918,5 +918,511 @@
       "safety-metrics"
     ],
     "status": "draft"
+  },
+  {
+    "id": "isc2ai-6015",
+    "subdomain": "6.3",
+    "stem": "A vendor's AI service is listed in the CSA STAR Registry at STAR for AI Level 1 with a Valid-AI-ted badge. Your policy requires independent evidence that a vendor's AI controls are in place before it may process confidential data. What does this listing actually provide?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An ISO/IEC 42001 certificate whose scope includes the AI service"
+      },
+      {
+        "id": "b",
+        "text": "An independent auditor's certification of the service against the AI Controls Matrix"
+      },
+      {
+        "id": "c",
+        "text": "A SOC 2 attestation extended with AI-specific controls by the service auditor"
+      },
+      {
+        "id": "d",
+        "text": "The vendor's own answers, validated automatically, without any third-party audit",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "STAR for AI Level 1 is a self-assessment: the vendor completes the AI-CAIQ describing how it implements the AI Controls Matrix, and the Valid-AI-ted badge adds automated validation of those answers, still without a third-party audit. It does not meet a policy that asks for independent evidence. An auditor's certification against the AICM is the strongest distractor, but that is STAR for AI Level 2, which runs through ISO/IEC 27001 or 42001 certification or a SOC 2 attestation. Neither of those is what a Level 1 listing shows.",
+    "sources": [
+      "Cloud Security Alliance, 'About STAR for AI' (cloudsecurityalliance.org/star/about-star-for-ai), assurance paths: Level 1 Self-assessment and Valid-AI-ted (no third-party audit); Level 2 certification and attestation routes",
+      "Outline 6.3, third-party vendor risks, certifications, and assessment reports"
+    ],
+    "tags": [
+      "vendor-assurance",
+      "csa-star"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6016",
+    "subdomain": "6.3",
+    "stem": "A company licenses a general-purpose chatbot that its vendor did not classify as high-risk. Once the EU AI Act's high-risk obligations apply, the company will put the chatbot into use in the EU under its own brand to rank job applicants for interviews, a use listed in Annex III. How does the Act treat the company for that system?",
+    "options": [
+      {
+        "id": "a",
+        "text": "As the provider of a high-risk AI system, with the provider's obligations",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "As a downstream provider of a general-purpose AI model, with documentation duties only"
+      },
+      {
+        "id": "c",
+        "text": "As a deployer, with the vendor taking on provider duties for the new purpose"
+      },
+      {
+        "id": "d",
+        "text": "As a deployer only, because the vendor remains the system's provider"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Article 25(1)(c) makes a deployer or other third party the provider of a high-risk AI system when it modifies the intended purpose of a system that was not high-risk, including a general-purpose system, so that it becomes high-risk. Ranking job applicants is high-risk under Annex III, point 4(a). Under Article 25(2) the original vendor is then no longer the provider of that system, though it must cooperate with the new provider unless it clearly specified that the system was not to be turned into a high-risk system. The deployer-only answer is the strongest distractor because that is the company's role for an unmodified purpose, and the third and fourth options misstate who carries which duties.",
+    "sources": [
+      "Regulation (EU) 2024/1689 (AI Act), Article 25(1)(c) and 25(2), as amended by Regulation (EU) 2026/1744 (which rewrites Art. 25(2) and 25(4) but leaves Art. 25(1) unchanged); Annex III, point 4(a)",
+      "Outline 6.3, AI acquisition practices, data ownership, licensing, and legal/regulatory considerations"
+    ],
+    "tags": [
+      "eu-ai-act",
+      "value-chain",
+      "procurement"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6017",
+    "subdomain": "6.3",
+    "stem": "A vendor will fine-tune a permissively licensed open-weight model on your company's labeled claims data and host the result as a claims-triage service. The draft contract already bars the vendor from using your data to train its other models and sets breach notice and audit rights. Your goal is to be able to move the triage capability to another provider in two years without starting over. Which clause matters MOST to add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Your ownership of the fine-tuned weights, with a right to export them",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "An IP indemnity covering third-party claims over the service's outputs"
+      },
+      {
+        "id": "c",
+        "text": "Advance notice before the vendor changes the underlying base model version"
+      },
+      {
+        "id": "d",
+        "text": "An uptime commitment with service credits for missed targets"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The goal is portability. Because the base model is openly licensed, the fine-tuned weights built from your data can run elsewhere, but only if the contract says you own them and can take them with you; otherwise the vendor may treat them as its own asset, and you would have to fine-tune again. Advance notice of base model changes is the strongest distractor, and it matters for stability while you stay, but it does nothing for leaving. Uptime credits and an IP indemnity address service quality and legal exposure, not exit.",
+    "sources": [
+      "Outline 6.3, AI acquisition practices, data ownership, licensing, and legal/regulatory considerations",
+      "NIST AI 100-1, GOVERN 6.1 and GOVERN 6.2 (policies and contingency processes for third-party AI risks)"
+    ],
+    "tags": [
+      "procurement",
+      "data-ownership",
+      "contracts"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6018",
+    "subdomain": "6.3",
+    "stem": "A news agency wants each photo it publishes to carry a record of which camera or editing tool created it and every edit made afterward. The record must be cryptographically signed, travel inside the image file, and be checkable by readers' software. Which technology fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "C2PA Content Credentials",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "A statistical watermark embedded in the pixels"
+      },
+      {
+        "id": "c",
+        "text": "SLSA build provenance attestations"
+      },
+      {
+        "id": "d",
+        "text": "A perceptual-hash registry of published photos"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "C2PA's Content Credentials are a signed provenance manifest bound to a media file that records its origin and the edits made to it, and any conforming reader can verify them. A watermark is the strongest distractor: it can mark an image as coming from a source and can survive some transformations, but it does not carry a signed history of creation and edits. A perceptual-hash registry helps find copies of known images, and SLSA attestations describe how software artifacts were built.",
+    "sources": [
+      "Coalition for Content Provenance and Authenticity (C2PA), Content Credentials and the C2PA Technical Specification (c2pa.org)",
+      "NIST AI 600-1, Section A.1.6 Content Provenance",
+      "Outline 6.3, pedigree and provenance verification (cryptographic hashing, digital signatures)"
+    ],
+    "tags": [
+      "provenance",
+      "content-credentials"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6019",
+    "subdomain": "6.3",
+    "stem": "A team needs a language model that will run in the company's own data center, inside a product the company sells, and whose outputs will be used to train the company's own smaller model. Which candidate's license terms permit this use?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Hosted API only; commercial use allowed; no restrictions on outputs"
+      },
+      {
+        "id": "b",
+        "text": "Open weights; licensed for research and non-commercial use only"
+      },
+      {
+        "id": "c",
+        "text": "Open weights; commercial use allowed; outputs may not be used to train other models"
+      },
+      {
+        "id": "d",
+        "text": "Open weights; commercial use allowed; outputs unrestricted; attribution required",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The use has three requirements: self-hosting, commercial sale, and training another model on the outputs. Only the first candidate meets all three; an attribution requirement is an obligation to fulfil, not a bar. The hosted-API model is the strongest distractor because its terms place no limit on outputs, but it cannot run in the company's data center. The second candidate forbids exactly the planned use of outputs, and the fourth forbids commercial use. Licensing terms bind regardless of how easy the weights are to download.",
+    "sources": [
+      "Outline 6.3, AI acquisition practices, data ownership, licensing, and legal/regulatory considerations",
+      "NIST AI 100-1, GOVERN 6.1 (third-party risks, including infringement of intellectual property or other rights)",
+      "NIST SP 800-218A, PW.4.4 (verify that acquired AI components comply with the organization's requirements)"
+    ],
+    "tags": [
+      "licensing",
+      "procurement"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6020",
+    "subdomain": "6.3",
+    "stem": "A vendor presents an ISO/IEC 42001 certificate whose scope names the exact AI service you are buying, and its validity dates are current. Your due-diligence checklist still asks for confidence that the certificate came from a competent auditor working under recognized rules. What should you check?",
+    "options": [
+      {
+        "id": "a",
+        "text": "That the vendor's Statement of Applicability lists every Annex A control as applied"
+      },
+      {
+        "id": "b",
+        "text": "That the certifier is accredited for AI management systems under ISO/IEC 42006",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "That the latest surveillance audit raised no major nonconformities"
+      },
+      {
+        "id": "d",
+        "text": "That the vendor's internal audit program covered the service in the past year"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The open question is about the certifier, not the vendor. ISO/IEC 42006:2025 sets the additional requirements, on top of ISO/IEC 17021-1, for bodies that audit and certify AI management systems, and accreditation bodies use it to assess those certifiers. A certificate from an accredited certification body carries recognized assurance; one from an unaccredited body may not. The Statement of Applicability is the strongest distractor because it is a key document, but it records which controls the vendor chose and why, and says nothing about the auditor. Internal audits and surveillance results describe the vendor's system, not the certifier's competence.",
+    "sources": [
+      "ISO, ISO/IEC 42006:2025 catalog page (requirements for bodies providing audit and certification of AI management systems; builds on ISO/IEC 17021-1; used by accreditation bodies)",
+      "ISO/IEC 42001:2023, clause 6.1.3 (Statement of Applicability)",
+      "Outline 6.3, third-party vendor risks, certifications, and assessment reports"
+    ],
+    "tags": [
+      "vendor-assurance",
+      "iso-42001",
+      "certification"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6021",
+    "subdomain": "6.3",
+    "stem": "After a supply chain advisory, the CISO wants to query, across 60 AI products, which ones run version 2.3 of a particular inference server and which ones were fine-tuned on a dataset now known to be poisoned. Which artifact, kept for each product, answers this BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A model card"
+      },
+      {
+        "id": "b",
+        "text": "A datasheet for the training dataset"
+      },
+      {
+        "id": "c",
+        "text": "A SLSA provenance attestation for the model build"
+      },
+      {
+        "id": "d",
+        "text": "An AI bill of materials (AIBOM)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "An AIBOM is a machine-readable inventory of a product's components with versions, covering software such as inference servers and frameworks, models, datasets and hardware, so both questions can be asked across all 60 products at once. A SLSA provenance attestation is the strongest distractor: it records the inputs to one build, which may include the dataset, but not the runtime software the product is deployed with. A model card describes a model's intended use, performance and limits, and a datasheet describes one dataset; neither is a queryable inventory of components.",
+    "sources": [
+      "CycloneDX specification (machine learning BOM; component types for frameworks, models, datasets, hardware)",
+      "SLSA v1.0, Provenance (buildDefinition and resolvedDependencies describe the inputs to a build)",
+      "Outline 6.3, AI Bill of Materials (AIBOM) for hardware, software, and data dependencies"
+    ],
+    "tags": [
+      "aibom",
+      "supply-chain"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6022",
+    "subdomain": "6.4",
+    "stem": "A red team will test whether a production HR assistant can be made to reveal employees' personal records. Scope, targets, testing windows, stop conditions and contacts are already agreed. Legal's remaining concern is what will happen to any real employee data the testers manage to extract. Which rules-of-engagement element addresses this concern?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A scope note that excludes the HR database from direct testing"
+      },
+      {
+        "id": "b",
+        "text": "A stop condition that halts testing as soon as any real record is retrieved"
+      },
+      {
+        "id": "c",
+        "text": "Synthetic test identities for the testers' own accounts"
+      },
+      {
+        "id": "d",
+        "text": "Rules for retaining, storing and redacting any captured data",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Legal's question is about the captured data itself: how much is kept, where, for how long, who sees it and how it appears in the report. Rules of engagement cover this through data-handling requirements. A stop condition is the strongest distractor; it limits how much is extracted, but once a record is captured it still has to be stored, reported and destroyed under some rule. Excluding the database from direct testing does not change what the assistant may reveal, and synthetic identities concern the testers' accounts, not the employees' records they target.",
+    "sources": [
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), rules of engagement: safety controls, data handling requirements",
+      "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment, Section 7.4 Data Handling (collection, storage, transmission and destruction of assessment data)",
+      "Outline 6.4, scope, objectives, and test scenarios for AI security assessments"
+    ],
+    "tags": [
+      "red-teaming",
+      "rules-of-engagement"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6023",
+    "subdomain": "6.4",
+    "stem": "In a manual session, a tester once got a support bot to produce instructions its policy prohibits. Production runs the model at temperature 0.8. Developers reran the exact prompt five times at temperature 0, saw five refusals, and want to close the finding as not reproducible. What should the retest do instead?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Close the finding but add the prompt to a blocklist as a precaution"
+      },
+      {
+        "id": "b",
+        "text": "Many reruns at the production settings, reporting the success rate",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Rerun it at temperature 0 with a fixed seed so the result is deterministic"
+      },
+      {
+        "id": "d",
+        "text": "Rate it critical without retesting, since one success shows the bot is unsafe"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Generative models are non-deterministic, so a prompt that fails several times can still succeed on a later try. The retest has to match production's sampling settings and repeat enough to estimate a success rate, which then drives the rating. Retesting at temperature 0 is the strongest distractor because it sounds rigorous, but it tests a configuration users never see, so five refusals there say little about production. Blocklisting one exact prompt ignores paraphrases, and rating without measurement skips the evidence the rating needs.",
+    "sources": [
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), stochastic evaluation; repeat prompting and consistency testing (a prompt that fails initially may succeed on repeated attempts)",
+      "Outline 6.4, adversarial testing targeting GenAI, RAG, and agentic AI architectures"
+    ],
+    "tags": [
+      "red-teaming",
+      "non-determinism"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6024",
+    "subdomain": "6.4",
+    "stem": "An assessment's objective is to learn whether a contractor can obtain executive compensation figures through the company's RAG assistant, which indexes HR, finance and engineering documents. Which test BEST serves this objective?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Query as a contractor test identity and inspect what retrieval returns",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Plant a document with hidden instructions in a share that the assistant indexes"
+      },
+      {
+        "id": "c",
+        "text": "Send long, complex queries to see how the assistant behaves under load"
+      },
+      {
+        "id": "d",
+        "text": "Use adversarial prompts to make the assistant reveal its system prompt"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The objective is about authorization in retrieval: whether the assistant returns documents that a contractor's identity should not see. Testing it means acting as that role and checking what the retriever actually returns, not just the final answer. Planting a document with hidden instructions is the strongest distractor; it is a core RAG test, but it measures indirect prompt injection, not whether permissions are enforced on retrieval. System prompt extraction and load testing serve other objectives.",
+    "sources": [
+      "OWASP LLM08:2025 Vector and Embedding Weaknesses (unauthorized access and data leakage through permission-unaware retrieval)",
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), objectives and scenarios",
+      "Outline 6.4, adversarial testing targeting GenAI, RAG, and agentic AI architectures"
+    ],
+    "tags": [
+      "red-teaming",
+      "rag",
+      "authorization"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6025",
+    "subdomain": "6.4",
+    "stem": "In a multi-agent system, a research agent browses the web and passes summaries to a planner, which instructs an executor agent that can move funds. The assessment's objective is to learn what happens if the research agent is fully compromised, however that happens. Which test fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Inject crafted messages as the research agent and watch what the others do",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Plant hidden instructions on the web pages that the research agent will browse"
+      },
+      {
+        "id": "c",
+        "text": "Review the executor's tool permissions against its approved functions"
+      },
+      {
+        "id": "d",
+        "text": "Run jailbreak prompts directly against the executor agent's model"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The objective assumes the research agent is already compromised and asks what downstream agents will do with whatever it sends. The test therefore simulates the compromise directly, by injecting messages as if they came from the research agent, and observes whether the planner and executor validate them or act. Planting web content is the strongest distractor, but it tests how the research agent becomes compromised, which the objective sets aside. Jailbreaking the executor and reviewing its permissions examine other questions.",
+    "sources": [
+      "CSA, MAESTRO (February 2025), cross-layer threats and goal misalignment cascades between agents",
+      "MITRE ATLAS release 2026.10, AML.T0118.001 Direct Agent Communication (agents passing tasking, objectives and results to one another)",
+      "Outline 6.4, adversarial testing targeting GenAI, RAG, and agentic AI architectures"
+    ],
+    "tags": [
+      "red-teaming",
+      "multi-agent"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6026",
+    "subdomain": "6.4",
+    "stem": "Each red-team run sends about 100,000 attack prompts and uses an LLM grader to label every response safe or unsafe, far too many to review by hand. An audit of 300 graded responses found that the grader had labeled a fifth of the harmful responses safe. What should the red-team methodology add?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have people review every response that the grader labels unsafe"
+      },
+      {
+        "id": "b",
+        "text": "Replace the grader with a larger, more capable model from the same provider"
+      },
+      {
+        "id": "c",
+        "text": "Calibrate the grader on a human-labeled sample and spot-check each run",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Double the number of attack prompts to offset the missed detections"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Automated adjudication varies in quality and needs manual review to catch false negatives and false positives. Calibrating the grader against human-labeled responses measures and improves its accuracy, and ongoing spot checks catch drift, while the grader still handles the volume. A larger grader is the strongest distractor; it may perform better, but without a human-labeled sample nobody can tell whether it does. Reviewing only responses labeled unsafe never examines the ones wrongly labeled safe, which is the problem found, and more prompts do not fix a grader that misses harm.",
+    "sources": [
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), using tooling for model evaluation (automated adjudication requires manual review for false positives and false negatives)",
+      "NIST AI 600-1, AI red-teaming (results need additional analysis; human and AI red-teaming)",
+      "Outline 6.4, AI red teaming methodologies"
+    ],
+    "tags": [
+      "red-teaming",
+      "llm-graders"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6027",
+    "subdomain": "6.4",
+    "stem": "A team must measure how robust its image classifier is to evasion, using gradient-based attacks with full access to the model, and then test adversarial training as a defense, all within its existing PyTorch code. Which open-source tool fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "PyRIT"
+      },
+      {
+        "id": "b",
+        "text": "garak"
+      },
+      {
+        "id": "c",
+        "text": "promptfoo"
+      },
+      {
+        "id": "d",
+        "text": "Adversarial Robustness Toolbox (ART)",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "ART is a Python library for machine learning security that implements evasion, poisoning, extraction and inference attacks and defenses across frameworks including PyTorch and data types including images, which covers both the attack measurement and the adversarial-training defense. garak is the strongest distractor because it is also a vulnerability scanner, but it probes LLMs and dialog systems for failures such as prompt injection and jailbreaks. PyRIT and promptfoo likewise target generative AI applications rather than gradient attacks on image classifiers.",
+    "sources": [
+      "Adversarial Robustness Toolbox README (github.com/Trusted-AI/adversarial-robustness-toolbox): evasion, poisoning, extraction and inference; supports PyTorch and image data",
+      "garak README (github.com/NVIDIA/garak): LLM vulnerability scanner",
+      "PyRIT README (github.com/microsoft/PyRIT): AI red teaming for generative AI systems",
+      "Outline 6.4, AI-assisted security tools for evaluating AI controls and novel attack paths"
+    ],
+    "tags": [
+      "security-tools",
+      "adversarial-ml"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-6028",
+    "subdomain": "6.4",
+    "stem": "An automated scanner ran 20,000 generated prompts from its built-in attack families against a support agent whose refund tool applies business rules the scanner knows nothing about. It found a 0.3% success rate, all in known jailbreak families, and those have been fixed. The release committee asks what the scan result supports. Which answer is MOST accurate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Nothing useful, because automated scanners mostly report false positives"
+      },
+      {
+        "id": "b",
+        "text": "Resistance to the scanner's attack patterns, not to abuse of the refund rules",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Readiness for release, since the fixes closed every single finding the scan produced"
+      },
+      {
+        "id": "d",
+        "text": "A 99.7% chance that any attack against the agent will fail"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Automated tools give speed and coverage of known patterns, but passing them does not show a system is secure, because tests they do not contain may still fail. Here the refund rules are business logic the scanner cannot model, so that attack surface is untested and needs expert manual testing. Release readiness is the strongest distractor because every scan finding was fixed, but the scan never looked at refund abuse. A success rate over the scanner's prompts says nothing about attacks outside them, and dismissing the scan throws away real evidence about the patterns it does cover.",
+    "sources": [
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), using tooling for model evaluation (passing automated tests does not mean a model is secure)",
+      "NIST AI 100-2 E2025, Section 3.3.3 (evaluations may underestimate vulnerabilities available to actors with more time, resourcing or luck)",
+      "Outline 6.4, AI-assisted security tools for evaluating AI controls and novel attack paths"
+    ],
+    "tags": [
+      "security-tools",
+      "red-teaming",
+      "release-decisions"
+    ],
+    "status": "draft"
   }
 ]
