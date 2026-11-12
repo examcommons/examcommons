@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0028",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0029",
@@ -98,7 +98,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0030",
@@ -107,7 +107,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The authorizing official, after consulting the CIO, SAISO and Inspector General",
+        "text": "The authorizing official, who owns the risk the assessment informs",
         "correct": true
       },
       {
@@ -124,13 +124,13 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Task A-1 in SP 800-37 Rev. 2 says the authorizing official determines the level of assessor independence based on applicable laws, directives, regulations, policies and standards, and consults the Office of the Inspector General, the CIO, the senior agency official for privacy and the SAISO. The strongest distractor, the SAISO, may select and manage assessors where the assessment capability is centrally managed, but does not set the independence level. The system owner has a conflict of interest of its own, and the Inspector General is consulted, not the decider.",
+    "rationale": "Task A-1 in SP 800-37 Rev. 2 says the authorizing official determines the level of assessor independence based on applicable laws, directives, regulations, policies and standards, and consults the Office of the Inspector General, the CIO, the senior agency official for privacy and the SAISO. The authorizing official is the role that owns the risk the assessment results inform. The strongest distractor, the SAISO, may select and manage assessors where the assessment capability is centrally managed, but does not set the independence level. The system owner has a conflict of interest of its own, and the Inspector General is consulted, not the decider.",
     "sources": [
       "NIST SP 800-37 Rev. 2, Risk Management Framework (December 2018), Task A-1, Primary Responsibility and Discussion"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

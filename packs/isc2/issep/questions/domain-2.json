@@ -6,11 +6,11 @@
     "options": [
       {
         "id": "a",
-        "text": "The appetite statement itself, with the engineer judging what 'nearly all' means"
+        "text": "The appetite statement itself, read as about 95 percent of each business day"
       },
       {
         "id": "b",
-        "text": "The availability impact level in the portal's FIPS 199 security categorization"
+        "text": "The high availability impact level in the portal's FIPS 199 categorization"
       },
       {
         "id": "c",
@@ -19,11 +19,11 @@
       },
       {
         "id": "d",
-        "text": "The portal's current availability risk rating in the enterprise risk register"
+        "text": "The moderate availability risk rating the enterprise register gives the portal"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "NIST IR 8286 Rev. 1 says the enterprise's most senior leaders set risk appetite as a broad guidepost, and that risk tolerance is narrower, generally set at the program or component level and applied down to the system; its own example pairs a 'large majority of the day' availability appetite with a five-minute core-hours tolerance. A design needs that narrower, measurable tolerance. The strongest distractor, the FIPS 199 availability impact level, says how bad a loss of availability would be, not how much outage is acceptable. Interpreting the appetite statement alone leaves the target to the engineer's judgment, and a risk register rating describes current exposure rather than a target.",
+    "rationale": "NIST IR 8286 Rev. 1 says the enterprise's most senior leaders set risk appetite as a broad guidepost, and that risk tolerance is narrower, generally set at the program or component level and applied down to the system; its own example pairs a 'large majority of the day' availability appetite with a five-minute core-hours tolerance. A design needs that narrower, measurable tolerance. The strongest distractor, the FIPS 199 availability impact level, says how bad a loss of availability would be, not how much outage is acceptable. Reading the appetite statement as a percentage turns a broad guidepost into a design target that no one with the authority set, and a risk register rating describes current exposure rather than a target.",
     "sources": [
       "NIST IR 8286 Rev. 1, Integrating Cybersecurity and Enterprise Risk Management (December 2025), Section 2.1, Enterprise Risk Direction (https://csrc.nist.gov/pubs/ir/8286/r1/final)",
       "FIPS 199, Standards for Security Categorization, Section 3"
@@ -31,7 +31,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0014",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0015",
@@ -97,7 +97,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0016",
@@ -130,7 +130,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0017",
@@ -164,7 +164,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0018",
@@ -197,6 +197,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

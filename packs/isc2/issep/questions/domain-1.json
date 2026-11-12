@@ -2,7 +2,7 @@
   {
     "id": "issep-0001",
     "subdomain": "1.1",
-    "stem": "A design team integrates three elements that each carry their own assurance evidence: a validated cryptographic module, an operating system evaluated against a protection profile, and a database with a recent penetration test. The team proposes to state the integrated system's trustworthiness as equal to that of its least trustworthy element, because the evidence for each element already exists. Which SP 800-160 design principle does this proposal MOST directly violate?",
+    "stem": "A design team integrates three elements that each carry their own assurance evidence: a validated cryptographic module, an operating system evaluated against a protection profile, and a database with a recent penetration test. The team proposes to state the integrated system's trustworthiness as equal to that of its least trustworthy element, citing each element's existing evidence, and plans no analysis of how the three elements behave together. Which SP 800-160 design principle does this proposal MOST directly violate?",
     "options": [
       {
         "id": "a",
@@ -23,14 +23,14 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "SP 800-160 Vol. 1 Rev. 1 principle E.7, Compositional Trustworthiness, says the trustworthiness of an aggregate cannot be assumed from the trustworthiness claims of its elements, and cannot be assumed equal to that of the least trustworthy element; it must be determined by treating the aggregate as a single element. That is exactly the shortcut the team proposes. Substantiated Trustworthiness (E.29) is the strongest distractor: it requires judgments to rest on evidence, and here evidence exists for each element. The flaw is not missing evidence but the assumption that element evidence composes. Commensurate Trustworthiness (E.6) ties an element's required trustworthiness to the consequences of its failure, and Hierarchical Protection (E.13) concerns not protecting an element from more trustworthy ones.",
+    "rationale": "SP 800-160 Vol. 1 Rev. 1 principle E.7, Compositional Trustworthiness, says the trustworthiness of an aggregate cannot be assumed from the trustworthiness claims of its elements, and cannot be assumed equal to that of the least trustworthy element; it must be determined by treating the aggregate as a single element. That is exactly the shortcut the team proposes, and skipping any analysis of how the elements behave together is the gap E.7 names. Substantiated Trustworthiness (E.29) is the strongest distractor: it requires judgments to rest on evidence, and here the team cites evidence for each element. The flaw is not missing evidence but the assumption that element evidence composes. Commensurate Trustworthiness (E.6) ties an element's required trustworthiness to the consequences of its failure, and Hierarchical Protection (E.13) concerns not protecting an element from more trustworthy ones.",
     "sources": [
       "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems (November 2022), Appendix E: E.6, E.7, E.13 and E.29 (https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0002",
@@ -64,7 +64,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0003",
@@ -98,7 +98,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0004",
@@ -132,7 +132,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0005",
@@ -165,7 +165,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0006",
@@ -198,7 +198,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0007",
@@ -231,7 +231,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0008",
@@ -264,7 +264,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0009",
@@ -297,7 +297,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0010",
@@ -331,7 +331,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0011",
@@ -364,7 +364,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0012",
@@ -397,6 +397,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]

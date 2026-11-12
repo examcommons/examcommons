@@ -30,7 +30,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0032",
@@ -63,7 +63,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0033",
@@ -96,7 +96,7 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0034",
@@ -129,16 +129,16 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0035",
     "subdomain": "5.3",
-    "stem": "A system replaces its cryptographic module, which the organization treats as a significant change, and the authorizing official starts an authorization action. The system's other controls were last assessed by the development team eight months ago. Since then the authorizing official has ruled that assessments for this system must be performed by independent assessors. What scope of assessment fits?",
+    "stem": "A system replaces its cryptographic module, which the organization treats as a significant change, and the authorizing official starts an authorization action. The system's other controls were last assessed eight months ago in a self-assessment by the development team, when no assessor independence was required. Since then the authorizing official has ruled that assessments for this system must be performed by independent assessors. What scope of assessment fits?",
     "options": [
       {
         "id": "a",
-        "text": "Assess the controls the change affects, and reuse the earlier results for the rest"
+        "text": "Assess the controls the change affects, and reuse the development team's results for the rest"
       },
       {
         "id": "b",
@@ -155,14 +155,15 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "SP 800-37 Rev. 2 says an authorization action triggered by a significant change targets the affected controls and reuses earlier results wherever possible, but it allows reuse of results that are current, relevant and obtained by assessors with the required degree of independence, which the authorizing official determines. The development team's results do not meet the independence the official now requires, so every control needs an independent assessment. The strongest distractor is the normal answer for a significant change and would be right if the earlier results had come from qualified, independent assessors. Checking only the certificate ignores the controls the module supports, and deferring leaves a significant change unassessed.",
+    "rationale": "SP 800-37 Rev. 2 says an authorization action triggered by a significant change targets the affected controls and reuses earlier results wherever possible, but it allows reuse of results that are current, relevant and obtained by assessors with the required degree of independence, which the authorizing official determines. SP 800-53A Rev. 5 (Section 3.2.3.5) names the degree of independence as a reuse consideration and says it is not appropriate to reuse results from a self-assessment that required no independence when the current assessment requires a greater degree. The development team's self-assessment fails that test, so every control needs an independent assessment. The strongest distractor is the normal answer for a significant change and would be right if the earlier results had come from qualified, independent assessors. Checking only the certificate ignores the controls the module supports, and deferring leaves a significant change unassessed.",
     "sources": [
-      "NIST SP 800-37 Rev. 2, Risk Management Framework (December 2018), Appendix F (Event-Driven Triggers and Significant Changes), Task A-1 Discussion and Task M-2 Discussion (reuse of assessment results)"
+      "NIST SP 800-37 Rev. 2, Risk Management Framework (December 2018), Appendix F (Event-Driven Triggers and Significant Changes), Task A-1 Discussion and Task M-2 Discussion (reuse of assessment results)",
+      "NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls (January 2022), Section 3.2.3.5 Reuse of Assessment Evidence-Related Considerations (https://csrc.nist.gov/pubs/sp/800/53/a/r5/final)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0036",
@@ -195,12 +196,12 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0037",
     "subdomain": "5.4",
-    "stem": "A system that processes information with a high confidentiality impact is being retired. Its solid-state drives still work and will go to an outside electronics recycler, which will resell them; they will not come back to the organization. Following the SP 800-88 Rev. 2 decision flow, which action fits?",
+    "stem": "A system that processes information with a high confidentiality impact is being retired. Its working solid-state drives will be handed to an outside electronics recycler under a contract with no terms protecting the data on them, and they will not come back to the organization. Following the SP 800-88 Rev. 2 decision flow, which action fits?",
     "options": [
       {
         "id": "a",
@@ -212,7 +213,7 @@
       },
       {
         "id": "c",
-        "text": "Destroy the drives instead of releasing them, then validate and document it",
+        "text": "Destroy the drives, validate the result and document it before release",
         "correct": true
       },
       {
@@ -221,14 +222,14 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "In the SP 800-88 Rev. 2 decision flow (Fig. 1), media with a high confidentiality categorization that leaves organizational control is destroyed; purge applies to high media that stays under organizational control. Section 4.3.4 counts media resold outside the organization or sent to a recycler as leaving organizational control. The strongest distractor, purge, is right for the same drives reissued inside the organization. Clear is the path for low or moderate media that stays in, and degaussing should not be used on non-magnetic media such as SSDs.",
+    "rationale": "In the SP 800-88 Rev. 2 decision flow (Fig. 1), media with a high confidentiality categorization that leaves organizational control is destroyed; purge applies to high media that stays under organizational control. Section 4.3.4 counts media resold outside the organization or sent to a recycling facility as leaving organizational control; its example of a provider still under organizational control depends on a contract that specifically protects the information's confidentiality, which this contract lacks. The strongest distractor, purge, is right for the same drives reissued inside the organization; SP 800-88 notes that purge can suit media an organization wants to reuse or sell, but its flow still routes high media leaving control to destroy. Clear is the path for low or moderate media that stays in, and degaussing should not be used on non-magnetic media such as SSDs.",
     "sources": [
       "NIST SP 800-88 Rev. 2, Guidelines for Media Sanitization (September 2025), Section 4.3, Fig. 1 and Section 4.3.4 Control of Media, and Section 3.1.2 Purge Sanitization Method (degaussing) (https://csrc.nist.gov/pubs/sp/800/88/r2/final)"
     ],
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   },
   {
     "id": "issep-0038",
@@ -261,6 +262,6 @@
     "tags": [
       "baseline"
     ],
-    "status": "draft"
+    "status": "reviewed"
   }
 ]
