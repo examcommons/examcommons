@@ -100,6 +100,29 @@ describe("profile in the API", () => {
     expect(adv.card).toEqual({ level: "advanced", format: "8 items, 10 min" });
   });
 
+  it("states the real exam from the exam block and sizes the mock from the mock block", async () => {
+    const root = tmpDir();
+    const dir = path.join(root, "p");
+    fs.cpSync(path.join(packsRoot, "example"), dir, { recursive: true });
+    edit(dir, (p) => {
+      delete p.exam.itemCount;
+      delete p.exam.timeLimitMinutes;
+      p.exam.summary = "Hands-on practical, no items.";
+      p.mock = { itemCount: 8, timeLimitMinutes: 9 };
+      delete p.profile.stats.format;
+    });
+    const a = createApp({ packsDirs: [root], dataDir: tmpDir() });
+    const meta = (await request(a).get("/api/packs/example").expect(200)).body;
+    expect(meta.exam.itemCount).toBeUndefined();
+    expect(meta.exam.summary).toBe("Hands-on practical, no items.");
+    expect(meta.mockSize).toEqual({ itemCount: 8, timeLimitMinutes: 9 });
+    expect(meta.mock.reviewed).toMatchObject({ itemCount: 8, timeLimitMinutes: 9 });
+    const list = (await request(a).get("/api/packs").expect(200)).body;
+    expect(list.packs[0].card.format).toBe("Hands-on practical, no items.");
+    const started = (await request(a).post("/api/attempts").send({ packId: "example", mode: "exam", mock: true }).expect(201)).body;
+    expect(started.timeLimitMinutes).toBe(9);
+  });
+
   it("loads both ends of a related pair, so the app can link them", async () => {
     const list = (await request(app()).get("/api/packs").expect(200)).body;
     const ids = list.packs.map((p: { id: string }) => p.id);

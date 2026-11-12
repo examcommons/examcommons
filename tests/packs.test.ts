@@ -89,6 +89,41 @@ describe("pack validation", () => {
   });
 });
 
+describe("exam and mock blocks", () => {
+  const load = (fn: (p: any) => void) => {
+    const dir = copyExample();
+    edit(path.join(dir, "pack.json"), fn);
+    return loadPack(dir);
+  };
+  it("accepts mock alone with an exam summary", () => {
+    const r = load((p) => {
+      delete p.exam.itemCount;
+      delete p.exam.timeLimitMinutes;
+      p.exam.summary = "Hands-on practical.";
+      p.mock = { itemCount: 10, timeLimitMinutes: 12 };
+    });
+    expect(r.errors).toEqual([]);
+    expect(r.pack?.def.exam.summary).toBe("Hands-on practical.");
+  });
+  it("accepts mock together with the exam numbers", () => {
+    const r = load((p) => { p.mock = { itemCount: 10, timeLimitMinutes: 12 }; });
+    expect(r.errors).toEqual([]);
+  });
+  it("reports an error when there is neither mock nor exam numbers", () => {
+    const r = load((p) => { delete p.exam.itemCount; delete p.exam.timeLimitMinutes; });
+    expect(r.errors.join("\n")).toMatch(/exam\.itemCount: required when the pack has no mock block/);
+    expect(r.errors.join("\n")).toMatch(/exam\.timeLimitMinutes: required when the pack has no mock block/);
+  });
+  it("rejects only one of the two exam numbers beside a mock block", () => {
+    const r = load((p) => { delete p.exam.timeLimitMinutes; p.mock = { itemCount: 10, timeLimitMinutes: 12 }; });
+    expect(r.errors.join("\n")).toMatch(/exam\.timeLimitMinutes: give both/);
+  });
+  it("rejects a malformed mock block", () => {
+    const r = load((p) => { p.mock = { itemCount: 0 }; });
+    expect(r.errors.join("\n")).toMatch(/mock\./);
+  });
+});
+
 describe("provider, exam identity and resources", () => {
   const resource = { title: "A source", url: "https://example.org/a", category: "free", cost: "free", note: "n", lastChecked: "2026-11-11" };
 
