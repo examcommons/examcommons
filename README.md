@@ -44,7 +44,7 @@ These use the ISC2 AI Security pilot pack and practice data.
 
 **The catalog** lists every pack by provider, with its level, format and fee.
 
-<img src="docs/assets/screenshots/catalog.png" alt="The catalog page, with CompTIA, example and ISC2 packs shown as cards grouped by provider" width="800">
+<img src="docs/assets/screenshots/catalog.png" alt="The catalog page, with exam packs shown as cards grouped by provider" width="800">
 
 **A pack's Home page** opens with its certification profile: who the exam is for, eligibility and vital stats, each fact with its source and the date it was checked.
 
