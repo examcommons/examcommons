@@ -10,3 +10,4 @@ Maintenance notes for this pack: open debt and upkeep dates. Not shown in the ap
 ## Debt remaining from the mock-versus-real-exam fix
 
 - **CompTIA counts (pre-existing).** Security+ says "90 items" where CompTIA says "up to 90".
+- **Going back.** CompTIA describes Next and Previous buttons on its exams, which bears on the `exam.linear` item in `docs/BACKLOG.md`.

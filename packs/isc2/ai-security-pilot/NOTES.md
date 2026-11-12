@@ -20,3 +20,10 @@ Found by the independent review of the Domain 4 batch (November 11, 2026). Each 
 Found by the independent review of the Domain 2 batch (November 11, 2026). Each is LOW.
 - **A recurring single dissent.** isc2ai-2048 drew Sonnet's wrong answer in 2 of 4 runs while the other three families answered correctly; watch it after the next edit.
 - **ISO/IEC 42001 clause citations** now point to the catalog page or the outline bullet, because the standard's text is not public; no key depends on a clause number.
+
+## Debt remaining from the ISC2 AI Domain 1 growth batch
+
+Found by the independent review (November 11, 2026). Each is LOW.
+- **Options-only margin.** 8 of 21 items are still identifiable from the options alone, on knowledge; for more margin, recast 1011, 1013 or 1020 with distractors from the same family.
+- **Missing device.** No Domain 1 item keys an "in place" control that the stem shows is misconfigured.
+

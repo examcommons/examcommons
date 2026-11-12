@@ -14,3 +14,4 @@ These were found by the independent review of the Network+ baseline (November 11
 ## Debt remaining from the mock-versus-real-exam fix
 
 - **CompTIA counts (pre-existing).** Network+ says "90 items" where CompTIA says "up to 90".
+- **Going back.** CompTIA describes Next and Previous buttons on its exams, which bears on the `exam.linear` item in `docs/BACKLOG.md`.

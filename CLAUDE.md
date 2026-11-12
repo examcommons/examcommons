@@ -20,7 +20,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `docs/BACKLOG.md`: known issues and checks still to run. Remove an entry in the change that fixes it.
 - `packs/<provider>/<exam>/`: the community catalog of exam packs.
 - `packs/example/`: a small fictional pack, used as the demo and the test fixture.
-- `Dockerfile`, `docker-compose.yml`: the optional container (multi-stage, non-root). Compose mounts `./packs-local` and `./data`.
+- `Dockerfile`, `docker-compose.yml`: the optional container (multi-stage, non-root). Compose mounts `./packs-local` and keeps attempts in a named volume at `/data`.
 - `tests/`: Vitest, with supertest for the API. `tests/fixtures/packs/` holds fictional packs that exist only to test the app.
 
 ## Commands
