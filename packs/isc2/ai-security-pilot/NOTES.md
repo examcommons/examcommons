@@ -27,3 +27,10 @@ Found by the independent review (November 11, 2026). Each is LOW.
 - **Options-only margin.** 8 of 21 items are still identifiable from the options alone, on knowledge; for more margin, recast 1011, 1013 or 1020 with distractors from the same family.
 - **Missing device.** No Domain 1 item keys an "in place" control that the stem shows is misconfigured.
 
+
+## Debt remaining from the ISC2 AI Domain 6 growth batch
+
+Found by the writer and the two independent reviews of the Domain 6 batch (November 11, 2026). Each is LOW.
+- **Topics only present as distractors.** Three cases have no item of their own: a deployer becoming the provider by changing a system's intended purpose (EU AI Act Art. 25), checking a certifier's accreditation, and a leaked system prompt rated High because the prompt alone enforces a business limit (6029 now keys the case where the tool enforces it). Give each an item in the next round.
+- **Options-only leaks by wording.** isc2ai-6009, 6010, 6029, 6030, 6036, 6040 and 6041 are still identifiable from the options alone even though the stem decides the key; recast the scenario framing in a later round. 6002 (MAESTRO), 6018 (C2PA), 6021 (AIBOM), 6027 (ART) and 6035 (OWASP LLM10) leak only because the key is the one named concept, and stay as they are.
+- **Focus quiz drafts toggle.** It shows no count of draft items in the selected subdomains (an app item; see docs/BACKLOG.md if it is filed there).
