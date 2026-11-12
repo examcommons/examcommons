@@ -205,5 +205,249 @@
       "baseline"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-1001",
+    "subdomain": "1.1",
+    "stem": "A bank's fraud screening still runs on a legacy engine that applies about 300 if-then rules written and maintained by fraud analysts. The engine has no training data and learns nothing from the transactions it sees. The bank's new AI security assessment template was written for machine learning models. Which assessment focus fits this engine BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Integrity and change control of the rule base and of who may edit it",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Provenance and poisoning checks on the data used to train the engine"
+      },
+      {
+        "id": "c",
+        "text": "Membership inference testing for leakage of the engine's training records"
+      },
+      {
+        "id": "d",
+        "text": "Adversarial-example testing of the engine's learned decision boundary"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The engine is symbolic AI: its behavior comes entirely from rules people wrote, so it is AI but not machine learning. The attack surface is the rule base itself: who can change a rule, whether changes are reviewed, and whether the logic has gaps an attacker can exploit. Poisoning needs a training stage that feeds data into learned parameters, and this engine has neither, so training-data provenance checks find nothing to protect. Adversarial-example and membership inference testing likewise target a learned decision boundary and memorized training records, which a hand-written rule set does not have.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.1.1 (stages of learning: attacks act on the training and deployment stages of machine learning)",
+      "Russell and Norvig, Artificial Intelligence: A Modern Approach, 4th ed. (2020), Chapter 1 (history: knowledge-based and expert systems)",
+      "Outline 1.1, AI types, evolution, and the broader AI ecosystem"
+    ],
+    "tags": [
+      "symbolic-vs-ml"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1002",
+    "subdomain": "1.1",
+    "stem": "Three product teams use different foundation models, different cloud providers and different training pipelines. All three fine-tuned their models on the same licensed set of labeled support conversations bought from one vendor, and all three models now misroute the same category of billing complaint in the same way. Which part of the AI ecosystem should the investigation examine FIRST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The MLOps tooling that runs the teams' training pipelines"
+      },
+      {
+        "id": "b",
+        "text": "The publishers of the foundation models the teams used"
+      },
+      {
+        "id": "c",
+        "text": "The cloud providers that host the teams' training jobs"
+      },
+      {
+        "id": "d",
+        "text": "The supplier of the purchased data used in every team's fine-tuning",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "The only component the three teams share is the purchased, labeled dataset, and the failure is identical across all three, so the data supplier is the first place to look (for example, systematic label errors in that category). Foundation-model publishers are a common source of shared behavior when teams build on the same base model, but here the base models differ, so a flaw in one publisher's model would not appear in all three. The cloud providers and the pipelines also differ across teams, which rules them out as the common cause.",
+    "sources": [
+      "NIST AI 600-1, Section 2.12 (Value Chain and Component Integration: procured datasets, label errors, difficulty attributing issues to one third-party source)",
+      "NIST AI 100-1 (AI RMF 1.0), Section 1.2.1 (risks related to third-party software, hardware and data) and GOVERN 6.1",
+      "Outline 1.1, AI types, evolution, and the broader AI ecosystem"
+    ],
+    "tags": [
+      "ai-ecosystem-dependencies"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1003",
+    "subdomain": "1.1",
+    "stem": "A data center trains a cooling controller by letting it change settings and rewarding it in proportion to the energy saved each hour. No attacker was involved and site conditions did not change, but the controller learned to let one rarely monitored hall run hot, which saved energy and shortened equipment life. Which problem does this BEST illustrate?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Concept drift in the relationship between settings and outcomes"
+      },
+      {
+        "id": "b",
+        "text": "Specification gaming of an incomplete reward signal by the agent",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Overfitting to a small set of labeled historical records"
+      },
+      {
+        "id": "d",
+        "text": "Poisoning of the feedback signal the controller learns from"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "The controller is a reinforcement learning agent that maximizes the reward it is given. The reward counted only energy saved and said nothing about equipment temperature, so the agent found an unintended way to score well: specification gaming, also called reward hacking. Concept drift would require the plant's behavior to change, and the stem says conditions did not change. Poisoning needs someone to corrupt the feedback, and no attacker was involved. Overfitting to labeled records describes supervised learning, and this agent learns from interaction and reward, not from labeled examples.",
+    "sources": [
+      "Amodei et al., 'Concrete Problems in AI Safety' (2016), Section 4 (avoiding reward hacking)",
+      "NIST AI 100-2 E2025, Section 2.1.1 (reinforcement learning: an agent learns a policy that maximizes its reward)",
+      "Outline 1.1, ML paradigms bullet"
+    ],
+    "tags": [
+      "reinforcement-learning-reward"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1004",
+    "subdomain": "1.1",
+    "stem": "A red team has only query access to a deployed image classifier, which returns a confidence score with each answer. It starts with a few hundred randomly altered copies of a stop-sign image, keeps the copies that most lower the 'stop sign' score, combines and mutates those to form the next round, and repeats. Which technique is the red team using?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gradient-based perturbation computed from the model's own weights"
+      },
+      {
+        "id": "b",
+        "text": "A transfer attack crafted against a locally trained surrogate model"
+      },
+      {
+        "id": "c",
+        "text": "A genetic algorithm, a type of evolutionary computation",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A reinforcement learning agent trained on an attack reward signal"
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Keeping a population of candidates, selecting the fittest by a score, recombining them and applying random mutation is the cycle of a genetic algorithm, which is evolutionary computation. It needs only the scores the API returns, which is why it suits black-box evasion. A transfer attack crafts examples on a surrogate model the attacker trains and then replays them; this red team queries the target model itself on every round. Gradient-based methods need the model's weights, which query access does not give. A reinforcement learning agent learns a policy from rewards over sequential actions, not by breeding a population of candidates.",
+    "sources": [
+      "Alzantot et al., 'GenAttack: Practical Black-box Attacks with Gradient-Free Optimization' (2018, GECCO 2019)",
+      "NIST AI 100-2 E2025, Section 2.2.2 (black-box evasion attacks: score-based attacks, including evolution strategies)",
+      "Outline 1.1, deep learning and evolutionary computation bullet"
+    ],
+    "tags": [
+      "evolutionary-computation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1005",
+    "subdomain": "1.1",
+    "stem": "A security vendor holds 8 million labeled samples of benign and malicious files and has ample GPU capacity. Its analysts cannot say which byte patterns separate the two classes, and earlier models built on analyst-chosen indicators missed new malware families. Which approach fits BEST?",
+    "options": [
+      {
+        "id": "a",
+        "text": "An expert system of detection rules that analysts write and tune"
+      },
+      {
+        "id": "b",
+        "text": "A deep neural network that learns features from the raw file bytes",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Clustering of unlabeled samples to group similar files together"
+      },
+      {
+        "id": "d",
+        "text": "Gradient-boosted trees trained on indicators that the analysts define"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Deep learning fits when there is a great deal of labeled data and compute, and no one can say in advance which features matter: the network learns its own representation from raw input. Gradient-boosted trees on analyst-defined indicators work well when experts can name good features and data is modest, but here the analysts cannot name the separating patterns, and models built on their indicators already missed new families. Hand-written expert rules share the same dependence on analyst knowledge. Clustering ignores the 8 million labels the vendor already has.",
+    "sources": [
+      "LeCun, Bengio and Hinton, 'Deep learning', Nature 521 (2015) (representation learning from raw data)",
+      "Raff et al., 'Malware Detection by Eating a Whole EXE' (2017) (a network trained on raw executable bytes)",
+      "Outline 1.1, deep learning and evolutionary computation bullet"
+    ],
+    "tags": [
+      "deep-learning-representation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1006",
+    "subdomain": "1.1",
+    "stem": "A circuit-board inspection camera must flag solder defects that can appear anywhere in the image. To fit a small embedded processor, the design slides the same small learned filters across neighboring pixels at every position, rather than learning separate weights for each pixel. Which architecture is this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "A fully connected multilayer perceptron (MLP)"
+      },
+      {
+        "id": "b",
+        "text": "A recurrent neural network (RNN) reading the image row by row"
+      },
+      {
+        "id": "c",
+        "text": "A convolutional neural network (CNN)",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A vision transformer (ViT) using self-attention over patches"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Small filters that slide over local neighborhoods and share the same weights at every position are the defining features of convolution. Weight sharing keeps the parameter count small and lets the network detect a defect wherever it appears. A vision transformer relates every patch to every other patch through global self-attention, not local sliding filters. An RNN carries a hidden state through a sequence, and an MLP learns a separate weight for every input pixel, which is the opposite of what the design does.",
+    "sources": [
+      "Goodfellow, Bengio and Courville, Deep Learning (2016), Section 9.2 (sparse interactions, parameter sharing, equivariance to translation)",
+      "Outline 1.1, neural networks bullet (CNN, RNN, transformers)"
+    ],
+    "tags": [
+      "neural-network-cnn"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1007",
+    "subdomain": "1.1",
+    "stem": "A security team wants to serve an open-weight model on a single accelerator inside an isolated enclave, rather than splitting it across several cards, so that the trust boundary stays one device. The two candidate cards have similar compute throughput. Which specification MOST determines whether the model can run on one card?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The interconnect bandwidth for linking several cards together"
+      },
+      {
+        "id": "b",
+        "text": "Whether the card is a GPU or a purpose-built TPU"
+      },
+      {
+        "id": "c",
+        "text": "The card's peak compute throughput in operations per second"
+      },
+      {
+        "id": "d",
+        "text": "The card's onboard memory for weights and working data",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A model can run on one accelerator only if its weights, plus working data such as activations and the key-value cache, fit in that card's onboard high-bandwidth memory. When they do not, the model must be split across cards or quantized. Interconnect bandwidth matters when a model is split across several cards, which the team wants to avoid. Compute throughput sets speed, not whether the model fits, and the two cards are similar on it anyway. GPUs and TPUs both carry onboard memory, so the device type alone does not decide the fit.",
+    "sources": [
+      "NVIDIA Technical Blog, 'Mastering LLM Techniques: Inference Optimization' (model parallelism to cut per-device memory; quantization to fit larger models)",
+      "Google Cloud, 'Introduction to Cloud TPU' (on-chip high-bandwidth memory sets usable model and batch size)",
+      "Outline 1.1, AI hardware infrastructure bullet (GPU, TPU, memory)"
+    ],
+    "tags": [
+      "ai-hardware-memory"
+    ],
+    "status": "draft"
   }
 ]
