@@ -108,6 +108,11 @@ Found by the independent verify of the fixes for the pre-publication review (Nov
 - **LOW: inline review comments now post.** Listing the inline-comment tool starts the action's inline-comment server; mention it in the first pull request's body.
 - **LOW: possibly closed.** "The repository-settings steps do not prove the maintainer is a direct collaborator" looks covered by the settings script's permission read-back; close it once confirmed.
 
+### Quiz drafts toggle gives no count
+
+- **What:** on the focus quiz screen, "Include draft questions" does not say how many draft items exist in the selected subdomains, so a learner cannot tell whether the toggle changes anything. LOW.
+- **Suggested fix:** show the draft count next to the toggle for the current selection.
+
 ## Checks still to run
 
 The v0.1 verify and the fix round that followed it did not do these. Run them before calling v0.1 done.
