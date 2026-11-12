@@ -74,7 +74,7 @@ export function buildPrompt(examName: string, items: BlindItem[], noStem: boolea
   }
   lines.push(
     `You are a candidate sitting a practice exam for: ${examName}.`,
-    "Answer closed-book from your own knowledge. Do not use tools, files, or the web.",
+    "Answer closed-book from your own knowledge. Do not use tools, run commands, read files or search the web: your working folder is empty on purpose.",
     "Each item has exactly one BEST answer, as the certifying body would key it.",
     "For every item give: the letter you choose, your confidence from 1 (guess) to 5 (certain),",
     "the runner-up letter you would pick second, and why in 25 words or fewer.",

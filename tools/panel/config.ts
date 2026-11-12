@@ -2,25 +2,28 @@ import fs from "node:fs";
 import { z } from "zod";
 
 /**
- * Placeholders an argv element may contain. Each expands to a path or number the tool controls,
- * never to question text, so an argument can never carry a stem or an option.
+ * Placeholders an argv element may contain. Each expands to a path or number the tool controls.
+ * {promptText} is the one exception: it must be a whole element, so the prompt is passed as one
+ * literal argument and is never spliced into another argument's text.
  */
-export const PLACEHOLDERS = ["promptFile", "schemaFile", "workdir", "outFile", "timeoutSeconds", "timeoutMinutes"] as const;
+export const PLACEHOLDERS = ["promptFile", "schemaFile", "workdir", "outFile", "timeoutSeconds", "cliTimeoutSeconds", "promptText"] as const;
 const PLACEHOLDER_RE = /\{(env:[A-Za-z_][A-Za-z0-9_]*|[A-Za-z]+)\}/g;
+export const PROMPT_TEXT = "{promptText}";
+
+/** Seconds a CLI's own time limit stops short of the hard kill, so it can exit and report first. */
+export const CLI_TIMEOUT_MARGIN = 30;
 
 const answerSchema = z.discriminatedUnion("from", [
   z.object({ from: z.literal("stdout") }).strict(),
   z.object({ from: z.literal("file") }).strict(),
   z.object({
     from: z.literal("envelope"),
-    /** Field of the JSON on stdout that holds the answers object. */
-    field: z.string().min(1),
-    /** Field that says how the call went; anything but `successValue` is a dropout. */
-    outcomeField: z.string().min(1),
-    successValue: z.string().min(1).default("success"),
-    /** Top-level fields copied into the dropout reason when present, such as a quota reset time. */
-    detailFields: z.array(z.string().min(1)).default([]),
-  }).strict(),
+    /** Fields of the JSON object on stdout to look in for the answer, in order. An object is used as is; a string is parsed leniently. */
+    fields: z.array(z.string().min(1)).min(1),
+    /** Optional status field; any value outside `successValues` is a dropout that names the value. */
+    statusField: z.string().min(1).optional(),
+    successValues: z.array(z.string().min(1)).min(1).optional(),
+  }).strict().refine((a) => !a.statusField === !a.successValues, { message: "statusField and successValues go together" }),
 ]);
 
 const panelistSchema = z.object({
@@ -29,17 +32,15 @@ const panelistSchema = z.object({
   description: z.string().optional(),
   enabled: z.boolean().default(true),
   argv: z.array(z.string()).min(1, "needs at least the program to run"),
-  prompt: z.enum(["stdin", "file"]),
+  prompt: z.enum(["stdin", "file", "argument"]),
   answer: answerSchema,
+  /** Hard limit: the process is killed when it is reached, and the panelist drops out with "timeout". */
   timeoutSeconds: z.number().int().positive(),
-  /** Extra seconds after the timeout before the process is killed, for a CLI that enforces its own timeout. */
-  graceSeconds: z.number().int().min(0).default(30),
-  retry: z.object({
-    outcomes: z.array(z.string().min(1)).min(1),
-    delaySeconds: z.number().min(0),
-  }).strict().optional(),
+  /** Extra attempts after a dropout. One at most: a provider that fails twice is reported, not hammered. */
+  retries: z.number().int().min(0).max(1).default(0),
+  retryDelaySeconds: z.number().min(0).default(60),
 }).strict().superRefine((p, ctx) => {
-  if (p.argv[0] === "") ctx.addIssue({ code: "custom", path: ["argv", 0], message: "the program name is empty" });
+  if (p.argv[0] === "" || p.argv[0]?.includes("{")) ctx.addIssue({ code: "custom", path: ["argv", 0], message: "the first element must name the program" });
   p.argv.forEach((arg, i) => {
     for (const m of arg.matchAll(PLACEHOLDER_RE)) {
       const name = m[1]!;
@@ -47,15 +48,22 @@ const panelistSchema = z.object({
         ctx.addIssue({ code: "custom", path: ["argv", i], message: `unknown placeholder {${name}}; use one of ${PLACEHOLDERS.map((x) => `{${x}}`).join(", ")} or {env:NAME}` });
       }
     }
+    if (arg.includes(PROMPT_TEXT) && arg !== PROMPT_TEXT) {
+      ctx.addIssue({ code: "custom", path: ["argv", i], message: "{promptText} must be a whole argument on its own, never part of a longer one" });
+    }
   });
+  const promptArgs = p.argv.filter((a) => a === PROMPT_TEXT).length;
+  if (p.prompt === "argument" && promptArgs !== 1) {
+    ctx.addIssue({ code: "custom", path: ["argv"], message: 'prompt is "argument", so exactly one element must be {promptText}' });
+  }
+  if (p.prompt !== "argument" && p.argv.some((a) => a.includes(PROMPT_TEXT))) {
+    ctx.addIssue({ code: "custom", path: ["argv"], message: '{promptText} is allowed only when prompt is "argument"' });
+  }
   if (p.prompt === "file" && !p.argv.some((a) => a.includes("{promptFile}"))) {
     ctx.addIssue({ code: "custom", path: ["argv"], message: 'prompt is "file" but no argument contains {promptFile}' });
   }
   if (p.answer.from === "file" && !p.argv.some((a) => a.includes("{outFile}"))) {
-    ctx.addIssue({ code: "custom", path: ["argv"], message: 'answer is read from a file but no argument contains {outFile}' });
-  }
-  if (p.retry && p.answer.from !== "envelope") {
-    ctx.addIssue({ code: "custom", path: ["retry"], message: "retry needs an envelope answer, which is the only kind that reports an outcome" });
+    ctx.addIssue({ code: "custom", path: ["argv"], message: "answer is read from a file but no argument contains {outFile}" });
   }
 });
 
@@ -105,6 +113,7 @@ export interface ArgvValues {
   workdir: string;
   outFile: string;
   timeoutSeconds: number;
+  promptText: string;
 }
 
 /** Expands placeholders in each argument. Throws naming the variable when an {env:NAME} is unset. */
@@ -115,15 +124,19 @@ export function expandArgv(argv: string[], v: ArgvValues, env: NodeJS.ProcessEnv
     workdir: v.workdir,
     outFile: v.outFile,
     timeoutSeconds: String(v.timeoutSeconds),
-    timeoutMinutes: String(Math.max(1, Math.ceil(v.timeoutSeconds / 60))),
+    cliTimeoutSeconds: String(Math.max(1, v.timeoutSeconds - CLI_TIMEOUT_MARGIN)),
   };
-  return argv.map((arg) => arg.replace(PLACEHOLDER_RE, (whole, name: string) => {
-    if (name.startsWith("env:")) {
-      const key = name.slice(4);
-      const val = env[key];
-      if (val === undefined || val === "") throw new Error(`environment variable ${key} is not set`);
-      return val;
-    }
-    return values[name] ?? whole;
-  }));
+  return argv.map((arg) => {
+    // Validation guarantees {promptText} only ever stands alone, so it is substituted whole.
+    if (arg === PROMPT_TEXT) return v.promptText;
+    return arg.replace(PLACEHOLDER_RE, (whole, name: string) => {
+      if (name.startsWith("env:")) {
+        const key = name.slice(4);
+        const val = env[key];
+        if (val === undefined || val === "") throw new Error(`environment variable ${key} is not set`);
+        return val;
+      }
+      return values[name] ?? whole;
+    });
+  });
 }

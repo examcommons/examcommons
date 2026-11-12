@@ -121,7 +121,7 @@ function scoringFixture() {
   const results: PanelistResult[] = [
     { name: "alpha", family: "Family A", ok: true, exitCode: 0, seconds: 4, attempts: 1, argv: ["a"], answers: [ans("q1", "A"), ans("q2", "B"), ans("q3", "D", 2)] },
     { name: "beta", family: "Family B", ok: true, exitCode: 0, seconds: 5, attempts: 1, argv: ["b"], answers: [ans("q1", "B"), ans("q3", "D"), ans("other", "A")] },
-    { name: "gamma", family: "Family C", ok: false, error: "outcome quota (quota_resets_at 2030-01-02)", exitCode: 1, seconds: 2, attempts: 1, argv: ["g"] },
+    { name: "gamma", family: "Family C", ok: false, error: "status QUOTA_EXHAUSTED", exitCode: 1, seconds: 2, attempts: 1, argv: ["g"] },
   ];
   return { meta, keys, results };
 }
@@ -134,7 +134,7 @@ describe("scoring and the report", () => {
       { name: "alpha", family: "Family A", answered: 3, correct: 2, seconds: 4 },
       { name: "beta", family: "Family B", answered: 2, correct: 2, seconds: 5 },
     ]);
-    expect(s.dropouts).toEqual([{ name: "gamma", family: "Family C", reason: "outcome quota (quota_resets_at 2030-01-02)" }]);
+    expect(s.dropouts).toEqual([{ name: "gamma", family: "Family C", reason: "status QUOTA_EXHAUSTED" }]);
     expect(s.flags.get("q1")).toBeUndefined();
     expect(s.flags.get("q2")!.map((f) => `${f.panelist}:${f.kind}`)).toEqual(["alpha:disagrees", "beta:no answer"]);
     expect(s.flags.get("q3")!.map((f) => `${f.panelist}:${f.kind}`)).toEqual(["alpha:low confidence"]);
@@ -144,8 +144,8 @@ describe("scoring and the report", () => {
   it("names who ran, warns about dropouts and translates letters back to pack option ids", () => {
     const { meta, keys, results } = scoringFixture();
     const report = renderReport(meta, keys, results, scoreRun(meta, keys, results));
-    expect(report).toContain("- Panelists run: alpha (Family A): scored, 4s; beta (Family B): scored, 5s; gamma (Family C): dropped out, outcome quota (quota_resets_at 2030-01-02).");
-    expect(report).toContain("**WARNING: 1 panelist(s) dropped out and are NOT scored: gamma (outcome quota (quota_resets_at 2030-01-02)).**");
+    expect(report).toContain("- Panelists run: alpha (Family A): scored, 4s; beta (Family B): scored, 5s; gamma (Family C): dropped out, status QUOTA_EXHAUSTED.");
+    expect(report).toContain("**WARNING: 1 panelist(s) dropped out and are NOT scored: gamma (status QUOTA_EXHAUSTED).**");
     expect(report).toContain("| alpha | Family A | 3 of 3 | 2 | 67% | 4s |");
     expect(report).toContain("| beta | Family B | 2 of 3 | 2 | 100% | 5s |");
     expect(report).not.toMatch(/\| gamma \|/);
@@ -199,8 +199,9 @@ describe("config validation", () => {
       panelists: [
         { name: "Bad Name", family: "F", argv: "codex exec -", prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 60 },
         { name: "p2", family: "F", argv: ["tool", "{prompt}"], prompt: "file", answer: { from: "file" }, timeoutSeconds: 60 },
-        { name: "p3", family: "F", argv: ["tool"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 60, retry: { outcomes: ["x"], delaySeconds: 1 } },
+        { name: "p3", family: "F", argv: ["tool", "--prompt={promptText}"], prompt: "argument", answer: { from: "stdout" }, timeoutSeconds: 60, retries: 2 },
         { name: "p3", family: "F", argv: ["tool"], prompt: "pipe", answer: { from: "stdout" }, timeoutSeconds: 0, shell: true },
+        { name: "p5", family: "F", argv: ["tool", "{promptText}"], prompt: "stdin", answer: { from: "envelope", fields: [], statusField: "status" }, timeoutSeconds: 60 },
       ],
     };
     const { config, errors } = parseConfig(bad);
@@ -211,10 +212,15 @@ describe("config validation", () => {
     expect(text).toMatch(/panelists\[1\]\.argv\[1\]: unknown placeholder \{prompt\}/);
     expect(text).toMatch(/panelists\[1\]\.argv: prompt is "file" but no argument contains \{promptFile\}/);
     expect(text).toMatch(/panelists\[1\]\.argv: answer is read from a file but no argument contains \{outFile\}/);
-    expect(text).toMatch(/panelists\[2\]\.retry: retry needs an envelope answer/);
+    expect(text).toMatch(/panelists\[2\]\.argv\[1\]: \{promptText\} must be a whole argument/);
+    expect(text).toMatch(/panelists\[2\]\.argv: prompt is "argument", so exactly one element must be \{promptText\}/);
+    expect(text).toMatch(/panelists\[2\]\.retries/);
     expect(text).toMatch(/panelists\[3\]\.prompt/);
     expect(text).toMatch(/panelists\[3\]\.timeoutSeconds/);
     expect(text).toMatch(/panelists\[3\]: .*shell/i);
+    expect(text).toMatch(/panelists\[4\]\.argv: \{promptText\} is allowed only when prompt is "argument"/);
+    expect(text).toMatch(/panelists\[4\]\.answer\.fields/);
+    expect(text).toMatch(/panelists\[4\]\.answer: statusField and successValues go together/);
   });
 
   it("rejects duplicate names and an empty panel", () => {
@@ -224,10 +230,10 @@ describe("config validation", () => {
     expect(parseConfig({ panelists: [] }).errors.join("\n")).toMatch(/needs at least one panelist/);
   });
 
-  it("expands placeholders to paths and numbers only, and names an unset environment variable", () => {
-    const v = { promptFile: "/x/prompt.md", schemaFile: "/x/schema.json", workdir: "/w", outFile: "/x/out", timeoutSeconds: 61 };
-    expect(expandArgv(["t", "--p={promptFile}", "{timeoutMinutes}", "{env:PANEL_TEST_VAR}", "{}"], v, { PANEL_TEST_VAR: "ok" }))
-      .toEqual(["t", "--p=/x/prompt.md", "2", "ok", "{}"]);
+  it("expands placeholders, passes the prompt text only as a whole argument, and names an unset environment variable", () => {
+    const v = { promptFile: "/x/prompt.md", schemaFile: "/x/schema.json", workdir: "/w", outFile: "/x/out", timeoutSeconds: 100, promptText: "Q {promptFile} $(x) 'y'" };
+    expect(expandArgv(["t", "--p={promptFile}", "{cliTimeoutSeconds}s", "{env:PANEL_TEST_VAR}", "{}", "{promptText}"], v, { PANEL_TEST_VAR: "ok" }))
+      .toEqual(["t", "--p=/x/prompt.md", "70s", "ok", "{}", "Q {promptFile} $(x) 'y'"]);
     expect(() => expandArgv(["{env:PANEL_TEST_MISSING}"], v, {})).toThrow("environment variable PANEL_TEST_MISSING is not set");
   });
 });
@@ -259,30 +265,39 @@ describe("end-to-end run against the example pack with stub panelists", () => {
     const dir = tmpDir();
     const allRight = writeMap(dir, "right", (_q, c) => ({ text: c }));
     const someWrong = writeMap(dir, "wrong", (q, c, o) => q === "ex-0001" ? { text: o[0]! } : q === "ex-0002" ? null : q === "ex-0003" ? { text: c, confidence: 1 } : { text: c });
-    const counter = path.join(dir, "unavailable-once");
+    const counter = path.join(dir, "fail-once");
     const configFile = stubSetup(dir, [
       { name: "stdout", family: "Stub (stdout)", argv: [node, stub, "--map", allRight], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
       { name: "file", family: "Stub (file)", argv: [node, stub, "--map", someWrong, "--mode", "file", "--out", "{outFile}"], prompt: "stdin", answer: { from: "file" }, timeoutSeconds: 30 },
-      { name: "envelope", family: "Stub (envelope)", argv: [node, stub, "--map", allRight, "--mode", "envelope", "--prompt-file", "{promptFile}", "--unavailable-once", counter], prompt: "file", answer: { from: "envelope", field: "answer", outcomeField: "outcome" }, timeoutSeconds: 30, retry: { outcomes: ["unavailable"], delaySeconds: 0 } },
-      { name: "quota", family: "Stub (quota)", argv: [node, stub, "--map", allRight, "--outcome", "quota", "--prompt-file", "{promptFile}"], prompt: "file", answer: { from: "envelope", field: "answer", outcomeField: "outcome", detailFields: ["quota_resets_at"] }, timeoutSeconds: 30 },
-      { name: "garbage", family: "Stub (garbage)", argv: [node, stub, "--map", allRight, "--garbage"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
-      { name: "missing", family: "Stub (missing)", argv: ["examcommons-no-such-cli-xyz"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
+      { name: "envelope", family: "Stub (envelope)", argv: [node, stub, "--map", allRight, "--mode", "envelope", "--prompt-file", "{promptFile}", "--fail-once", counter], prompt: "file", answer: { from: "envelope", fields: ["structured_output", "response"], statusField: "status", successValues: ["SUCCESS"] }, timeoutSeconds: 30, retries: 1, retryDelaySeconds: 0 },
+      { name: "argtext", family: "Stub (argument)", argv: [node, stub, "--map", allRight, "--mode", "envelope-text", "--prompt-text", "{promptText}"], prompt: "argument", answer: { from: "envelope", fields: ["structured_output", "result", "response"] }, timeoutSeconds: 30 },
+      { name: "quota", family: "Stub (status)", argv: [node, stub, "--map", allRight, "--status", "QUOTA_EXHAUSTED"], prompt: "stdin", answer: { from: "envelope", fields: ["structured_output", "response"], statusField: "status", successValues: ["SUCCESS"] }, timeoutSeconds: 30 },
+      { name: "crash", family: "Stub (crash)", argv: [node, stub, "--map", allRight, "--crash"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30, retries: 1, retryDelaySeconds: 0 },
+      { name: "prose", family: "Stub (prose)", argv: [node, stub, "--map", allRight, "--prose"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
+      { name: "empty", family: "Stub (empty)", argv: [node, stub, "--map", allRight, "--empty"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
+      { name: "missing", family: "Stub (missing)", argv: ["examcommons-no-such-cli-xyz"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30, retries: 1, retryDelaySeconds: 0 },
       { name: "noenv", family: "Stub (env)", argv: [node, "{env:EXAMCOMMONS_PANEL_UNSET_VAR}"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
       { name: "off", family: "Stub (disabled)", enabled: false, argv: [node, stub, "--map", allRight], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 30 },
     ]);
     const runDir = path.join(dir, "run");
     const { results } = await cmdRun({ packDir: examplePackDir, runDir, configFile, log: quiet });
     const by = Object.fromEntries(results.map((r) => [r.name, r]));
-    expect(Object.keys(by).sort()).toEqual(["envelope", "file", "garbage", "missing", "noenv", "quota", "stdout"]);
+    const names = ["argtext", "crash", "empty", "envelope", "file", "missing", "noenv", "prose", "quota", "stdout"];
+    expect(Object.keys(by).sort()).toEqual(names);
 
     expect(by.stdout).toMatchObject({ ok: true, exitCode: 0, attempts: 1 });
     expect(by.stdout!.answers!.length).toBe(12);
     expect(by.envelope).toMatchObject({ ok: true, attempts: 2 });
+    expect(by.argtext).toMatchObject({ ok: true, attempts: 1 });
+    expect(by.argtext!.answers![0]!.why).toContain("stub\npicked");
+    expect(by.argtext!.argv).toContain("<prompt>");
+    expect(by.argtext!.argv.join(" ")).not.toContain("###");
     expect(by.file!.answers!.length).toBe(11);
-    expect(by.quota).toMatchObject({ ok: false, error: "outcome quota (quota_resets_at 2030-01-01T00:00:00Z)" });
-    expect(by.garbage!.ok).toBe(false);
-    expect(by.garbage!.error).toMatch(/^exit code 3: no JSON object in output; stderr: stub: refusing to answer$/);
-    expect(by.missing).toMatchObject({ ok: false, error: "command not found: examcommons-no-such-cli-xyz" });
+    expect(by.quota).toMatchObject({ ok: false, error: "status QUOTA_EXHAUSTED" });
+    expect(by.crash).toMatchObject({ ok: false, attempts: 2, exitCode: 3, error: "exit code 3; stderr: stub: starting | stub: capacity exceeded | stub: giving up" });
+    expect(by.prose).toMatchObject({ ok: false, error: "no JSON object in output" });
+    expect(by.empty).toMatchObject({ ok: false, error: "empty output" });
+    expect(by.missing).toMatchObject({ ok: false, attempts: 1, error: "command not found: examcommons-no-such-cli-xyz" });
     expect(by.noenv).toMatchObject({ ok: false, error: "environment variable EXAMCOMMONS_PANEL_UNSET_VAR is not set" });
 
     // Each panelist started in an empty folder, and nothing it was given points at the run folder.
@@ -290,7 +305,7 @@ describe("end-to-end run against the example pack with stub panelists", () => {
     expect(raw._cwdEntries).toEqual([]);
     for (const r of results) expect(r.argv.join(" ")).not.toContain(runDir);
     const keysText = fs.readFileSync(path.join(runDir, "keys.json"), "utf8");
-    expect(Object.keys(JSON.parse(keysText)).sort()).toEqual(["envelope", "file", "garbage", "missing", "noenv", "quota", "stdout"]);
+    expect(Object.keys(JSON.parse(keysText)).sort()).toEqual(names);
     for (const q of examplePack().questions) {
       const prompt = fs.readFileSync(path.join(runDir, "stdout.prompt.md"), "utf8");
       expect(prompt).not.toContain(q.rationale);
@@ -300,13 +315,15 @@ describe("end-to-end run against the example pack with stub panelists", () => {
     const report = cmdScore(runDir, quiet);
     expect(fs.readFileSync(path.join(runDir, "panel-report.md"), "utf8")).toBe(report);
     expect(report).toContain("# Panel results: Example Certification Body Example Networking Practitioner (12 items)");
-    expect(report).toContain("**WARNING: 4 panelist(s) dropped out and are NOT scored:");
+    expect(report).toContain("**WARNING: 6 panelist(s) dropped out and are NOT scored:");
     expect(report).toContain("missing (command not found: examcommons-no-such-cli-xyz)");
     expect(report).toContain("| stdout | Stub (stdout) | 12 of 12 | 12 | 100% |");
     expect(report).toContain("| envelope | Stub (envelope) | 12 of 12 | 12 | 100% |");
+    expect(report).toContain("| argtext | Stub (argument) | 12 of 12 | 12 | 100% |");
+    expect(report).toContain("crash (Stub (crash)): dropped out, exit code 3; stderr:");
     expect(report).toContain("| file | Stub (file) | 11 of 12 | 10 | 91% |");
     expect(report).toContain("## Flagged items: 3 of 12");
-    expect(report).toMatch(/### ex-0001: 1 of 3 disagree\n- file \(disagrees\): chose [A-D] \(pack option [a-d]/);
+    expect(report).toMatch(/### ex-0001: 1 of 4 disagree\n- file \(disagrees\): chose [A-D] \(pack option [a-d]/);
     expect(report).toContain("- file: no answer");
     expect(report).toMatch(/- file \(low confidence\): .*confidence 1/);
   });
@@ -332,10 +349,10 @@ describe("end-to-end run against the example pack with stub panelists", () => {
     const dir = tmpDir();
     const map = writeMap(dir, "right", (_q, c) => ({ text: c }));
     const configFile = stubSetup(dir, [
-      { name: "slow", family: "Stub", argv: [node, stub, "--map", map, "--sleep", "10000"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 1, graceSeconds: 0 },
+      { name: "slow", family: "Stub", argv: [node, stub, "--map", map, "--sleep", "10000"], prompt: "stdin", answer: { from: "stdout" }, timeoutSeconds: 1 },
     ]);
     const { results } = await cmdRun({ packDir: examplePackDir, runDir: path.join(dir, "run"), configFile, ids: ["ex-0001"], log: quiet });
-    expect(results[0]).toMatchObject({ ok: false, error: "timed out after 1s" });
+    expect(results[0]).toMatchObject({ ok: false, error: "timeout after 1s" });
     expect(results[0]!.seconds).toBeLessThan(5);
   });
 

@@ -4,23 +4,27 @@ The model panel is the blind multi-model check described in [How packs are built
 
 Contributors do not need it. Maintainers run it on every batch before review.
 
+## Which models
+
+This project ran the panel with four model families: Claude (the Claude Code CLI), Codex (the Codex CLI), Gemini and an open-weights model (gpt-oss), both through the Antigravity CLI. The example config shows those four. They are an example, not a requirement: use any providers you like. Any command-line tool that takes a prompt and returns JSON can be a panelist. The point is several families that are wrong in different ways, so a question that only one model family can answer, or that two families read differently, shows up.
+
 ## How it keeps the check blind
 
-- Each panelist gets its own reshuffle of every question's options, from a seeded shuffle, so the same run can be reproduced and no two panelists share letter positions.
+- Each panelist gets its own reshuffle of every question's options, from a seeded shuffle, so a run can be reproduced and no two panelists share letter positions.
 - The prompt holds the stem (unless `--no-stem`) and the option texts, labeled A, B, C, D. It never holds the key, the rationale, the sources, the strongest distractor or the pack's option ids.
 - The answer keys are written only to the run folder. Each panelist runs from its own new, empty working folder, and nothing it is given (its arguments, its prompt) points at the run folder.
-- Panelists are started with an argument array, never through a shell, and question text never appears in an argument: it goes in on stdin or in a prompt file.
+- Panelists are started with an argument array, never through a shell. The prompt goes in on stdin, in a prompt file, or (for a CLI that only takes it that way) as one whole argument; it is never spliced into another argument.
 
 ## Setup
 
-1. Install and sign in to the model CLIs you want on the panel. The example config uses the Codex CLI, the Claude Code CLI and the Antigravity companion's `ask` command; any CLI that can read a prompt and print or write JSON works.
+1. Install and sign in to the model CLIs you want on the panel, and make sure each is on your `PATH`.
 2. Copy the example config and edit it:
 
    ```sh
    cp tools/panel/panel.config.example.json tools/panel/panel.config.json
    ```
 
-   `panel.config.json` is gitignored, because it describes your machine. Programs are looked up on your `PATH`. The two Antigravity entries read the companion script's path from the `AGY_COMPANION` environment variable; set it, or write the path into your local copy.
+   `panel.config.json` is gitignored, because it describes your machine and your accounts.
 
 ## Config
 
@@ -33,26 +37,35 @@ Contributors do not need it. Maintainers run it on every batch before review.
 | `description` | Optional note for you. |
 | `enabled` | Optional, default `true`. A disabled panelist runs only when `--panel` names it. |
 | `argv` | The command as an array: the program, then each argument. Never a shell string. |
-| `prompt` | `stdin` (the prompt is piped in) or `file` (pass `{promptFile}` in `argv`). |
-| `answer` | Where the answer comes from: `{ "from": "stdout" }`, `{ "from": "file" }` (pass `{outFile}` in `argv`), or `{ "from": "envelope", "field": "answer", "outcomeField": "outcome", "successValue": "success", "detailFields": [...] }` for a CLI that prints a JSON object with a status field. Any outcome other than `successValue` is a dropout, and the `detailFields` that are present (such as a quota reset time) are added to its reason. |
-| `timeoutSeconds` | How long the panelist may take. |
-| `graceSeconds` | Optional, default 30. The process is killed at `timeoutSeconds + graceSeconds`, which leaves room for a CLI that enforces the timeout itself. |
-| `retry` | Optional, envelope answers only: `{ "outcomes": ["unavailable"], "delaySeconds": 60 }` retries once, after the delay, when the outcome is in the list. |
+| `prompt` | How the prompt goes in: `stdin` (piped in), `file` (pass `{promptFile}` in `argv`) or `argument` (one element of `argv` is exactly `{promptText}`). |
+| `answer` | Where the answer comes from: `{ "from": "stdout" }`, `{ "from": "file" }` (pass `{outFile}` in `argv`), or `{ "from": "envelope", "fields": [...], "statusField": "...", "successValues": [...] }` for a CLI that prints a JSON object around its answer. The tool takes the first of `fields` that holds the answer: an object is used as is, and text is parsed like any other output. `statusField` and `successValues` are optional and go together; any other status is a dropout that names it. |
+| `timeoutSeconds` | Hard limit. When it is reached the process is killed and the panelist drops out with "timeout". |
+| `retries` | Optional, 0 (the default) or 1. One more attempt after any dropout except a missing program or an unset variable. |
+| `retryDelaySeconds` | Optional, default 60. The pause before the retry, which gives a provider's capacity error time to clear. |
 
 Placeholders in `argv`, expanded by the tool:
 
 | Placeholder | Becomes |
 |---|---|
 | `{promptFile}` | The prompt file, in a scratch folder outside the working folder. |
+| `{promptText}` | The prompt itself. Allowed only as a whole element, and only when `prompt` is `argument`. |
 | `{schemaFile}` | The JSON Schema the answer must match, for CLIs that enforce structured output. |
 | `{outFile}` | The file the CLI should write its answer to. |
 | `{workdir}` | The panelist's empty working folder (also its current directory). |
-| `{timeoutSeconds}`, `{timeoutMinutes}` | The timeout, for CLIs that take their own (minutes are rounded up). |
+| `{timeoutSeconds}` | The hard limit, in seconds. |
+| `{cliTimeoutSeconds}` | The hard limit less 30 seconds, for a CLI's own time limit, so it can stop and report before it is killed. |
 | `{env:NAME}` | The environment variable `NAME`. An unset variable makes that panelist drop out, with the variable named. |
+
+**A prompt passed as an argument is visible on the command line.** With `prompt: "argument"` (the Antigravity entries in the example), the question text sits in the process list while the panelist runs, where other users of the same computer can read it. Prefer `stdin` or `file` for any CLI that supports them.
 
 The tool checks the whole config before it runs anything and lists every problem with its field, for example `panelists[1].argv[2]: unknown placeholder {prompt}`.
 
-The panelist must answer with a JSON object `{"answers": [{"id", "answer", "confidence", "runner_up", "why"}]}`. Parsing is lenient: prose or a code fence around the JSON, lowercase letters and raw line breaks inside strings are all accepted. An entry without an id or a usable letter counts as unanswered, not as wrong.
+## What the tool handles for you
+
+- **Timeouts.** A panelist past `timeoutSeconds` is killed (SIGTERM, then SIGKILL) and recorded as "timeout after N s".
+- **Failures.** A nonzero exit, empty output, a missing answer file, a failed status or output with no JSON in it is a dropout, recorded with its reason and the last lines of stderr.
+- **One retry,** when `retries` is 1.
+- **Lenient parsing.** The panelist must answer with a JSON object `{"answers": [{"id", "answer", "confidence", "runner_up", "why"}]}`. Prose or a code fence around the JSON, lowercase letters and raw line breaks inside strings are all accepted. An entry without an id or a usable letter counts as unanswered, not as wrong.
 
 ## Commands
 
@@ -84,7 +97,7 @@ The run folder holds, per panelist, `<name>.prompt.md` (exactly what it was sent
 
 ## Reading the report
 
-- **Panelists run** names every panelist with its family and whether it was scored, with its time, or dropped out, with the reason (a timeout, a missing command, a quota or capacity outcome, output with no JSON).
+- **Panelists run** names every panelist with its family and whether it was scored, with its time, or dropped out, with the reason.
 - **WARNING** lists the panelists that dropped out. A dropout is never scored as wrong: it is simply absent, and a check with fewer panelists is a weaker check. Rerun it with `--panel` when it is back.
 - **The table** gives each scored panelist's answered count, correct count and accuracy over the items it answered.
 - **Flagged items** (stems shown) lists every item where a panelist disagreed with the key, answered correctly with confidence 2 or less, or gave no answer, most disagreements first. Each letter is translated back to the pack's option id, and the strongest distractor is marked, so you can find the option in the question file. Take each flag to the reviewer: confirm the key at its source, or fix the question.

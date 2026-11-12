@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { expandArgv, type Panelist } from "./config";
+import { expandArgv, PROMPT_TEXT, type Panelist } from "./config";
 import { extractJson, readAnswers, type Answer } from "./parse";
 
 export interface PanelistResult {
@@ -15,7 +15,7 @@ export interface PanelistResult {
   seconds: number;
   attempts: number;
   answers?: Answer[];
-  /** The command as run, with paths expanded. Never holds question text. */
+  /** The command as run, with paths expanded and a prompt argument shown as <prompt>. */
   argv: string[];
 }
 
@@ -38,6 +38,7 @@ function runProcess(argv: string[], cwd: string, stdin: string | null, killAfter
     const timer = setTimeout(() => {
       timedOut = true;
       child.kill("SIGTERM");
+      // A CLI that ignores SIGTERM must still not hold the run open.
       setTimeout(() => child.kill("SIGKILL"), 5000).unref();
     }, killAfterMs);
     child.stdout.on("data", (d: Buffer) => { stdout += d.toString("utf8"); });
@@ -53,10 +54,35 @@ function runProcess(argv: string[], cwd: string, stdin: string | null, killAfter
   });
 }
 
-function lastLine(text: string): string {
-  const lines = text.trim().split("\n").filter((l) => l.trim());
-  const l = lines[lines.length - 1] ?? "";
-  return l.length > 300 ? `${l.slice(0, 300)}...` : l;
+/** The last few non-blank lines of stderr, for a dropout reason. */
+export function stderrTail(text: string, lines = 3): string {
+  const tail = text.trim().split("\n").map((l) => l.trim()).filter(Boolean).slice(-lines).join(" | ");
+  return tail.length > 500 ? `...${tail.slice(-500)}` : tail;
+}
+
+/** A dropout on one attempt. `final` means a retry cannot help (the program is missing, a variable unset). */
+class Dropout extends Error {
+  constructor(message: string, readonly final = false) { super(message); }
+}
+
+/** Reads the answer object out of a CLI's JSON envelope, by the first configured field that holds one. */
+function fromEnvelope(stdout: string, a: Extract<Panelist["answer"], { from: "envelope" }>): string {
+  let env: Record<string, unknown>;
+  try {
+    env = extractJson(stdout) as Record<string, unknown>;
+  } catch (e) {
+    throw new Dropout(`output is not a JSON envelope (${(e as Error).message})`);
+  }
+  if (a.statusField && a.successValues) {
+    const status = String(env[a.statusField] ?? "missing");
+    if (!a.successValues.includes(status)) throw new Dropout(`${a.statusField} ${status}`);
+  }
+  for (const f of a.fields) {
+    const v = env[f];
+    if (v && typeof v === "object") return JSON.stringify(v);
+    if (typeof v === "string" && v.trim()) return v;
+  }
+  throw new Dropout(`no answer in the envelope (looked in ${a.fields.join(", ")})`);
 }
 
 export interface RunOptions {
@@ -85,69 +111,62 @@ export async function runPanelist(p: Panelist, opts: RunOptions): Promise<Paneli
   fs.writeFileSync(files.promptFile, opts.prompt);
   fs.writeFileSync(files.schemaFile, JSON.stringify(opts.schema, null, 1));
   const log = (suffix: string, text: string) => fs.writeFileSync(path.join(opts.runDir, `${p.name}.${suffix}`), text);
-  const base = { name: p.name, family: p.family };
-  const seconds = () => Math.round((Date.now() - t0) / 1000);
-
-  let argv: string[] = [p.argv[0]!];
+  const shown = p.argv.map((a) => (a === PROMPT_TEXT ? "<prompt>" : a));
+  let argvShown = shown;
   let attempts = 0;
-  try {
+  let exitCode: number | null = null;
+
+  const attempt = async (): Promise<Answer[]> => {
+    let argv: string[];
     try {
-      argv = expandArgv(p.argv, { ...files, workdir, timeoutSeconds });
+      argv = expandArgv(p.argv, { ...files, workdir, timeoutSeconds, promptText: opts.prompt });
     } catch (e) {
-      return { ...base, ok: false, error: (e as Error).message, exitCode: null, seconds: seconds(), attempts, argv };
+      throw new Dropout((e as Error).message, true);
     }
-    const maxAttempts = p.retry ? 2 : 1;
-    let r: Spawned;
+    argvShown = argv.map((a, i) => (shown[i] === "<prompt>" ? "<prompt>" : a));
+    fs.rmSync(files.outFile, { force: true });
+    const r = await runProcess(argv, workdir, p.prompt === "stdin" ? opts.prompt : null, timeoutSeconds * 1000);
+    exitCode = r.exitCode;
+    log("stdout.txt", r.stdout);
+    log("stderr.log", r.stderr);
+    if (r.spawnError) throw new Dropout(r.spawnError, true);
+    const withStderr = (msg: string) => (r.stderr.trim() ? `${msg}; stderr: ${stderrTail(r.stderr)}` : msg);
+    if (r.timedOut) throw new Dropout(`timeout after ${timeoutSeconds}s`);
+    if (r.exitCode !== 0) throw new Dropout(withStderr(`exit code ${r.exitCode}`));
     let raw: string;
-    for (;;) {
-      attempts++;
-      fs.rmSync(files.outFile, { force: true });
-      r = await runProcess(argv, workdir, p.prompt === "stdin" ? opts.prompt : null, (timeoutSeconds + p.graceSeconds) * 1000);
-      log("stdout.txt", r.stdout);
-      log("stderr.log", r.stderr);
-      const fail = (error: string): PanelistResult => ({ ...base, ok: false, error, exitCode: r.exitCode, seconds: seconds(), attempts, argv });
-      if (r.spawnError) return fail(r.spawnError);
-      if (r.timedOut) return fail(`timed out after ${timeoutSeconds + p.graceSeconds}s`);
-      if (p.answer.from === "envelope") {
-        let env: Record<string, unknown>;
-        try {
-          env = extractJson(r.stdout) as Record<string, unknown>;
-        } catch (e) {
-          return fail(`exit code ${r.exitCode}: output is not a JSON envelope (${(e as Error).message})${r.stderr.trim() ? `; stderr: ${lastLine(r.stderr)}` : ""}`);
-        }
-        const outcome = String(env[p.answer.outcomeField] ?? "missing");
-        if (outcome !== p.answer.successValue) {
-          if (attempts < maxAttempts && p.retry?.outcomes.includes(outcome)) {
-            await sleep(p.retry.delaySeconds * 1000);
-            continue;
-          }
-          const details = p.answer.detailFields.filter((f) => env[f] != null && env[f] !== "").map((f) => `${f} ${String(env[f])}`);
-          return fail(`${p.answer.outcomeField} ${outcome}${details.length ? ` (${details.join(", ")})` : ""}`);
-        }
-        const ans = env[p.answer.field];
-        if (!ans || typeof ans !== "object") return fail(`${p.answer.outcomeField} ${outcome} but "${p.answer.field}" holds no object`);
-        raw = JSON.stringify(ans);
-      } else if (p.answer.from === "file") {
-        if (!fs.existsSync(files.outFile)) {
-          return fail(`exit code ${r.exitCode}: wrote no answer file${r.stderr.trim() ? `; stderr: ${lastLine(r.stderr)}` : ""}`);
-        }
-        raw = fs.readFileSync(files.outFile, "utf8");
-      } else {
-        raw = r.stdout;
-      }
-      break;
+    if (p.answer.from === "file") {
+      raw = fs.existsSync(files.outFile) ? fs.readFileSync(files.outFile, "utf8") : "";
+      if (!raw.trim()) throw new Dropout(withStderr("wrote no answer file"));
+    } else {
+      if (!r.stdout.trim()) throw new Dropout(withStderr("empty output"));
+      raw = p.answer.from === "envelope" ? fromEnvelope(r.stdout, p.answer) : r.stdout;
     }
     log("raw.txt", raw);
     let answers: Answer[];
     try {
       answers = readAnswers(extractJson(raw));
     } catch (e) {
-      const why = (e as Error).message;
-      const err = r.exitCode ? `exit code ${r.exitCode}: ${why}${r.stderr.trim() ? `; stderr: ${lastLine(r.stderr)}` : ""}` : why;
-      return { ...base, ok: false, error: err, exitCode: r.exitCode, seconds: seconds(), attempts, argv };
+      throw new Dropout((e as Error).message);
     }
-    if (answers.length === 0) return { ...base, ok: false, error: "answered no items", exitCode: r.exitCode, seconds: seconds(), attempts, argv };
-    return { ...base, ok: true, exitCode: r.exitCode, seconds: seconds(), attempts, answers, argv };
+    if (!answers.length) throw new Dropout("answered no items");
+    return answers;
+  };
+
+  const base = { name: p.name, family: p.family };
+  try {
+    for (;;) {
+      attempts++;
+      try {
+        const answers = await attempt();
+        return { ...base, ok: true, exitCode, seconds: Math.round((Date.now() - t0) / 1000), attempts, answers, argv: argvShown };
+      } catch (e) {
+        const d = e instanceof Dropout ? e : new Dropout((e as Error).message);
+        if (d.final || attempts > p.retries) {
+          return { ...base, ok: false, error: d.message, exitCode, seconds: Math.round((Date.now() - t0) / 1000), attempts, argv: argvShown };
+        }
+        await sleep(p.retryDelaySeconds * 1000);
+      }
+    }
   } finally {
     fs.rmSync(scratch, { recursive: true, force: true });
   }

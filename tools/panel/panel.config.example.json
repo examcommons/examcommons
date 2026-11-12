@@ -1,10 +1,10 @@
 {
-  "$comment": "Example panel. Copy to tools/panel/panel.config.json (git ignores it) and edit: the model names, efforts and timeouts here are examples, and each CLI must be installed and signed in on your machine. Programs are found on your PATH. See tools/panel/README.md.",
+  "$comment": "Example panel: the four model families this project used, each through its own CLI. Copy to tools/panel/panel.config.json (git ignores it) and edit freely: any CLI that takes a prompt and returns JSON can be a panelist. Model names, efforts and timeouts here are examples; each CLI must be installed, on your PATH and signed in. See tools/panel/README.md.",
   "panelists": [
     {
       "name": "codex",
       "family": "OpenAI (Codex CLI)",
-      "description": "Read-only sandbox, no session saved, structured output enforced with the answer schema. Add \"-m\", \"<model>\" to pin a model.",
+      "description": "Read-only sandbox, no saved session, structured output enforced with the answer schema. Add \"-m\", \"<model>\" to pin a model.",
       "argv": [
         "codex", "exec", "-s", "read-only", "--skip-git-repo-check", "--ephemeral",
         "-c", "model_reasoning_effort=high",
@@ -29,31 +29,31 @@
     },
     {
       "name": "gemini",
-      "family": "Google (Antigravity)",
-      "description": "Antigravity companion ask: runs the model in an empty folder and reports why a call failed. Set AGY_COMPANION to the path of agy-companion.mjs, or write the path here in your local copy.",
+      "family": "Google (Antigravity CLI)",
+      "description": "agy takes the prompt as a command-line argument. The answer sits in its JSON envelope under structured_output, or as text under response.",
       "argv": [
-        "node", "{env:AGY_COMPANION}", "ask", "--prompt-file", "{promptFile}", "--schema", "{schemaFile}",
-        "--model", "gemini-4-carbon", "--effort", "high", "--timeout", "{timeoutMinutes}", "--json"
+        "agy", "-p", "{promptText}", "--model", "gemini-4-carbon", "--effort", "high",
+        "--output-format", "json", "--json-schema", "{schemaFile}", "--print-timeout", "{cliTimeoutSeconds}s"
       ],
-      "prompt": "file",
-      "answer": { "from": "envelope", "field": "answer", "outcomeField": "outcome", "successValue": "success", "detailFields": ["quota_resets_at"] },
+      "prompt": "argument",
+      "answer": { "from": "envelope", "fields": ["structured_output", "result", "response", "text"], "statusField": "status", "successValues": ["SUCCESS"] },
       "timeoutSeconds": 900,
-      "graceSeconds": 300,
-      "retry": { "outcomes": ["unavailable"], "delaySeconds": 60 }
+      "retries": 1,
+      "retryDelaySeconds": 60
     },
     {
       "name": "gptoss",
-      "family": "Open weights (Antigravity)",
-      "description": "An open-weights model through the same Antigravity companion call.",
+      "family": "Open weights (gpt-oss through the Antigravity CLI)",
+      "description": "An open-weights model through the same CLI. It often leaves structured_output empty and answers in response, wrapped in prose or a code fence.",
       "argv": [
-        "node", "{env:AGY_COMPANION}", "ask", "--prompt-file", "{promptFile}", "--schema", "{schemaFile}",
-        "--model", "gpt-oss-120b", "--effort", "medium", "--timeout", "{timeoutMinutes}", "--json"
+        "agy", "-p", "{promptText}", "--model", "gpt-oss-120b", "--effort", "medium",
+        "--output-format", "json", "--json-schema", "{schemaFile}", "--print-timeout", "{cliTimeoutSeconds}s"
       ],
-      "prompt": "file",
-      "answer": { "from": "envelope", "field": "answer", "outcomeField": "outcome", "successValue": "success", "detailFields": ["quota_resets_at"] },
+      "prompt": "argument",
+      "answer": { "from": "envelope", "fields": ["structured_output", "result", "response", "text"], "statusField": "status", "successValues": ["SUCCESS"] },
       "timeoutSeconds": 900,
-      "graceSeconds": 300,
-      "retry": { "outcomes": ["unavailable"], "delaySeconds": 60 }
+      "retries": 1,
+      "retryDelaySeconds": 60
     }
   ]
 }
