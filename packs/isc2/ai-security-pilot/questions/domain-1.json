@@ -449,5 +449,247 @@
       "ai-hardware-memory"
     ],
     "status": "draft"
+  },
+  {
+    "id": "isc2ai-1008",
+    "subdomain": "1.2",
+    "stem": "An expense assistant built on a multimodal model reads photos of receipts. A classifier screens every typed message for prompt injection. A receipt photo carried a plainly visible printed line telling the assistant to mark the claim as verified, and the assistant obeyed. Which change MOST directly closes this gap?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Retrain the classifier on more examples of typed injection attempts"
+      },
+      {
+        "id": "b",
+        "text": "Screen any text found in images the way typed input is screened",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Strip metadata fields, such as EXIF, from every uploaded image"
+      },
+      {
+        "id": "d",
+        "text": "Downscale and re-encode images to break pixel-level perturbations"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "A multimodal model reads text that appears inside an image, so the image is an instruction channel the typed-message classifier never inspects. Extracting that text and screening it closes the gap the incident exposed. Downscaling and re-encoding defend against perturbations that humans cannot see, but this instruction was plainly printed and survives re-encoding. Stripping metadata would help if the instruction were hidden in EXIF fields, which it was not. More training for the typed-text classifier does not extend it to a channel it never sees.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications 2025, LLM01 Prompt Injection (multimodal risks: instructions hidden in images)",
+      "Outline 1.2, GenAI, language, and multi-modal models bullet"
+    ],
+    "tags": [
+      "multimodal-injection"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1009",
+    "subdomain": "1.2",
+    "stem": "A ticket router sends each customer message to an LLM and asks it to name one of six queues. Reviewers agree that the model picks the right queue almost every time, but it phrases the name differently from message to message ('Billing', 'billing issue', 'Payments team'), and the routing code rejects anything that is not an exact queue name. Which change BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Ask the model to reason step by step before it names the queue"
+      },
+      {
+        "id": "b",
+        "text": "Require structured output whose queue field allows only the six names",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Describe each queue's scope in more detail in the system prompt"
+      },
+      {
+        "id": "d",
+        "text": "Add few-shot examples of hard messages paired with their correct queues"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "The model already chooses correctly; the failure is the format of its answer. Structured output with a schema whose queue field is an enumeration of the six names constrains the reply to an exact, parseable value. Fuller queue descriptions and few-shot examples help when the model picks the wrong queue, which reviewers say it does not. Step-by-step reasoning can improve hard decisions but adds more free text, so it does nothing to make the final label exact.",
+    "sources": [
+      "OpenAI API documentation, 'Structured model outputs' (responses adhere to the supplied JSON Schema, including enum values)",
+      "Claude API documentation, 'Structured outputs' (JSON Schema support, including enum)",
+      "Outline 1.2, prompt engineering concepts bullet"
+    ],
+    "tags": [
+      "prompt-structured-output"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1010",
+    "subdomain": "1.2",
+    "stem": "An email assistant summarized a malicious newsletter once, three weeks ago. That conversation was closed and the newsletter deleted, yet in brand-new sessions the assistant still adds a link to an unknown site whenever it drafts replies about invoices. The model has not been retrained, and the system prompt is unchanged. Where is the injected instruction MOST likely persisting?",
+    "options": [
+      {
+        "id": "a",
+        "text": "In the conversation thread that is carried in its context window"
+      },
+      {
+        "id": "b",
+        "text": "In the model's weights, through an update made by fine-tuning"
+      },
+      {
+        "id": "c",
+        "text": "In the system prompt that the developer configured for the agent"
+      },
+      {
+        "id": "d",
+        "text": "In the agent's long-term memory store, which new chats draw on",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "Long-term memory is the store an agent recalls into new sessions, so an instruction written into it during one conversation keeps acting after that conversation ends. MITRE ATLAS lists this as memory poisoning. A conversation thread persists only while that thread continues, and the original conversation is closed while the behavior appears in brand-new sessions. The weights could carry the behavior only through retraining, which did not happen, and the system prompt is unchanged.",
+    "sources": [
+      "MITRE ATLAS release 2026.10, AML.T0080 AI Agent Context Poisoning: AML.T0080.000 Memory and AML.T0080.001 Thread",
+      "Outline 1.2, autonomous systems, agents, and Agentic AI bullet (session persistence, memory)"
+    ],
+    "tags": [
+      "agent-memory"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1011",
+    "subdomain": "1.2",
+    "stem": "Before chat transcripts go to a third-party LLM, a company must redact the names of people, organizations and places. Pattern rules already catch card numbers and phone numbers. The names follow no fixed format, and many belong to relatives or other third parties who appear in no company system. Which technique BEST fits this task?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Named entity recognition run over the transcript text",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Part-of-speech tagging of every word in the transcript"
+      },
+      {
+        "id": "c",
+        "text": "Matching the text against names held in company systems"
+      },
+      {
+        "id": "d",
+        "text": "Sentiment analysis of each message in the transcript"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "Named entity recognition is the NLP building block that finds spans of text naming people, organizations and locations, whatever their format, which is why PII tools pair it with pattern rules. Matching against names in company systems works only for names the company already holds, and the stem says many do not appear in any company system. Part-of-speech tagging marks proper nouns but does not say whether a word names a person, a product or a place. Sentiment analysis measures tone and finds no names.",
+    "sources": [
+      "Microsoft Presidio documentation, Analyzer (recognizers combine regex and named entity recognition to detect PII)",
+      "Jurafsky and Martin, Speech and Language Processing, 3rd ed. draft, chapter 'Sequence Labeling for Parts of Speech and Named Entities'",
+      "Outline 1.2, NLP building blocks bullet"
+    ],
+    "tags": [
+      "nlp-named-entity-recognition"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1012",
+    "subdomain": "1.2",
+    "stem": "A support chatbot keeps each conversation within the model's context window by dropping the oldest messages first, and it stores the developer's instructions as the first message of the conversation. In conversations longer than about 40 turns, it stops following one of those instructions, even when no user mentions it. Shorter conversations never show the problem. Which explanation is MOST likely?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The provider updated the model and changed how it follows rules"
+      },
+      {
+        "id": "b",
+        "text": "Sampling randomness now and then produces a reply off the rule"
+      },
+      {
+        "id": "c",
+        "text": "Truncation has pushed the rule out of everything the model can see",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "A user message earlier in the chat injected an override of the rule"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Everything the model sees, the instructions included, must fit in the context window. Because the app drops the oldest messages first and the instructions are the oldest message, long conversations push them out, and the rule disappears at about the same length every time. The fix is to keep the instructions pinned outside the truncated history. An injected override would follow the content of a user's message, not the conversation's length, and no user mentions the rule. A provider update or sampling randomness would affect short conversations too.",
+    "sources": [
+      "Claude API documentation, 'Context windows' (the system prompt and every message count toward the context window)",
+      "LangChain documentation, 'Short-term memory' (trimming the first or last messages when history exceeds the context window)",
+      "Outline 1.2, embeddings and context windows bullet"
+    ],
+    "tags": [
+      "context-window-truncation"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1013",
+    "subdomain": "1.2",
+    "stem": "A translation service caps each request at 4,000 characters. Cost per request runs several times higher for some languages than for English, and long requests in those languages sometimes fail for exceeding the model's context limit. Product will not reduce what English users may submit. Which control BEST addresses both problems?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Cap the number of requests each user may send per minute"
+      },
+      {
+        "id": "b",
+        "text": "Lower the character cap for every language to a quarter of today's"
+      },
+      {
+        "id": "c",
+        "text": "Cap the number of tokens the model may generate per reply"
+      },
+      {
+        "id": "d",
+        "text": "Enforce size limits in tokens, counted by the tokenizer in use",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "b",
+    "rationale": "Cost and the context limit are both counted in tokens, and the same text can take many times more tokens in some languages than in English, so a character cap admits very different token counts. Limits enforced in tokens, counted with the model's own tokenizer, bound both cost and context use for every language. A lower character cap for all languages would also cut what English users may submit, which product rules out. A per-user request rate does not bound the size of one request, and an output cap leaves oversized inputs in place.",
+    "sources": [
+      "Petrov et al., 'Language Model Tokenizers Introduce Unfairness Between Languages' (NeurIPS 2023) (tokenized length differs up to 15 times across languages, affecting cost and context)",
+      "OWASP Top 10 for LLM Applications 2025, LLM10 Unbounded Consumption",
+      "Outline 1.2, token management bullet"
+    ],
+    "tags": [
+      "token-management"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-1014",
+    "subdomain": "1.2",
+    "stem": "A SaaS app keeps every customer's document embeddings in one shared vector index, and each passage is tagged with its customer. The browser app queries the vector database directly with a shared API key and adds a customer filter to each query. A tester changed the filter value and retrieved another customer's passages. Which change BEST fixes this?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Search via a backend that takes the customer from the session",
+        "correct": true
+      },
+      {
+        "id": "b",
+        "text": "Rate-limit queries per API key to slow any bulk retrieval"
+      },
+      {
+        "id": "c",
+        "text": "Rebuild the index so every passage carries its customer tag"
+      },
+      {
+        "id": "d",
+        "text": "Encrypt the stored vectors with a separate key for each customer"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "The tenant filter is supplied by the client, so anyone who edits the request chooses whose data to read. The filter must be enforced server-side: a backend that derives the customer from the authenticated session (or a per-customer namespace and credential) and never lets the client choose it. Per-customer encryption at rest protects stolen storage, but the query service decrypts for any query it accepts, so the tampered query still succeeds. The passages already carry customer tags, so rebuilding the index changes nothing. Rate limiting slows bulk scraping but does not stop one tampered query.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications 2025, LLM08 Vector and Embedding Weaknesses (permission-aware vector stores; strict logical and access partitioning; cross-tenant leakage)",
+      "Outline 1.2, vector databases bullet"
+    ],
+    "tags": [
+      "vector-database-tenancy"
+    ],
+    "status": "draft"
   }
 ]
