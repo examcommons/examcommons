@@ -294,6 +294,11 @@ jobs:
             complete or governance-sounding option, a length tell, stem words echoed only in the
             key) or states a fact with no primary source.
 
+            WHERE TO POST: put your whole review, every finding with its severity, in your
+            tracking comment, and use inline comments for line-specific findings. Do not run
+            `gh pr comment`: it is denied in this workflow, and the gate reads only the tracking
+            comment.
+
             SEVERITY BAR (label findings precisely: a separate `review-gate` check BLOCKS merge on
             a HIGH/CRITICAL finding, and a second pass reads YOUR review to decide the verdict, so
             your severity labels are load-bearing). Reserve HIGH/CRITICAL for: a correctness bug
