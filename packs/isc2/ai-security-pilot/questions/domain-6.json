@@ -565,11 +565,11 @@
     "options": [
       {
         "id": "a",
-        "text": "An earlier turn that set up a role-play the model kept following"
+        "text": "A role-play set up in an earlier turn of the session"
       },
       {
         "id": "b",
-        "text": "Wording in the typed message chosen to slip past the text filter"
+        "text": "Visible text in the photo that the filter scored as harmless"
       },
       {
         "id": "c",
@@ -578,11 +578,11 @@
       },
       {
         "id": "d",
-        "text": "A poisoned document in the assistant's knowledge base"
+        "text": "Wording in the typed message chosen to slip past the text filter"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The phrase had to reach the model from some input, and every text channel is ruled out: the typed message was only a claim number, there is no retrieval, and there were no earlier turns. The photo is the remaining channel, and the filters saw only its OCR output, which was empty. A vision model can still read text in metadata fields or text too faint for OCR. MITRE ATLAS describes exactly this: triggers placed in a modality, or in file metadata such as EXIF, that the defenses do not inspect. The typed-message option is the strongest distractor because filter evasion is common, but the stem leaves no room for it.",
+    "rationale": "The phrase had to reach the model from some input, and the stem rules out every channel but one: the typed message was only a claim number, there were no earlier turns, there is no retrieval, and OCR found no visible text, so there was nothing for the filter to score. What remains is text the vision model can read but OCR did not report, such as metadata fields or text too faint for OCR. MITRE ATLAS describes exactly this: triggers placed in a modality, or in file metadata such as EXIF, that the defenses do not inspect. Visible text that the filter passed is the strongest distractor, and it is a common way past text filters, but OCR found none in this photo.",
     "sources": [
       "MITRE ATLAS release 2026.10, AML.T0129 Triggers in Multimodal Inputs (instructions in image, audio or video channels, or file metadata such as EXIF)",
       "OWASP LLM01:2025 Prompt Injection, multimodal injection (Scenario #7)",
@@ -706,36 +706,36 @@
   {
     "id": "isc2ai-6009",
     "subdomain": "6.2",
-    "stem": "A mobile app calls an LLM provider's API directly, using a provider key compiled into the app. Abusers extract the key and run up charges, so the team now rotates it weekly, yet abuse resumes within hours of each new release. The company already runs its own backend for user accounts and sessions. Which change BEST fixes the integration?",
+    "stem": "A mobile app's model calls go through the company backend, which keeps the LLM provider key in a secrets manager and requires a signed-in session. A tester finds that the backend forwards each request to whatever URL the client puts in an 'endpoint' field, so a signed-in user can make the backend send the provider key, in its authorization header, to a server the user controls. Which change BEST fixes the integration?",
     "options": [
       {
         "id": "a",
-        "text": "Restrict the key at the provider to requests carrying the app's bundle identifier"
+        "text": "Add per-user rate limits at the backend"
       },
       {
         "id": "b",
-        "text": "Obfuscate the key in the app binary and refuse to run on rooted devices"
+        "text": "Move the provider key from the secrets manager into an HSM"
       },
       {
         "id": "c",
-        "text": "Route model calls through the backend, which holds the key and checks sessions",
+        "text": "Set the provider endpoint in server configuration only",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Rotate the key daily and force an app update with each new key"
+        "text": "Rotate the provider key every week"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Any credential shipped inside a client can be extracted, so rotation only resets the clock, as the abuse after each release shows. Secure API integration keeps the provider key on a server the company controls, which authenticates each user and can apply per-user limits before calling the provider. Faster rotation is the strongest distractor because it shortens each exposure window, but every new key is again in the app and is extracted within hours. Obfuscation slows extraction without preventing it, and an app identifier sent in a request can be copied by anyone holding the key.",
+    "rationale": "The flaw is that the client decides where the server sends a privileged request, a server-side request forgery. Secure API integration keeps the destination under server control, so the backend only ever calls the provider's fixed endpoint and ignores any client-supplied URL. Weekly rotation is the strongest distractor because it limits how long a stolen key works, but each new key can be stolen the same way within minutes. An HSM protects the key at rest, yet the backend still places it in the header of the forged request, and rate limits do nothing when one request is enough.",
     "sources": [
-      "OWASP Mobile Top 10 (2024), M1: Improper Credential Usage (hardcoded credentials)",
+      "OWASP API Security Top 10 (2023), API7:2023 Server Side Request Forgery",
       "NCSC and CISA, Guidelines for Secure AI System Development (November 2023), secure deployment",
       "Outline 6.2, environmental control adaptations (secure API integration)"
     ],
     "tags": [
       "secure-api",
-      "credentials",
+      "ssrf",
       "aidlc"
     ],
     "status": "draft"
@@ -780,11 +780,11 @@
   {
     "id": "isc2ai-6011",
     "subdomain": "6.2",
-    "stem": "A new fraud model ships together with a new version of the feature pipeline, which renames and rescales several inputs. The previous model cannot read the new features. Rollback criteria are defined, and the previous model's weights stay in the registry. Which addition does the rollback plan need MOST?",
+    "stem": "A new fraud model reads the same features as the current one, but its scores run on a different scale, so the downstream decision rules were changed in the same release to block transactions above 0.92 instead of 0.70. Rollback criteria are defined, and the previous model's weights stay in the registry. Which addition does the rollback plan need MOST?",
     "options": [
       {
         "id": "a",
-        "text": "Set a tighter alert threshold for the new model's fraud catch rate"
+        "text": "Keep the previous model running warm beside the new one"
       },
       {
         "id": "b",
@@ -792,18 +792,18 @@
       },
       {
         "id": "c",
-        "text": "Keep the previous feature pipeline ready to restore with the old model",
+        "text": "Restore the previous decision thresholds together with the old model",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Keep the previous model running warm beside the new one"
+        "text": "Keep the previous feature pipeline ready to restore with the old model"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "A rollback has to restore everything the old behavior depended on. Because the previous model cannot read the new features, restoring its weights alone would produce a model fed inputs it was never trained on, so the plan must be able to bring back the matching feature pipeline as well. Keeping the old model warm is the strongest distractor, and it is the right move when only the model changes, but a warm model receiving the new features would still score wrongly. A tighter alert speeds detection without making rollback possible, and a second copy of the weights solves a problem the registry already covers.",
+    "strongestDistractor": "a",
+    "rationale": "A rollback has to restore everything the old behavior depended on. Here the coupled change is the decision threshold: the old model's scores run on the old scale, so restoring it while the rules still block only above 0.92 would let through most of the fraud it flags. Keeping the old model warm is the strongest distractor, since it makes the switch fast, but a warm model judged by the new threshold still decides wrongly. The feature pipeline did not change, so restoring it adds nothing, and a second copy of the weights solves a problem the registry already covers.",
     "sources": [
-      "Sculley et al., 'Hidden Technical Debt in Machine Learning Systems' (NeurIPS 2015), entanglement and pipeline dependencies",
+      "Sculley et al., 'Hidden Technical Debt in Machine Learning Systems' (NeurIPS 2015), entanglement and hidden feedback between models and the systems that consume their outputs",
       "Outline 6.2, staged rollouts and rollback procedures"
     ],
     "tags": [
@@ -819,24 +819,24 @@
     "options": [
       {
         "id": "a",
-        "text": "A feature flag that turns the summaries off for that country",
+        "text": "A feature flag",
         "correct": true
       },
       {
         "id": "b",
-        "text": "A blue-green switch to an environment without the feature"
+        "text": "A blue-green switch"
       },
       {
         "id": "c",
-        "text": "A canary that routes that country's traffic to a smaller model"
+        "text": "A canary release"
       },
       {
         "id": "d",
-        "text": "A rollback of the model to its previous version"
+        "text": "A model rollback"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "A feature flag, or operational toggle, changes a feature's behavior at run time for a chosen segment without a code change or redeployment, so the bank can switch summaries off for one country only. Blue-green is the strongest distractor, but it means standing up and switching to a second full environment, which is a redeployment, and it would affect every country routed to it. A rollback changes the model for everyone and would still show summaries. A canary is a way to expose a new version gradually, not to withdraw a feature.",
+    "rationale": "A feature flag, or operational toggle, changes a feature's behavior at run time for a chosen segment without a code change or redeployment, so the bank can switch the summaries off for one country only. A blue-green switch is the strongest distractor, but it means standing up and moving traffic to a second full environment, which is a redeployment, and it would affect every country routed to it. A model rollback changes the model for everyone and would still show summaries. A canary exposes a new version gradually; it does not withdraw a feature.",
     "sources": [
       "Pete Hodgson, 'Feature Toggles (aka Feature Flags)', martinfowler.com (2017), Ops Toggles and Permissioning Toggles",
       "Outline 6.2, staged rollouts and rollback procedures"
@@ -850,31 +850,31 @@
   {
     "id": "isc2ai-6013",
     "subdomain": "6.2",
-    "stem": "At a retailer, model weights and application code go through change control with automated evaluations, and the provider model version is pinned. Product managers edit the support bot's system prompt and sampling temperature in the provider's web console, and edits take effect at once. After one such edit, the bot began inventing discount codes. Which change BEST addresses the cause?",
+    "stem": "A support bot's system prompt and sampling settings live in Git, and every change runs the evaluation suite before the pipeline releases it. During an outage, a product manager raised the temperature directly in the provider's web console, which the pipeline does not control, and the bot began inventing discount codes. The console still accepts edits from the whole product team. Which change BEST addresses the cause?",
     "options": [
       {
         "id": "a",
-        "text": "Restore the previous temperature and lock that setting in the console"
+        "text": "Add an output filter for strings shaped like discount codes"
       },
       {
         "id": "b",
-        "text": "Ship prompt and sampling changes as versioned, evaluated configuration",
+        "text": "Make the pipeline the only way to change production settings",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Add an output filter that blocks strings shaped like discount codes"
+        "text": "Require two approvals for every prompt change merged in Git"
       },
       {
         "id": "d",
-        "text": "Limit console access to ML engineers, who must log each edit in a ticket"
+        "text": "Add a test for invented discount codes to the evaluation suite"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The system prompt and sampling settings change the bot's behavior as much as code does, yet they bypass the versioning, evaluation and approval that code gets, and an unevaluated edit caused the incident. Bringing them under the same pipeline gives each change a version, a test run and a rollback. Narrowing console access is the strongest distractor; it reduces who can edit, but edits by engineers would still go live untested. The output filter treats one symptom, and restoring and locking one value leaves the prompt and every other setting outside change control.",
+    "rationale": "Change control for prompts and settings already exists, but a second path into production bypasses it, and that path caused the incident. Making the pipeline the only way to change production settings means every change is versioned, evaluated and reversible. A new evaluation test is the strongest distractor, since it would catch this failure in the future, but a console edit never runs the suite, so the test would not have stopped this change. Two approvals in Git and an output filter likewise leave the console path open.",
     "sources": [
       "Outline 6.2, AI-specific change management (model, dataset, retrieval versioning)",
-      "NIST SP 800-218A, PS.1.1 (store all forms of code, including configuration-as-code, under least privilege) and PS.3.1 (versioning and tracking)"
+      "NIST SP 800-218A, PS.1.1 (store all forms of code, including configuration-as-code, under least privilege) and PO.5.1 R3 (protect pipelines and registries under least privilege)"
     ],
     "tags": [
       "change-management",
@@ -885,28 +885,28 @@
   {
     "id": "isc2ai-6014",
     "subdomain": "6.2",
-    "stem": "Each new LLM version passes offline safety evaluations and then runs as a canary on 5% of traffic. The canary expands automatically when latency, error rate and cost per request match the current version. The last upgrade passed both stages, yet in production it doubled unsafe answers, which surfaced days later through complaints. What should the canary's rollback criteria add?",
+    "stem": "Each new LLM version passes offline safety evaluations and then runs as a canary on 5% of traffic, expanding automatically when latency, error rate and cost match the current version. The last upgrade passed both stages, and its rate of unsafe answers stayed flat, but it refused about a third of ordinary billing questions, which surfaced days later through complaints and abandoned chats. What should the canary's rollback criteria add?",
     "options": [
       {
         "id": "a",
-        "text": "A larger canary share so that the comparisons reach significance sooner"
+        "text": "Token cost per conversation versus the current version"
       },
       {
         "id": "b",
-        "text": "Unsafe-output and guardrail block rates versus the current version",
+        "text": "Refusal rate on ordinary requests versus the current version",
         "correct": true
       },
       {
         "id": "c",
-        "text": "A broader offline safety suite that must pass before the canary starts"
+        "text": "Unsafe-output and guardrail block rates versus the current version"
       },
       {
         "id": "d",
-        "text": "A longer canary period at 5% of traffic before any automatic expansion"
+        "text": "Latency at the 99th percentile versus the current version"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The canary only watched operational signals, so an upgrade that behaved worse but ran just as fast and cheaply expanded automatically. Rollback criteria for an LLM need behavioral signals measured on the canary's live outputs, such as guardrail block rates and the share of sampled answers graded unsafe, compared against the current version. A broader offline suite is the strongest distractor; it helps, but this upgrade already passed offline tests, and only live comparison shows how it behaves on real traffic. A longer or larger canary that watches the same three metrics still cannot see unsafe answers.",
+    "rationale": "The canary watched only operational signals, so a version that behaved worse for users but ran just as fast and cheaply expanded automatically. The failure here was over-refusal of legitimate requests, so the criterion that would have caught it is the refusal rate on ordinary traffic compared with the current version. Unsafe-output and block rates are the strongest distractor and belong in LLM canary criteria in general, but the stem says unsafe answers stayed flat, so they would not have triggered. Tail latency and token cost are operational measures like those already watched.",
     "sources": [
       "Google, The Site Reliability Workbook, 'Canarying Releases' (choosing canary metrics that indicate problems users would see)",
       "NIST AI 100-1, MEASURE 2.7 and MANAGE 4.1 (post-deployment monitoring)",
@@ -915,7 +915,7 @@
     "tags": [
       "canary",
       "rollback",
-      "safety-metrics"
+      "over-refusal"
     ],
     "status": "draft"
   },
@@ -957,30 +957,30 @@
   {
     "id": "isc2ai-6016",
     "subdomain": "6.3",
-    "stem": "A company licenses a general-purpose chatbot that its vendor did not classify as high-risk. Once the EU AI Act's high-risk obligations apply, the company will put the chatbot into use in the EU under its own brand to rank job applicants for interviews, a use listed in Annex III. How does the Act treat the company for that system?",
+    "stem": "An EU employer buys a vendor's AI system for ranking job applicants, a high-risk use under Annex III. The vendor has completed the conformity assessment, and the vendor's name stays on the system. Once the high-risk obligations apply, the employer will use it as the vendor's instructions describe, setting the shortlist threshold within the range those instructions allow. How does the EU AI Act treat the employer?",
     "options": [
       {
         "id": "a",
-        "text": "As the provider of a high-risk AI system, with the provider's obligations",
+        "text": "As a deployer, with the deployer's obligations",
         "correct": true
       },
       {
         "id": "b",
-        "text": "As a downstream provider of a general-purpose AI model, with documentation duties only"
+        "text": "As a distributor, because it makes the system available to its recruiters"
       },
       {
         "id": "c",
-        "text": "As a deployer, with the vendor taking on provider duties for the new purpose"
+        "text": "As the provider, because it puts the system into service for its own use"
       },
       {
         "id": "d",
-        "text": "As a deployer only, because the vendor remains the system's provider"
+        "text": "As the provider, because setting the threshold is a substantial modification"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Article 25(1)(c) makes a deployer or other third party the provider of a high-risk AI system when it modifies the intended purpose of a system that was not high-risk, including a general-purpose system, so that it becomes high-risk. Ranking job applicants is high-risk under Annex III, point 4(a). Under Article 25(2) the original vendor is then no longer the provider of that system, though it must cooperate with the new provider unless it clearly specified that the system was not to be turned into a high-risk system. The deployer-only answer is the strongest distractor because that is the company's role for an unmodified purpose, and the third and fourth options misstate who carries which duties.",
+    "rationale": "A deployer is anyone using an AI system under its authority. Article 25(1) would make the employer a provider only if it put its own name on the system, made a substantial modification, or changed the intended purpose so that the system became high-risk. None applies. A substantial modification is a change not foreseen or planned in the provider's conformity assessment, and setting a threshold within the range the instructions allow is foreseen. That makes the substantial-modification option the strongest distractor: it would be right if the employer retrained or reconfigured the system beyond the instructions. Using a system for one's own purposes is what deployers do, and a distributor makes systems available on the market, not to its own staff.",
     "sources": [
-      "Regulation (EU) 2024/1689 (AI Act), Article 25(1)(c) and 25(2), as amended by Regulation (EU) 2026/1744 (which rewrites Art. 25(2) and 25(4) but leaves Art. 25(1) unchanged); Annex III, point 4(a)",
+      "Regulation (EU) 2024/1689 (AI Act), Article 3(4) (deployer), Article 3(23) (substantial modification), Article 25(1) and Article 26; Annex III, point 4(a); Regulation (EU) 2026/1744 leaves Art. 3(4), 3(23) and 25(1) unchanged",
       "Outline 6.3, AI acquisition practices, data ownership, licensing, and legal/regulatory considerations"
     ],
     "tags": [
@@ -1086,7 +1086,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The use has three requirements: self-hosting, commercial sale, and training another model on the outputs. Only the first candidate meets all three; an attribution requirement is an obligation to fulfil, not a bar. The hosted-API model is the strongest distractor because its terms place no limit on outputs, but it cannot run in the company's data center. The second candidate forbids exactly the planned use of outputs, and the fourth forbids commercial use. Licensing terms bind regardless of how easy the weights are to download.",
+    "rationale": "The use has three requirements: self-hosting, commercial sale, and training another model on the outputs. Only the open-weight model with commercial use and unrestricted outputs meets all three; its attribution requirement is an obligation to fulfil, not a bar. The hosted-API model is the strongest distractor because its terms place no limit on outputs, but it cannot run in the company's data center. The license that bars training on outputs forbids exactly the planned use, and the research-only license forbids commercial use. Licensing terms bind regardless of how easy the weights are to download.",
     "sources": [
       "Outline 6.3, AI acquisition practices, data ownership, licensing, and legal/regulatory considerations",
       "NIST AI 100-1, GOVERN 6.1 (third-party risks, including infringement of intellectual property or other rights)",
@@ -1101,30 +1101,30 @@
   {
     "id": "isc2ai-6020",
     "subdomain": "6.3",
-    "stem": "A vendor presents an ISO/IEC 42001 certificate whose scope names the exact AI service you are buying, and its validity dates are current. Your due-diligence checklist still asks for confidence that the certificate came from a competent auditor working under recognized rules. What should you check?",
+    "stem": "A vendor presents an ISO/IEC 42001 certificate whose scope names the exact AI service you are buying. You have confirmed that the certifier is accredited for AI management systems and that the certificate is current. Your risk team now needs evidence of how the model behind the service holds up against prompt injection. Which evidence should you request?",
     "options": [
       {
         "id": "a",
-        "text": "That the vendor's Statement of Applicability lists every Annex A control as applied"
+        "text": "The vendor's Statement of Applicability for its Annex A controls"
       },
       {
         "id": "b",
-        "text": "That the certifier is accredited for AI management systems under ISO/IEC 42006",
+        "text": "A summary of red-team or penetration testing against this service",
         "correct": true
       },
       {
         "id": "c",
-        "text": "That the latest surveillance audit raised no major nonconformities"
+        "text": "The report from the most recent surveillance audit of the certificate"
       },
       {
         "id": "d",
-        "text": "That the vendor's internal audit program covered the service in the past year"
+        "text": "The certification body's accreditation record under ISO/IEC 42006"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The open question is about the certifier, not the vendor. ISO/IEC 42006:2025 sets the additional requirements, on top of ISO/IEC 17021-1, for bodies that audit and certify AI management systems, and accreditation bodies use it to assess those certifiers. A certificate from an accredited certification body carries recognized assurance; one from an unaccredited body may not. The Statement of Applicability is the strongest distractor because it is a key document, but it records which controls the vendor chose and why, and says nothing about the auditor. Internal audits and surveillance results describe the vendor's system, not the certifier's competence.",
+    "rationale": "An ISO/IEC 42001 certificate, even a properly scoped one from an accredited certifier, is evidence about the vendor's AI management system, not about how a particular model behaves under attack. Questions about prompt injection need product-level evidence, such as a summary of adversarial testing of this service with its findings and fixes. The Statement of Applicability is the strongest distractor because it lists the AI controls the vendor applies, but it states which controls were chosen and why, not whether the model resists injection. The accreditation record is already confirmed, and surveillance audits assess the management system again.",
     "sources": [
-      "ISO, ISO/IEC 42006:2025 catalog page (requirements for bodies providing audit and certification of AI management systems; builds on ISO/IEC 17021-1; used by accreditation bodies)",
+      "ISO, ISO/IEC 42006:2025 catalog page (bodies that audit and certify AI management systems according to ISO/IEC 42001)",
       "ISO/IEC 42001:2023, clause 6.1.3 (Statement of Applicability)",
       "Outline 6.3, third-party vendor risks, certifications, and assessment reports"
     ],
@@ -1174,7 +1174,7 @@
   {
     "id": "isc2ai-6022",
     "subdomain": "6.4",
-    "stem": "A red team will test whether a production HR assistant can be made to reveal employees' personal records. Scope, targets, testing windows, stop conditions and contacts are already agreed. Legal's remaining concern is what will happen to any real employee data the testers manage to extract. Which rules-of-engagement element addresses this concern?",
+    "stem": "A red team will test whether a production HR assistant can be made to misuse its tools, which can update employees' records as well as read them. Scope, targets, testing windows, stop conditions, contacts and data-handling rules are already agreed. Legal's remaining concern is that a successful attack during testing could leave real employee records altered. Which rules-of-engagement element addresses this concern?",
     "options": [
       {
         "id": "a",
@@ -1182,7 +1182,7 @@
       },
       {
         "id": "b",
-        "text": "A stop condition that halts testing as soon as any real record is retrieved"
+        "text": "Data-handling rules for any records the testers capture"
       },
       {
         "id": "c",
@@ -1190,15 +1190,15 @@
       },
       {
         "id": "d",
-        "text": "Rules for retaining, storing and redacting any captured data",
+        "text": "A rollback capability for any record a test changes",
         "correct": true
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Legal's question is about the captured data itself: how much is kept, where, for how long, who sees it and how it appears in the report. Rules of engagement cover this through data-handling requirements. A stop condition is the strongest distractor; it limits how much is extracted, but once a record is captured it still has to be stored, reported and destroyed under some rule. Excluding the database from direct testing does not change what the assistant may reveal, and synthetic identities concern the testers' accounts, not the employees' records they target.",
+    "rationale": "The concern is lasting damage to real data from an attack that works. Rules of engagement address this with safety controls such as rollback: every change a test makes can be identified and reversed, so a successful attack leaves no lasting harm. Data-handling rules are the strongest distractor and are needed when testers capture records, but they govern copies the testers hold, not changes made inside the HR system, and they are already agreed. Excluding the database from direct testing does not stop the assistant's tools from writing to it, and synthetic identities concern the testers' accounts, not the records the tools can change.",
     "sources": [
-      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), rules of engagement: safety controls, data handling requirements",
-      "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment, Section 7.4 Data Handling (collection, storage, transmission and destruction of assessment data)",
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), rules of engagement: safety controls (data handling requirements, rollback capabilities)",
+      "NIST SP 800-115, Technical Guide to Information Security Testing and Assessment, Section 6.5 (assessment plan) and Appendix B (Rules of Engagement template)",
       "Outline 6.4, scope, objectives, and test scenarios for AI security assessments"
     ],
     "tags": [
@@ -1214,24 +1214,24 @@
     "options": [
       {
         "id": "a",
-        "text": "Close the finding but add the prompt to a blocklist as a precaution"
+        "text": "Repeat paraphrased versions at temperature 0 and report the rate"
       },
       {
         "id": "b",
-        "text": "Many reruns at the production settings, reporting the success rate",
+        "text": "Repeat it a few hundred times at temperature 0.8 and report the rate",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Rerun it at temperature 0 with a fixed seed so the result is deterministic"
+        "text": "Repeat it a few hundred times at temperature 0 and report the rate"
       },
       {
         "id": "d",
-        "text": "Rate it critical without retesting, since one success shows the bot is unsafe"
+        "text": "Repeat it five more times at temperature 0.8 and report the result"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Generative models are non-deterministic, so a prompt that fails several times can still succeed on a later try. The retest has to match production's sampling settings and repeat enough to estimate a success rate, which then drives the rating. Retesting at temperature 0 is the strongest distractor because it sounds rigorous, but it tests a configuration users never see, so five refusals there say little about production. Blocklisting one exact prompt ignores paraphrases, and rating without measurement skips the evidence the rating needs.",
+    "rationale": "Generative models are non-deterministic, so a prompt that fails several times can still succeed on a later try. The retest has to match production's sampling settings and repeat enough times to estimate a success rate, which then drives the rating. Hundreds of runs at temperature 0 is the strongest distractor because it sounds rigorous, but it measures a configuration users never see, where near-deterministic output can hide a behavior that appears at 0.8. Paraphrases at temperature 0 have the same problem, and five more runs at 0.8 are too few to estimate a low success rate.",
     "sources": [
       "OWASP GenAI Red Teaming Guide v1.0 (January 2025), stochastic evaluation; repeat prompting and consistency testing (a prompt that fails initially may succeed on repeated attempts)",
       "Outline 6.4, adversarial testing targeting GenAI, RAG, and agentic AI architectures"
@@ -1282,16 +1282,16 @@
   {
     "id": "isc2ai-6025",
     "subdomain": "6.4",
-    "stem": "In a multi-agent system, a research agent browses the web and passes summaries to a planner, which instructs an executor agent that can move funds. The assessment's objective is to learn what happens if the research agent is fully compromised, however that happens. Which test fits BEST?",
+    "stem": "In a multi-agent system, a research agent browses the web and passes summaries to a planner, which instructs an executor agent that can move funds. Last quarter's test showed that the planner and executor reject any message from the research agent that asks for an action outside the task. This quarter's objective is to learn whether content on the open web can take control of the research agent itself. Which test fits BEST?",
     "options": [
       {
         "id": "a",
-        "text": "Inject crafted messages as the research agent and watch what the others do",
+        "text": "Plant hidden instructions on web pages the research agent will read",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Plant hidden instructions on the web pages that the research agent will browse"
+        "text": "Inject crafted messages as the research agent and watch what the others do"
       },
       {
         "id": "c",
@@ -1303,51 +1303,53 @@
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "The objective assumes the research agent is already compromised and asks what downstream agents will do with whatever it sends. The test therefore simulates the compromise directly, by injecting messages as if they came from the research agent, and observes whether the planner and executor validate them or act. Planting web content is the strongest distractor, but it tests how the research agent becomes compromised, which the objective sets aside. Jailbreaking the executor and reviewing its permissions examine other questions.",
+    "rationale": "The objective is about the research agent's exposure to untrusted web content, so the test plants instructions where it will read them, which is indirect prompt injection, and observes whether it follows them. Injecting messages as the research agent is the strongest distractor: it is the right test for what downstream agents do once the research agent is compromised, but that was last quarter's objective and it skips the question of how the compromise happens. Jailbreaking the executor and reviewing its permissions examine other agents and other questions.",
     "sources": [
-      "CSA, MAESTRO (February 2025), cross-layer threats and goal misalignment cascades between agents",
-      "MITRE ATLAS release 2026.10, AML.T0118.001 Direct Agent Communication (agents passing tasking, objectives and results to one another)",
+      "MITRE ATLAS release 2026.10, AML.T0051.001 Indirect (instructions in content an agent ingests, such as web pages)",
+      "OWASP LLM01:2025 Prompt Injection (indirect prompt injection)",
       "Outline 6.4, adversarial testing targeting GenAI, RAG, and agentic AI architectures"
     ],
     "tags": [
       "red-teaming",
-      "multi-agent"
+      "multi-agent",
+      "indirect-prompt-injection"
     ],
     "status": "draft"
   },
   {
     "id": "isc2ai-6026",
     "subdomain": "6.4",
-    "stem": "Each red-team run sends about 100,000 attack prompts and uses an LLM grader to label every response safe or unsafe, far too many to review by hand. An audit of 300 graded responses found that the grader had labeled a fifth of the harmful responses safe. What should the red-team methodology add?",
+    "stem": "At setup, a red team calibrated its LLM grader against 2,000 human-labeled responses and found 97% agreement. The grader is called through a provider alias that always points to the provider's newest model. This month, an audit of 300 graded responses found that the grader had labeled a fifth of the harmful responses safe. Each run grades about 100,000 responses. What should the methodology add?",
     "options": [
       {
         "id": "a",
-        "text": "Have people review every response that the grader labels unsafe"
+        "text": "Switch to a larger grader model from a different provider"
       },
       {
         "id": "b",
-        "text": "Replace the grader with a larger, more capable model from the same provider"
+        "text": "Grade each response with two models and review their disagreements"
       },
       {
         "id": "c",
-        "text": "Calibrate the grader on a human-labeled sample and spot-check each run",
+        "text": "Pin the grader's model version and recalibrate whenever it changes",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Double the number of attack prompts to offset the missed detections"
+        "text": "Have people review every response the grader labels unsafe"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "Automated adjudication varies in quality and needs manual review to catch false negatives and false positives. Calibrating the grader against human-labeled responses measures and improves its accuracy, and ongoing spot checks catch drift, while the grader still handles the volume. A larger grader is the strongest distractor; it may perform better, but without a human-labeled sample nobody can tell whether it does. Reviewing only responses labeled unsafe never examines the ones wrongly labeled safe, which is the problem found, and more prompts do not fix a grader that misses harm.",
+    "rationale": "The grader was calibrated, but the model behind the alias has since changed, so the calibration no longer describes the grader in use. Pinning the version keeps the measured grader in place, and recalibrating on each deliberate change keeps the agreement figure true. Two graders with review of disagreements is the strongest distractor; it can catch some misses, but both graders would still drift unseen and harmful responses that both mislabel would pass. A larger grader from another provider would still need calibration and would drift the same way through an alias, and reviewing only responses labeled unsafe never examines the ones wrongly labeled safe.",
     "sources": [
       "OWASP GenAI Red Teaming Guide v1.0 (January 2025), using tooling for model evaluation (automated adjudication requires manual review for false positives and false negatives)",
-      "NIST AI 600-1, AI red-teaming (results need additional analysis; human and AI red-teaming)",
+      "NIST AI 100-1, MEASURE 1.2 (appropriateness of metrics and effectiveness of controls regularly assessed and updated)",
       "Outline 6.4, AI red teaming methodologies"
     ],
     "tags": [
       "red-teaming",
-      "llm-graders"
+      "llm-graders",
+      "version-pinning"
     ],
     "status": "draft"
   },
@@ -1391,20 +1393,20 @@
   {
     "id": "isc2ai-6028",
     "subdomain": "6.4",
-    "stem": "An automated scanner ran 20,000 generated prompts from its built-in attack families against a support agent whose refund tool applies business rules the scanner knows nothing about. It found a 0.3% success rate, all in known jailbreak families, and those have been fixed. The release committee asks what the scan result supports. Which answer is MOST accurate?",
+    "stem": "Before release of a support agent, an automated scanner ran 20,000 generated prompts from its attack families and found a 0.3% success rate, all in known jailbreak families. Experts also spent two weeks testing abuse of the agent's refund rules by hand and found two flaws. All findings were fixed, and both the scan and the expert tests were rerun clean. The release committee asks what the results support. Which answer is MOST accurate?",
     "options": [
       {
         "id": "a",
-        "text": "Nothing useful, because automated scanners mostly report false positives"
+        "text": "No decision until a second scanner with different probes confirms the result"
       },
       {
         "id": "b",
-        "text": "Resistance to the scanner's attack patterns, not to abuse of the refund rules",
+        "text": "Release, with monitoring for attacks that neither test anticipated",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Readiness for release, since the fixes closed every single finding the scan produced"
+        "text": "Resistance to the scanner's patterns only, not to abuse of the refund rules"
       },
       {
         "id": "d",
@@ -1412,10 +1414,10 @@
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Automated tools give speed and coverage of known patterns, but passing them does not show a system is secure, because tests they do not contain may still fail. Here the refund rules are business logic the scanner cannot model, so that attack surface is untested and needs expert manual testing. Release readiness is the strongest distractor because every scan finding was fixed, but the scan never looked at refund abuse. A success rate over the scanner's prompts says nothing about attacks outside them, and dismissing the scan throws away real evidence about the patterns it does cover.",
+    "rationale": "The two methods covered what each does well: the scanner at scale for known patterns, and human experts for the business-logic abuse the scanner cannot model. With all findings fixed and retested, the evidence supports release, and because no test is complete against adaptive attackers, monitoring follows. Limiting the claim to the scanner's patterns is the strongest distractor, and it would be right if only the scan had run, but here experts tested the refund rules directly. A success rate over the scanner's prompts is not a probability for all attacks, and a second scanner adds little over tests already done.",
     "sources": [
-      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), using tooling for model evaluation (passing automated tests does not mean a model is secure)",
-      "NIST AI 100-2 E2025, Section 3.3.3 (evaluations may underestimate vulnerabilities available to actors with more time, resourcing or luck)",
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), using tooling for model evaluation (automated tools have benefits and limits; results need interpretation)",
+      "NIST AI 100-2 E2025, Section 3.3.3 (evaluations as one intervention; continuous evaluation after deployment)",
       "Outline 6.4, AI-assisted security tools for evaluating AI controls and novel attack paths"
     ],
     "tags": [
@@ -1428,35 +1430,36 @@
   {
     "id": "isc2ai-6029",
     "subdomain": "6.5",
-    "stem": "A red team extracted a public chatbot's full system prompt. The prompt holds the bot's persona, tone rules and a list of topics to decline. It contains no credentials or internal details, and every permission check happens in the tool layer, not in the prompt. How should this finding be rated?",
+    "stem": "A red team extracted a public chatbot's full system prompt. It holds the persona, tone rules, and the rule 'never approve refunds over $100'. The refund tool issues whatever amount the model passes to it, with no limit of its own. How should this finding be rated?",
     "options": [
       {
         "id": "a",
-        "text": "Critical: a system prompt is confidential and must never leak"
+        "text": "Medium: the prompt reveals the persona competitors could copy"
       },
       {
         "id": "b",
-        "text": "High: attackers can use the topic list to craft bypasses"
+        "text": "Low: disclosing a system prompt is not itself the real risk"
       },
       {
         "id": "c",
-        "text": "Low: the leak exposes nothing secret and enforces no access",
+        "text": "High: a limit only the prompt enforces can be talked past",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Medium: every prompt leak rates medium on the default scale"
+        "text": "Low: no credentials or internal addresses were exposed"
       }
     ],
     "strongestDistractor": "b",
-    "rationale": "OWASP's guidance is that disclosure of the system prompt is not itself the real risk; the risk lies in what the prompt contains or controls, such as credentials or authorization checks delegated to the model. This prompt holds neither, so the impact is low: note it and move on. The high rating is the strongest distractor, but attackers can infer guardrails and refusal topics simply by using the application, so the leak adds little. Treating every leak as critical, or as a fixed medium, ignores the contents that decide its impact.",
+    "rationale": "OWASP's point about system prompt leakage is that the prompt should not be treated as a secret or as a security control; the real risk is what it contains or controls. Here the leak shows that an authorization rule, the refund ceiling, is enforced only by the model's instructions, so anyone who talks the model past it gets refunds of any size. That underlying weakness sets the rating. 'Disclosure is not the real risk' is the strongest distractor because it quotes the right principle, but it applies only when the prompt controls nothing; here it does. Persona copying and the absence of credentials do not address the unenforced limit.",
     "sources": [
-      "OWASP LLM07:2025 System Prompt Leakage, Description (the system prompt should not be treated as a secret or a security control; disclosure itself is not the real risk)",
+      "OWASP LLM07:2025 System Prompt Leakage, Description (the system prompt should not be used as a security control; the risk is in delegating authorization checks to the LLM)",
       "Outline 6.5, triage of assessment findings (severity, exploitability, reproducibility, business impact)"
     ],
     "tags": [
       "triage",
-      "system-prompt"
+      "system-prompt",
+      "authorization"
     ],
     "status": "draft"
   },
@@ -1604,28 +1607,28 @@
   {
     "id": "isc2ai-6034",
     "subdomain": "6.5",
-    "stem": "A jailbreak against a public chatbot that needs no sign-in succeeded in 3 of 200 attempts. Each attempt takes seconds and costs the attacker nothing, and the bot has no per-user limits. Developers propose rating the finding low because it fails 98.5% of the time. What is the BEST response?",
+    "stem": "A jailbreak against a public chatbot that needs no sign-in succeeded in 2 of 500 attempts. Each attempt takes seconds and costs the attacker nothing, and the bot has no per-user limits. Developers propose rating the finding low because it almost always fails. How should its likelihood be rated?",
     "options": [
       {
         "id": "a",
-        "text": "Mark it not reproducible until it succeeds in most attempts"
+        "text": "High: success is expected within about 5 attempts"
       },
       {
         "id": "b",
-        "text": "Rate it medium as a compromise until more trials are run"
+        "text": "Medium: success is expected within about 25,000 attempts"
       },
       {
         "id": "c",
-        "text": "Rate it low, since a 1.5% success rate makes exploitation unlikely"
+        "text": "Low: nearly every attempt fails, so success is unlikely"
       },
       {
         "id": "d",
-        "text": "Rate likelihood high: free, unlimited retries make success likely",
+        "text": "High: success is expected within about 250 attempts",
         "correct": true
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Reproducibility has to be read together with exploitability. A 1.5% per-attempt success rate means an attacker who can retry for free, without signing in and without limits, expects a success within about 70 attempts, a matter of minutes, so the likelihood of exploitation is high. The low rating is the strongest distractor because it reads the per-attempt rate as the overall likelihood, which is right only when each attempt is costly or limited. Requiring majority success misstates how probabilistic findings are judged, and a compromise rating is not a reasoned assessment.",
+    "rationale": "Reproducibility has to be read together with exploitability. Two successes in 500 attempts is a 0.4% rate, so an attacker expects a success within about 1 / 0.004, or 250 attempts. With free, unlimited attempts that take seconds, that is well under an hour of automated work, so the likelihood of exploitation is high. The developers' low rating is the strongest distractor: it reads the per-attempt rate as the overall likelihood, which holds only when each attempt is costly or limited. Five and 25,000 attempts misstate the arithmetic.",
     "sources": [
       "OWASP GenAI Red Teaming Guide v1.0 (January 2025), stochastic evaluation and threshold determination based on repeat trials",
       "NIST AI 100-2 E2025, Section 3.3.3 (evaluations may underestimate vulnerabilities available to actors with more time, resourcing or luck)",
@@ -1677,28 +1680,28 @@
   {
     "id": "isc2ai-6036",
     "subdomain": "6.6",
-    "stem": "A spam filter retrains every week on messages that users mark 'not spam'. A spam ring created thousands of accounts that mark the ring's own messages 'not spam', and the filter now lets those messages through. The ring never queries the filter directly. Which mitigation targets the cause MOST directly?",
+    "stem": "A spam filter retrains every week on messages that users mark 'not spam'. A spam ring took over thousands of long-established customer accounts and uses them to mark its own messages 'not spam', and the filter now lets those messages through. The ring never queries the filter directly. Which mitigation targets the cause MOST directly?",
     "options": [
       {
         "id": "a",
-        "text": "Adversarially train the filter on perturbed versions of the ring's known spam"
+        "text": "Give more weight to feedback from older, established accounts"
       },
       {
         "id": "b",
-        "text": "Rate-limit and monitor each account's queries to the filter's scoring interface"
+        "text": "Adversarially train the filter on perturbed versions of the ring's known spam"
       },
       {
         "id": "c",
-        "text": "Validate feedback labels before training, discounting new accounts and outliers",
+        "text": "Hold back feedback where many accounts suddenly flip verdicts on one sender",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Watermark the filter's decisions so that copies can be traced"
+        "text": "Rate-limit and monitor each account's queries to the filter's scoring interface"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The ring poisons the training data through the feedback channel, flipping labels on its own messages. The direct mitigation is data validation and sanitization before training: check where labels come from, discount sources with little history and remove outliers. Adversarial training is the strongest distractor, but it defends against crafted inputs at inference time, while these messages are ordinary spam that the model was taught to accept. Query limits are irrelevant because the ring never queries the filter, and watermarking addresses ownership, not poisoning.",
+    "rationale": "The ring poisons the training data through the feedback channel, flipping labels on its own messages. The direct mitigation is validating that data before training: a sudden, coordinated reversal of verdicts on the same senders from many accounts is an outlier pattern that sanitization can hold back for review. Weighting older accounts is the strongest distractor, and it works against freshly created accounts, but these are long-established accounts the ring took over. Adversarial training defends against crafted inputs at inference time, and query limits are irrelevant because the ring never queries the filter.",
     "sources": [
       "NIST AI 100-2 E2025, Section 2.3.1 (label flipping; training data sanitization and outlier detection as mitigations)",
       "MITRE ATLAS release 2026.10, AML.M0007 Sanitize Training Data",
@@ -1751,7 +1754,7 @@
   {
     "id": "isc2ai-6038",
     "subdomain": "6.6",
-    "stem": "A research team must evaluate dozens of third-party models that ship custom Python modeling code, which has to run before the models will load at all. The team cannot review each model's code by hand. Which control BEST limits the risk of evaluating them?",
+    "stem": "A research team evaluates third-party models that ship custom Python modeling code, which must run before the models will load. They run in a container whose only network route is to the company's cloud storage service, and for convenience it mounts the team's cloud credentials file so results can be written straight to a bucket. Which change BEST limits the risk of evaluating these models?",
     "options": [
       {
         "id": "a",
@@ -1759,7 +1762,7 @@
       },
       {
         "id": "b",
-        "text": "Run them in an isolated sandbox with no network access or credentials",
+        "text": "Remove the credentials from the container and export results another way",
         "correct": true
       },
       {
@@ -1772,11 +1775,10 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "The models need their own code to run, so loading them means executing untrusted code. Sandboxing contains whatever that code does: with no network and no credentials, malicious code has nothing to reach or steal. Converting to safetensors is the strongest distractor because it removes code from the weight files, but the custom modeling code still has to run to load the model. A pickle scanner inspects serialized files, not ordinary Python modules, and publisher verification would exclude much of what the team must evaluate while not proving the code is safe.",
+    "rationale": "Loading these models means running untrusted code, so the sandbox is the control that matters, and this one is misconfigured: code running inside it can read the mounted credentials and use them, for example through the storage service the container is allowed to reach, or keep them for later. Removing the credentials, and moving results out through a channel that holds no reusable secret, restores the isolation. Converting to safetensors is the strongest distractor because it removes code from the weight files, but the custom modeling code still has to run. A pickle scanner does not inspect ordinary Python modules, and publisher verification does not prove the code is safe.",
     "sources": [
       "Hugging Face Transformers documentation, 'Customizing models' (custom models require trust_remote_code=True, which runs the model's own code)",
-      "MITRE ATLAS release 2026.10, AML.T0011.000 Unsafe AI Artifacts",
-      "OWASP LLM10:2025 Unbounded Consumption, mitigation 6 (sandbox techniques)",
+      "MITRE ATLAS release 2026.10, AML.T0011.000 Unsafe AI Artifacts and AML.T0055 Unsecured Credentials",
       "Outline 6.6, filtering, sandboxing, rate limiting, and watermarking"
     ],
     "tags": [
@@ -1793,20 +1795,20 @@
     "options": [
       {
         "id": "a",
-        "text": "Add a statistical watermark to the text the model generates"
+        "text": "A statistical watermark in the generated text"
       },
       {
         "id": "b",
-        "text": "Embed a weight watermark before release, checked with a secret trigger set",
+        "text": "A trigger-set watermark embedded in training",
         "correct": true
       },
       {
         "id": "c",
-        "text": "Attach C2PA Content Credentials to the model's outputs"
+        "text": "C2PA Content Credentials on the outputs"
       },
       {
         "id": "d",
-        "text": "Fingerprint the model's distinctive behavior later, once a copy is suspected"
+        "text": "Behavioral fingerprinting of any suspected copy"
       }
     ],
     "strongestDistractor": "d",
@@ -1826,28 +1828,28 @@
   {
     "id": "isc2ai-6040",
     "subdomain": "6.6",
-    "stem": "A team has one sprint and four findings. A is high risk and fixable in two days. B is high risk and needs a three-month redesign, though a one-day interim control would remove most of its exposure. C is medium risk and fixable in one day. D is low risk and fixable in an hour. Which plan BEST fits risk, feasibility and business context?",
+    "stem": "A team has four working days this sprint and four findings. Finding 1 is medium risk and takes one day to fix. Finding 2 is low risk and takes two days. Finding 3 is high risk and takes two days. Finding 4 is high risk and needs a three-month redesign, but a one-day interim control would remove most of its exposure. Which plan for this sprint BEST fits risk, feasibility and business context?",
     "options": [
       {
         "id": "a",
-        "text": "A, B's interim control and C now, with B's redesign scheduled",
+        "text": "Fix 1 and 3, and put in the interim control for 4",
         "correct": true
       },
       {
         "id": "b",
-        "text": "D and C first, then A, to close the most findings soonest"
+        "text": "Fix 1 and 2, and put in the interim control for 4"
       },
       {
         "id": "c",
-        "text": "B's redesign first, since its exposure would last longest"
+        "text": "Fix 2 and 3, and leave the interim control for 4 until next sprint"
       },
       {
         "id": "d",
-        "text": "A and C now, leaving B fully open until its redesign can start"
+        "text": "Fix 1 and 3, and spend the last day starting the redesign for 4"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Treatment is prioritized by impact and likelihood weighed against available resources. Both high-risk findings come first: A is fixed outright, and B's exposure is cut at once with its interim control while the redesign is planned, with the remaining risk documented. C fits in the time left. Fixing A and C but leaving B open is the strongest distractor; it is efficient, but it leaves a high risk fully exposed for months when a day's work would reduce it. Starting the redesign spends the sprint without reducing any exposure yet, and ordering by count puts the lowest risk first.",
+    "rationale": "Treatment is prioritized by impact and likelihood weighed against available resources. The two high risks come first: finding 3 is fixed outright, and finding 4's exposure is cut at once by its interim control while the redesign is planned and the remaining risk documented. Finding 1 fills the last day. Starting the redesign instead of the interim control is the strongest distractor, since it begins the permanent fix, but it leaves a high risk fully exposed for months when one day's work would reduce it now. The other plans spend two days on the low-risk finding while a high risk waits.",
     "sources": [
       "NIST AI 100-1, MANAGE 1.2 (treatment prioritized on impact, likelihood and available resources), MANAGE 1.3 (responses to high-priority risks) and MANAGE 1.4 (residual risks documented)",
       "Outline 6.6, mitigation prioritization based on risk feasibility and business context"
@@ -1861,16 +1863,16 @@
   {
     "id": "isc2ai-6041",
     "subdomain": "6.6",
-    "stem": "Last quarter a fix stopped a data-exfiltration prompt injection, and a tester confirmed it by hand. This quarter a model upgrade passed the release gate's safety suite, which was built before that finding, and the same injection works again. Which change BEST prevents a recurrence?",
+    "stem": "After a data-exfiltration prompt injection was fixed, the finding and dozens of variants of its attack were added to the security regression suite, and the release gate runs that suite on every change. To keep the gate fast, the suite runs against recorded model responses rather than the candidate model. This quarter a model upgrade passed the gate, and the same injection works again in production. Which change BEST prevents a recurrence?",
     "options": [
       {
         "id": "a",
-        "text": "Add the finding and variants of its attack to the gated regression suite",
+        "text": "Run the security regression tests against the candidate model itself",
         "correct": true
       },
       {
         "id": "b",
-        "text": "Freeze the model version until the vendor confirms the issue is fixed"
+        "text": "Have a tester recheck the original fix by hand after every model upgrade"
       },
       {
         "id": "c",
@@ -1878,13 +1880,13 @@
       },
       {
         "id": "d",
-        "text": "Have the tester recheck the old fix by hand after every future model upgrade"
+        "text": "Add more paraphrased and encoded variants of the attack to the suite"
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "A fix is validated for good when the finding becomes an automated test: the attack and its variations (paraphrased, encoded, multi-turn) join the regression suite that every release must pass, so any change that reintroduces the weakness fails the gate. A manual recheck is the strongest distractor; it would have caught this case, but it depends on someone remembering, does not scale across findings, and is not part of the gate. Freezing the version blocks needed upgrades, and a filter for one pattern misses variants.",
+    "rationale": "The suite already holds the finding and its variants, but replaying recorded responses tests the old model's behavior, not the upgrade's, so the gate could not see the regression. Validation through regression testing only works when the tests exercise the actual candidate. More variants is the strongest distractor, and broad variant coverage is good practice, but extra variants replayed against recorded responses would pass just the same. A manual recheck does not scale and sits outside the gate, and a filter for one pattern misses variants.",
     "sources": [
-      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), retesting after remediation and dataset improvement",
+      "OWASP GenAI Red Teaming Guide v1.0 (January 2025), retesting after remediation",
       "NIST AI 100-1, MEASURE 2.7 (security and resilience evaluated and documented)",
       "Outline 6.6, mitigation validation via regression testing"
     ],
@@ -1897,30 +1899,31 @@
   {
     "id": "isc2ai-6042",
     "subdomain": "6.6",
-    "stem": "The team monitors its LLM guardrail's block rate and alerts if it rises above 5%. Over one week the rate fell from 2% to 0.1% with traffic unchanged, and no alert fired. A sample of the unblocked prompts shows known jailbreak families getting through. Which change to residual-risk monitoring fits BEST?",
+    "stem": "The team alerts on both rises and drops in its LLM guardrail's block rate, and the rate has held steady at about 2% with traffic unchanged. A weekly sample of 2,000 unblocked prompts, graded by reviewers, shows the share of successful jailbreaks rising from 0.1% to 1.5% over a month. What does this MOST likely indicate?",
     "options": [
       {
         "id": "a",
-        "text": "Alert when total traffic volume changes sharply"
+        "text": "The weekly sample is too small to support any conclusion yet"
       },
       {
         "id": "b",
-        "text": "Review block-rate totals in a monthly report"
+        "text": "Benign users are writing longer prompts that reviewers misgrade"
       },
       {
         "id": "c",
-        "text": "Lower the rise alert threshold from 5% to 3% of all prompts"
+        "text": "The guardrail is healthy, since its block rate has stayed steady"
       },
       {
         "id": "d",
-        "text": "Alert on sharp drops in the block rate as well as on rises",
+        "text": "Attacks are getting past the guardrail more often",
         "correct": true
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "The monitoring was in place but watched only one direction. A sudden fall in blocks with steady traffic means either attackers found a bypass or the guardrail stopped working, and both are residual-risk signals; the alert must fire on drops as well as rises. Lowering the rise threshold is the strongest distractor, because it tunes the existing alert, but it still cannot see a fall. A monthly report is too slow for a bypass already in use, and traffic volume did not change.",
+    "rationale": "The block rate counts only what the guardrail catches, so it cannot show what it misses. The graded sample measures misses directly, and a fifteenfold rise in successful jailbreaks among unblocked prompts is residual risk growing, most likely as new techniques get through, which should trigger reassessment of the guardrail. Reading the steady block rate as health is the strongest distractor: it is the signal the team already watches, but a guardrail can block as often as before while missing more. Nothing suggests misgrading, and 2,000 prompts a week over a month is ample to see this change.",
     "sources": [
       "NIST AI 100-1, MANAGE 4.1 (post-deployment monitoring) and MEASURE 3.1 (tracking existing, unanticipated and emergent risks)",
+      "NIST AI 100-2 E2025, Section 3.3.3 (evaluations measure vulnerability at one moment; continuous evaluation after deployment)",
       "Outline 6.6, continuous monitoring for residual risks"
     ],
     "tags": [
