@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *ISSAP Certification Exam Outline* (effective August 1, 2025, 10 pages). It is the current outline: ISC2's outline page and certification page announce no newer one as of November 11, 2026. The guide follows the outline subdomain by subdomain. Facts about frameworks, protocols, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 ISSAP Certification Exam Outline, effective August 1, 2025](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/certifications/Certs/ISSAP/ISSAP-Exam-Outline-2025.pdf), and every question in it is original.
+
 ## What this pack follows, and what it does not
 
 - **It follows the full public outline.** Every bullet of all 11 subdomains is in scope, weighted by the outline's domain weights, and the questions are written as architecture and design-judgment scenarios: choosing an approach, weighing trade-offs, placing a control, validating a design.

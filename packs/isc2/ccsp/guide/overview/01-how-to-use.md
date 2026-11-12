@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *CCSP Certification Exam Outline* effective August 1, 2026 (the English PDF ISC2 links from its outline page, 15 pages, marked v1/2026). The guide follows the outline subdomain by subdomain. Facts about frameworks, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 CCSP Certification Exam Outline, effective August 1, 2026](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/EXAMS-CCSP-Exam-Outline-English-01-2026-V2.pdf), and every question in it is original.
+
 ## Which outline applies to you
 
 The August 1, 2026 outline is the one in force. Every CCSP exam taken today is built to it, and as of November 11, 2026 ISC2 has not announced a newer one. ISC2's outline page and CCSP pages link only this outline.

@@ -1,6 +1,8 @@
 # CompTIA Network+ N10-009: Study Guide
 
-Written November 11, 2026, from the CompTIA *Network+ N10-009 Exam Objectives* (Exam Objectives Document Version 6.0, 19 pages) and CompTIA's public Network+ exam page. The guide follows the objectives one numbered objective at a time. Facts about protocols, ports and standards are checked against primary sources (IETF RFCs, IANA registries, IEEE, NIST and vendor documentation) listed under Resources. Anything that could not be checked is marked "(unverified)".
+Written November 11, 2026, from the CompTIA *Network+ N10-009 Exam Objectives* (Exam Objectives Document Version 6.0, 19 pages) and the public CompTIA Network+ exam page. The guide follows the objectives one numbered objective at a time. Facts about protocols, ports and standards are checked against primary sources (IETF RFCs, IANA registries, IEEE, NIST and vendor documentation) listed under Resources. Anything that could not be checked is marked "(unverified)".
+
+**Unofficial practice.** This pack is not affiliated with or endorsed by CompTIA. It is written to the [CompTIA Network+ N10-009 Exam Objectives (document version 6.0)](https://lecbyo.files.cmp.optimizely.com/download/35a7403ab73211ef9dcda6f347fbf652), and every question in it is original.
 
 ## How to use this guide
 
@@ -18,7 +20,7 @@ Written November 11, 2026, from the CompTIA *Network+ N10-009 Exam Objectives* (
 
 | Item | Value | Source |
 |---|---|---|
-| Exam code | N10-009 (Network+ V9) | Exam page; objectives p. 1 |
+| Exam code | N10-009 (CompTIA Network+ V9) | Exam page; objectives p. 1 |
 | Launch | June 20, 2024 | Exam page |
 | Items | Maximum of 90 | Exam page; objectives p. 3 |
 | Item types | Multiple-choice and performance-based | Exam page; objectives p. 3 |
@@ -29,9 +31,9 @@ Written November 11, 2026, from the CompTIA *Network+ N10-009 Exam Objectives* (
 | Pace | About 60 seconds per item at the maximum count; performance-based items take longer, so bank time on the quick ones | Arithmetic |
 | Retirement | CompTIA's page says exams usually retire about three years after launch and estimates 2027 for N10-009 | Exam page |
 
-**Moving back through the exam:** CompTIA's public pages on performance-based questions describe Next and Previous buttons and list Network+ among the exams with simulation PBQs, which you can skip and come back to. (Virtual PBQs, which you cannot return to, appear on other CompTIA exams.) The real exam is therefore not linear. This app always runs mock exams with no going back, which is stricter, so practice your pacing without counting on a second pass.
+**Moving back through the exam:** CompTIA's public pages on performance-based questions describe Next and Previous buttons and list CompTIA Network+ among the exams with simulation PBQs, which you can skip and come back to. (Virtual PBQs, which you cannot return to, appear on other CompTIA exams.) The real exam is therefore not linear. This app always runs mock exams with no going back, which is stricter, so practice your pacing without counting on a second pass.
 
-**The next version:** CompTIA has posted draft objectives for Network+ V10 (N10-010) on its "Exam Objectives Under Development" page. The draft gives no item count, length or launch date. Study N10-009 unless you are booking N10-010 after it launches, and check the exam page before you book.
+**The next version:** CompTIA has posted draft objectives for CompTIA Network+ V10 (N10-010) on its "Exam Objectives Under Development" page. The draft gives no item count, length or launch date. Study N10-009 unless you are booking N10-010 after it launches, and check the exam page before you book.
 
 ## Domain weights
 

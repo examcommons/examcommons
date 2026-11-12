@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "comptia-security-plus",
   "title": "CompTIA Security+ SY0-801 (unofficial practice)",
-  "description": "Practice material written to the CompTIA Security+ SY0-801 V8 exam objectives (document version 2.0). The real exam has a maximum of 90 questions in 90 minutes, a mix of multiple-choice and performance-based items, and lets you go back to earlier questions. This pack uses single-answer multiple-choice questions only, so it tests the same skills without simulating the performance-based items.",
+  "description": "Unofficial practice material, not affiliated with or endorsed by CompTIA, written to the CompTIA Security+ SY0-801 V8 exam objectives (document version 2.0). The real exam has a maximum of 90 questions in 90 minutes, a mix of multiple-choice and performance-based items, and lets you go back to earlier questions. This pack uses single-answer multiple-choice questions only, so it tests the same skills without simulating the performance-based items.",
   "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: CompTIA's published SY0-801 exam objectives and exam pages, public standards, RFCs and vendor documentation, and the general format of CompTIA-style questions. The questions are original and are not CompTIA exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by CompTIA. The real exam includes performance-based items (simulations) that this app approximates with single-answer questions. Coverage follows the public objectives closely but may not match the exam's actual focus.",
   "provider": {
     "id": "comptia",
@@ -53,7 +53,7 @@
     },
     "keeping": {
       "validity": {
-        "value": "Three years. Security+ is part of CompTIA's Continuing Education program, and each renewal runs for another three years.",
+        "value": "Three years. CompTIA Security+ is part of CompTIA's Continuing Education program, and each renewal runs for another three years.",
         "source": "https://www.comptia.org/en-us/resources/ce/choose/renew-with-a-single-activity/earn-a-higher-level-comptia-certification/",
         "lastChecked": "2026-11-12"
       },
@@ -170,7 +170,7 @@
       "url": "https://www.comptia.org/en-us/certifications/security/",
       "category": "official",
       "cost": "free",
-      "note": "CompTIA's Security+ landing page, which describes V7 and V8 during the changeover and links to each version's page.",
+      "note": "The CompTIA Security+ landing page, which describes V7 and V8 during the changeover and links to each version's page.",
       "lastChecked": "2026-11-12"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://www.comptia.org/en-us/resources/test-policies/exam-development/performance-based-questions-explained/",
       "category": "official",
       "cost": "free",
-      "note": "CompTIA's description of simulation and virtual PBQs, which exams use each type (it lists Security+ under simulation PBQs), and which ones you can skip and return to; the format this app approximates with single-answer items.",
+      "note": "CompTIA's description of simulation and virtual PBQs, which exams use each type (it lists CompTIA Security+ under simulation PBQs), and which ones you can skip and return to; the format this app approximates with single-answer items.",
       "lastChecked": "2026-11-12"
     },
     {
@@ -744,7 +744,7 @@
       "lastChecked": "2026-11-12"
     },
     {
-      "title": "Professor Messer's SY0-701 Security+ training course",
+      "title": "Professor Messer's CompTIA Security+ SY0-701 training course",
       "url": "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/",
       "category": "course",
       "cost": "free",

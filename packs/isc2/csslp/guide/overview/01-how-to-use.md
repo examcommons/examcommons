@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *CSSLP Certification Exam Outline* effective September 15, 2023 (the English PDF ISC2 links from its outline page, 16 pages, marked v8/2025). The guide follows the outline subdomain by subdomain. Facts about frameworks, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 CSSLP Certification Exam Outline, effective September 15, 2023](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/CSSLP-Exam-Outline-November-2023-English.pdf), and every question in it is original.
+
 ## Which outline applies to you
 
 One CSSLP outline is public, and it is in force: the one effective **September 15, 2023**. ISC2 has announced no newer one. As of November 11, 2026, its outline page carries only that effective date and links only that PDF.

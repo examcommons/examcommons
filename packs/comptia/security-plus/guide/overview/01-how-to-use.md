@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the CompTIA *Security+ SY0-801 V8 Certification Exam Objectives* (document version 2.0). The guide follows the objectives one by one. Exam facts come from CompTIA's public V8 exam page and the objectives document, checked in November 2026. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by CompTIA. It is written to the [CompTIA Security+ SY0-801 V8 Exam Objectives (document version 2.0)](https://lecbyo.files.cmp.optimizely.com/download/77f3bd3223ac11f180820e495f189928), and every question in it is original.
+
 ## How to use this guide
 
 - **Start from the objectives document.** It is free on CompTIA's V8 exam page (see Resources). Every bullet under an objective is fair game, and CompTIA says the bullet lists are examples, not a complete list.
@@ -31,7 +33,7 @@ This pack is written to **SY0-801**. If you are booking an exam before November 
 | Recommended experience | Security administrator with two years of hands-on experience | Objectives, test details |
 | Language at launch | English | CompTIA V8 exam page |
 | Pace | About 60 seconds per item, less once performance-based items take their share | Arithmetic |
-| Navigation | Next and Previous buttons. Simulation performance-based items can be skipped and revisited. CompTIA lists Security+ among exams with simulation PBQs; on exams that also use virtual-environment PBQs, those cannot be revisited, and a warning screen says so. | CompTIA's performance-based questions pages |
+| Navigation | Next and Previous buttons. Simulation performance-based items can be skipped and revisited. CompTIA lists CompTIA Security+ among exams with simulation PBQs; on exams that also use virtual-environment PBQs, those cannot be revisited, and a warning screen says so. | CompTIA's performance-based questions pages |
 
 **What this app cannot do.** The real exam includes performance-based items (simulations). This app uses single-answer, four-option multiple-choice questions only. Its questions test the same skills in that format, but they do not replace hands-on practice. Use CompTIA's own labs or a home lab for the performance-based side.
 
@@ -51,7 +53,7 @@ The item counts assume all 90 items and round each weight; CompTIA does not publ
 
 ## Answering heuristics (practitioner view)
 
-These are study heuristics, not published CompTIA rules. Security+ is written for a security administrator, so the best answer is usually the one a hands-on practitioner would do or recommend.
+These are study heuristics, not published CompTIA rules. CompTIA Security+ is written for a security administrator, so the best answer is usually the one a hands-on practitioner would do or recommend.
 
 1. **Read the qualifier.** BEST, FIRST, MOST likely and NEXT change the answer. Several options are often true; pick the one the qualifier asks for.
 2. **Match the control to the problem.** Identify what failed (confidentiality, integrity, availability, authentication, accountability) and choose the control that addresses that failure directly.

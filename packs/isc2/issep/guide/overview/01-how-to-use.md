@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *ISSEP Certification Exam Outline* effective August 1, 2025 (the 10-page English PDF that ISC2 links from its ISSEP outline page). The guide follows the outline subdomain by subdomain. Facts about frameworks, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 ISSEP Certification Exam Outline, effective August 1, 2025](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/certifications/Certs/ISSEP/ISSEP-Exam-Outline-2025.pdf), and every question in it is original.
+
 ## Which outline applies to you
 
 One ISSEP outline is in force: the one **effective August 1, 2025**. ISC2 announced it on July 1, 2025, alongside new outlines for ISSAP and ISSMP. As of November 11, 2026, the ISSEP outline page and certification page link only this outline, and a search of ISC2's news pages finds no newer one announced. If you test much later, check the outline page for a new effective date before you rely on this pack.

@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from the ISC2 *CISSP Certification Exam Outline* effective April 15, 2027 (the English PDF ISC2 links from its outline page, marked 09/26). The guide follows the outline subdomain by subdomain. Facts about frameworks, laws and standards are checked against primary sources. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 CISSP Certification Exam Outline, effective April 15, 2027](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/documents/exam-outlines/2027/EXAMS-CISSP-Exam-Outline-English-RB-Revised-1016-ENU-2.pdf), and every question in it is original.
+
 ## Which outline applies to you
 
 ISC2 publishes two CISSP outlines at the moment:

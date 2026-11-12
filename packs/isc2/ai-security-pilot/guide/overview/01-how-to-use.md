@@ -2,6 +2,8 @@
 
 Written November 10, 2026, from the ISC2 *AI Security Pilot Exam Outline* (effective October 26, 2026, 15 pages). No official course exists for the pilot, so this guide serves as the course. It follows the outline subdomain by subdomain. Facts about frameworks, laws and standards were checked against primary or multiple independent sources in November 2026. Anything that could not be checked is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by ISC2. It is written to the [ISC2 Artificial Intelligence Security Pilot Exam Outline (effective October 26, 2026)](https://edge.sitecorecloud.io/internationf173-xmc4e73-prodbc0f-9660/media/Project/ISC2/Main/Media/certifications/Certs/ai/EXAMS_AI_Security_Pilot_Exam_Outline.pdf), and every question in it is original.
+
 ## How to use this guide
 
 - **Read the cheat sheet first.** The frameworks recur in every domain. Learn the names, the order where order matters, and what each one is for.

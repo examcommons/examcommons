@@ -2,6 +2,8 @@
 
 Written November 11, 2026, from OffSec's public *Authoritative References List: OSCP+* (updated October 14, 2026), the *OSCP+ Body of Knowledge*, the *OSCP+ Exam Guide* and *Exam FAQ*, and the PEN-200 syllabus (February 2026). Links to all of them are on the Resources page. Anything that could not be checked against an OffSec page is marked "(unverified)".
 
+**Unofficial practice.** This pack is not affiliated with or endorsed by OffSec. It is written to the [OffSec's Authoritative References List: OSCP+ (its public domains, weights and tasks)](https://help.offsec.com/hc/en-us/articles/37192004980628-Authoritative-References-List-OSCP), and every question in it is original.
+
 ## What this pack is, and what it is not
 
 The OSCP+ exam is a practical test. You attack live machines in a proctored lab and then write a penetration test report. It has no multiple-choice questions.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "isc2-ai-security-pilot",
   "title": "ISC2 AI Security Pilot Exam (unofficial practice)",
-  "description": "Practice material written to the ISC2 Artificial Intelligence Security Pilot Exam Outline (effective October 26, 2026). 160 items, 3 hours, linear.",
+  "description": "Unofficial practice material, not affiliated with or endorsed by ISC2, written to the ISC2 Artificial Intelligence Security Pilot Exam Outline (effective October 26, 2026). 160 items, 3 hours, linear.",
   "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: ISC2's published pilot exam outline, its public suggested-reference list and FAQ, public standards and frameworks, and the general format of ISC2-style questions. The questions are original and are not ISC2 exam items. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by ISC2. Coverage follows the public outline closely but may not match the exam's actual focus.",
   "provider": {
     "id": "isc2",

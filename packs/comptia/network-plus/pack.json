@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "comptia-network-plus",
   "title": "CompTIA Network+ N10-009 (unofficial practice)",
-  "description": "Practice material written to the CompTIA Network+ N10-009 Exam Objectives (document version 6.0). The real exam has a maximum of 90 items in 90 minutes, a mix of multiple-choice and performance-based questions; this pack approximates the performance-based items with single-answer questions that test the same skills.",
-  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: CompTIA's published Network+ N10-009 exam objectives and exam page, public standards and documentation, and the general format of CompTIA-style questions. The questions are original and are not CompTIA exam items. The real exam also includes performance-based items, which this app approximates with single-answer questions. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by CompTIA. Coverage follows the public objectives closely but may not match the exam's actual focus.",
+  "description": "Unofficial practice material, not affiliated with or endorsed by CompTIA, written to the CompTIA Network+ N10-009 Exam Objectives (document version 6.0). The real exam has a maximum of 90 items in 90 minutes, a mix of multiple-choice and performance-based questions; this pack approximates the performance-based items with single-answer questions that test the same skills.",
+  "disclaimer": "Unofficial, best-effort practice material built only from publicly available information: the published CompTIA Network+ N10-009 exam objectives and exam page, public standards and documentation, and the general format of CompTIA-style questions. The questions are original and are not CompTIA exam items. The real exam also includes performance-based items, which this app approximates with single-answer questions. Nothing here comes from confidential exam content or any non-public source. Not affiliated with or endorsed by CompTIA. Coverage follows the public objectives closely but may not match the exam's actual focus.",
   "provider": {
     "id": "comptia",
     "name": "CompTIA",
@@ -27,7 +27,7 @@
     },
     "eligibility": {
       "experience": {
-        "value": "CompTIA lists A+ certification plus 9 to 12 months of hands-on work as a junior network administrator or network support technician as recommended experience.",
+        "value": "CompTIA lists the CompTIA A+ certification plus 9 to 12 months of hands-on work as a junior network administrator or network support technician as recommended experience.",
         "source": "https://www.comptia.org/en-us/certifications/network/",
         "lastChecked": "2026-11-12"
       }
@@ -66,7 +66,7 @@
         "value": {
           "amount": 399,
           "currency": "USD",
-          "note": "U.S. list price of a Network+ exam voucher"
+          "note": "U.S. list price of a CompTIA Network+ exam voucher"
         },
         "source": "https://www.comptia.org/en-us/certifications/network/",
         "lastChecked": "2026-11-12"
@@ -334,7 +334,7 @@
       "url": "https://www.comptia.org/en-us/resources/comptia-exam-objectives-under-development/",
       "category": "official",
       "cost": "free",
-      "note": "Where CompTIA posts draft objectives for the next Network+ version (N10-010). Watch it for the successor; study N10-009 until you book the new exam.",
+      "note": "Where CompTIA posts draft objectives for the next CompTIA Network+ version (N10-010). Watch it for the successor; study N10-009 until you book the new exam.",
       "lastChecked": "2026-11-12"
     },
     {
@@ -342,7 +342,7 @@
       "url": "https://www.comptia.org/en-us/resources/test-policies/exam-development/performance-based-questions-explained/",
       "category": "official",
       "cost": "free",
-      "note": "CompTIA's own explanation of performance-based items, with a sample. It lists Network+ among the exams with simulation PBQs, which you can skip and return to.",
+      "note": "CompTIA's own explanation of performance-based items, with a sample. It lists CompTIA Network+ among the exams with simulation PBQs, which you can skip and return to.",
       "lastChecked": "2026-11-12"
     },
     {
