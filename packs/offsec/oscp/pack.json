@@ -91,7 +91,7 @@
         "lastChecked": "2026-11-12"
       },
       "continuingEducation": {
-        "value": "To keep OSCP+, earn 120 CPE credits over the three years, pass the exam again, or pass a qualifying higher-level OffSec exam; each route also needs annual maintenance coverage (the Annual Maintenance Fee or the Annual Membership Program). The CPE handbook (updated October 15, 2026) lists OSWA, OSEP, OSWE, OSED, OSMR, OSEE and OSAI+ as qualifying exams, while OffSec's PEN-200 page and Recertification Exam FAQ list only OSEP, OSWA, OSED and OSEE. A 90-day grace period follows expiry.",
+        "value": "To keep OSCP+, earn 120 CPE credits over the three years, pass the exam again, or pass a qualifying higher-level OffSec exam; each route also needs annual maintenance coverage (the Annual Maintenance Fee or the Annual Membership Program). The CPE handbook (updated October 15, 2026) lists OSWA, OSEP, OSWE, OSED, OSMR, OSEE and OSAI+ as qualifying exams (the OSCP+ product page links it as the renewal process), while OffSec's older article on renewing by a qualifying exam lists five (no OSMR or OSAI+) and the PEN-200 page and Recertification Exam FAQ list only OSEP, OSWA, OSED and OSEE. A 90-day grace period follows expiry.",
         "source": "https://help.offsec.com/hc/en-us/articles/35366391096596-OffSec-CPE-Program-and-Annual-Maintenance-Handbook",
         "lastChecked": "2026-11-12"
       },
