@@ -108,6 +108,13 @@ Found by the independent verify of the fixes for the pre-publication review (Nov
 - **LOW: inline review comments now post.** Listing the inline-comment tool starts the action's inline-comment server; mention it in the first pull request's body.
 - **LOW: possibly closed.** "The repository-settings steps do not prove the maintainer is a direct collaborator" looks covered by the settings script's permission read-back; close it once confirmed.
 
+### Debt remaining from the Antigravity confirm review
+
+Found by the Antigravity review of the pre-publication fix round (November 12, 2026). Each is LOW.
+- **Damaged `startedAt`.** `server/schema.ts` accepts any non-empty string as a timestamp, so a record with an unparseable `startedAt` and a time limit makes the deadline calculation throw: status, finish and results return 500 instead of skipping the record. Validate timestamps as dates.
+- **Empty "Vital stats" heading.** `web/src/ProfileSection.tsx` always renders the Vital stats section, so a profile with no real-exam text and no stats shows an empty heading. Render the section only when it has rows.
+- **Changed pack during an answer.** `/answer` checks only the chosen option; if a pack drops the keyed option mid-attempt it saves and returns 200 with an empty correct option, where DESIGN.md documents 409. Check the keyed option before saving.
+
 ### Quiz drafts toggle gives no count
 
 - **What:** on the focus quiz screen, "Include draft questions" does not say how many draft items exist in the selected subdomains, so a learner cannot tell whether the toggle changes anything. LOW.

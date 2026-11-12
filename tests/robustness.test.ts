@@ -41,6 +41,31 @@ describe("damaged attempt records", () => {
   });
 });
 
+describe("attempt files a sync tool or a person copied", () => {
+  it("skips a file whose name is not a valid attempt id, such as a sync conflict copy", async () => {
+    const { app, dataDir } = setup();
+    const good = await start(app);
+    const dir = path.join(dataDir, "attempts");
+    fs.copyFileSync(path.join(dir, `${good.id}.json`), path.join(dir, `${good.id} (1).json`));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const list = (await request(app).get("/api/attempts").expect(200)).body;
+    expect(list.map((x: { id: string }) => x.id)).toEqual([good.id]);
+    warn.mockRestore();
+  });
+
+  it("skips a copy whose recorded id differs from its file name, so a save cannot overwrite the original", async () => {
+    const { app, dataDir } = setup();
+    const good = await start(app);
+    const dir = path.join(dataDir, "attempts");
+    fs.copyFileSync(path.join(dir, `${good.id}.json`), path.join(dir, "copy.json"));
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    const list = (await request(app).get("/api/attempts").expect(200)).body;
+    expect(list.map((x: { id: string }) => x.id)).toEqual([good.id]);
+    await request(app).get("/api/attempts/copy").expect(404);
+    warn.mockRestore();
+  });
+});
+
 describe("starting a quiz", () => {
   it("rejects subdomains that are not an array of strings", async () => {
     const { app } = setup();

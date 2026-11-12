@@ -67,17 +67,20 @@ jobs:
       # The permission endpoint reports admin, write, read or none; maintain
       # reports as write. A failed lookup counts as none, so an unknown login
       # is never trusted.
-      - name: Require write access for the commenter and the thread author
+      - name: Require write access for the commenter, the thread author and the sender
         id: access
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
           COMMENTER: ${{ github.event.comment.user.login || github.event.review.user.login || github.event.issue.user.login }}
           THREAD_AUTHOR: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
+          # The account that triggered the event: on an issue assignment this is
+          # the assigner, who a triage collaborator can be.
+          SENDER: ${{ github.event.sender.login }}
         run: |
           set -euo pipefail
           skip=false
-          for who in "$COMMENTER" "$THREAD_AUTHOR"; do
+          for who in "$COMMENTER" "$THREAD_AUTHOR" "$SENDER"; do
             perm=none
             if [ -n "$who" ]; then
               perm=$(gh api "repos/$REPO/collaborators/$who/permission" --jq '.permission // "none"' 2>/dev/null) || perm=none
@@ -86,7 +89,7 @@ jobs:
             case "$perm" in admin|maintain|write) ;; *) skip=true ;; esac
           done
           if [ "$skip" = "true" ]; then
-            echo "::notice::The @claude bot runs only when the commenter and the thread author both have write access."
+            echo "::notice::The @claude bot runs only when the commenter, the thread author and the account that triggered the event all have write access."
           fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
 
