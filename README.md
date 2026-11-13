@@ -72,9 +72,18 @@ The app follows the system's dark mode and works at phone width.
 
 <img src="docs/assets/screenshots/results-dark.png" alt="The Results page in dark mode" width="560"> <img src="docs/assets/screenshots/exam-question-phone.png" alt="An exam question at phone width" width="220">
 
-## Quick start
+## What you need
 
-Requires Node 22 or newer.
+| To do this | Install |
+|---|---|
+| Run the app with Docker | [Docker](https://docs.docker.com/get-docker/) with Compose (`docker compose`). Nothing else. |
+| Run the app without Docker | [Node.js](https://nodejs.org/en/download) 22 or newer (npm comes with it) and Git. `./start.sh` needs a Bash shell (macOS, Linux, WSL or Git Bash); without one, run the step-by-step commands below. |
+| Write or check a pack, or run the tests | Node.js 22 or newer, even if you run the app with Docker, for `npm run validate-pack`, `npm run check-links` and `npm test`. `check-links` also needs internet access. |
+| Run the model panel (optional, for maintainers) | Node.js 22 or newer and at least one model command-line tool, installed, signed in and on your `PATH`. The example config uses the [Claude Code CLI](https://code.claude.com/docs/en/setup) (`claude`), the [Codex CLI](https://github.com/openai/codex) (`codex`) and the [Antigravity CLI](https://antigravity.google/docs/cli/install) (`agy`), each with its own account. See the [panel's README](tools/panel/README.md). |
+
+`npm ci` installs everything else. The app itself makes no calls outside your machine, and no command uses an AI model except `npm run panel`.
+
+## Quick start
 
 ```sh
 git clone https://github.com/examcommons/examcommons.git

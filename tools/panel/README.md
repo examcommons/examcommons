@@ -17,7 +17,7 @@ This project ran the panel with four model families: Claude (the Claude Code CLI
 
 ## Setup
 
-1. Install and sign in to the model CLIs you want on the panel, and make sure each is on your `PATH`.
+1. Install Node.js 22 or newer and run `npm ci --ignore-scripts` at the repository root. Then install and sign in to the model CLIs you want on the panel, and make sure each is on your `PATH`. The example config needs the [Claude Code CLI](https://code.claude.com/docs/en/setup) (`claude`), the [Codex CLI](https://github.com/openai/codex) (`codex`) and the [Antigravity CLI](https://antigravity.google/docs/cli/install) (`agy`). Turn off the entries for any you do not have (`"enabled": false`), or delete them.
 2. Copy the example config and edit it:
 
    ```sh
