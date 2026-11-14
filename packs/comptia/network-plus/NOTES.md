@@ -14,4 +14,4 @@ These were found by the independent review of the CompTIA Network+ baseline (Nov
 ## Debt remaining from the mock-versus-real-exam fix
 
 - **CompTIA counts (pre-existing).** CompTIA Network+ says "90 items" where CompTIA says "up to 90".
-- **Going back.** CompTIA describes Next and Previous buttons on its exams, which bears on the `exam.linear` item in `docs/BACKLOG.md`.
+- **Going back.** CompTIA describes Next and Previous buttons on its exams, which bears on the open issue about `exam.linear` (the app ignores it, so no exam can allow going back yet).

@@ -19,7 +19,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `shared/examFacts.ts`: the one sentence the app states about the real exam (from `exam.itemCount` and `exam.timeLimitMinutes`, else `exam.summary`), used by Home and the profile so neither presents the mock's size as the real exam's.
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
 - `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
-- `docs/BACKLOG.md`: known issues and checks still to run. Remove an entry in the change that fixes it.
+- Known issues and checks still to run are GitHub issues, not a file in the repository. Close the issue in the change that fixes it.
 - `docs/HOW-PACKS-ARE-BUILT.md`: how questions are written, reviewed and checked (the blind multi-model check and the leak rate), for contributors and learners. Keep it in step with CONTRIBUTING.md's question standard.
 - `packs/<provider>/<exam>/`: the community catalog of exam packs.
 - `packs/example/`: a small fictional pack, used as the demo and the test fixture.
