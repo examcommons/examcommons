@@ -2,7 +2,7 @@
 
 Thank you for helping. The project gets better with every exam added and every well-reviewed question. This guide covers adding an exam, adding questions, and what a pull request needs before it can be merged.
 
-## The one rule that cannot bend: public information only
+## The one rule without exception: public information only
 
 Everything in a pack must come from publicly available information:
 - the certifying body's published exam outline, exam pages, FAQs and reference lists;
