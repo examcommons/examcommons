@@ -14,3 +14,8 @@ coverage/
 # Model panel: the local panelist config (machine-specific commands) and run folders (they hold answer keys).
 tools/panel/panel.config.json
 panel-runs/
+# Editor and agent folders, kept out for every contributor, not only on one machine.
+.idea/
+.vscode/
+.claude/
+build/
