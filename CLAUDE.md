@@ -11,6 +11,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
   - `scoring.ts`: scores, 1 to 3 ratings, readiness and the study-next list.
   - `sampling.ts`: weighted mock-exam draws.
   - `attempts.ts`: atomic JSON attempt store. Listing skips, with a warning, a file whose name is not a valid attempt id (a sync tool's `<id> (1).json`) and a record whose `id` differs from its file name.
+  - `flags.ts`: the atomic per-pack store of flagged questions (`<dataDir>/flags/<packId>.json`). `review-sets.ts` computes the missed set from finished attempts and the counts for quiz setup. `study-routes.ts` holds the flag routes and `GET /api/packs/:packId/study-sets`.
   - `notes.ts`: personal notes, an atomic JSON store per pack plus the `/api/packs/:packId/notes` routes and the Markdown export. Types and limits are in `shared/notes.ts`.
   - `config.ts`: environment settings.
   - `validate-cli.ts`: `npm run validate-pack`.
