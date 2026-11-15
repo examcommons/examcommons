@@ -4,6 +4,7 @@ import { api, useLoad } from "../api";
 import type { PackMeta, ReviewItem } from "../../../shared/types";
 import { NotesError, NotesFor, useNotes, type NotesStore } from "../Notes";
 import FlagToggle from "../FlagToggle";
+import { ReportQuestion } from "../Participation";
 import { Loading, RatingBadge, NotReachedBadge, partialNote, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle, ResourcesLink } from "../util";
 
 export default function Results() {
@@ -178,6 +179,7 @@ function ReviewCard({ r, pack, notes }: { r: ReviewItem; pack: PackMeta; notes: 
           </Link>
         </p>
       )}
+      <ReportQuestion packId={pack.id} questionId={r.questionId} context={`question ${r.index + 1}`} />
       <NotesFor store={notes} target={{ kind: "question", id: r.questionId }} label={`question ${r.index + 1}`} />
     </details>
   );

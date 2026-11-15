@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { PackSummary } from "../../../shared/types";
+import { Welcome } from "../Participation";
 import { LEVEL_LABEL, money } from "../ProfileSection";
 import { EmptyState, ExternalLink, Loading, usePageTitle } from "../util";
 
@@ -32,6 +33,7 @@ export default function Catalog() {
         <h1>Choose a pack</h1>
         <p className="muted">Each pack prepares you for one exam. Your attempts stay separate for each pack.</p>
       </header>
+      <Welcome />
       {data.packs.length === 0 && (
         <EmptyState title="No packs were loaded">
           Add a content pack folder to a directory listed in <code>EXAMCOMMONS_PACKS_DIR</code>, then reload this page.

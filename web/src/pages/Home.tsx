@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { StartRequest } from "../../../shared/types";
 import { realExamText } from "../../../shared/examFacts";
+import { GetInvolved } from "../Participation";
 import ProfileSection from "../ProfileSection";
 import { EmptyState, Loading, coverage, fmtDate, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
 
@@ -173,6 +174,10 @@ export default function Home() {
           </section>
         </div>
       </div>
+
+      <GetInvolved heading="Help improve this pack" packId={packId}>
+        This pack is written and checked by the people who use it. If a question looks wrong or something is missing, you can say so or fix it.
+      </GetInvolved>
     </>
   );
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { RestoreResult } from "../../shared/backup";
 import type { NoteCreateRequest, NoteView, NotesResponse } from "../../shared/notes";
 import type {
   AboutResponse, AnswerRequest, AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, GuidePage,
@@ -36,6 +37,9 @@ export const api = {
   deleteNote: (packId: string, id: string) => call<unknown>(`/packs/${packId}/notes/${id}`, { method: "DELETE" }),
   /** A plain link target: the server answers with a download. */
   notesExportUrl: (packId: string) => `/api/packs/${packId}/notes/export`,
+  /** `file` is the parsed backup; the server validates all of it. The preview writes nothing. */
+  restorePreview: (file: unknown) => post<RestoreResult>("/restore/preview", file),
+  restore: (file: unknown) => post<RestoreResult>("/restore", file),
   studySets: (packId: string) => call<StudySets>(`/packs/${packId}/study-sets`),
   flag: (packId: string, questionId: string) => call<unknown>(`/packs/${packId}/flags/${questionId}`, { method: "PUT" }),
   unflag: (packId: string, questionId: string) => call<unknown>(`/packs/${packId}/flags/${questionId}`, { method: "DELETE" }),

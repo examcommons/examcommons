@@ -1,0 +1,112 @@
+import { useState } from "react";
+import { api } from "./api";
+import { RESTORE_MAX_BYTES, type RestoreResult } from "../../shared/backup";
+
+const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const counts = (r: RestoreResult, field: "added" | "skipped") =>
+  [plural(r.attempts[field], "attempt"), plural(r.notes[field], "note"), plural(r.flags[field], "flag")].join(", ");
+
+type Step =
+  | { kind: "idle" }
+  | { kind: "preview"; file: unknown; name: string; result: RestoreResult }
+  | { kind: "done"; result: RestoreResult };
+
+/** Download a backup, or merge one back in. A restore shows what it would add and waits for a yes. */
+export default function YourData() {
+  const [step, setStep] = useState<Step>({ kind: "idle" });
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  // A new key empties the file input, so choosing the same file again fires a change.
+  const [pick, setPick] = useState(0);
+
+  async function choose(file: File | undefined) {
+    setError(null);
+    setStep({ kind: "idle" });
+    if (!file) return;
+    if (file.size > RESTORE_MAX_BYTES) return setError(`That file is larger than the ${RESTORE_MAX_BYTES / 1024 / 1024} MB limit, so it is not a backup this app made.`);
+    setBusy(true);
+    try {
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(await file.text());
+      } catch {
+        throw new Error("That file is not valid JSON, so it is not a backup this app made.");
+      }
+      setStep({ kind: "preview", file: parsed, name: file.name, result: await api.restorePreview(parsed) });
+    } catch (e) {
+      setError((e as Error).message);
+      setPick((n) => n + 1);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function confirm() {
+    if (step.kind !== "preview" || busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      setStep({ kind: "done", result: await api.restore(step.file) });
+      setPick((n) => n + 1);
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function cancel() {
+    setStep({ kind: "idle" });
+    setError(null);
+    setPick((n) => n + 1);
+  }
+
+  const result = step.kind === "idle" ? null : step.result;
+  const nothing = step.kind === "preview" && step.result.attempts.added + step.result.notes.added + step.result.flags.added === 0;
+
+  return (
+    <section className="your-data" aria-labelledby="your-data">
+      <h2 id="your-data">Your data</h2>
+      <p>
+        Your attempts, notes and flagged questions are saved in the data folder on this computer. A backup is one file you can keep, or
+        copy to another computer and restore there. Restoring only adds what is missing: it never overwrites or deletes anything you already have.
+        Attempts still in progress are left out of a backup, so finish or end them first.
+      </p>
+      <div className="card data-card">
+        <h3>Back up</h3>
+        <p><a className="btn primary" href="/api/backup" download>Download backup</a></p>
+      </div>
+      <div className="card data-card">
+        <h3>Restore from a backup</h3>
+        <label className="file-pick">
+          <span className="label-text">Backup file (.json)</span>
+          <input key={pick} type="file" accept="application/json,.json" disabled={busy} onChange={(e) => void choose(e.target.files?.[0])} />
+        </label>
+        {error && <p role="alert" className="error">{error}</p>}
+        <div role="status" className="restore-status">
+          {step.kind === "preview" && (
+            <p>
+              <strong>{nothing ? "Everything in this file is already here." : `This would add ${counts(step.result, "added")}.`}</strong>{" "}
+              {!nothing && `${counts(step.result, "skipped")} already here would be skipped. `}Nothing is overwritten or deleted.
+            </p>
+          )}
+          {step.kind === "done" && (
+            <p><strong>Restored: added {counts(step.result, "added")}.</strong> Skipped {counts(step.result, "skipped")} that were already here.</p>
+          )}
+          {result && result.packsNotInstalled.length > 0 && (
+            <p className="muted">
+              Records for packs that are not installed here are kept and will appear when you add them: {result.packsNotInstalled.join(", ")}.
+            </p>
+          )}
+          {result?.warnings.map((w) => <p key={w} className="muted">{w}</p>)}
+        </div>
+        {step.kind === "preview" && (
+          <p className="actions">
+            {!nothing && <button type="button" className="btn primary" disabled={busy} onClick={() => void confirm()}>Restore from {step.name}</button>}
+            <button type="button" className="btn" onClick={cancel}>{nothing ? "Close" : "Cancel"}</button>
+          </p>
+        )}
+      </div>
+    </section>
+  );
+}

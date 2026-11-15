@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { AnswerFeedback, CurrentResponse } from "../../../shared/types";
 import { QuestionNotes } from "../Notes";
+import { ReportQuestion } from "../Participation";
 import FlagToggle from "../FlagToggle";
 import { Loading, fmtClock, usePageTitle } from "../util";
 
@@ -212,6 +213,8 @@ export default function Run() {
               (opens in a new tab)
             </p>
           )}
+          {/* Only here, after the answer is checked: an open exam's question screen never links out. */}
+          <ReportQuestion packId={a.packId} questionId={q.id} />
         </section>
       )}
       {feedback && <QuestionNotes key={q.id} packId={a.packId} questionId={q.id} label="this question" />}

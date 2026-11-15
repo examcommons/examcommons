@@ -584,3 +584,18 @@ summary .flag-tag { margin-left: var(--space-2); }
 .source-choice:has(input:checked) { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 1px var(--primary); }
 .source-choice:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .source-choice.off { background: var(--sunken); border-color: var(--border); box-shadow: none; cursor: not-allowed; color: var(--text-muted); }
+
+/* Purpose and participation (web/src/Participation.tsx) and Your data (web/src/YourData.tsx) */
+.participate { max-width: var(--measure); }
+.participate.card { max-width: none; }
+.participate-links { display: grid; gap: var(--space-1); margin: 0 0 var(--space-3); padding-left: 1.2em; }
+.participate-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.report-question { margin: var(--space-3) 0 0; }
+.report-question a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.your-data { max-width: var(--measure); }
+.data-card h3 { margin-top: 0; }
+.file-pick { display: block; }
+.file-pick .label-text { display: block; font-weight: 600; margin-bottom: var(--space-2); }
+.file-pick input[type="file"] { max-width: 100%; min-height: var(--tap); font: inherit; color: var(--text); }
+.restore-status > p:first-child { margin-top: var(--space-3); }
+.data-card .actions { margin-bottom: 0; }
