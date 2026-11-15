@@ -191,7 +191,10 @@ export default function Run() {
             <input type="checkbox" checked={guess} onChange={(e) => setGuess(e.target.checked)} /> I am guessing
           </label>
         )}
-        <FlagToggle key={questionKey} packId={a.packId} questionId={q.id} initial={cur.flagged} />
+        <FlagToggle
+          key={questionKey} packId={a.packId} questionId={q.id} initial={cur.flagged}
+          hint={a.mode === "exam" ? "Saves this question for a later Flagged questions quiz. This exam does not come back to it." : undefined}
+        />
       </div>
 
       {feedback && (

@@ -21,6 +21,10 @@ const SOURCES = [
   },
 ];
 
+// A quiz shows each answer, so questions still unanswered in an open exam wait for that exam to end.
+const HELD_SOME = "Questions you have not yet answered in an unfinished exam are left out until it ends.";
+const HELD_ALL = "These are all questions you have not yet answered in an unfinished exam. Finish or end that exam to practise them here.";
+
 export default function QuizSetup() {
   const { packId = "" } = useParams();
   const nav = useNavigate();
@@ -44,6 +48,7 @@ export default function QuizSetup() {
   if (!pack.data || (!sets.data && !sets.error)) return <Loading error={pack.error ?? sets.error} />;
   const p = pack.data;
   const setSize = (id: QuizSource) => (id === "topics" || !sets.data ? 0 : sets.data[id][drafts ? "withDrafts" : "reviewed"]);
+  const heldOf = (id: QuizSource) => (id === "topics" || !sets.data ? 0 : sets.data[id].held);
   // A set that has run dry (for example after hiding drafts) falls back to topics rather than leaving a disabled choice selected.
   const source: QuizSource = chosen !== "topics" && setSize(chosen) === 0 ? "topics" : chosen;
   const toggle = (ids: string[], on: boolean) =>
@@ -78,6 +83,8 @@ export default function QuizSetup() {
               {SOURCES.map((o) => {
                 const n = setSize(o.id);
                 const off = o.id !== "topics" && n === 0;
+                const held = heldOf(o.id) > 0;
+                const text = off ? (held ? HELD_ALL : o.none) : held ? `${o.blurb} ${HELD_SOME}` : o.blurb;
                 return (
                   <label key={o.id} className={`source-choice${off ? " off" : ""}`}>
                     <input
@@ -86,7 +93,7 @@ export default function QuizSetup() {
                     />
                     <span>
                       <strong>{o.name}{o.id !== "topics" && ` (${n})`}</strong>
-                      <small id={`source-${o.id}`} className="muted">{off ? o.none : o.blurb}</small>
+                      <small id={`source-${o.id}`} className="muted">{text}</small>
                     </span>
                   </label>
                 );

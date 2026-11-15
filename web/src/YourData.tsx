@@ -42,6 +42,30 @@ export default function YourData() {
     }
   }
 
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  async function download() {
+    if (saving) return;
+    setSaving(true);
+    setSaveError(null);
+    try {
+      const { blob, name } = await api.backup();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      // Revoking at once can cancel the save in some browsers, so the URL lives a little longer.
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (e) {
+      setSaveError((e as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
   async function confirm() {
     if (step.kind !== "preview" || busy) return;
     setBusy(true);
@@ -75,7 +99,8 @@ export default function YourData() {
       </p>
       <div className="card data-card">
         <h3>Back up</h3>
-        <p><a className="btn primary" href="/api/backup" download>Download backup</a></p>
+        <p><button type="button" className="btn primary" aria-busy={saving} disabled={saving} onClick={() => void download()}>Download backup</button></p>
+        {saveError && <p role="alert" className="error">{saveError}</p>}
       </div>
       <div className="card data-card">
         <h3>Restore from a backup</h3>

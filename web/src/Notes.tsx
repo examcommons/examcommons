@@ -13,35 +13,44 @@ export interface NotesStore {
   remove: (id: string) => Promise<void>;
 }
 
-/** Loads a pack's notes once (`null` waits) and keeps them in step with what the server confirms. Mutations throw on failure. */
+/**
+ * Loads a pack's notes once (`null` waits) and keeps them in step with what the server confirms.
+ * Mutations throw on failure. What was loaded for another pack is never returned, so moving to a
+ * different pack shows neither its notes nor its load error while the new pack's notes load.
+ */
 export function useNotes(pack: string | null): NotesStore {
   const packId = pack ?? "";
-  const [notes, setNotes] = useState<NoteView[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [state, setState] = useState<{ pack: string | null; notes: NoteView[] | null; error: string | null }>({ pack: null, notes: null, error: null });
   useEffect(() => {
     if (pack === null) return;
     let live = true;
     api.notes(packId).then(
-      (r) => live && setNotes(r.notes),
-      (e: Error) => live && setError(e.message),
+      (r) => live && setState({ pack, notes: r.notes, error: null }),
+      (e: Error) => live && setState({ pack, notes: null, error: e.message }),
     );
     return () => {
       live = false;
     };
   }, [pack, packId]);
+  // The controls appear only once a pack's notes have loaded, so a change confirmed after a move to
+  // another pack belongs to the old one and is dropped; that pack reloads its notes when shown again.
+  const update = useCallback((change: (notes: NoteView[]) => NoteView[]) => {
+    setState((cur) => (cur.pack === packId ? { ...cur, notes: change(cur.notes ?? []) } : cur));
+  }, [packId]);
   const add = useCallback(async (target: NoteTarget, text: string) => {
     const n = await api.addNote(packId, { target, text });
-    setNotes((cur) => [...(cur ?? []), n]);
-  }, [packId]);
+    update((cur) => [...cur, n]);
+  }, [packId, update]);
   const edit = useCallback(async (id: string, text: string) => {
     const n = await api.editNote(packId, id, text);
-    setNotes((cur) => (cur ?? []).map((x) => (x.id === id ? n : x)));
-  }, [packId]);
+    update((cur) => cur.map((x) => (x.id === id ? n : x)));
+  }, [packId, update]);
   const remove = useCallback(async (id: string) => {
     await api.deleteNote(packId, id);
-    setNotes((cur) => (cur ?? []).filter((x) => x.id !== id));
-  }, [packId]);
-  return { notes, error, add, edit, remove };
+    update((cur) => cur.filter((x) => x.id !== id));
+  }, [packId, update]);
+  const mine = state.pack === pack;
+  return { notes: mine ? state.notes : null, error: mine ? state.error : null, add, edit, remove };
 }
 
 /** One line for the page when notes could not be loaded; every note control hides itself until they load. */

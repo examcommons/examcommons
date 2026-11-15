@@ -6,14 +6,27 @@ import type {
   PackListResponse, PackMeta, ResultsResponse, StartRequest, StudySets,
 } from "../../shared/types";
 
+const failure = async (res: Response) =>
+  new Error(((await res.json().catch(() => ({}))) as { error?: string }).error ?? `Request failed (${res.status})`);
+
 async function call<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, {
     ...init,
     headers: init?.body ? { "Content-Type": "application/json" } : undefined,
   });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error((body as { error?: string }).error ?? `Request failed (${res.status})`);
-  return body as T;
+  if (!res.ok) throw await failure(res);
+  return (await res.json().catch(() => ({}))) as T;
+}
+
+/**
+ * The backup as a file to save, fetched rather than linked so that a refusal (a backup larger
+ * than a restore accepts) reaches the page as a message instead of a failed download.
+ */
+async function backup(): Promise<{ blob: Blob; name: string }> {
+  const res = await fetch("/api/backup");
+  if (!res.ok) throw await failure(res);
+  const name = /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") ?? "")?.[1] ?? "examcommons-backup.json";
+  return { blob: await res.blob(), name };
 }
 const post = <T,>(path: string, body?: unknown) =>
   call<T>(path, { method: "POST", body: JSON.stringify(body ?? {}) });
@@ -37,6 +50,7 @@ export const api = {
   deleteNote: (packId: string, id: string) => call<unknown>(`/packs/${packId}/notes/${id}`, { method: "DELETE" }),
   /** A plain link target: the server answers with a download. */
   notesExportUrl: (packId: string) => `/api/packs/${packId}/notes/export`,
+  backup,
   /** `file` is the parsed backup; the server validates all of it. The preview writes nothing. */
   restorePreview: (file: unknown) => post<RestoreResult>("/restore/preview", file),
   restore: (file: unknown) => post<RestoreResult>("/restore", file),

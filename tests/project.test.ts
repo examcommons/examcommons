@@ -69,3 +69,12 @@ describe("the question screen", () => {
     expect(run).toMatch(/if \(quiz && r\.feedback\) setFeedback\(r\.feedback\)/);
   });
 });
+
+describe("the web client's server calls", () => {
+  it("names a server path only in web/src/api.ts", () => {
+    const offenders = walk("web/src")
+      .filter((f) => f !== path.join("web", "src", "api.ts") && /\.tsx?$/.test(f))
+      .filter((f) => /["'`]\/api[/"'`]/.test(read(f)));
+    expect(offenders).toEqual([]);
+  });
+});
