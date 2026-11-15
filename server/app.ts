@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { AttemptStore } from "./attempts";
+import { notesRouter } from "./notes";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
 import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, type Rng } from "./sampling";
 import { summarize } from "./scoring";
@@ -188,6 +189,13 @@ export function createApp(opts: AppOptions) {
     if (markdown === undefined) throw new HttpError(404, "no such guide page");
     res.json({ title: pageTitle(markdown, title), markdown });
   });
+
+  api.use("/packs/:packId/notes", notesRouter({
+    dataDir: opts.dataDir, packOf, now,
+    fail: (status, message) => {
+      throw new HttpError(status, message);
+    },
+  }));
 
   api.post("/attempts", (req, res) => {
     const b = req.body as StartRequest;

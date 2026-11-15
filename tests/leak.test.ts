@@ -171,3 +171,37 @@ describe("the profile in pack meta carries no answers", () => {
     expect(meta.card).toBeNull();
   });
 });
+
+describe("personal notes reveal nothing about an open exam attempt", () => {
+  const FORBIDDEN_KEYS = new Set(["correct", "rationale", "sources", "strongestDistractor", "options", "optionTokens", "answer"]);
+  const secrets = new Set(skewed.questions.flatMap((q) => [q.rationale, ...q.sources, ...q.options.map((o) => o.text)]));
+
+  it("carries no key, rationale, source, option or option id in any notes response, and adds nothing to the question payload", async () => {
+    const { app } = setup();
+    const a = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" }).expect(201)).body;
+    const before = (await request(app).get(`/api/attempts/${a.id}/current`).expect(200)).body;
+    const qid: string = before.question.id;
+
+    const created = (await request(app).post("/api/packs/skewed/notes").send({ target: { kind: "question", id: qid }, text: "mine" }).expect(201)).body;
+    const edited = (await request(app).put(`/api/packs/skewed/notes/${created.id}`).send({ text: "mine, edited" }).expect(200)).body;
+    await request(app).post("/api/packs/skewed/notes").send({ target: { kind: "subdomain", id: "1.1" }, text: "sub" }).expect(201);
+    const list = (await request(app).get("/api/packs/skewed/notes").expect(200)).body;
+    const exported = (await request(app).get("/api/packs/skewed/notes/export").expect(200)).text;
+
+    for (const body of [created, edited, list]) {
+      const all = strings(body);
+      expect(all.filter((s) => FORBIDDEN_KEYS.has(s))).toEqual([]);
+      expect(all.filter((s) => secrets.has(s))).toEqual([]);
+      expectNoPackOptionIds(body);
+    }
+    for (const s of secrets) expect(exported).not.toContain(s);
+    expect(Object.keys(created).sort()).toEqual(["created", "id", "label", "orphan", "subdomain", "target", "text", "updated"]);
+
+    // The question payload and progress are exactly what they were before the note existed.
+    const after = (await request(app).get(`/api/attempts/${a.id}/current`).expect(200)).body;
+    expect(after.question).toEqual(before.question);
+    expect(Object.keys(after).sort()).toEqual(Object.keys(before).sort());
+    expect(Object.keys(after.question).sort()).toEqual(["id", "options", "stem"]);
+    expect(JSON.stringify((await request(app).get(`/api/attempts/${a.id}`)).body)).not.toContain("mine");
+  });
+});
