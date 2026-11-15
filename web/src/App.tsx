@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "./api";
 import type { AttemptProgress } from "../../shared/types";
-import { BrandMark, usePageTitle } from "./util";
+import { BrandMark, ThemedImg, usePageTitle } from "./util";
+import ThemeToggle from "./ThemeToggle";
 import Home from "./pages/Home";
 import QuizSetup from "./pages/QuizSetup";
 import Run from "./pages/Run";
@@ -89,10 +90,9 @@ function Shell({ children, attemptRoute = false, running = false, appScope = fal
       {running ? <ExamHeader attempt={attempt.data} /> : (
       <header className="top">
         <Link to="/" className="brand">
-          <picture>
-            <source srcSet="/logo-wordmark-dark.svg" media="(prefers-color-scheme: dark)" />
-            <img src="/logo-wordmark.svg" alt="Exam Commons" width={204} height={34} />
-          </picture>
+          {/* On a phone the pack switcher and theme buttons share the first row, so the brand shrinks to its mark there. */}
+          <ThemedImg className="wordmark" dark="/logo-wordmark-dark.svg" src="/logo-wordmark.svg" alt="Exam Commons" width={204} height={34} />
+          <BrandMark className="mark" size={30} alt="Exam Commons" />
         </Link>
         {packId && (
           <nav aria-label="Main">
@@ -111,6 +111,7 @@ function Shell({ children, attemptRoute = false, running = false, appScope = fal
             </select>
           </label>
         )}
+        <ThemeToggle />
       </header>
       )}
       <main id="main" tabIndex={-1}>{children}</main>

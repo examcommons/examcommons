@@ -68,7 +68,7 @@ export default function Resources() {
               <section key={c.id} aria-labelledby={`cat-${c.id}`}>
                 <h2 id={`cat-${c.id}`}>{c.heading}</h2>
                 <p className="muted"><small>{c.blurb}</small></p>
-                <ul className="catalog">
+                <ul className="catalog resource-list">
                   {items.map((r) => <ResourceCard key={r.url} r={r} nameOf={nameOf} />)}
                 </ul>
               </section>
@@ -84,7 +84,8 @@ function ResourceCard({ r, nameOf }: { r: ResourceItem; nameOf: (id: string) => 
   return (
     <li className="card resource link-card">
       <h3><ExternalLink href={r.url}>{r.title}</ExternalLink></h3>
-      {r.note && <p>{r.note}</p>}
+      {/* Always three parts, so the cost line lines up across a row even when a note is missing. */}
+      <p>{r.note}</p>
       <p className="muted res-meta">
         <small>
           <span className="badge cost">Cost: {COST[r.cost]}</span>{" "}

@@ -43,22 +43,23 @@ export default function Catalog() {
             {g.name}
             {g.url && <small className="provider-site"> <ExternalLink href={g.url}>Provider site</ExternalLink></small>}
           </h2>
-          <ul className="catalog">
+          <ul className="catalog packs">
             {g.packs.map((p) => (
               <li key={p.id} className="card link-card">
                 <h3><Link to={`/p/${p.id}`}>{p.title}</Link></h3>
-                {(p.examCode || p.examName) && (
-                  <p className="exam-id">
-                    <strong>{p.examCode}</strong>{p.examCode && p.examName ? ": " : ""}{p.examName}
-                  </p>
-                )}
-                {p.description && <p className="muted">{p.description}</p>}
-                <p className="card-foot">
+                {/* Every card keeps the same five parts, empty or not, so each part lines up across a row. */}
+                <p className="exam-id">
+                  {p.examCode && <strong>{p.examCode}</strong>}{p.examCode && p.examName ? ": " : ""}{p.examName}
+                </p>
+                <p className="muted summary">{p.description}</p>
+                <p className="chips">
                   <span className="badge meta">{p.questionCount} questions</span>
                   {p.card?.level && <span className="badge meta">Level: {LEVEL_LABEL[p.card.level]}</span>}
-                  {p.card?.format && <span className="badge meta">Format: {p.card.format}</span>}
-                  {p.card?.fee && <span className="badge meta">Fee: {money(p.card.fee)}</span>}
                 </p>
+                <dl className="card-facts">
+                  {p.card?.format && <><dt>Format</dt><dd>{p.card.format}</dd></>}
+                  {p.card?.fee && <><dt>Fee</dt><dd>{money(p.card.fee)}</dd></>}
+                </dl>
               </li>
             ))}
           </ul>

@@ -54,7 +54,13 @@
   --shadow-sm: 0 1px 2px rgb(30 27 75 / 0.06), 0 1px 3px rgb(30 27 75 / 0.06);
   --shadow-md: 0 2px 4px rgb(30 27 75 / 0.06), 0 6px 16px rgb(30 27 75 / 0.08);
   --tap: 44px;
-  --content: 980px;
+  /* The page column: header, main and footer share it so their edges line up at every width.
+     Reading text keeps its own measure (--measure) inside it. */
+  --content: 1440px;
+  --gutter: clamp(16px, 2.5vw + 6px, 40px);
+  --page: min(var(--content), 100% - 2 * var(--gutter));
+  --measure: 75ch;
+  --run: 760px;              /* the exam and quiz column */
 
   font-family: var(--font-sans);
   line-height: var(--leading);
@@ -62,8 +68,14 @@
   background: var(--surface);
 }
 
+/*
+ * Dark tokens. They apply when the system is dark and the person has not chosen light, or whenever they
+ * chose dark (data-theme on <html>, set by web/src/theme.ts and the inline script in index.html).
+ * The two blocks must stay identical; a test compares them.
+ */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --surface: #0e0f1e;
     --panel: #17192d;
     --sunken: #202339;
@@ -95,11 +107,47 @@
   }
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #0e0f1e;
+  --panel: #17192d;
+  --sunken: #202339;
+  --text: #eef2ff;
+  --text-muted: #b4b8d6;
+  --border: #2f3352;
+  --border-strong: #7c82ae;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --on-primary: #0e0f1e;
+  --primary-soft: #24275a;
+  --link: #a5b4fc;
+  --accent: #2dd4bf;
+  --accent-text: #2dd4bf;
+  --accent-warm: #fbbf24;
+  --success: #4ade80;
+  --success-soft: #0f2e22;
+  --warning: #fbbf24;
+  --warning-soft: #33270b;
+  --danger: #f87171;
+  --danger-soft: #3a1719;
+  --focus: #fbbf24;
+  --track: #2a2e4a;
+  --rating-1: #f87171; --rating-1-bg: #3a1719;
+  --rating-2: #fbbf24; --rating-2-bg: #33270b;
+  --rating-3: #2dd4bf; --rating-3-bg: #0b302c;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.35), 0 6px 16px rgb(0 0 0 / 0.35);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+
 /* Base */
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; overflow-wrap: anywhere; background: var(--surface); color: var(--text); }
-main { max-width: var(--content); margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-7); outline: none; }
+main { width: var(--page); margin: 0 auto; padding: var(--space-6) 0 var(--space-7); outline: none; }
+/* Running text stays at a readable line length however wide the page is. */
+main > p:not(.actions), main section > p:not(.actions), main > header > p { max-width: var(--measure); }
 h1, h2, h3 { line-height: var(--leading-tight); color: var(--text); }
 h1 { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 var(--space-3); }
 h2 { font-size: var(--text-lg); font-weight: 650; margin: var(--space-7) 0 var(--space-3); }
@@ -124,11 +172,12 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 .top {
   display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5);
   /* Side padding lines the header content up with main's content column. */
-  padding: var(--space-2) max(var(--space-4), calc((100% - var(--content)) / 2 + var(--space-4)));
+  padding: var(--space-2) max(var(--gutter), calc((100% - var(--content)) / 2));
   background: var(--panel); border-bottom: 1px solid var(--border);
 }
 .brand { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; color: var(--text); flex: none; }
 .brand img { display: block; height: 34px; width: auto; }
+.brand .mark { display: none; }
 .top nav { display: flex; gap: var(--space-1); flex: 1 1 auto; }
 .top nav a {
   display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-3);
@@ -138,11 +187,26 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 .top nav a.active { background: var(--primary-soft); color: var(--link); font-weight: 650; box-shadow: inset 0 -3px 0 var(--accent); }
 .pack-pick { flex: 0 1 280px; min-width: 0; }
 .pack-pick select { width: 100%; }
+/* Theme choice: a segmented control of three icon buttons, the pressed one filled and underlined like the active nav link. */
+.theme-pick { display: inline-flex; flex: none; margin-left: auto; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--panel); }
+.pack-pick + .theme-pick { margin-left: 0; }
+.theme-pick button {
+  display: inline-flex; align-items: center; justify-content: center; min-width: var(--tap); min-height: var(--tap); padding: 0;
+  border: 0; border-radius: calc(var(--radius) - 1px); background: transparent; color: var(--text-muted); cursor: pointer;
+}
+.theme-pick button:hover { background: var(--sunken); color: var(--text); }
+.theme-pick button[aria-pressed="true"] { background: var(--primary-soft); color: var(--link); box-shadow: inset 0 -3px 0 var(--accent); }
 @media (max-width: 759px) {
   .brand img { height: 30px; }
+  .top { gap: var(--space-2) var(--space-3); }
   .pack-pick { order: 1; flex: 1 1 140px; margin-left: auto; }
+  .theme-pick { order: 1; }
   .top nav { order: 2; flex-basis: 100%; justify-content: space-between; margin: 0 calc(-1 * var(--space-2)); }
   .top nav a { padding: 0 var(--space-2); }
+}
+@media (max-width: 479px) {
+  .top:has(.pack-pick) .brand .wordmark { display: none; }
+  .top:has(.pack-pick) .brand .mark { display: block; }
 }
 /* During an exam: the mark, the attempt's title and one way out, which asks first. */
 .top.compact { gap: var(--space-2) var(--space-3); }
@@ -157,8 +221,10 @@ select, input[type="number"], input[type="text"] {
 }
 input[type="number"] { width: 6.5em; }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
-.check { display: flex; gap: var(--space-3); align-items: center; min-height: var(--tap); padding: var(--space-1) 0; cursor: pointer; }
-.check input { width: 20px; height: 20px; margin: 0; flex: none; }
+/* The box lines up with the first line of its label, so a wrapped label does not push its box (or a
+   neighbouring card's) out of line; the padding keeps a one-line label centred in the tap height. */
+.check { display: flex; gap: var(--space-3); align-items: flex-start; min-height: var(--tap); padding: 10px 0; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: calc((var(--leading) * 1em - 20px) / 2) 0 0; flex: none; }
 .check.indent { margin-left: 30px; }
 
 /* Buttons: primary (one per group), secondary (default) and quiet. All share one height. */
@@ -196,7 +262,11 @@ fieldset.card { min-width: 0; }
 fieldset.card > legend { float: left; width: 100%; padding: 0; margin: 0; }
 fieldset.card > legend + * { clear: both; }
 .page-head { margin-bottom: var(--space-5); }
-.page-head p { max-width: 70ch; }
+.page-head p { max-width: var(--measure); }
+/* Pack Home on a wide screen: where you stand beside what to do next. */
+@media (min-width: 1100px) {
+  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-7); align-items: start; }
+}
 .lede { font-size: var(--text-md); }
 .notice { background: var(--warning-soft); border: 1px solid var(--border); border-left: 4px solid var(--accent-warm); border-radius: var(--radius); padding: var(--space-3) var(--space-4); color: var(--text); }
 ul.plain, ol.plain { list-style: none; padding: 0; margin: 0; }
@@ -227,7 +297,7 @@ ul.plain li, ol.plain li { padding: var(--space-1) 0; }
 .badge.cost, .badge.meta { font-size: var(--text-xs); padding: 0 8px; background: var(--sunken); border-width: 1px; }
 
 /* Exam and quiz: the question is the hero; everything else stays quiet. */
-.run { max-width: 760px; margin: 0 auto; }
+.run { max-width: var(--run); margin: 0 auto; }
 .run-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-2); color: var(--text-muted); }
 .run-bar strong { color: var(--text); }
 .timer { display: inline-flex; align-items: center; gap: 6px; padding: 2px 12px; border-radius: var(--radius-pill); background: var(--panel); border: 1px solid var(--border); font-variant-numeric: tabular-nums; color: var(--text-muted); }
@@ -279,9 +349,9 @@ kbd { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 6px; border
 @media (max-width: 599px) { .stat { padding: var(--space-3); } }
 .stats.compact .stat { padding: var(--space-3) var(--space-4); background: var(--sunken); border-color: transparent; box-shadow: none; }
 .stats.compact .stat .n { font-size: var(--text-2xl); }
-.bars { list-style: none; padding: 0; margin: 0; }
-.bars li { margin-bottom: var(--space-4); }
-.bar-label { display: flex; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-1); }
+/* Domain bars fill a row of columns on a wide screen, so each bar stays near its label and score. */
+.bars { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: var(--space-4) var(--space-7); }
+.bar-label { display: flex; justify-content: space-between; align-items: end; gap: var(--space-3); margin-bottom: var(--space-1); }
 .bar-label strong { flex: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .bar-track { height: 14px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: var(--track); overflow: hidden; }
 .bar-fill { height: 100%; background: var(--accent); border-radius: var(--radius-pill); }
@@ -292,6 +362,13 @@ kbd { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 6px; border
 .cell.rating-3 { border-color: var(--rating-3); background: var(--rating-3-bg); }
 .cell.not-reached { border-color: var(--text-muted); border-style: double; border-width: 4px; background: var(--sunken); }
 .cell .badge { background: var(--panel); }
+/* Bars, subdomain cells and trend charts share row tracks with their neighbours, so a two-line title
+   beside a one-line title does not push one bar, badge or chart out of line with the rest of the row. */
+@supports (grid-template-rows: subgrid) {
+  .bars > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .grid > li.cell { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: var(--space-1); justify-items: start; align-content: start; }
+  .trends > .trend { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+}
 /* Block, not flex: summaries mix text and inline elements that must flow as one sentence. */
 details > summary { cursor: pointer; min-height: var(--tap); display: block; padding: 10px 0; list-style: none; }
 details > summary::-webkit-details-marker { display: none; }
@@ -304,6 +381,7 @@ details[open] > summary::before { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { details > summary::before { transition: none; } }
 .review summary { padding: 10px 0; }
 .review .stem { font-size: var(--text-md); margin: var(--space-3) 0; }
+.review > p, .review > ul { max-width: var(--measure); }
 .option-review { padding: var(--space-2) var(--space-3); border-left: 4px solid transparent; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 2px 0; }
 .option-review.right { border-color: var(--success); background: var(--success-soft); }
 .option-review.wrong { border-color: var(--danger); background: var(--danger-soft); border-left-style: dashed; }
@@ -320,6 +398,8 @@ details[open] > summary::before { transform: rotate(45deg); }
 .trend .value { font-size: 10px; fill: var(--text); font-weight: 600; font-family: var(--font-sans); }
 .attempts-table td a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .attempts-table td { vertical-align: middle; }
+/* Numbers align right under a right-aligned header so their digits line up. */
+th.num, td.num { text-align: right; }
 @media (max-width: 599px) { .wide-only { display: none; } }
 
 /* Tables and prose */
@@ -354,23 +434,44 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sunken) 45%, 
 .guide-nav a.active { background: var(--primary-soft); font-weight: 650; box-shadow: inset 3px 0 0 var(--accent); }
 .guide article { min-width: 0; }
 @media (min-width: 800px) {
-  .guide { grid-template-columns: 280px 1fr; gap: var(--space-7); }
+  .guide { grid-template-columns: clamp(260px, 22vw, 320px) 1fr; gap: var(--space-7); }
   .guide-nav { position: sticky; top: var(--space-4); max-height: calc(100vh - 2 * var(--space-4)); overflow-y: auto; }
 }
 .review p a, section ol a { display: inline-block; padding: 10px 0; }
 
+/* Focus quiz: a card per domain, side by side when there is room. */
+.quiz-domains { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--space-4); align-items: start; margin: var(--space-4) 0; }
+.quiz-domains > fieldset.card { margin: 0; }
+
 /* Footer */
-.site-foot { max-width: var(--content); margin: var(--space-7) auto 0; padding: var(--space-5) var(--space-4) var(--space-6); border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--text-sm); }
+.site-foot { width: var(--page); margin: var(--space-7) auto 0; padding: var(--space-5) 0 var(--space-6); border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--text-sm); }
 .site-foot p { margin: 0 0 var(--space-2); max-width: 90ch; }
+/* During an exam the header and footer share the question's column. */
+.top.compact { --content: var(--run); }
+.top.compact ~ .site-foot { width: min(var(--run), 100% - 2 * var(--gutter)); }
 .site-foot a { display: inline-flex; align-items: center; min-height: var(--tap); }
 
 /* Catalog and resources */
-ul.catalog { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: var(--space-4); }
+/* 340px cards give two columns on a tablet, three on a laptop and four on a wide monitor. */
+ul.catalog { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: var(--space-4); }
 ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 .catalog h3 { margin: 0 0 var(--space-1); font-size: var(--text-md); }
 .catalog p { margin: var(--space-1) 0; }
-.catalog .card-foot { margin-top: auto; padding-top: var(--space-2); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
-.card-foot .badge { white-space: normal; border-radius: var(--radius-sm); padding: 2px 8px; }
+/* An empty part keeps its place in the card (see the subgrid below) but takes no room. */
+.catalog :is(p, dl):empty { margin: 0; padding: 0; border: 0; }
+/* The description is cut to a few lines so cards stay scannable. The full text stays in the DOM for
+   screen readers and is shown in full on the pack's Home page. */
+.catalog .summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.catalog .chips { display: flex; flex-wrap: wrap; align-content: flex-start; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 var(--space-2); }
+.card-facts { display: grid; grid-template-columns: auto 1fr; align-content: start; gap: var(--space-1) var(--space-3); margin: 0; padding-top: var(--space-2); border-top: 1px solid var(--border); font-size: var(--text-sm); }
+.card-facts dt { color: var(--text-muted); font-weight: 600; }
+.card-facts dd { margin: 0; min-width: 0; }
+/* Pack and resource cards share the row tracks of the cards beside them, so titles, descriptions, chips and facts
+   line up across a row. Without subgrid each card is a plain column. */
+@supports (grid-template-rows: subgrid) {
+  ul.catalog.packs > li.card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  ul.catalog.resource-list > li.card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+}
 /* The card's title link (its only link) covers the whole card, so the card is one large target. */
 .link-card { position: relative; transition: box-shadow 0.15s, border-color 0.15s; }
 .link-card h3 a { text-decoration: none; }
@@ -401,8 +502,15 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 .profile summary h2 { display: inline; margin: 0; font-size: var(--text-lg); }
 .profile-hint { font-size: var(--text-sm); }
 .profile-section h3 { margin: var(--space-4) 0 var(--space-2); font-size: var(--text-md); }
+/* Sections flow into two columns once each column can keep a label and a readable value side by side.
+   Columns, not a grid, so a long section does not leave a gap beside a short one; order reads down, then across. */
+.profile-grid { columns: 2 520px; column-gap: var(--space-7); }
+.profile-section { break-inside: avoid; }
+/* Padding, not margin, above each heading: a margin is dropped at the top of the second column, which would set its first heading higher than the first column's. */
+.profile-grid .profile-section > h3 { margin-top: 0; padding-top: var(--space-4); }
+.profile > details > p { max-width: var(--measure); }
 .facts { margin: 0; }
-.fact-row { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: var(--space-1) var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--border); }
+.fact-row { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; gap: var(--space-1) var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--border); }
 .fact-row dt { font-weight: 650; color: var(--text-muted); }
 .fact-row dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .fact-list { display: grid; gap: var(--space-2); }

@@ -59,113 +59,120 @@ export default function Home() {
 
       <ProfileSection pack={p} catalog={catalog.data} />
 
-      {inProgress.length > 0 && (
-        <section aria-labelledby="resume">
-          <h2 id="resume">In progress</h2>
-          <div className="card">
-            <ul className="plain list-rows">
-              {inProgress.map((a) => (
-                <li key={a.id} className="row">
-                  <span><strong>{a.title}</strong> <span className="muted">started {fmtDate(a.startedAt)}, {a.answered} of {a.total} answered</span></span>
-                  <Link className="btn" to={`/attempt/${a.id}`}>Resume<span className="sr-only"> {a.title}</span></Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      )}
-
-      <section aria-labelledby="latest">
-        <h2 id="latest">Latest exam</h2>
-        {!latest?.summary ? (
-          <EmptyState title="No finished exams yet">
-            {p.forms.length ? "Start with the baseline below to see where you stand." : "Start a mock exam below to see where you stand."}
-          </EmptyState>
-        ) : (
-          <div className="card">
-            <p className="row">
-              <span><strong>{latest.title}</strong> <span className="muted">{fmtDate(latest.finishedAt!)}</span></span>
-              <Link className="res-link" to={`/results/${latest.id}`}>Open results<span className="sr-only"> of {latest.title}</span></Link>
-            </p>
-            <div className="stats compact">
-              <div className="stat">
-                <span className="n">{pct(latest.summary.readiness)}</span>
-                <span>readiness{coverage(latest.summary, p) < 1 && <> (for the domains covered only)</>}</span>
-              </div>
-              <div className="stat">
-                <span className="n">{pct(latest.summary.overall.score)}</span>
-                <span>overall, {latest.summary.overall.correct} of {latest.summary.overall.asked} correct</span>
-              </div>
-            </div>
-            {latest.summary.studyNext.length > 0 && (
-              <>
-                <h3>Weakest subdomains</h3>
-                <ol className="plain list-rows">
-                  {latest.summary.studyNext.slice(0, 5).map((s) => (
-                    <li key={s.subdomain}>
-                      {p.guide.subdomains.includes(s.subdomain)
-                        ? <Link to={`/p/${packId}/guide/subdomain/${s.subdomain}`}>{subdomainTitle(p, s.subdomain)}</Link>
-                        : subdomainTitle(p, s.subdomain)}{" "}
-                      <RatingBadge rating={s.rating} />
+      {/* Two columns on a wide screen: where you stand, and what to do next. */}
+      <div className="home-grid">
+        <div>
+          {inProgress.length > 0 && (
+            <section aria-labelledby="resume">
+              <h2 id="resume">In progress</h2>
+              <div className="card">
+                <ul className="plain list-rows">
+                  {inProgress.map((a) => (
+                    <li key={a.id} className="row">
+                      <span><strong>{a.title}</strong> <span className="muted">started {fmtDate(a.startedAt)}, {a.answered} of {a.total} answered</span></span>
+                      <Link className="btn" to={`/attempt/${a.id}`}>Resume<span className="sr-only"> {a.title}</span></Link>
                     </li>
                   ))}
-                </ol>
-              </>
+                </ul>
+              </div>
+            </section>
+          )}
+
+          <section aria-labelledby="latest">
+            <h2 id="latest">Latest exam</h2>
+            {!latest?.summary ? (
+              <EmptyState title="No finished exams yet">
+                {p.forms.length ? "Start with the baseline below to see where you stand." : "Start a mock exam below to see where you stand."}
+              </EmptyState>
+            ) : (
+              <div className="card">
+                <p className="row">
+                  <span><strong>{latest.title}</strong> <span className="muted">{fmtDate(latest.finishedAt!)}</span></span>
+                  <Link className="res-link" to={`/results/${latest.id}`}>Open results<span className="sr-only"> of {latest.title}</span></Link>
+                </p>
+                <div className="stats compact">
+                  <div className="stat">
+                    <span className="n">{pct(latest.summary.readiness)}</span>
+                    <span>readiness{coverage(latest.summary, p) < 1 && <> (for the domains covered only)</>}</span>
+                  </div>
+                  <div className="stat">
+                    <span className="n">{pct(latest.summary.overall.score)}</span>
+                    <span>overall, {latest.summary.overall.correct} of {latest.summary.overall.asked} correct</span>
+                  </div>
+                </div>
+                {latest.summary.studyNext.length > 0 && (
+                  <>
+                    <h3>Weakest subdomains</h3>
+                    <ol className="plain list-rows">
+                      {latest.summary.studyNext.slice(0, 5).map((s) => (
+                        <li key={s.subdomain}>
+                          {p.guide.subdomains.includes(s.subdomain)
+                            ? <Link to={`/p/${packId}/guide/subdomain/${s.subdomain}`}>{subdomainTitle(p, s.subdomain)}</Link>
+                            : subdomainTitle(p, s.subdomain)}{" "}
+                          <RatingBadge rating={s.rating} />
+                        </li>
+                      ))}
+                    </ol>
+                  </>
+                )}
+              </div>
             )}
-          </div>
-        )}
-        {quizIsNewer && latestQuiz.summary && (
-          <p>
-            Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
-            {latestQuiz.summary.overall.asked} correct) on the {Object.keys(latestQuiz.summary.bySubdomain).length === 1 ? "subdomain" : "subdomains"} it covered.{" "}
-            <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
-          </p>
-        )}
-      </section>
-
-      <section aria-labelledby="start">
-        <h2 id="start">Practice</h2>
-        {/* One primary action: the first form, or the mock exam when the pack has no forms. */}
-        <div className="choices">
-          {p.forms.map((f, i) => (
-            <button key={f.id} className={`btn choice ${i === 0 ? "primary" : ""}`} disabled={starting} onClick={() => start({ mode: "exam", formId: f.id })}>
-              <span>{f.title}</span>{" "}
-              <span className="choice-meta">{f.itemCount} items{f.timeLimitMinutes ? `, ${f.timeLimitMinutes} min` : ""}</span>
-            </button>
-          ))}
-          <button className={`btn choice ${p.forms.length ? "" : "primary"}`} disabled={starting} onClick={() => start({ mode: "exam", mock: true })}>
-            <span>Mock exam</span>{" "}
-            <span className="choice-meta">{mock.itemCount} items, {mock.timeLimitMinutes} min</span>
-          </button>
-          <Link className="btn choice" to={`/p/${packId}/quiz`}>
-            <span>Focus quiz</span>{" "}
-            <span className="choice-meta">Choose the subdomains</span>
-          </Link>
+            {quizIsNewer && latestQuiz.summary && (
+              <p>
+                Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
+                {latestQuiz.summary.overall.asked} correct) on the {Object.keys(latestQuiz.summary.bySubdomain).length === 1 ? "subdomain" : "subdomains"} it covered.{" "}
+                <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
+              </p>
+            )}
+          </section>
         </div>
-        {p.forms.map((f) => f.description && <p key={f.id} className="muted"><small><strong>{f.title}:</strong> {f.description}</small></p>)}
-        {draftCount > 0 && (
-          <label className="check">
-            <input type="checkbox" checked={drafts} onChange={(e) => setDrafts(e.target.checked)} />
-            Include draft questions in mock exams ({draftCount} available)
-          </label>
-        )}
-        <p className="muted">
-          <small>
-            The mock exam is a practice format of this app: it draws questions across domains by weight. {p.questionCount} questions in the bank.
-            {mock.short && ` A full mock exam has ${p.mockSize.itemCount} items in ${p.mockSize.timeLimitMinutes} minutes; the bank is smaller, so this mock uses every question with a proportional time limit.`}
-            {realText && ` The real exam: ${realText.replace(/\.$/, "")}.`}
-          </small>
-        </p>
-      </section>
 
-      <section aria-labelledby="study">
-        <h2 id="study">Study</h2>
-        <div className="choices">
-          <Link className="btn" to={`/p/${packId}/guide`}>Study guide</Link>
-          <Link className="btn" to={`/p/${packId}/resources`}>Study resources</Link>
-          <Link className="btn" to={`/p/${packId}/history`}>History</Link>
+        <div>
+          <section aria-labelledby="start">
+            <h2 id="start">Practice</h2>
+            {/* One primary action: the first form, or the mock exam when the pack has no forms. */}
+            <div className="choices">
+              {p.forms.map((f, i) => (
+                <button key={f.id} className={`btn choice ${i === 0 ? "primary" : ""}`} disabled={starting} onClick={() => start({ mode: "exam", formId: f.id })}>
+                  <span>{f.title}</span>{" "}
+                  <span className="choice-meta">{f.itemCount} items{f.timeLimitMinutes ? `, ${f.timeLimitMinutes} min` : ""}</span>
+                </button>
+              ))}
+              <button className={`btn choice ${p.forms.length ? "" : "primary"}`} disabled={starting} onClick={() => start({ mode: "exam", mock: true })}>
+                <span>Mock exam</span>{" "}
+                <span className="choice-meta">{mock.itemCount} items, {mock.timeLimitMinutes} min</span>
+              </button>
+              <Link className="btn choice" to={`/p/${packId}/quiz`}>
+                <span>Focus quiz</span>{" "}
+                <span className="choice-meta">Choose the subdomains</span>
+              </Link>
+            </div>
+            {p.forms.map((f) => f.description && <p key={f.id} className="muted"><small><strong>{f.title}:</strong> {f.description}</small></p>)}
+            {draftCount > 0 && (
+              <label className="check">
+                <input type="checkbox" checked={drafts} onChange={(e) => setDrafts(e.target.checked)} />
+                Include draft questions in mock exams ({draftCount} available)
+              </label>
+            )}
+            <p className="muted">
+              <small>
+                The mock exam is a practice format of this app: it draws questions across domains by weight. {p.questionCount} questions in the bank.
+                {mock.short && ` A full mock exam has ${p.mockSize.itemCount} items in ${p.mockSize.timeLimitMinutes} minutes; the bank is smaller, so this mock uses every question with a proportional time limit.`}
+                {realText && ` The real exam: ${realText.replace(/\.$/, "")}.`}
+              </small>
+            </p>
+          </section>
+
+          <section aria-labelledby="study">
+            <h2 id="study">Study</h2>
+            <div className="choices">
+              <Link className="btn" to={`/p/${packId}/guide`}>Study guide</Link>
+              <Link className="btn" to={`/p/${packId}/resources`}>Study resources</Link>
+              <Link className="btn" to={`/p/${packId}/history`}>History</Link>
+            </div>
+          </section>
         </div>
-      </section>
+      </div>
     </>
   );
 }

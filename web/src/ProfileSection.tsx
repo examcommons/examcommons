@@ -94,70 +94,71 @@ export default function ProfileSection({ pack, catalog }: { pack: PackMeta; cata
           <span className="muted profile-hint"> Is this exam right for you?</span>
         </summary>
         <p className="muted"><small>Each fact links to the page it came from and shows when it was last checked. Fees, rules and dates change, so confirm them with the certifying body before you commit.</small></p>
+        <div className="profile-grid">
+          {who && (
+            <Section id="who" title="Who it is for">
+              {p.audience && <Row label="Audience">{p.audience.value} <Cite f={p.audience} what="audience" /></Row>}
+              {p.level && <Row label="Level">{LEVEL_LABEL[p.level.value]} <Cite f={p.level} what="level" /></Row>}
+              {p.validates && <Row label="What it validates">{p.validates.value} <Cite f={p.validates} what="what it validates" /></Row>}
+            </Section>
+          )}
 
-        {who && (
-          <Section id="who" title="Who it is for">
-            {p.audience && <Row label="Audience">{p.audience.value} <Cite f={p.audience} what="audience" /></Row>}
-            {p.level && <Row label="Level">{LEVEL_LABEL[p.level.value]} <Cite f={p.level} what="level" /></Row>}
-            {p.validates && <Row label="What it validates">{p.validates.value} <Cite f={p.validates} what="what it validates" /></Row>}
+          {elig && e && (
+            <Section id="eligibility" title="Eligibility">
+              {e.experience && <Row label="Experience">{e.experience.value} <Cite f={e.experience} what="experience" /></Row>}
+              <Facts label="Ways to qualify" items={e.paths} render={(f) => f.value} />
+              <Facts label="Waivers" items={e.waivers} render={(f) => f.value} />
+              {e.entryRoute && <Row label="No experience yet">{e.entryRoute.value} <Cite f={e.entryRoute} what="the no-experience route" /></Row>}
+            </Section>
+          )}
+
+          <Section id="stats" title="Vital stats">
+            {realText && <Row label={pack.exam.itemCount !== undefined && pack.exam.timeLimitMinutes !== undefined ? "Items and time" : "Real exam"}>
+              {realText}
+              {examPage && <> <span className="fact-src"><ExternalLink href={examPage}>Exam page<span className="sr-only"> for items and time</span></ExternalLink></span></>}
+            </Row>}
+            {s?.format && <Row label="Format">{s.format.value} <Cite f={s.format} what="format" /></Row>}
+            {s?.passingScore && <Row label="Passing score">{s.passingScore.value} <Cite f={s.passingScore} what="passing score" /></Row>}
+            {s?.languages && <Row label="Languages">{s.languages.value.join(", ")} <Cite f={s.languages} what="languages" /></Row>}
+            {s?.delivery && <Row label="Delivery">{s.delivery.value.join(", ")} <Cite f={s.delivery} what="delivery" /></Row>}
+            {s?.fee && <Row label="Exam fee">{money(s.fee.value)} <Cite f={s.fee} what="exam fee" /></Row>}
           </Section>
-        )}
 
-        {elig && e && (
-          <Section id="eligibility" title="Eligibility">
-            {e.experience && <Row label="Experience">{e.experience.value} <Cite f={e.experience} what="experience" /></Row>}
-            <Facts label="Ways to qualify" items={e.paths} render={(f) => f.value} />
-            <Facts label="Waivers" items={e.waivers} render={(f) => f.value} />
-            {e.entryRoute && <Row label="No experience yet">{e.entryRoute.value} <Cite f={e.entryRoute} what="the no-experience route" /></Row>}
-          </Section>
-        )}
+          {k && (k.validity || k.continuingEducation || k.maintenanceFee) && (
+            <Section id="keeping" title="Keeping it">
+              {k.validity && <Row label="Valid for">{k.validity.value} <Cite f={k.validity} what="validity" /></Row>}
+              {k.continuingEducation && <Row label="Continuing education">{k.continuingEducation.value} <Cite f={k.continuingEducation} what="continuing education" /></Row>}
+              {k.maintenanceFee && <Row label="Maintenance fee">{money(k.maintenanceFee.value)} <Cite f={k.maintenanceFee} what="maintenance fee" /></Row>}
+            </Section>
+          )}
 
-        <Section id="stats" title="Vital stats">
-          {realText && <Row label={pack.exam.itemCount !== undefined && pack.exam.timeLimitMinutes !== undefined ? "Items and time" : "Real exam"}>
-            {realText}
-            {examPage && <> <span className="fact-src"><ExternalLink href={examPage}>Exam page<span className="sr-only"> for items and time</span></ExternalLink></span></>}
-          </Row>}
-          {s?.format && <Row label="Format">{s.format.value} <Cite f={s.format} what="format" /></Row>}
-          {s?.passingScore && <Row label="Passing score">{s.passingScore.value} <Cite f={s.passingScore} what="passing score" /></Row>}
-          {s?.languages && <Row label="Languages">{s.languages.value.join(", ")} <Cite f={s.languages} what="languages" /></Row>}
-          {s?.delivery && <Row label="Delivery">{s.delivery.value.join(", ")} <Cite f={s.delivery} what="delivery" /></Row>}
-          {s?.fee && <Row label="Exam fee">{money(s.fee.value)} <Cite f={s.fee} what="exam fee" /></Row>}
-        </Section>
+          {careers && c && (
+            <Section id="careers" title="Career paths">
+              <Facts label="Job roles" items={c.roles} render={(f) => f.value} />
+              <Facts label="NICE Framework work roles" items={c.niceRoles} render={(f) => <><strong>{f.value.id}</strong>: {f.value.title}</>} />
+              <Facts label="DoD 8140 qualification listings" items={c.dod8140} render={(f) => f.value} />
+            </Section>
+          )}
 
-        {k && (k.validity || k.continuingEducation || k.maintenanceFee) && (
-          <Section id="keeping" title="Keeping it">
-            {k.validity && <Row label="Valid for">{k.validity.value} <Cite f={k.validity} what="validity" /></Row>}
-            {k.continuingEducation && <Row label="Continuing education">{k.continuingEducation.value} <Cite f={k.continuingEducation} what="continuing education" /></Row>}
-            {k.maintenanceFee && <Row label="Maintenance fee">{money(k.maintenanceFee.value)} <Cite f={k.maintenanceFee} what="maintenance fee" /></Row>}
-          </Section>
-        )}
-
-        {careers && c && (
-          <Section id="careers" title="Career paths">
-            <Facts label="Job roles" items={c.roles} render={(f) => f.value} />
-            <Facts label="NICE Framework work roles" items={c.niceRoles} render={(f) => <><strong>{f.value.id}</strong>: {f.value.title}</>} />
-            <Facts label="DoD 8140 qualification listings" items={c.dod8140} render={(f) => f.value} />
-          </Section>
-        )}
-
-        {p.related.length > 0 && (
-          <Section id="fits" title="Where it fits">
-            {RELATIONS.map((rel) => (
-              <Facts
-                key={rel}
-                label={RELATION_LABEL[rel]}
-                items={p.related.filter((r) => r.value.relation === rel)}
-                render={(f) => {
-                  const { packId, name, url } = f.value;
-                  const there = packId ? loaded.get(packId) : undefined;
-                  if (there) return <Link to={`/p/${there.id}`}>{there.title}</Link>;
-                  const label = name ?? packId ?? "";
-                  return url ? <ExternalLink href={url}>{label}</ExternalLink> : <>{label} <span className="muted">(no pack installed)</span></>;
-                }}
-              />
-            ))}
-          </Section>
-        )}
+          {p.related.length > 0 && (
+            <Section id="fits" title="Where it fits">
+              {RELATIONS.map((rel) => (
+                <Facts
+                  key={rel}
+                  label={RELATION_LABEL[rel]}
+                  items={p.related.filter((r) => r.value.relation === rel)}
+                  render={(f) => {
+                    const { packId, name, url } = f.value;
+                    const there = packId ? loaded.get(packId) : undefined;
+                    if (there) return <Link to={`/p/${there.id}`}>{there.title}</Link>;
+                    const label = name ?? packId ?? "";
+                    return url ? <ExternalLink href={url}>{label}</ExternalLink> : <>{label} <span className="muted">(no pack installed)</span></>;
+                  }}
+                />
+              ))}
+            </Section>
+          )}
+        </div>
       </details>
     </section>
   );

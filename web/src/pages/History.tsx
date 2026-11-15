@@ -101,15 +101,15 @@ export default function History() {
       {list.data.length > 0 && (
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Attempts, scrolls sideways">
           <table className="attempts-table">
-            <thead><tr><th>Date</th><th>Attempt</th><th>Questions</th><th>Overall</th><th>Readiness</th><th></th></tr></thead>
+            <thead><tr><th>Date</th><th>Attempt</th><th className="num">Questions</th><th className="num">Overall</th><th className="num">Readiness</th><th>Open</th></tr></thead>
             <tbody>
               {list.data.map((a) => (
                 <tr key={a.id}>
                   <td className="nowrap"><DateCell iso={a.startedAt} /></td>
                   <td>{a.title}</td>
-                  <td>{a.answered}/{a.total}</td>
-                  <td>{a.summary ? pct(a.summary.overall.score) : "in progress"}</td>
-                  <td>{a.summary ? <>{pct(a.summary.readiness)}{coverage(a.summary, pack.data!) < 1 && <> (partial)</>}</> : ""}</td>
+                  <td className="num">{a.answered}/{a.total}</td>
+                  <td className="num">{a.summary ? pct(a.summary.overall.score) : "in progress"}</td>
+                  <td className="num">{a.summary ? <>{pct(a.summary.readiness)}{coverage(a.summary, pack.data!) < 1 && <> (partial)</>}</> : "-"}</td>
                   <td><Link to={a.finishedAt ? `/results/${a.id}` : `/attempt/${a.id}`}>{a.finishedAt ? "Results" : "Resume"}</Link></td>
                 </tr>
               ))}
@@ -128,10 +128,10 @@ export default function History() {
             <summary>Trend data as a table</summary>
             <div className="table-scroll" tabIndex={0} role="region" aria-label="Trend table, scrolls sideways">
               <table>
-                <thead><tr><th>Attempt</th>{pack.data.domains.map((d) => <th key={d.id}>Domain {d.id}</th>)}</tr></thead>
+                <thead><tr><th>Attempt</th>{pack.data.domains.map((d) => <th key={d.id} className="num">Domain {d.id}</th>)}</tr></thead>
                 <tbody>
                   {[...finished].reverse().map((a) => (
-                    <tr key={a.id}><td>{fmtDate(a.startedAt)}</td>{pack.data!.domains.map((d) => <td key={d.id}>{a.summary!.byDomain[d.id] && !a.summary!.byDomain[d.id]!.notReached ? pct(a.summary!.byDomain[d.id]!.score) : "-"}</td>)}</tr>
+                    <tr key={a.id}><td>{fmtDate(a.startedAt)}</td>{pack.data!.domains.map((d) => <td key={d.id} className="num">{a.summary!.byDomain[d.id] && !a.summary!.byDomain[d.id]!.notReached ? pct(a.summary!.byDomain[d.id]!.score) : "-"}</td>)}</tr>
                   ))}
                 </tbody>
               </table>

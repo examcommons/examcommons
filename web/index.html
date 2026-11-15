@@ -7,6 +7,17 @@
     <!-- theme-color matches the header panel in each scheme (the --panel token in styles.css). -->
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#17192d" media="(prefers-color-scheme: dark)" />
+    <!-- Applies a saved light or dark choice before first paint, so the page never flashes the other theme.
+         The key, values and colors must match web/src/theme.ts (a test checks them). Storage can be blocked, hence the try. -->
+    <script>
+      try {
+        var t = localStorage.getItem("examcommons.theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === "dark" ? "#17192d" : "#ffffff"; });
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Exam Commons</title>
   </head>

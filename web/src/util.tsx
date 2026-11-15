@@ -1,7 +1,8 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ImgHTMLAttributes, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import type { PackMeta, Rating, ResourceItem, Summary } from "../../shared/types";
+import { useTheme } from "./theme";
 
 // The first page of a visit leaves focus alone so the skip link stays first in the tab order.
 let firstPageShown = false;
@@ -104,16 +105,25 @@ export function Loading({ error, children, back = { to: "/", label: "Back to the
 }
 
 /**
- * The brand mark, switching to its dark variant with the color scheme. Decorative by default
- * (empty alt), because every place it appears already names the app or the state in text.
+ * An image with a dark variant that follows the theme: the system's scheme, or the one the person chose.
+ * The key remounts the picture on a change, so the browser picks its source again.
  */
-export function BrandMark({ size = 64, alt = "" }: { size?: number; alt?: string }) {
+export function ThemedImg({ dark, ...img }: { dark: string } & ImgHTMLAttributes<HTMLImageElement>) {
+  const theme = useTheme();
   return (
-    <picture>
-      <source srcSet="/logo-dark.svg" media="(prefers-color-scheme: dark)" />
-      <img src="/logo.svg" alt={alt} width={size} height={size} />
+    <picture key={theme}>
+      {theme !== "light" && <source srcSet={dark} media={theme === "dark" ? "all" : "(prefers-color-scheme: dark)"} />}
+      <img {...img} />
     </picture>
   );
+}
+
+/**
+ * The brand mark, switching to its dark variant with the theme. Decorative by default
+ * (empty alt), because every place it appears already names the app or the state in text.
+ */
+export function BrandMark({ size = 64, alt = "", className }: { size?: number; alt?: string; className?: string }) {
+  return <ThemedImg dark="/logo-dark.svg" src="/logo.svg" alt={alt} width={size} height={size} className={className} />;
 }
 
 /** An empty state: the mark, a short title, an explanation and an optional next step. */

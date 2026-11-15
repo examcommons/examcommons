@@ -45,26 +45,28 @@ export default function QuizSetup() {
       <h1>Focus quiz</h1>
       <p>Choose domains or subdomains, or leave everything unchecked to draw from the whole bank. You see the answer and rationale after each question.</p>
       <form onSubmit={(e) => { e.preventDefault(); void start(); }}>
-        {p.domains.map((d) => {
-          const ids = d.subdomains.map((s) => s.id);
-          const all = ids.every((i) => picked.has(i));
-          return (
-            <fieldset key={d.id} className="card">
-              <legend>
-                <label className="check">
-                  <input type="checkbox" checked={all} onChange={(e) => toggle(ids, e.target.checked)} />
-                  <span><strong>{d.id}. {d.title}</strong> <span className="muted nowrap">({d.weight}%)</span></span>
-                </label>
-              </legend>
-              {d.subdomains.map((s) => (
-                <label key={s.id} className="check indent">
-                  <input type="checkbox" checked={picked.has(s.id)} onChange={(e) => toggle([s.id], e.target.checked)} />
-                  <span>{s.id} {s.title} <span className="muted nowrap">({available.get(s.id)} {available.get(s.id) === 1 ? "question" : "questions"})</span></span>
-                </label>
-              ))}
-            </fieldset>
-          );
-        })}
+        <div className="quiz-domains">
+          {p.domains.map((d) => {
+            const ids = d.subdomains.map((s) => s.id);
+            const all = ids.every((i) => picked.has(i));
+            return (
+              <fieldset key={d.id} className="card">
+                <legend>
+                  <label className="check">
+                    <input type="checkbox" checked={all} onChange={(e) => toggle(ids, e.target.checked)} />
+                    <span><strong>{d.id}. {d.title}</strong> <span className="muted nowrap">({d.weight}%)</span></span>
+                  </label>
+                </legend>
+                {d.subdomains.map((s) => (
+                  <label key={s.id} className="check indent">
+                    <input type="checkbox" checked={picked.has(s.id)} onChange={(e) => toggle([s.id], e.target.checked)} />
+                    <span>{s.id} {s.title} <span className="muted nowrap">({available.get(s.id)} {available.get(s.id) === 1 ? "question" : "questions"})</span></span>
+                  </label>
+                ))}
+              </fieldset>
+            );
+          })}
+        </div>
         <p>
           <label>
             Number of questions{" "}
