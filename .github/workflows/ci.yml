@@ -47,7 +47,7 @@ jobs:
         run: |
           set -u
           failed=0
-          packs=$(find packs -name pack.json -exec dirname {} \; | sort)
+          packs=$(find packs examples -name pack.json -exec dirname {} \; | sort)
           [ -n "$packs" ] || { echo "::error::No packs found under packs/"; exit 1; }
           for dir in $packs; do
             echo "::group::validate-pack $dir"

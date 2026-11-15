@@ -104,7 +104,7 @@ docker compose down         # stops it
 
 Packs and data stay on your machine. `docker-compose.yml` mounts `./packs-local` (put your own packs there, one folder per pack) at `/packs`, and keeps your attempt records in a Docker volume at `/data`, which works on a fresh clone with no setup. Docker prefixes the volume with the project name (`examcommons_examcommons-data` for a default clone; `docker volume ls` shows it). To copy the records out, run `docker compose cp examcommons:/data ./data-export`. The image includes every pack in `packs/`, runs as a non-root user and is published on `127.0.0.1` only. To keep the records in a folder you can open instead, change the volume line in `docker-compose.yml` to `./data:/data` and, on Linux, run `mkdir -p data && chown 1000 data` first (the container's user is uid 1000, and Docker would otherwise create `data` owned by root).
 
-The app loads every pack under `packs/`, a growing catalog of community-built exam packs grouped by provider (`packs/<provider>/<exam>/`), plus a small fictional demo pack, `packs/example`. To add packs you are still drafting, point `EXAMCOMMONS_PACKS_DIR` at them (see below).
+The app loads every pack under `packs/`, a growing catalog of community-built exam packs grouped by provider (`packs/<provider>/<exam>/`). A small fictional pack in `examples/example-pack` shows the whole pack format; the app does not list it. To look at it in the app, run `EXAMCOMMONS_PACKS_DIR=examples ./start.sh`. To add packs you are still drafting, point `EXAMCOMMONS_PACKS_DIR` at them (see below).
 
 For development, `npm run dev` runs the API on port 5317 and Vite on port 5318. Open http://localhost:5318, which proxies `/api` to the server.
 
@@ -191,7 +191,7 @@ A pack may also name its certifying body and exam, and list study resources. All
 
 ### Certification profile
 
-A pack may carry an optional `profile`. Every fact in it is `{ "value": ..., "source": "<https URL>", "lastChecked": "YYYY-MM-DD" }`, or a list of them, so a reader can see where it came from and how fresh it is. A short example (see `packs/example` for the full shape):
+A pack may carry an optional `profile`. Every fact in it is `{ "value": ..., "source": "<https URL>", "lastChecked": "YYYY-MM-DD" }`, or a list of them, so a reader can see where it came from and how fresh it is. A short example (see `examples/example-pack` for the full shape):
 
 ```json
 {
@@ -250,7 +250,7 @@ Change code and tests together, then run the app and use the change in a browser
 
 **We would love your help.** Add a new exam to the catalog, add questions to an existing bank, fix a fact, or improve a study guide, by opening a pull request. The more exams and well-reviewed questions the catalog has, the more useful it is to everyone studying.
 
-- **A new exam:** copy `packs/example` to `packs/<provider>/<exam>/`, then fill in the outline's domains and weights, the study resources, the guide pages and a first batch of questions.
+- **A new exam:** copy `examples/example-pack` to `packs/<provider>/<exam>/`, then fill in the outline's domains and weights, the study resources, the guide pages and a first batch of questions.
 - **More questions:** add them to an existing pack's `questions/` folder as `draft`. Another contributor reviews them and marks them `reviewed`.
 - **Every pack must:**
   - be built from public information only;

@@ -30,12 +30,12 @@ jobs:
         run: npm ci --ignore-scripts
 
       # The run fails when any pack has a broken link, so the maintainer sees red.
-      # packs/example is fictional and its links are placeholders.
+      # Only packs/ is checked: examples/ is fictional and its links are placeholders.
       - name: Check every pack's links
         run: |
           set -u
           failed=0
-          packs=$(find packs -name pack.json -not -path 'packs/example/*' -exec dirname {} \; | sort)
+          packs=$(find packs -name pack.json -exec dirname {} \; | sort)
           [ -n "$packs" ] || { echo "::error::No packs found under packs/"; exit 1; }
           for dir in $packs; do
             echo "::group::check-links $dir"

@@ -20,7 +20,7 @@ If you have sat an exam or helped develop one, you are still welcome to work on 
 ## Add a new exam
 
 1. **Find the official public outline.** Record its version or effective date and its URL. The outline is the source of truth for domains, subdomains and weights. If an exam has no public outline, it cannot have a pack.
-2. **Create the folder.** Copy `packs/example` to `packs/<provider>/<exam>/`, using short lowercase ids such as `packs/example-body/ex-101/`.
+2. **Create the folder.** Copy `examples/example-pack` to `packs/<provider>/<exam>/`, using short lowercase ids such as `packs/example-body/ex-101/`.
 3. **Fill in `pack.json`** (see [docs/DESIGN.md](docs/DESIGN.md)). It needs:
    - `provider`, and the exam's `code`, `name`, `outlineVersion` and `officialUrl`;
    - the domains and subdomains with their weights, exactly as the outline gives them;
@@ -35,7 +35,7 @@ Keep a pack's maintenance notes (open debt, upkeep dates, review follow-ups) in 
 
 ## Write a certification profile
 
-A pack may carry a `profile` that tells a visitor whether the exam is right for them: who it is for, eligibility, vital stats, upkeep, career paths and related certifications. The schema is in [docs/DESIGN.md](docs/DESIGN.md), and `packs/example` shows every field.
+A pack may carry a `profile` that tells a visitor whether the exam is right for them: who it is for, eligibility, vital stats, upkeep, career paths and related certifications. The schema is in [docs/DESIGN.md](docs/DESIGN.md), and `examples/example-pack` shows every field.
 
 - **Every fact needs a source and a date.** Each fact is `{ value, source, lastChecked }`. `source` is the https page the fact came from, and `lastChecked` is the day you confirmed it there. Cite the certifying body's own pages, public standards and government sources. A training vendor's marketing page is not a source.
 - **Check on the day you write.** Fees, eligibility and maintenance rules change often. Open the page, read the fact, and record that day.

@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadPack, scanPackDirs } from "../server/packs";
-import { copyExample, examplePackDir, packsRoot, tmpDir } from "./helpers";
+import { copyExample, examplePackDir, packsRoot, repoPacksRoot, tmpDir } from "./helpers";
 
 const edit = (file: string, fn: (j: any) => void) => {
   const j = JSON.parse(fs.readFileSync(file, "utf8"));
@@ -190,8 +190,12 @@ describe("provider, exam identity and resources", () => {
 describe("the repository's packs", () => {
   // Every pack in packs/ ships in the catalog, so each must load without errors (CONTRIBUTING.md).
   it("all load without errors", () => {
-    const r = scanPackDirs([packsRoot]);
+    const r = scanPackDirs([repoPacksRoot, packsRoot]);
     expect(r.invalid.map((i) => `${i.dir}: ${i.errors.join("; ")}`)).toEqual([]);
     expect(r.packs.has("example")).toBe(true);
+  });
+
+  it("keep the fictional example out of the catalog", () => {
+    expect(scanPackDirs([repoPacksRoot]).packs.has("example")).toBe(false);
   });
 });

@@ -4,7 +4,7 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../server/app";
 import { APP_NOTICE, APP_NOTICE_SHORT } from "../shared/notice";
-import { mulberry32, packsRoot, tmpDir } from "./helpers";
+import { examplePackDir, mulberry32, packsRoot, tmpDir } from "./helpers";
 
 function setup(now: () => Date = () => new Date()) {
   const dataDir = tmpDir();
@@ -163,7 +163,7 @@ describe("catalog, resources and notice", () => {
   });
   it("lists a pack with an invalid resource as invalid, with its errors, instead of failing", async () => {
     const dir = tmpDir();
-    fs.cpSync(path.join(packsRoot, "example"), path.join(dir, "broken"), { recursive: true });
+    fs.cpSync(examplePackDir, path.join(dir, "broken"), { recursive: true });
     const file = path.join(dir, "broken/pack.json");
     const j = JSON.parse(fs.readFileSync(file, "utf8"));
     j.resources[0].url = "http://example.org/x";

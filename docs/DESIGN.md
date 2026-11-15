@@ -32,7 +32,7 @@ These are read from the environment, or from `.env` in the repo root (gitignored
 | `EXAMCOMMONS_PORT` | Server port | `5317` |
 | `EXAMCOMMONS_HOST` | Listen address; the container sets `0.0.0.0` | `127.0.0.1` |
 
-Packs are found at `<root>/<pack>/` or `<root>/<provider>/<pack>/` under each packs directory. Deeper folders, and folders whose names start with `_` or `.`, are not searched. The repo's `packs/` holds the community catalog (`packs/<provider>/<exam>/`) and one fictional demo pack, `packs/example`, which the tests also use. Attempt data always stays outside the repo.
+Packs are found at `<root>/<pack>/` or `<root>/<provider>/<pack>/` under each packs directory. Deeper folders, and folders whose names start with `_` or `.`, are not searched. The repo's `packs/` holds the community catalog (`packs/<provider>/<exam>/`). The fictional `examples/example-pack` shows the format and is the tests' fixture; it sits outside `packs/`, so the app never lists it. Attempt data always stays outside the repo.
 
 ## Content pack format (schemaVersion 1)
 

@@ -22,7 +22,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - Known issues and checks still to run are GitHub issues, not a file in the repository. Close the issue in the change that fixes it.
 - `docs/HOW-PACKS-ARE-BUILT.md`: how questions are written, reviewed and checked (the blind multi-model check and the leak rate), for contributors and learners. Keep it in step with CONTRIBUTING.md's question standard.
 - `packs/<provider>/<exam>/`: the community catalog of exam packs.
-- `packs/example/`: a small fictional pack, used as the demo and the test fixture.
+- `examples/example-pack/`: a small fictional pack that shows every field, used as the test fixture. It sits outside `packs/` so the app's catalog never lists it.
 - `Dockerfile`, `docker-compose.yml`: the optional container (multi-stage, non-root). Compose mounts `./packs-local` and keeps attempts in a named volume at `/data`.
 - `tests/`: Vitest, with supertest for the API. `tests/fixtures/packs/` holds fictional packs that exist only to test the app.
 
@@ -46,10 +46,10 @@ Configuration goes in `.env` (gitignored; see `.env.example`). Point `EXAMCOMMON
 
 1. **No answers before answering.** While an attempt is open, for an unanswered question the client must never receive `correct`, `rationale`, `sources` or `strongestDistractor`, in any mode or from any endpoint. Once the attempt is finished, results reveal every item by design (see Results in `docs/DESIGN.md`), including items an early finish left unanswered. Pack option ids never reach the client at all: it sees per-attempt tokens, and results use display letters. The server grades. `tests/api.test.ts` and `tests/leak.test.ts` (with the always-`a` fixture in `tests/fixtures/packs/skewed`) enforce this; extend them whenever you add an endpoint or a field.
 2. **The core stays exam-agnostic.** No exam names, domain lists or question text in code, tests or docs. Exam-specific behavior belongs in `pack.json` settings. If a pack needs something new, add a generic setting to the schema and document it in DESIGN.md. A pack's maintenance notes (open debt, upkeep dates, anything that names its exam or question ids) go in `packs/<provider>/<exam>/NOTES.md`, never in `docs/`. The app does not read or serve that file.
-3. **Packs in the repo meet the contribution bar.** Exam packs live in `packs/<provider>/<exam>/`, and fictional packs live only in `packs/example` and `tests/fixtures/`. A pack in the repo must:
+3. **Packs in the repo meet the contribution bar.** Exam packs live in `packs/<provider>/<exam>/`, and fictional packs live only in `examples/` and `tests/fixtures/`. A pack in the repo must:
    - be built from public information only (rule 7);
    - contain original questions;
-   - pass `validate-pack` and `check-links` (the fictional `packs/example` uses placeholder links, so it is exempt from `check-links`);
+   - pass `validate-pack` and `check-links` (the fictional `examples/example-pack` uses placeholder links, so it is exempt from `check-links`);
    - carry a `disclaimer`.
 
    New questions arrive as `draft` and become `reviewed` only after someone other than their author reviews them. Never copy an official outline PDF, a copyrighted question bank or a book excerpt into the repo; link to it instead.

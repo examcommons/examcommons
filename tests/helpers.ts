@@ -4,8 +4,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadPack } from "../server/packs";
 
-export const examplePackDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../packs/example");
+/** The fictional example pack. It lives outside packs/ so the app's catalog never lists it. */
+export const examplePackDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../examples/example-pack");
 export const packsRoot = path.dirname(examplePackDir);
+/** The community catalog the app and the Docker image load by default. */
+export const repoPacksRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../packs");
 /** Fictional packs that exist only to test the app, such as one whose key is always option "a". */
 export const fixturePacksRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "fixtures/packs");
 

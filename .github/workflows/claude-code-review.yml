@@ -278,7 +278,7 @@ jobs:
             extending the leak tests in `tests/api.test.ts` and `tests/leak.test.ts`.
 
             - Puts exam names, domain lists or question text into core code, tests or docs. The
-            core is exam-agnostic; exam content lives in packs. The fictional `packs/example` and
+            core is exam-agnostic; exam content lives in packs. The fictional `examples/example-pack` and
             `tests/fixtures/` are the exception.
 
             - Adds pack content that copies external material (an outline PDF, standard text, a

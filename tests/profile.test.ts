@@ -8,7 +8,7 @@ import { createApp } from "../server/app";
 import { checkPack, locateEntries, setFactsLastChecked } from "../server/check-links";
 import { loadPack, relatedWarnings } from "../server/packs";
 import { RESOURCE_CATEGORIES } from "../server/schema";
-import { copyExample, examplePack, fixturePacksRoot, packsRoot, tmpDir } from "./helpers";
+import { copyExample, examplePack, examplePackDir, fixturePacksRoot, packsRoot, tmpDir } from "./helpers";
 
 function edit(dir: string, fn: (j: any) => void) {
   const file = path.join(dir, "pack.json");
@@ -103,7 +103,7 @@ describe("profile in the API", () => {
   it("states the real exam from the exam block and sizes the mock from the mock block", async () => {
     const root = tmpDir();
     const dir = path.join(root, "p");
-    fs.cpSync(path.join(packsRoot, "example"), dir, { recursive: true });
+    fs.cpSync(examplePackDir, dir, { recursive: true });
     edit(dir, (p) => {
       delete p.exam.itemCount;
       delete p.exam.timeLimitMinutes;

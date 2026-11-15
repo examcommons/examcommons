@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "example",
   "title": "Example Networking Basics",
-  "description": "A small fictional pack that ships with the app. It shows the pack format and powers the tests and the demo.",
+  "description": "A small fictional pack. It shows the whole pack format and is the fixture for the tests.",
   "disclaimer": "Fictional practice material for demonstration. Not affiliated with any certifying body.",
   "provider": {
     "id": "example-body",
