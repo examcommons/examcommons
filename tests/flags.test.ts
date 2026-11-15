@@ -47,6 +47,31 @@ describe("flag store", () => {
     expect(warn).toHaveBeenCalledTimes(2);
   });
 
+  it("moves a damaged file aside before the next flag or restore writes over it", () => {
+    const dir = tmpDir();
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const flagsDir = path.join(dir, "flags");
+    fs.mkdirSync(flagsDir);
+    const damaged = '{ "flags": [ { "questionId": "ex-0001", "at": "2026-01-01T00:00:00Z" }';
+    for (const [pack, write] of [
+      ["one", (s: FlagStore) => s.add("one", "ex-0002", "t")],
+      ["many", (s: FlagStore) => s.addMany("many", [{ questionId: "ex-0002", at: "t" }])],
+    ] as [string, (s: FlagStore) => unknown][]) {
+      fs.writeFileSync(path.join(flagsDir, `${pack}.json`), damaged);
+      write(new FlagStore(dir));
+      const aside = fs.readdirSync(flagsDir).filter((f) => f.startsWith(`${pack}.json.damaged-`));
+      expect(aside, pack).toHaveLength(1);
+      expect(fs.readFileSync(path.join(flagsDir, aside[0]!), "utf8")).toBe(damaged);
+      expect(new FlagStore(dir).list(pack).map((f) => f.questionId)).toEqual(["ex-0002"]);
+    }
+    // Removing a flag from a damaged file writes nothing, so the file stays where it is.
+    fs.writeFileSync(path.join(flagsDir, "gone.json"), damaged);
+    new FlagStore(dir).remove("gone", "ex-0001");
+    expect(fs.readFileSync(path.join(flagsDir, "gone.json"), "utf8")).toBe(damaged);
+    // The moved-aside files are not read as packs.
+    expect(new FlagStore(dir).packIds()).toEqual(["gone", "many", "one"]);
+  });
+
   it("checks every id that reaches a path against the id pattern", () => {
     const s = new FlagStore(tmpDir());
     for (const bad of ["../escape", "a/b", "", "a b", "..\\x"]) {

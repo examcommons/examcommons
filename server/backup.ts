@@ -14,17 +14,31 @@ import { NOTES_PER_PACK_MAX } from "../shared/notes";
 const ID = /^[A-Za-z0-9._-]+$/;
 const safeId = z.string().regex(ID, "not a valid id").refine((s) => !/^\.+$/.test(s), "not a valid id");
 
-// The restored summary is read by History and Results, so its shape is checked, not trusted.
-const score = z.looseObject({ asked: z.number(), correct: z.number(), score: z.number() });
+// The restored summary is rendered by Home, History and Results, so every field they read is
+// checked with its real type; a wrong type there would crash the page. Unknown fields are kept,
+// since other tools may add their own.
+const score = { asked: z.number(), correct: z.number(), guessed: z.number(), points: z.number(), score: z.number() };
+// Records written before areas were scored over answered items lack these two.
+const area = { answered: z.number().optional(), notReached: z.boolean().optional() };
+const rating = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 const summarySchema = z.looseObject({
-  overall: score,
+  overall: z.looseObject({ ...score, answered: z.number() }),
   readiness: z.number(),
-  byDomain: z.record(z.string(), score),
-  bySubdomain: z.record(z.string(), score),
-  studyNext: z.array(z.looseObject({ subdomain: z.string(), rating: z.number() })),
+  byDomain: z.record(z.string(), z.looseObject({ ...score, ...area, weight: z.number() })),
+  bySubdomain: z.record(z.string(), z.looseObject({ ...score, ...area, rating: rating.nullable() })),
+  studyNext: z.array(z.looseObject({ subdomain: z.string(), rating, score: z.number(), weight: z.number(), priority: z.number() })),
 });
 
-const restoreAttempt = attemptSchema.extend({ id: safeId, summary: summarySchema.nullable().default(null) });
+/**
+ * Only finished attempts are restored, as only finished ones are backed up. An open attempt's
+ * items carry the option tokens the question screen serves, so a crafted one could put pack option
+ * ids, or tokens chosen to match them, in front of the learner for an unanswered question.
+ */
+const restoreAttempt = attemptSchema.extend({
+  id: safeId,
+  finishedAt: z.string({ error: "only a finished attempt can be restored" }).min(1, "only a finished attempt can be restored"),
+  summary: summarySchema.nullable().default(null),
+});
 const restoreNote = noteSchema.extend({ id: safeId });
 const restoreFlag = flagSchema.extend({ questionId: safeId });
 
@@ -91,14 +105,21 @@ export function backupRouter(deps: BackupDeps): Router {
       format: BACKUP_FORMAT,
       version: BACKUP_VERSION,
       exportedAt: exportedAt.toISOString(),
-      attempts: finished,
+      attempts: finished as BackupFile["attempts"],
       notes: group(notes.packIds(), (id) => notes.list(id)),
       flags: group(flags.packIds(), (id) => flags.list(id)),
     };
+    const text = JSON.stringify(file, null, 2);
+    // A file over the restore limit could never be restored, so none is offered.
+    const bytes = Buffer.byteLength(text);
+    if (bytes > RESTORE_MAX_BYTES) {
+      const mb = (n: number) => Math.ceil(n / 1024 / 1024);
+      throw fail(413, `Your data comes to ${mb(bytes)} MB, which is larger than the ${mb(RESTORE_MAX_BYTES)} MB a restore accepts, so no backup was made. Download your notes as Markdown to keep a copy, delete notes you no longer need, and try again.`);
+    }
     res.set("Content-Type", "application/json; charset=utf-8");
     res.set("Content-Disposition", `attachment; filename="examcommons-backup-${exportedAt.toISOString().slice(0, 10)}.json"`);
     res.set("Cache-Control", "no-store");
-    res.send(JSON.stringify(file, null, 2));
+    res.send(text);
   });
 
   const requireJson = (req: Request, _res: Response, next: NextFunction) => {

@@ -84,11 +84,23 @@ export class FlagStore {
     if (flags.some((f) => f.questionId === questionId)) this.write(packId, flags.filter((f) => f.questionId !== questionId));
   }
 
+  /** Writing over a file that could not be read would destroy it, so it is moved aside first. */
   private write(packId: string, flags: Flag[]): void {
     fs.mkdirSync(this.dir, { recursive: true });
     const target = this.file(packId);
+    if (fs.existsSync(target) && !this.readable(target)) {
+      fs.renameSync(target, `${target}.damaged-${Date.now()}`);
+    }
     const tmp = `${target}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify({ flags }, null, 2));
     fs.renameSync(tmp, target);
+  }
+
+  private readable(file: string): boolean {
+    try {
+      return fileSchema.safeParse(JSON.parse(fs.readFileSync(file, "utf8"))).success;
+    } catch {
+      return false;
+    }
   }
 }

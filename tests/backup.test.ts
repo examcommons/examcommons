@@ -4,6 +4,7 @@ import request from "supertest";
 import { describe, expect, it } from "vitest";
 import { createApp } from "../server/app";
 import { RESTORE_MAX_BYTES } from "../shared/backup";
+import { NOTE_MAX_CHARS } from "../shared/notes";
 import { examplePack, mulberry32, packsRoot, tmpDir } from "./helpers";
 
 const pack = examplePack();
@@ -118,6 +119,34 @@ describe("restore: a round trip", () => {
   });
 });
 
+describe("restore: what the app writes, it restores", () => {
+  it("restores its own backup of 1,100 notes at the longest length a note may have", async () => {
+    const src = setup();
+    const mk = (i: number) => ({ id: `n${i}`, target: { kind: "subdomain", id: "1.1" }, text: "x".repeat(NOTE_MAX_CHARS), created: "c", updated: "u" });
+    fs.mkdirSync(path.join(src.dataDir, "notes"));
+    fs.writeFileSync(path.join(src.dataDir, "notes", "example.json"), JSON.stringify({ notes: Array.from({ length: 1100 }, (_, i) => mk(i)) }));
+    const res = await request(src.app).get("/api/backup").expect(200);
+    expect(res.text.length).toBeGreaterThan(20 * 1024 * 1024);
+    const dst = setup();
+    const out = await request(dst.app).post("/api/restore").set("Content-Type", "application/json").send(res.text);
+    expect(out.status, JSON.stringify(out.body).slice(0, 200)).toBe(200);
+    expect(out.body.notes.added).toBe(1100);
+  });
+
+  it("restores a summary written before answered and notReached existed", async () => {
+    const file = await backupOf((await seeded()).app);
+    const strip = (r: Record<string, unknown>) => Object.fromEntries(Object.entries(r).map(([k, v]) => {
+      const { answered: _a, notReached: _n, ...rest } = v as Record<string, unknown>;
+      return [k, rest];
+    }));
+    const old = file.attempts.map((a: { summary: SummaryShape }) => ({ ...a, summary: { ...a.summary, byDomain: strip(a.summary.byDomain), bySubdomain: strip(a.summary.bySubdomain) } }));
+    const dst = setup();
+    const res = await restore(dst.app, { ...file, attempts: old });
+    expect(res.status, JSON.stringify(res.body)).toBe(200);
+    expect(res.body.attempts.added).toBe(file.attempts.length);
+  });
+});
+
 describe("restore: merging", () => {
   it("never overwrites an attempt or a note that already exists, and unions flags", async () => {
     const src = await seeded();
@@ -186,6 +215,10 @@ describe("restore: merging", () => {
   });
 });
 
+type SummaryShape = { overall: Record<string, unknown>; byDomain: Record<string, unknown>; bySubdomain: Record<string, unknown>; studyNext: unknown[] };
+const first = (g: Record<string, unknown>) => (g.attempts as Record<string, unknown>[])[0]!;
+const withSummary = (g: Record<string, unknown>, edit: (s: SummaryShape) => unknown) => ({ ...first(g), summary: edit(first(g).summary as SummaryShape) });
+
 describe("restore: a bad file writes nothing", () => {
   const validNote = { id: "nabc", target: { kind: "subdomain", id: "1.1" }, text: "t", created: "c", updated: "u" };
   const head = { format: "examcommons-backup", version: 1, exportedAt: "x" };
@@ -208,6 +241,11 @@ describe("restore: a bad file writes nothing", () => {
     ["a flags pack key with a slash", (g) => ({ ...g, flags: { "a/b": [{ questionId: "q", at: "t" }] } }), "flags"],
     ["a flag question id that climbs out", (g) => ({ ...g, flags: { example: [{ questionId: "../q", at: "t" }] } }), "flags.example.0.questionId"],
     ["one bad note after good attempts, notes and flags", (g) => ({ ...g, notes: { example: [validNote, { ...validNote, id: "n/2" }] } }), "notes.example.1.id"],
+    ["an attempt that is not finished", (g) => ({ ...g, attempts: [{ ...first(g), finishedAt: null }] }), "attempts.0.finishedAt"],
+    ["a summary field the app renders with the wrong type", (g) => ({ ...g, attempts: [withSummary(g, (s) => ({ ...s, overall: { ...s.overall, guessed: { bad: "value" } } }))] }), "attempts.0.summary.overall.guessed"],
+    ["a summary with a rating outside 1 to 3", (g) => ({ ...g, attempts: [withSummary(g, (s) => ({ ...s, bySubdomain: Object.fromEntries(Object.entries(s.bySubdomain).map(([k, v]) => [k, { ...(v as object), rating: 7 }])) }))] }), "rating"],
+    ["a summary with a study-next entry missing its score", (g) => ({ ...g, attempts: [withSummary(g, (s) => ({ ...s, studyNext: [{ subdomain: "1.1", rating: 1 }] }))] }), "attempts.0.summary.studyNext.0"],
+    ["a summary with a domain weight that is text", (g) => ({ ...g, attempts: [withSummary(g, (s) => ({ ...s, byDomain: Object.fromEntries(Object.entries(s.byDomain).map(([k, v]) => [k, { ...(v as object), weight: "heavy" }])) }))] }), "weight"],
   ];
 
   for (const [name, mutate, expected] of cases) {

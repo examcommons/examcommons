@@ -63,8 +63,11 @@ export interface GuidePage { title: string; markdown: string }
 
 /** Where a quiz draws its questions: the chosen topics, the learner's misses, or their flagged questions. */
 export type QuizSource = "topics" | "missed" | "flagged";
-/** How many questions a study set holds, with reviewed questions only and with drafts too. */
-export interface StudyCounts { reviewed: number; withDrafts: number }
+/**
+ * How many questions a study set holds, with reviewed questions only and with drafts too. Both leave
+ * out the questions still unanswered in an open exam of the pack; `held` is how many those are.
+ */
+export interface StudyCounts { reviewed: number; withDrafts: number; held: number }
 export interface StudySets { missed: StudyCounts; flagged: StudyCounts }
 export interface Flag { questionId: string; at: string }
 export interface FlagList { flags: Flag[] }

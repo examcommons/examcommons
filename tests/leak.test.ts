@@ -175,7 +175,7 @@ describe("flags and study sets reveal nothing about an open exam", () => {
     const wrong = cur.question.options.find((o: { text: string }) => !keyedText.has(o.text));
     await request(app).post(`/api/attempts/${a.id}/answer`).send({ answer: wrong.id, guess: false, secondsSpent: 1 }).expect(200);
     const sets = (await request(app).get("/api/packs/skewed/study-sets").expect(200)).body;
-    expect(sets).toEqual({ missed: { reviewed: 0, withDrafts: 0 }, flagged: { reviewed: 0, withDrafts: 0 } });
+    expect(sets).toEqual({ missed: { reviewed: 0, withDrafts: 0, held: 0 }, flagged: { reviewed: 0, withDrafts: 0, held: 0 } });
     await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source: "missed" }).expect(400);
     // The client cannot name questions: ids in the body are ignored, and a flagged quiz needs stored flags.
     await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source: "flagged", questionIds: [cur.question.id] }).expect(400);
@@ -191,6 +191,8 @@ describe("flags and study sets reveal nothing about an open exam", () => {
     await request(app).put(`/api/packs/skewed/flags/${first}`).expect(200);
     expectNoPackOptionIds((await request(app).get("/api/packs/skewed/flags")).body);
     expectNoPackOptionIds((await request(app).get("/api/packs/skewed/study-sets")).body);
+    // Ending the exam releases its unanswered questions to the study sets.
+    await request(app).post(`/api/attempts/${flagged.id}/finish`).expect(200);
     const missed = await walk(app, { mode: "quiz", source: "missed", count: 8 });
     expect(missed.positions.length).toBeGreaterThan(0);
     await walk(app, { mode: "quiz", source: "flagged", count: 8 });
@@ -276,5 +278,99 @@ describe("backup and participation reveal nothing about an open attempt", () => 
     const a = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" }).expect(201)).body;
     const cur = await request(app).get(`/api/attempts/${a.id}/current`).expect(200);
     expect(cur.text).not.toMatch(/github|issues\/new|question_error/i);
+  });
+});
+
+describe("a study quiz never serves a question that is unanswered in an open exam", () => {
+  type App = ReturnType<typeof setup>["app"];
+  const startExam = async (app: App) => (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" }).expect(201)).body;
+  const current = async (app: App, id: string) => (await request(app).get(`/api/attempts/${id}/current`).expect(200)).body;
+  const answerCurrent = async (app: App, id: string) => {
+    const cur = await current(app, id);
+    await request(app).post(`/api/attempts/${id}/answer`).send({ answer: cur.question.options[0].id, guess: false, secondsSpent: 1 }).expect(200);
+    return cur.question.id as string;
+  };
+  /** Answers a quiz to the end and returns the ids it served, with every feedback body. */
+  const quizIds = async (app: App, source: string) => {
+    const a = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source, count: 50 }).expect(201)).body;
+    const ids: string[] = [];
+    const feedback: unknown[] = [];
+    for (let i = 0; i < a.total; i++) {
+      const cur = await current(app, a.id);
+      ids.push(cur.question.id);
+      feedback.push((await request(app).post(`/api/attempts/${a.id}/answer`).send({ answer: cur.question.options[0].id, guess: false, secondsSpent: 1 }).expect(200)).body);
+    }
+    return { ids, feedback };
+  };
+
+  it("leaves a flagged question out of the flagged quiz and its count while an open exam has not answered it", async () => {
+    const { app } = setup();
+    // Start an exam, flag the unanswered question on screen, leave the exam open.
+    const exam = await startExam(app);
+    const onScreen: string = (await current(app, exam.id)).question.id;
+    await request(app).put(`/api/packs/skewed/flags/${onScreen}`).expect(200);
+
+    const sets = (await request(app).get("/api/packs/skewed/study-sets").expect(200)).body;
+    expect(sets.flagged).toEqual({ reviewed: 0, withDrafts: 0, held: 1 });
+    const refused = await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source: "flagged" }).expect(400);
+    expect(refused.body.error).toContain("exam you have not finished");
+
+    // A second flagged question that the exam has already answered is served; the unanswered one is not.
+    const answered = await answerCurrent(app, exam.id);
+    expect(answered).toBe(onScreen);
+    const next: string = (await current(app, exam.id)).question.id;
+    await request(app).put(`/api/packs/skewed/flags/${next}`).expect(200);
+    expect((await request(app).get("/api/packs/skewed/study-sets")).body.flagged).toEqual({ reviewed: 1, withDrafts: 1, held: 1 });
+    const { ids, feedback } = await quizIds(app, "flagged");
+    expect(ids).toEqual([onScreen]);
+    const q = skewed.byId.get(next)!;
+    for (const f of feedback) expect(JSON.stringify(f)).not.toContain(q.rationale);
+    // The exam is still waiting on that question, with its flag.
+    const back = await current(app, exam.id);
+    expect(back.question.id).toBe(next);
+    expect(back.flagged).toBe(true);
+
+    // Once the exam ends, the question is no longer held back.
+    await request(app).post(`/api/attempts/${exam.id}/finish`).expect(200);
+    expect((await request(app).get("/api/packs/skewed/study-sets")).body.flagged).toEqual({ reviewed: 2, withDrafts: 2, held: 0 });
+  });
+
+  it("leaves a missed question out of the misses quiz and its count while an open exam has not answered it", async () => {
+    const { app } = setup();
+    await walk(app, { mode: "exam", formId: "all" });
+    const before = (await request(app).get("/api/packs/skewed/study-sets")).body.missed;
+    expect(before.reviewed).toBeGreaterThan(1);
+    const exam = await startExam(app);
+    // Every question of the open exam is unanswered, so the whole misses set is held back.
+    expect((await request(app).get("/api/packs/skewed/study-sets")).body.missed).toEqual({ reviewed: 0, withDrafts: 0, held: before.reviewed });
+    const refused = await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source: "missed" }).expect(400);
+    expect(refused.body.error).toContain("exam you have not finished");
+    // Answering exam questions releases them; the rest stay out of the quiz.
+    const done = new Set<string>();
+    for (let i = 0; i < 4; i++) done.add(await answerCurrent(app, exam.id));
+    const unanswered = skewed.questions.map((q) => q.id).filter((id) => !done.has(id));
+    const { ids } = await quizIds(app, "missed");
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) expect(unanswered).not.toContain(id);
+  });
+
+  it("refuses to restore an unfinished attempt, so crafted tokens can never reach the question screen", async () => {
+    const { app, dataDir } = setup();
+    const done = await walk(app, { mode: "exam", formId: "all" });
+    const rec = JSON.parse(fs.readFileSync(path.join(dataDir, "attempts", `${done.id}.json`), "utf8"));
+    const crafted = {
+      ...rec, id: "crafted-open", finishedAt: null, summary: null, timerExpiredAtIndex: null,
+      // Tokens equal to the pack option ids would put those ids on the question screen.
+      items: rec.items.map((it: any) => ({ ...it, answer: null, correct: false, guess: false, optionTokens: it.optionOrder })),
+    };
+    const fresh = setup();
+    const file = { format: "examcommons-backup", version: 1, exportedAt: "x", attempts: [crafted], notes: {}, flags: {} };
+    for (const url of ["/api/restore/preview", "/api/restore"]) {
+      const res = await request(fresh.app).post(url).set("Content-Type", "application/json").send(JSON.stringify(file));
+      expect(res.status, JSON.stringify(res.body)).toBe(400);
+      expect(res.body.error).toContain("attempts.0.finishedAt");
+    }
+    expect(fs.existsSync(path.join(fresh.dataDir, "attempts"))).toBe(false);
+    await request(fresh.app).get("/api/attempts/crafted-open/current").expect(404);
   });
 });

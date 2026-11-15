@@ -253,11 +253,13 @@ export function createApp(opts: AppOptions) {
       } else {
         if (subs.length) throw new HttpError(400, "subdomains apply only to a quiz drawn from topics");
         // The server builds the set from finished attempts and stored flags; the client names no questions.
-        const pool = studyQuestions(p, source, store.list(), flags.ids(p.def.id), includeDrafts);
+        const { questions: pool, held } = studyQuestions(p, source, store.list(), flags.ids(p.def.id), includeDrafts);
         if (!pool.length) {
-          throw new HttpError(400, source === "missed"
-            ? "there are no missed questions to review: finish an exam or quiz first, or answer them correctly already"
-            : "there are no flagged questions: flag a question for later first");
+          throw new HttpError(400, held
+            ? `the ${source === "missed" ? "missed" : "flagged"} questions are all unanswered in an exam you have not finished: finish or end that exam first`
+            : source === "missed"
+              ? "there are no missed questions to review: finish an exam or quiz first, or answer them correctly already"
+              : "there are no flagged questions: flag a question for later first");
         }
         qs = spread(pool, count, rng);
         title = source === "missed" ? "Review my misses" : "Flagged questions";

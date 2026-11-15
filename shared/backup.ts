@@ -2,8 +2,12 @@
 
 export const BACKUP_FORMAT = "examcommons-backup";
 export const BACKUP_VERSION = 1;
-/** The restore route's body limit; every other route keeps the small default. */
-export const RESTORE_MAX_BYTES = 20 * 1024 * 1024;
+/**
+ * The restore route's body limit; every other route keeps the small default. The backup is refused
+ * above it, so the app never offers a file it cannot restore. It covers two packs at the notes
+ * limits (2,000 notes of 20,000 characters, about 40 MB each) plus attempts.
+ */
+export const RESTORE_MAX_BYTES = 100 * 1024 * 1024;
 
 export interface MergeCount { added: number; skipped: number }
 

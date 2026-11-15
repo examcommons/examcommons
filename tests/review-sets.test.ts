@@ -57,7 +57,7 @@ describe("which questions count as missed", () => {
     const { app } = setup();
     // ex-0001 right, ex-0004 wrong, ex-0005 right but guessed, the other three left unanswered.
     await play(app, { mode: "exam", formId: "baseline" }, ["right", "wrong", "guess-right"]);
-    expect((await sets(app)).missed).toEqual({ reviewed: 5, withDrafts: 5 });
+    expect((await sets(app)).missed).toEqual({ reviewed: 5, withDrafts: 5, held: 0 });
     const all = await request(app).post("/api/attempts").send({ packId: "example", mode: "quiz", source: "missed", count: 50 }).expect(201);
     expect(all.body.total).toBe(5);
     const seen = new Set<string>();
@@ -97,7 +97,7 @@ describe("which questions count as missed", () => {
   it("ignores an open attempt: its answers are not final and an exam must not feed the set", async () => {
     const { app } = setup();
     const open = await play(app, { mode: "exam", formId: "baseline" }, "all-wrong", { finish: false });
-    expect((await sets(app)).missed).toEqual({ reviewed: 0, withDrafts: 0 });
+    expect((await sets(app)).missed).toEqual({ reviewed: 0, withDrafts: 0, held: 0 });
     const r = await request(app).post("/api/attempts").send({ packId: "example", mode: "quiz", source: "missed" }).expect(400);
     expect(r.body.error).toContain("no missed questions");
     await request(app).post(`/api/attempts/${open.id}/finish`).expect(200);
@@ -129,7 +129,7 @@ describe("which questions count as missed", () => {
     fs.writeFileSync(file, JSON.stringify(qs));
     const { app } = setup([path.dirname(dir)]);
     await play(app, { mode: "exam", formId: "baseline" }, "all-wrong");
-    expect((await sets(app)).missed).toEqual({ reviewed: 5, withDrafts: 6 });
+    expect((await sets(app)).missed).toEqual({ reviewed: 5, withDrafts: 6, held: 0 });
     const ids = async (includeDrafts: boolean) => {
       const a = (await request(app).post("/api/attempts").send({ packId: "example", mode: "quiz", source: "missed", count: 50, includeDrafts }).expect(201)).body;
       const got: string[] = [];
@@ -151,7 +151,7 @@ describe("starting a quiz from a source", () => {
     const r = await request(app).post("/api/attempts").send({ packId: "example", mode: "quiz", source: "flagged" }).expect(400);
     expect(r.body.error).toContain("no flagged questions");
     for (const id of ["ex-0002", "ex-0009"]) await request(app).put(`/api/packs/example/flags/${id}`).expect(200);
-    expect((await sets(app)).flagged).toEqual({ reviewed: 2, withDrafts: 2 });
+    expect((await sets(app)).flagged).toEqual({ reviewed: 2, withDrafts: 2, held: 0 });
     const a = (await request(app).post("/api/attempts").send({ packId: "example", mode: "quiz", source: "flagged", count: 10 }).expect(201)).body;
     expect(a.total).toBe(2);
     expect(a.title).toBe("Flagged questions");
@@ -206,12 +206,12 @@ describe("starting a quiz from a source", () => {
     await request(app).post("/api/attempts").send({ packId: "example", mode: "quiz", source: "missed", subdomains: ["1.1"] }).expect(400);
   });
 
-  it("does not leak the counts' basis: the study-sets body is two pairs of numbers", async () => {
+  it("does not leak the counts' basis: the study-sets body is two sets of three numbers", async () => {
     const { app } = setup();
     await play(app, { mode: "exam", formId: "baseline" }, "all-wrong");
     const body = await sets(app);
     expect(Object.keys(body).sort()).toEqual(["flagged", "missed"]);
-    for (const v of Object.values(body)) expect(Object.keys(v as object).sort()).toEqual(["reviewed", "withDrafts"]);
+    for (const v of Object.values(body)) expect(Object.keys(v as object).sort()).toEqual(["held", "reviewed", "withDrafts"]);
     await request(app).get("/api/packs/nope/study-sets").expect(404);
   });
 });
