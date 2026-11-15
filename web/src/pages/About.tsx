@@ -12,12 +12,13 @@ export default function About() {
         <h1>About Exam Commons</h1>
       </div>
       <p>
-        Exam Commons is a local app for preparing for a certification exam. It runs timed practice exams, focus quizzes and a study guide,
-        shows your results by domain and subdomain, and keeps every attempt on your own machine.
+        Exam Commons is free, independent study for certification exams, and it runs on your own computer. It gives you timed practice
+        exams, focus quizzes (including Review my misses and your flagged questions), results by domain and subdomain, a study guide,
+        public study resources and a place for your own notes. Your attempts, notes and flags stay on this machine.
       </p>
       <p>
         The app knows nothing about any one exam. Each exam comes from a <strong>content pack</strong>: a folder of questions, study pages
-        and a curated list of public study resources. Packs are folders of JSON and Markdown in the repository's packs directory, grouped by provider, and are checked against a schema when the app starts.
+        and a curated list of public study resources. Packs are folders of JSON and Markdown, grouped by provider, and are checked against a schema when the app starts. The repository's packs directory holds the community catalog, which anyone can improve.
       </p>
       <h2>Notice</h2>
       <p className="notice">{APP_NOTICE}</p>

@@ -37,7 +37,7 @@ This pack is written to **SY0-801**. If you are booking an exam before November 
 
 **What this app cannot do.** The real exam includes performance-based items (simulations). This app uses single-answer, four-option multiple-choice questions only. Its questions test the same skills in that format, but they do not replace hands-on practice. Use CompTIA's own labs or a home lab for the performance-based side.
 
-**Mock exams here.** A mock exam in this app draws questions across the domains by weight, up to the real exam's 90 items in 90 minutes, and scales the count and time down while the bank is smaller. The app presents one question at a time with no going back, which is stricter than the real exam: answer each question as if you could not return to it, and use the guess flag on items you would go back to on the real exam.
+**Mock exams here.** A mock exam in this app draws questions across the domains by weight, up to the real exam's 90 items in 90 minutes, and scales the count and time down while the bank is smaller. The app presents one question at a time with no going back, which is stricter than the real exam: answer each question as if you could not return to it. On an item you would go back to on the real exam, tick "I am guessing" and use Flag for later, then quiz on your flagged questions afterwards.
 
 ## Domain weights
 
