@@ -98,6 +98,13 @@ describe("note routes", () => {
     await request(app).delete(`/api/packs/example/notes/${s.id}`).expect(404);
   });
 
+  it("drops trailing whitespace from the text", async () => {
+    const { app } = setup();
+    const n = (await add(app, { kind: "subdomain", id: "1.1" }, "kept\n\n  ").expect(201)).body;
+    expect(n.text).toBe("kept");
+    expect((await request(app).put(`/api/packs/example/notes/${n.id}`).send({ text: "again \n" }).expect(200)).body.text).toBe("again");
+  });
+
   it("allows several notes on one target", async () => {
     const { app } = setup();
     await add(app, { kind: "subdomain", id: "1.1" }, "one").expect(201);
@@ -180,7 +187,7 @@ describe("Markdown export", () => {
     expect(res.headers["content-type"]).toContain("text/markdown");
     expect(res.headers["content-disposition"]).toBe('attachment; filename="example-notes.md"');
     const md = res.text;
-    const order = ["## 1. Network Fundamentals", "### 1.1 Layers and protocols", "#### Subdomain: 1.1 Layers and protocols", "### 1.2 Addressing and subnets", "#### Resource: Fictional Addressing Handbook", "## 2. Network Services and Troubleshooting", "### 2.1 Core services", "#### Question: Which service translates a domain name", "## Not tied to a subdomain", "#### Resource: Example Study Forum"];
+    const order = ["## 1. Network Fundamentals", "### 1.1 Layers and protocols", "#### Note on the subdomain", "### 1.2 Addressing and subnets", "#### Resource: Fictional Addressing Handbook", "## 2. Network Services and Troubleshooting", "### 2.1 Core services", "#### Question: Which service translates a domain name", "## Not tied to a subdomain", "#### Resource: Example Study Forum"];
     let at = -1;
     for (const h of order) {
       const i = md.indexOf(h);
@@ -191,7 +198,7 @@ describe("Markdown export", () => {
     expect(md).toContain("> DNS maps names.");
     expect(md).not.toMatch(/^# heading in a note/m);
     expect(md).toContain("Exported 2026-11-14. 4 notes.");
-    expect(md).not.toContain("—");
+    expect(md).not.toContain(String.fromCharCode(0x2014));
   });
 
   it("exports an empty pack as a short document", async () => {

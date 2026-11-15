@@ -253,6 +253,17 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 - When the time limit runs out, the exam goes on untimed and records `timerExpiredAtIndex`. The diagnostic still covers every subdomain, and the results show what you reached in time.
 - The records are plain JSON so that other tools can read them.
 
+## Personal notes (`<dataDir>/notes/<packId>.json`)
+
+A learner's own notes, stored as `{ "notes": [Note] }` and written atomically like attempt records. A note is `{ id, target, text, created, updated }`; the server generates `id` and checks it against `^[A-Za-z0-9._-]+$`, as it does every id that reaches a file path.
+
+- **Target:** `{ kind: "resource", url }` (a resource has no id, so its URL is the key), `{ kind: "subdomain", id }` or `{ kind: "question", id }`. The server answers 400 for a target that is not in the pack.
+- **Limits:** text of 1 to 20,000 characters (whitespace-only is empty; trailing whitespace is dropped) and at most 2,000 notes per pack.
+- **API:** `GET /api/packs/:packId/notes`, `POST` to create, `PUT .../notes/:noteId` (the text only; a note never changes target), `DELETE .../notes/:noteId` and `GET .../notes/export`, a Markdown download grouped by domain, then subdomain, with each note under its resource title, subdomain or question stem. A resource files under the first of its subdomains. A note whose target has left the pack is listed and exported under "No longer in this pack". Each note in a response also carries its target's `label`, its `subdomain` and an `orphan` flag. Bodies are validated with zod; only JSON bodies are accepted.
+- **Damaged file:** a file that does not parse or validate reads as empty with a warning, and is moved aside (`<packId>.json.damaged-<time>`) before the next save, so a save never overwrites it.
+- **Where notes appear:** a Resources card, a Guide subdomain page, quiz feedback after Check answer and Results (question notes only after the question is reviewed), and the "My notes" page. The exam question screen never loads or shows notes, and notes add no field to any attempt payload. Notes hold only what the learner wrote and the label of the target (a question's stem, which the question screen already sends), never a key, rationale or source; `tests/leak.test.ts` covers this against an open exam.
+- Note text renders as Markdown without raw HTML.
+
 ## Screens
 
 - **Catalog (v0.2):** every loaded pack, grouped by provider, with its exam code, name and question count. A pack with a profile also shows its level, format and fee on its card. Question count and level are short chips; format and fee are a small label and value list. The card's description shows its first four lines (the full text stays available to screen readers and is shown in full on the pack's Home page), and each part of a card lines up with the same part of the cards beside it.
@@ -263,6 +274,7 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 - **Quiz:** choose domains or subdomains and a question count. After each answer you see whether it was right, the rationale, the sources and a link to the guide section.
 - **Results:** overall and readiness, a bar chart by domain, a grid of subdomains colored by rating (a subdomain with no answered item shows "Not reached" with its own glyph and a double border instead of a rating, and a partly answered one notes "1 of 2 answered"), the study-next list (answered subdomains only), and a review of every missed or guessed question with its rationale and guide link. Questions left unanswered by an early finish sit in their own collapsed section.
 - **History:** every attempt, with a trend for each domain. Each trend chart labels its first and last dates; the attempts table shows the time only where there is room, right-aligns its number columns under their headers, and puts each row's Results or Resume link under an "Open" heading. With no attempts, it offers to start the first form.
+- **My notes:** every note for the pack grouped by domain and subdomain, each with its target and a link back to where it was written (Resources, the guide page, or History for a question), editing and deleting in place, and a Markdown download. Reached from the nav link beside History.
 - **Guide:** the overview pages and a page for each subdomain, navigated by domain and subdomain, with Markdown rendering (including tables).
 
 ## Visual design

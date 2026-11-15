@@ -13,6 +13,7 @@ import Guide from "./pages/Guide";
 import Catalog from "./pages/Catalog";
 import Resources from "./pages/Resources";
 import About from "./pages/About";
+import Notes from "./pages/Notes";
 import { APP_NOTICE_SHORT } from "../../shared/notice";
 
 const STORE = "examcommons.pack";
@@ -101,6 +102,7 @@ function Shell({ children, attemptRoute = false, running = false, appScope = fal
             <NavLink to={`${base}/guide`}>Guide</NavLink>
             <NavLink to={`${base}/resources`}>Resources</NavLink>
             <NavLink to={`${base}/history`}>History</NavLink>
+            <NavLink to={`${base}/notes`}>My notes</NavLink>
           </nav>
         )}
         {data && data.packs.length > 1 && packId && (
@@ -139,6 +141,7 @@ export default function App() {
       <Route path="/p/:packId" element={wrap(<Home />)} />
       <Route path="/p/:packId/quiz" element={wrap(<QuizSetup />)} />
       <Route path="/p/:packId/history" element={wrap(<History />)} />
+      <Route path="/p/:packId/notes" element={wrap(<Notes />)} />
       <Route path="/p/:packId/resources" element={wrap(<Resources />)} />
       <Route path="/p/:packId/guide" element={wrap(<Guide />)} />
       <Route path="/p/:packId/guide/:kind/:id" element={wrap(<Guide />)} />

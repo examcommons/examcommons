@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { PackMeta, ReviewItem } from "../../../shared/types";
+import { NotesError, NotesFor, useNotes, type NotesStore } from "../Notes";
 import { Loading, RatingBadge, NotReachedBadge, partialNote, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle, ResourcesLink } from "../util";
 
 export default function Results() {
@@ -9,6 +10,7 @@ export default function Results() {
   const res = useLoad(() => api.results(id), id);
   const pack = useLoad(() => api.pack(res.data!.attempt.packId), res.data ? res.data.attempt.packId : null);
   const [showAll, setShowAll] = useState(false);
+  const notes = useNotes(res.data ? res.data.attempt.packId : null);
   usePageTitle(res.data && pack.data ? `Results: ${res.data.attempt.title}` : null);
   if (!res.data || !pack.data) return <Loading error={res.error ?? pack.error} />;
   const { attempt: a, summary: s, review, inTime } = res.data;
@@ -125,11 +127,12 @@ export default function Results() {
           </label>
         )}
         {answered.length > 0 && shown.length === 0 && <p>No missed or guessed questions.</p>}
-        {shown.map((r) => <ReviewCard key={r.index} r={r} pack={p} />)}
+        <NotesError store={notes} />
+        {shown.map((r) => <ReviewCard key={r.index} r={r} pack={p} notes={notes} />)}
         {unanswered.length > 0 && (
           <details className="card">
             <summary><strong>Not answered: {unanswered.length} {unanswered.length === 1 ? "question" : "questions"}</strong> <span className="muted">(count as wrong)</span></summary>
-            {unanswered.map((r) => <ReviewCard key={r.index} r={r} pack={p} />)}
+            {unanswered.map((r) => <ReviewCard key={r.index} r={r} pack={p} notes={notes} />)}
           </details>
         )}
       </section>
@@ -142,7 +145,7 @@ export default function Results() {
   );
 }
 
-function ReviewCard({ r, pack }: { r: ReviewItem; pack: PackMeta }) {
+function ReviewCard({ r, pack, notes }: { r: ReviewItem; pack: PackMeta; notes: NotesStore }) {
   const status = r.answer === null ? "Not answered" : r.correct ? (r.guess ? "Correct, but marked as a guess" : "Correct") : "Missed";
   return (
     <details className="card review" open={r.answer !== null && !r.correct}>
@@ -170,6 +173,7 @@ function ReviewCard({ r, pack }: { r: ReviewItem; pack: PackMeta }) {
           </Link>
         </p>
       )}
+      <NotesFor store={notes} target={{ kind: "question", id: r.questionId }} label={`question ${r.index + 1}`} />
     </details>
   );
 }

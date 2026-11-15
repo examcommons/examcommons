@@ -33,6 +33,7 @@ This is best-effort study material. Coverage follows each public outline closely
 - **Focus quizzes:** pick domains or subdomains and a question count. After each answer you see whether it was right, the rationale, the sources and a link to the study page.
 - **Results that point to the next step:** overall score and weighted readiness, a chart by domain, a 1 to 3 rating for every subdomain, a "study next" list ranked by weakness times domain weight, and a review of every missed or guessed question.
 - **History:** every attempt is saved, with a trend for each domain.
+- **Personal notes:** write notes on a resource, a guide page or a question you have just reviewed. They stay in your data folder, are grouped by domain and subdomain on a My notes page, and download as Markdown.
 - **Study guide:** overview pages, domain introductions and one page per subdomain, rendered from Markdown, tables included.
 - **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet. The browser sees each option only as a random per-attempt token, never the pack's option id, so a pack whose answer is always option "a" gives nothing away.
 - **Certification profiles:** a pack can carry a sourced profile that helps a visitor decide whether the exam is right for them: who it is for, eligibility, vital stats, upkeep, career paths and related certifications. It sits at the top of the pack's Home page, and each fact links to its source and shows when it was last checked. Catalog cards add the level, format and fee.

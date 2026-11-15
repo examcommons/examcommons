@@ -117,10 +117,10 @@ export function exportMarkdown(pack: Pack, notes: Note[], exportedAt: Date): str
   const views = notes.map((n) => view(pack, n));
   const out: string[] = [`# My notes: ${pack.def.title}`, "", `Exported ${day(exportedAt.toISOString())}. ${notes.length} ${notes.length === 1 ? "note" : "notes"}.`, ""];
   const section = (heading: string, items: NoteView[]) => {
-    const kinds = { resource: "Resource", subdomain: "Subdomain", question: "Question" } as const;
     out.push(heading, "");
     for (const n of items) {
-      out.push(`#### ${kinds[n.target.kind]}: ${oneLine(n.label)}`, "", quote(n.text), "", `*Written ${day(n.created)}${n.updated !== n.created ? `, edited ${day(n.updated)}` : ""}*`, "");
+      const title = n.target.kind === "subdomain" ? "Note on the subdomain" : `${n.target.kind === "resource" ? "Resource" : "Question"}: ${oneLine(n.label)}`;
+      out.push(`#### ${title}`, "", quote(n.text), "", `*Written ${day(n.created)}${n.updated !== n.created ? `, edited ${day(n.updated)}` : ""}*`, "");
     }
   };
   for (const d of pack.def.domains) {
@@ -189,7 +189,7 @@ export function notesRouter(deps: NotesDeps): Router {
     const notes = store.list(pack.def.id);
     if (notes.length >= NOTES_PER_PACK_MAX) fail(400, `a pack holds at most ${NOTES_PER_PACK_MAX} notes`);
     const at = deps.now().toISOString();
-    const note: Note = { id: store.newId(notes), target: b.target, text: b.text, created: at, updated: at };
+    const note: Note = { id: store.newId(notes), target: b.target, text: b.text.trimEnd(), created: at, updated: at };
     store.save(pack.def.id, [...notes, note]);
     res.status(201).json(view(pack, note));
   });
@@ -201,7 +201,7 @@ export function notesRouter(deps: NotesDeps): Router {
     const notes = store.list(pack.def.id);
     const note = notes.find((n) => n.id === id);
     if (!note) return fail(404, "unknown note");
-    note.text = b.text;
+    note.text = b.text.trimEnd();
     note.updated = deps.now().toISOString();
     store.save(pack.def.id, notes);
     res.json(view(pack, note));

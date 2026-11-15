@@ -1,6 +1,7 @@
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { ResourceCategory, ResourceCost, ResourceItem } from "../../../shared/types";
+import { NotesError, NotesFor, useNotes, type NotesStore } from "../Notes";
 import { EmptyState, ExternalLink, Loading, subdomainTitle, usePageTitle } from "../util";
 
 /** The order categories are shown in, with the heading each one gets. */
@@ -19,6 +20,7 @@ export default function Resources() {
   const { packId = "" } = useParams();
   const [params, setParams] = useSearchParams();
   const pack = useLoad(() => api.pack(packId), packId);
+  const notes = useNotes(packId);
   usePageTitle(pack.data ? `${pack.data.title} resources` : null);
   if (!pack.data) return <Loading error={pack.error} />;
   const p = pack.data;
@@ -55,6 +57,7 @@ export default function Resources() {
               </select>
             </label>
           </div>
+          <NotesError store={notes} />
           <p role="status" className="muted">
             Showing {shown.length} of {p.resources.length} resources{sub && <> for {nameOf(sub)}</>}.
           </p>
@@ -69,7 +72,7 @@ export default function Resources() {
                 <h2 id={`cat-${c.id}`}>{c.heading}</h2>
                 <p className="muted"><small>{c.blurb}</small></p>
                 <ul className="catalog resource-list">
-                  {items.map((r) => <ResourceCard key={r.url} r={r} nameOf={nameOf} />)}
+                  {items.map((r) => <ResourceCard key={r.url} r={r} nameOf={nameOf} notes={notes} />)}
                 </ul>
               </section>
             );
@@ -80,7 +83,7 @@ export default function Resources() {
   );
 }
 
-function ResourceCard({ r, nameOf }: { r: ResourceItem; nameOf: (id: string) => string }) {
+function ResourceCard({ r, nameOf, notes }: { r: ResourceItem; nameOf: (id: string) => string; notes: NotesStore }) {
   return (
     <li className="card resource link-card">
       <h3><ExternalLink href={r.url}>{r.title}</ExternalLink></h3>
@@ -93,6 +96,7 @@ function ResourceCard({ r, nameOf }: { r: ResourceItem; nameOf: (id: string) => 
           {r.subdomains.length > 0 && <>. Covers {r.subdomains.map(nameOf).join("; ")}</>}
         </small>
       </p>
+      <div className="card-notes"><NotesFor store={notes} target={{ kind: "resource", url: r.url }} label={r.title} /></div>
     </li>
   );
 }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { AnswerFeedback, CurrentResponse } from "../../../shared/types";
+import { QuestionNotes } from "../Notes";
 import { Loading, fmtClock, usePageTitle } from "../util";
 
 function Countdown({ deadline, serverNow, onExpire }: { deadline: string; serverNow: string; onExpire: () => void }) {
@@ -120,7 +121,8 @@ export default function Run() {
     const onKey = (e: KeyboardEvent) => {
       if (!cur || e.ctrlKey || e.metaKey || e.altKey) return;
       const t = e.target as HTMLElement;
-      const onButton = t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "SUMMARY";
+      // Typing in the notes box must not move on or pick an answer.
+      const onButton = t.tagName === "BUTTON" || t.tagName === "A" || t.tagName === "SUMMARY" || t.tagName === "TEXTAREA";
       if (e.key === "Enter") {
         if (onButton) return;
         e.preventDefault();
@@ -128,7 +130,7 @@ export default function Run() {
         else void submit();
         return;
       }
-      if (feedback || t.tagName === "SELECT") return;
+      if (feedback || t.tagName === "SELECT" || t.tagName === "TEXTAREA") return;
       const k = e.key.toLowerCase();
       const pos = /^[1-9]$/.test(k) ? Number(k) - 1 : /^[a-f]$/.test(k) ? k.charCodeAt(0) - 97 : -1;
       const opt = cur.question.options[pos];
@@ -208,6 +210,7 @@ export default function Run() {
           )}
         </section>
       )}
+      {feedback && <QuestionNotes key={q.id} packId={a.packId} questionId={q.id} label="this question" />}
 
       {error && <p role="alert" className="error">{error}</p>}
       <div className="actions">

@@ -481,7 +481,7 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
    line up across a row. Without subgrid each card is a plain column. */
 @supports (grid-template-rows: subgrid) {
   ul.catalog.packs > li.card { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
-  ul.catalog.resource-list > li.card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  ul.catalog.resource-list > li.card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
 }
 /* The card's title link (its only link) covers the whole card, so the card is one large target. */
 .link-card { position: relative; transition: box-shadow 0.15s, border-color 0.15s; }
@@ -529,3 +529,35 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 .fact-src a { display: inline-flex; align-items: center; min-height: 28px; }
 @media (pointer: coarse) { .fact-src a { min-height: var(--tap); } }
 @media (max-width: 599px) { .fact-row { grid-template-columns: 1fr; } }
+
+/* Personal notes (web/src/Notes.tsx) */
+.notes { display: grid; gap: var(--space-3); justify-items: start; margin: var(--space-4) 0 0; }
+.note { width: 100%; min-width: 0; padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--sunken); }
+.note .prose { max-width: none; }
+.note .prose > :first-child { margin-top: 0; }
+.note .prose > :last-child { margin-bottom: 0; }
+.note-meta { margin: var(--space-2) 0 0; }
+.note-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-1); }
+.note-editor label { display: block; }
+.note-editor .label-text { display: block; font-weight: 600; margin-bottom: var(--space-2); }
+.note-input {
+  display: block; width: 100%; min-height: calc(var(--tap) * 2); padding: var(--space-2) var(--space-3); resize: vertical;
+  font: inherit; line-height: var(--leading); color: var(--text); background: var(--panel);
+  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+}
+.note-help { margin: var(--space-2) 0 0; font-size: var(--text-sm); }
+.note-editor .actions { margin-bottom: 0; }
+.note .confirm-bar { margin-top: var(--space-2); }
+/* A resource card's title link covers the card (see .link-card), so its notes sit above that overlay to stay clickable. */
+.card-notes { position: relative; z-index: 1; }
+.guide-notes { max-width: var(--measure); }
+.note-list > li.card { margin: var(--space-3) 0; }
+.note-target { margin: 0 0 var(--space-1); }
+.note-origin { margin: 0 0 var(--space-2); }
+.note-origin a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.note-card .note { border-left-width: 1px; background: transparent; padding: 0; border: 0; }
+
+/* The sixth nav link (My notes) must not break words or overflow on a phone: tighter padding, and wrap as a last resort. */
+.top nav { flex-wrap: wrap; }
+.top nav a { white-space: nowrap; overflow-wrap: normal; }
+@media (max-width: 539px) { .top nav a { padding: 0 6px; } }

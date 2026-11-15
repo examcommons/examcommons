@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { NoteCreateRequest, NoteView, NotesResponse } from "../../shared/notes";
 import type {
   AboutResponse, AnswerRequest, AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, GuidePage,
   PackListResponse, PackMeta, ResultsResponse, StartRequest,
@@ -28,6 +29,13 @@ export const api = {
   answer: (id: string, req: AnswerRequest) => post<AnswerResponse>(`/attempts/${id}/answer`, req),
   finish: (id: string) => post<AttemptProgress>(`/attempts/${id}/finish`),
   results: (id: string) => call<ResultsResponse>(`/attempts/${id}/results`),
+  notes: (packId: string) => call<NotesResponse>(`/packs/${packId}/notes`),
+  addNote: (packId: string, req: NoteCreateRequest) => post<NoteView>(`/packs/${packId}/notes`, req),
+  editNote: (packId: string, id: string, text: string) =>
+    call<NoteView>(`/packs/${packId}/notes/${id}`, { method: "PUT", body: JSON.stringify({ text }) }),
+  deleteNote: (packId: string, id: string) => call<unknown>(`/packs/${packId}/notes/${id}`, { method: "DELETE" }),
+  /** A plain link target: the server answers with a download. */
+  notesExportUrl: (packId: string) => `/api/packs/${packId}/notes/export`,
 };
 
 export interface Loaded<T> { data: T | null; error: string | null }

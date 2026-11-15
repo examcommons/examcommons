@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import Markdown from "../Markdown";
-import { EmptyState, Loading, ResourcesLink, usePageTitle } from "../util";
+import { NotesError, NotesFor, useNotes } from "../Notes";
+import { EmptyState, Loading, ResourcesLink, subdomainTitle, usePageTitle } from "../util";
 
 const WIDE = "(min-width: 800px)";
 const wide = () => window.matchMedia(WIDE).matches;
@@ -11,6 +12,7 @@ export default function Guide() {
   const { packId = "", kind, id } = useParams();
   const pack = useLoad(() => api.pack(packId), packId);
   const p = pack.data;
+  const notes = useNotes(packId);
   const first = p?.guide.overview[0] ? { kind: "overview", id: p.guide.overview[0].slug } : p?.guide.domains[0] ? { kind: "domain", id: p.guide.domains[0] } : null;
   const cur = kind && id ? { kind, id } : first;
   const page = useLoad(() => api.guide(packId, cur!.kind, cur!.id), p && cur ? `${packId}/${cur.kind}/${cur.id}` : null);
@@ -64,6 +66,13 @@ export default function Guide() {
                 <Link className="btn primary" to={`/p/${packId}/quiz?sub=${cur.id}`}>Practice this subdomain</Link>
                 <ResourcesLink pack={p} subdomainId={cur.id} />
               </p>
+            )}
+            {cur.kind === "subdomain" && (
+              <section className="guide-notes" aria-labelledby="my-notes">
+                <h2 id="my-notes">My notes</h2>
+                <NotesError store={notes} />
+                <NotesFor store={notes} target={{ kind: "subdomain", id: cur.id }} label={subdomainTitle(p, cur.id)} />
+              </section>
             )}
           </>
         )}
