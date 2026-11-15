@@ -5,6 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
+        Thank you for asking. A request tells the community which exam people want next, and an offer to build or review makes it far more likely to happen.
+
         A pack can only be built from a public exam outline. If the exam has no public outline, it cannot have a pack. Do not describe or share anything from a real exam.
   - type: input
     id: provider

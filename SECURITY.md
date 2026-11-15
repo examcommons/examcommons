@@ -11,9 +11,9 @@ A useful report says what you did, what you expected and what happened, and name
 Exam Commons runs on one person's machine and has no accounts, so the usual web-service concerns are narrow. The following are in scope:
 
 - **An answer that reaches the client before the user answers.** The app's central guarantee is that while an attempt is open, for an unanswered question the client never receives `correct`, `rationale`, `sources` or `strongestDistractor`, and it never sees a pack's real option ids (it sees per-attempt tokens). A leak of any of these, from any endpoint, in any mode, while the attempt is open, is a vulnerability. Once an attempt is finished, its results show every item with its answer and rationale, including items left unanswered by an early finish; that is by design (the Results screen in `docs/DESIGN.md`) and not a leak. The practice and mock-exam results are only meaningful because of this property.
-- Reading or writing files outside the configured packs and data folders (path traversal through a pack id, a guide page path or an attempt id).
-- Code execution, or script injection into the page, through pack content or an attempt record (for example through Markdown rendering).
-- A tampered pack or attempt file that crashes the server or corrupts other attempts.
+- Reading or writing files outside the configured packs and data folders (path traversal through a pack id, a guide page path, an attempt id, a note id, a question id in a flag, or a record in a restored backup).
+- Code execution, or script injection into the page, through pack content, an attempt record or a note (for example through Markdown rendering).
+- A tampered pack, attempt, notes or flags file, or a crafted backup file, that crashes the server, corrupts other records or overwrites what a restore promises to keep.
 - A weakness in the repository's automation that exposes a secret or lets an outside contributor run unreviewed code with repository permissions.
 
 Out of scope: problems that need an attacker who already controls the machine or the pack folder in a way the app documents as trusted, findings in dependencies with no reachable path, and the app being reachable from the network after the user changes the default loopback binding.

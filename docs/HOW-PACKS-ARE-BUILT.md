@@ -56,3 +56,7 @@ Every question has an "I am guessing" box. Tick it before you submit whenever yo
 - The review list shows every missed question and every guessed one, including a correct guess, labeled "Correct, but marked as a guess", with its rationale and sources.
 
 The scoring rules in full are in [DESIGN.md](DESIGN.md#scoring-and-ratings).
+
+## When a question still looks wrong
+
+Review and the blind check catch most problems, not all of them, and facts change. If a question looks wrong to you, choose "Report a problem with this question" after you answer it in a quiz or when you review it in Results. It opens the question error form with the pack and question filled in; say what is wrong and link a public source. The pack's maintainers check the report against that source and fix the question, or set it back to `draft` until it can be fixed. You can also fix it yourself in a pull request, as [CONTRIBUTING.md](../CONTRIBUTING.md#ways-to-help) describes.

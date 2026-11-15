@@ -5,7 +5,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 ## Layout
 
 - `server/`: Express API, Node 22, TypeScript run through `tsx`.
-  - `app.ts`: the routes, all under `/api`. They cover the app notice, packs, pack meta, guide pages, starting an attempt, an attempt's progress, the current question, answering, finishing, results and the attempt list.
+  - `app.ts`: the routes, all under `/api`. They cover the app notice, packs, pack meta, guide pages, starting an attempt, an attempt's progress, the current question, answering, finishing, results and the attempt list. The notes, flag, study-set and backup routes live in their own modules (below) and are mounted here.
   - `packs.ts`: finds and loads packs from `EXAMCOMMONS_PACKS_DIR`.
   - `schema.ts`: zod schemas for packs (including the optional certification `profile`), questions and attempts.
   - `scoring.ts`: scores, 1 to 3 ratings, readiness and the study-next list.
@@ -22,7 +22,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `shared/examFacts.ts`: the one sentence the app states about the real exam (from `exam.itemCount` and `exam.timeLimitMinutes`, else `exam.summary`), used by Home and the profile so neither presents the mock's size as the real exam's.
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
 - `shared/project.ts`: the repository URL, stated once, and the issue-form and contributing links built from it (`tests/project.test.ts` checks them against `.github/ISSUE_TEMPLATE/`). The app's participation links (`web/src/Participation.tsx`) and Your data section (`web/src/YourData.tsx`) use it.
-- `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
+- `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Notes (My notes), Guide, Resources and About; `src/api.ts` is the only place that calls the server. Beside them: `Notes.tsx` (the note editor used on Resources, Guide, quiz feedback and Results), `FlagToggle.tsx`, `ThemeToggle.tsx` and `theme.ts` (the Match system, Light and Dark choice), `Participation.tsx` and `YourData.tsx`.
 - Known issues and checks still to run are GitHub issues, not a file in the repository. Close the issue in the change that fixes it.
 - `docs/HOW-PACKS-ARE-BUILT.md`: how questions are written, reviewed and checked (the blind multi-model check and the leak rate), for contributors and learners. Keep it in step with CONTRIBUTING.md's question standard.
 - `packs/<provider>/<exam>/`: the community catalog of exam packs.

@@ -1,6 +1,6 @@
 # Exam Commons: design
 
-A local web app for preparing for a certification exam: timed practice exams, focus quizzes, results by domain and subdomain, and a study guide in one place. The app does not depend on any particular exam. All exam material comes from a **content pack**, a folder of JSON and Markdown files that the app loads at startup.
+A local web app for independent study for a certification exam: timed practice exams, focus quizzes (including Review my misses and Flagged questions), results by domain and subdomain, a study guide and the learner's own notes in one place. The app does not depend on any particular exam. All exam material comes from a **content pack**, a folder of JSON and Markdown files that the app loads at startup.
 
 ## Goals
 
@@ -8,6 +8,7 @@ A local web app for preparing for a certification exam: timed practice exams, fo
 - Mirror the real exam's conditions when asked to: a time limit, linear order with no going back, and one best answer.
 - Show where you stand at the level the exam outline is written in (domains and subdomains), and point you to the material to study next.
 - Keep the core free of any one exam, so a new exam only needs a new pack.
+- Make it easy for the people who study with a pack to improve it: report a question, add to a pack or start one (see Purpose and participation).
 
 ## Non-goals (for now)
 
@@ -17,7 +18,7 @@ A local web app for preparing for a certification exam: timed practice exams, fo
 ## Architecture
 
 - **Server** (`server/`, Node 22, TypeScript, Express). It loads packs, serves questions without their answers, grades submissions, and writes attempt records. In production it also serves the built web app on a single port.
-- **Web** (`web/`, React, TypeScript, Vite). Handles the exam, quiz, results, history and guide screens. In development Vite proxies `/api` to the server.
+- **Web** (`web/`, React, TypeScript, Vite). Handles the catalog, exam, quiz, results, history, guide, resources, notes and About screens. In development Vite proxies `/api` to the server.
 - **Answers stay on the server until a question is answered.** The client never receives `correct` flags or rationales for an unanswered question, so a practice exam stays honest even with the developer tools open.
 - **Pack option ids never reach the client.** A pack may assign ids in a pattern (the key always `a`), so the ids themselves could give the answer away. When an attempt starts, the server gives each option of each question an opaque token (8 random hex characters, unique within the question and never equal to one of its option ids) and stores the mapping in the attempt record. The question endpoint sends tokens, the answer endpoint takes a token and translates it back, and quiz feedback names the keyed option by its token. Results and review label options with display letters (A, B, C... in the order they were shown), never with pack ids.
 
@@ -28,7 +29,7 @@ These are read from the environment, or from `.env` in the repo root (gitignored
 | Variable | Meaning | Default |
 |---|---|---|
 | `EXAMCOMMONS_PACKS_DIR` | One or more directories (separated by `:`) that hold packs, one or two levels down | `./packs` |
-| `EXAMCOMMONS_DATA_DIR` | Where attempt records are written | `./data` |
+| `EXAMCOMMONS_DATA_DIR` | Where attempt records, notes and flags are written | `./data` |
 | `EXAMCOMMONS_PORT` | Server port | `5317` |
 | `EXAMCOMMONS_HOST` | Listen address; the container sets `0.0.0.0` | `127.0.0.1` |
 
@@ -288,13 +289,13 @@ The repository URL is the constant `REPO_URL` in `shared/project.ts`; every link
 
 ## Screens
 
-- **Catalog (v0.2):** every loaded pack, grouped by provider, with its exam code, name and question count. A pack with a profile also shows its level, format and fee on its card. Question count and level are short chips; format and fee are a small label and value list. The card's description shows its first four lines (the full text stays available to screen readers and is shown in full on the pack's Home page), and each part of a card lines up with the same part of the cards beside it.
+- **Catalog (v0.2):** a short welcome (see Purpose and participation), then every loaded pack, grouped by provider, with its exam code, name and question count. A pack with a profile also shows its level, format and fee on its card. Question count and level are short chips; format and fee are a small label and value list. The card's description shows its first four lines (the full text stays available to screen readers and is shown in full on the pack's Home page), and each part of a card lines up with the same part of the cards beside it.
 - **Resources (v0.2):** the pack's study sources grouped by category (official, free, books, courses, labs, community, tools), filterable by subdomain, each showing its cost, note and last-checked date. A subdomain's guide page and its results row link to the resources tagged with it.
 - **About (v0.2):** what the app is, the app-wide notice in full, how packs are built, Get involved, and Your data (download a backup, or choose a file, see what a restore would add and confirm).
 - **Home:** the pack and its disclaimer; a **Profile** section above the actions when the pack has one (a native `details` element: open on a desktop, collapsed on a phone) with the six sections in order, each fact followed by a small "Source" link and "checked <date>", and related packs that are loaded linked inside the app (others shown by name, with the official link when given); the latest exam's readiness and weakest subdomains, the latest quiz's score when it is newer, and buttons for the forms, a mock exam, a quiz and the guide. On a wide screen the profile's sections flow into two columns, and the latest exam sits beside the practice and study buttons. The mock exam button states the count and time limit the mock will actually have, which are smaller than a full mock's when the bank is short. The note under the buttons names the full mock's size when the bank is short and states the real exam's facts (see `exam` and `mock` above).
-- **Exam:** one question at a time, a countdown, progress, a guess flag, and Next. In linear mode there is no Back. While an attempt runs, the header is compact: the mark, the attempt's title and a "Leave exam" (or "Leave quiz") button, with no nav or pack switcher, so a stray tap cannot leave mid-question. Leaving asks first in the page, like "End early"; the attempt stays resumable from Home and a timed one keeps its clock running.
+- **Exam:** one question at a time, a countdown, progress, the "I am guessing" box, Flag for later, and Next. In linear mode there is no Back. While an attempt runs, the header is compact: the mark, the attempt's title and a "Leave exam" (or "Leave quiz") button, with no nav or pack switcher, so a stray tap cannot leave mid-question. Leaving asks first in the page, like "End early"; the attempt stays resumable from Home and a timed one keeps its clock running.
 - **Quiz:** choose what to practise (topics, "Review my misses" or "Flagged questions", each non-topic choice showing its count and disabled with a reason when it is empty), then a question count. For topics, choose domains or subdomains. After each answer you see whether it was right, the rationale, the sources and a link to the guide section.
-- **Results:** overall and readiness, a bar chart by domain, a grid of subdomains colored by rating (a subdomain with no answered item shows "Not reached" with its own glyph and a double border instead of a rating, and a partly answered one notes "1 of 2 answered"), the study-next list (answered subdomains only), and a review of every missed or guessed question with its rationale and guide link. Questions left unanswered by an early finish sit in their own collapsed section.
+- **Results:** overall and readiness, a bar chart by domain, a grid of subdomains colored by rating (a subdomain with no answered item shows "Not reached" with its own glyph and a double border instead of a rating, and a partly answered one notes "1 of 2 answered"), the study-next list (answered subdomains only), and a review of every missed or guessed question (a checkbox shows every answered one) with its rationale, guide link, Flag for later, "Report a problem with this question" and notes. Questions left unanswered by an early finish sit in their own collapsed section. A "Review my misses" button starts that quiz when there is anything to review.
 - **History:** every attempt, with a trend for each domain. Each trend chart labels its first and last dates; the attempts table shows the time only where there is room, right-aligns its number columns under their headers, and puts each row's Results or Resume link under an "Open" heading. With no attempts, it offers to start the first form.
 - **My notes:** every note for the pack grouped by domain and subdomain, each with its target and a link back to where it was written (Resources, the guide page, or History for a question), editing and deleting in place, and a Markdown download. Reached from the nav link beside History.
 - **Guide:** the overview pages and a page for each subdomain, navigated by domain and subdomain, with Markdown rendering (including tables).
@@ -315,7 +316,7 @@ The repository URL is the constant `REPO_URL` in `shared/project.ts`; every link
 
 - Accessible: works fully from the keyboard, has visible focus, uses labelled controls, and meets WCAG AA contrast. Charts carry text labels or a table equivalent and never depend on color alone.
 - Works at phone width (about 390 px) and on desktop, with no sideways scrolling.
-- Tests (Vitest): scoring and ratings, pack and profile validation, mock exam sampling, the link checker, damaged and copied attempt records, the model panel (against a stub panelist, never a real model), and the API, including the rule that unanswered questions never expose their answers.
+- Tests (Vitest): scoring and ratings, pack and profile validation, mock exam sampling, the link checker, damaged and copied attempt records, notes, flags and the missed set, backup and restore (including the size limit), the project links against the issue forms, the theme, the model panel (against a stub panelist, never a real model), and the API, including the rule that unanswered questions never expose their answers.
 - `npm run validate-pack <dir>` checks a pack against this schema and reports every error found. It also warns, without failing, about:
   - a `{name}` placeholder left in a stem, an option or a rationale (for example `{S}`), which the app would show as written;
   - an option id that is the key in more than half of the questions, in a pack of 8 or more. The app hides ids from the client, but a pattern like that usually means the questions were written to a template;

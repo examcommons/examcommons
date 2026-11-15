@@ -1,6 +1,14 @@
 # Contributing to Exam Commons
 
-Thank you for helping. The project gets better with every exam added and every well-reviewed question. This guide covers adding an exam, adding questions, and what a pull request needs before it can be merged.
+Thank you for helping. Exam Commons exists so that anyone can study for a certification exam on their own, for free, from public sources. The packs get better with every report, every review and every new question. This guide covers adding an exam, adding questions, and what a pull request needs before it can be merged.
+
+## Ways to help
+
+- **Report a question that looks wrong.** In the app, "Report a problem with this question" (after you answer it in a quiz, or in Results) opens the [question error form](https://github.com/examcommons/examcommons/issues/new?template=question_error.yml) with the pack and question filled in. Explain the problem and link a public source. No code or pull request needed.
+- **Review drafts.** Every question needs a reviewer other than its author before it is marked `reviewed` (see [Review](#review-from-draft-to-reviewed)). Answering drafts cold and checking them against their sources is one of the most useful things you can do.
+- **Add questions or improve a pack:** more questions, a fixed fact, a clearer study page, a better resource ([below](#add-questions-to-an-existing-exam)).
+- **Add an exam.** Ask for one with the [new exam form](https://github.com/examcommons/examcommons/issues/new?template=new_exam_request.yml), or build it ([below](#add-a-new-exam)).
+- **Improve the app.** Report a bug with the [bug report form](https://github.com/examcommons/examcommons/issues/new?template=bug_report.yml), or send a change ([Code contributions](#code-contributions)).
 
 ## The one rule without exception: public information only
 
