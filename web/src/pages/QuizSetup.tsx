@@ -23,7 +23,7 @@ const SOURCES = [
 
 // A quiz shows each answer, so questions still unanswered in an open exam wait for that exam to end.
 const HELD_SOME = "Questions you have not yet answered in an unfinished exam are left out until you answer them there or the exam ends.";
-const HELD_ALL = "These are all questions you have not yet answered in an unfinished exam. Answer them there, or finish or end that exam, to practise them here.";
+const HELD_ALL = "These are all questions you have not yet answered in an unfinished exam. Answer them there, or finish or end that exam, to practice them here.";
 
 export default function QuizSetup() {
   const { packId = "" } = useParams();
@@ -78,7 +78,7 @@ export default function QuizSetup() {
       <form onSubmit={(e) => { e.preventDefault(); void start(); }}>
         {sets.data && (
           <fieldset className="source-choices">
-            <legend>What to practise</legend>
+            <legend>What to practice</legend>
             <div className="source-grid">
               {SOURCES.map((o) => {
                 const n = setSize(o.id);

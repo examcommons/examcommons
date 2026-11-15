@@ -42,7 +42,7 @@ This is best-effort study material. Coverage follows each public outline closely
 
 ## Features
 
-**Practise under exam conditions**
+**Practice under exam conditions**
 
 - **Practice exams:** a countdown timer, one question at a time, no going back, one best answer, and an "I am guessing" box for answers you are not sure of. Take a fixed form, such as the baseline diagnostic, or a mock exam drawn from the bank by domain weight.
 - **Focus quizzes:** pick domains or subdomains and a question count. After each answer you see whether it was right, the rationale, the sources and a link to the study page.
