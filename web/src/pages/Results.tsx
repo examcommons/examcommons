@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { PackMeta, ReviewItem } from "../../../shared/types";
 import { NotesError, NotesFor, useNotes, type NotesStore } from "../Notes";
+import FlagToggle from "../FlagToggle";
 import { Loading, RatingBadge, NotReachedBadge, partialNote, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle, ResourcesLink } from "../util";
 
 export default function Results() {
@@ -139,6 +140,7 @@ export default function Results() {
 
       <p className="actions">
         <Link className="btn primary" to={`/p/${p.id}`}>Home</Link>
+        {(flagged.length > 0 || unanswered.length > 0) && <Link className="btn" to={`/p/${p.id}/quiz?source=missed`}>Review my misses</Link>}
         <Link className="btn" to={`/p/${p.id}/history`}>History</Link>
       </p>
     </>
@@ -146,12 +148,14 @@ export default function Results() {
 }
 
 function ReviewCard({ r, pack, notes }: { r: ReviewItem; pack: PackMeta; notes: NotesStore }) {
+  const [flagged, setFlagged] = useState(r.flagged);
   const status = r.answer === null ? "Not answered" : r.correct ? (r.guess ? "Correct, but marked as a guess" : "Correct") : "Missed";
   return (
     <details className="card review" open={r.answer !== null && !r.correct}>
       <summary>
         <strong>Question {r.index + 1}</strong>: {status}. <span className="muted">{subdomainTitle(pack, r.subdomain)}</span>
         {r.secondsSpent > 0 && <span className="muted"> ({fmtClock(r.secondsSpent)})</span>}
+        {flagged && <span className="flag-tag"> Flagged</span>}
       </summary>
       <p className="stem">{r.stem}</p>
       <ul className="plain">
@@ -166,6 +170,7 @@ function ReviewCard({ r, pack, notes }: { r: ReviewItem; pack: PackMeta; notes: 
       </ul>
       <p>{r.rationale}</p>
       {r.sources.length > 0 && <p><strong>Sources:</strong> {r.sources.join("; ")}</p>}
+      <p><FlagToggle packId={pack.id} questionId={r.questionId} initial={r.flagged} suffix={`, question ${r.index + 1}`} onChange={setFlagged} /></p>
       {pack.guide.subdomains.includes(r.subdomain) && (
         <p>
           <Link to={`/p/${pack.id}/guide/subdomain/${r.subdomain}`}>

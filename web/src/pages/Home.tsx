@@ -144,7 +144,7 @@ export default function Home() {
               </button>
               <Link className="btn choice" to={`/p/${packId}/quiz`}>
                 <span>Focus quiz</span>{" "}
-                <span className="choice-meta">Choose the subdomains</span>
+                <span className="choice-meta">Topics, misses or flagged</span>
               </Link>
             </div>
             {p.forms.map((f) => f.description && <p key={f.id} className="muted"><small><strong>{f.title}:</strong> {f.description}</small></p>)}

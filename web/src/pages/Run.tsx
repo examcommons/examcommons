@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { AnswerFeedback, CurrentResponse } from "../../../shared/types";
 import { QuestionNotes } from "../Notes";
+import FlagToggle from "../FlagToggle";
 import { Loading, fmtClock, usePageTitle } from "../util";
 
 function Countdown({ deadline, serverNow, onExpire }: { deadline: string; serverNow: string; onExpire: () => void }) {
@@ -183,11 +184,14 @@ export default function Run() {
         </div>
       </fieldset>
 
-      {!feedback && (
-        <label className="check">
-          <input type="checkbox" checked={guess} onChange={(e) => setGuess(e.target.checked)} /> I am guessing
-        </label>
-      )}
+      <div className="question-tools">
+        {!feedback && (
+          <label className="check">
+            <input type="checkbox" checked={guess} onChange={(e) => setGuess(e.target.checked)} /> I am guessing
+          </label>
+        )}
+        <FlagToggle key={questionKey} packId={a.packId} questionId={q.id} initial={cur.flagged} />
+      </div>
 
       {feedback && (
         <section className={`feedback ${feedback.correct ? "right" : "wrong"}`}>

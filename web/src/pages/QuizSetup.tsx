@@ -1,7 +1,25 @@
 import { useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { api, useLoad } from "../api";
+import type { QuizSource } from "../../../shared/types";
 import { Loading, usePageTitle } from "../util";
+
+const SOURCES = [
+  {
+    id: "topics" as const, name: "Choose topics",
+    blurb: "Pick domains or subdomains, or draw from the whole bank.",
+  },
+  {
+    id: "missed" as const, name: "Review my misses",
+    blurb: "Questions you got wrong or marked as a guess in finished exams and quizzes. Answer one correctly without guessing and it leaves the list.",
+    none: "Nothing to review yet. Questions you miss or guess on in a finished exam or quiz appear here.",
+  },
+  {
+    id: "flagged" as const, name: "Flagged questions",
+    blurb: "Questions you flagged for later. They stay flagged until you unflag them.",
+    none: "No flagged questions yet. Use Flag for later on a question.",
+  },
+];
 
 export default function QuizSetup() {
   const { packId = "" } = useParams();
@@ -11,6 +29,9 @@ export default function QuizSetup() {
   const [picked, setPicked] = useState<Set<string>>(() => new Set(search.getAll("sub")));
   const [count, setCount] = useState(10);
   const [drafts, setDrafts] = useState(false);
+  const sets = useLoad(() => api.studySets(packId), packId);
+  const asked = search.get("source");
+  const [chosen, setChosen] = useState<QuizSource>(asked === "missed" || asked === "flagged" ? asked : "topics");
   const [error, setError] = useState<string | null>(null);
   usePageTitle(pack.data ? `Focus quiz: ${pack.data.title}` : null);
 
@@ -20,20 +41,25 @@ export default function QuizSetup() {
     return m;
   }, [pack.data, drafts]);
 
-  if (!pack.data) return <Loading error={pack.error} />;
+  if (!pack.data || (!sets.data && !sets.error)) return <Loading error={pack.error ?? sets.error} />;
   const p = pack.data;
+  const setSize = (id: QuizSource) => (id === "topics" || !sets.data ? 0 : sets.data[id][drafts ? "withDrafts" : "reviewed"]);
+  // A set that has run dry (for example after hiding drafts) falls back to topics rather than leaving a disabled choice selected.
+  const source: QuizSource = chosen !== "topics" && setSize(chosen) === 0 ? "topics" : chosen;
   const toggle = (ids: string[], on: boolean) =>
     setPicked((prev) => {
       const next = new Set(prev);
       ids.forEach((i) => (on ? next.add(i) : next.delete(i)));
       return next;
     });
-  const pool = [...(picked.size ? picked : available.keys())].reduce((n, id) => n + (available.get(id) ?? 0), 0);
+  const pool = source === "topics"
+    ? [...(picked.size ? picked : available.keys())].reduce((n, id) => n + (available.get(id) ?? 0), 0)
+    : setSize(source);
 
   async function start() {
     setError(null);
     try {
-      const a = await api.start({ packId, mode: "quiz", subdomains: [...picked], count, includeDrafts: drafts });
+      const a = await api.start({ packId, mode: "quiz", source, subdomains: source === "topics" ? [...picked] : [], count, includeDrafts: drafts });
       nav(`/attempt/${a.id}`);
     } catch (e) {
       setError((e as Error).message);
@@ -43,9 +69,33 @@ export default function QuizSetup() {
   return (
     <>
       <h1>Focus quiz</h1>
-      <p>Choose domains or subdomains, or leave everything unchecked to draw from the whole bank. You see the answer and rationale after each question.</p>
+      <p>You see the answer and rationale after each question.</p>
       <form onSubmit={(e) => { e.preventDefault(); void start(); }}>
-        <div className="quiz-domains">
+        {sets.data && (
+          <fieldset className="source-choices">
+            <legend>What to practise</legend>
+            <div className="source-grid">
+              {SOURCES.map((o) => {
+                const n = setSize(o.id);
+                const off = o.id !== "topics" && n === 0;
+                return (
+                  <label key={o.id} className={`source-choice${off ? " off" : ""}`}>
+                    <input
+                      type="radio" name="source" value={o.id} checked={source === o.id} disabled={off}
+                      aria-describedby={`source-${o.id}`} onChange={() => setChosen(o.id)}
+                    />
+                    <span>
+                      <strong>{o.name}{o.id !== "topics" && ` (${n})`}</strong>
+                      <small id={`source-${o.id}`} className="muted">{off ? o.none : o.blurb}</small>
+                    </span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+        {source === "topics" && <p>Choose domains or subdomains, or leave everything unchecked to draw from the whole bank.</p>}
+        {source === "topics" && <div className="quiz-domains">
           {p.domains.map((d) => {
             const ids = d.subdomains.map((s) => s.id);
             const all = ids.every((i) => picked.has(i));
@@ -66,7 +116,7 @@ export default function QuizSetup() {
               </fieldset>
             );
           })}
-        </div>
+        </div>}
         <p>
           <label>
             Number of questions{" "}
@@ -81,7 +131,7 @@ export default function QuizSetup() {
         {error && <p role="alert" className="error">{error}</p>}
         <div className="actions">
           <button className="btn primary" type="submit" disabled={pool === 0}>Start quiz</button>
-          <span className="muted" role="status">{pool} questions match your selection.</span>
+          <span className="muted" role="status">{pool} {pool === 1 ? "question matches" : "questions match"} your selection.</span>
         </div>
       </form>
     </>
