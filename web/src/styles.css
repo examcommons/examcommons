@@ -185,7 +185,9 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 }
 .top nav a:hover { background: var(--sunken); }
 .top nav a.active { background: var(--primary-soft); color: var(--link); font-weight: 650; box-shadow: inset 0 -3px 0 var(--accent); }
-.pack-pick { flex: 0 1 280px; min-width: 0; }
+/* A zero basis with a floor: the header wraps on the switcher's 140 px floor, not its 280 px
+   ceiling, so the theme buttons stay on the first row down to the phone layout. */
+.pack-pick { flex: 1 1 0; min-width: 140px; max-width: 280px; }
 .pack-pick select { width: 100%; }
 /* Theme choice: a segmented control of three icon buttons, the pressed one filled and underlined like the active nav link. */
 .theme-pick { display: inline-flex; flex: none; margin-left: auto; padding: 0; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--panel); }
@@ -196,15 +198,24 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 }
 .theme-pick button:hover { background: var(--sunken); color: var(--text); }
 .theme-pick button[aria-pressed="true"] { background: var(--primary-soft); color: var(--link); box-shadow: inset 0 -3px 0 var(--accent); }
-@media (max-width: 759px) {
+@media (max-width: 1199px) {
+  .top { gap: var(--space-2) var(--space-3); }
+}
+/* Below 1024 px the nav takes its own row: brand, five links, the pack switcher and the theme
+   buttons do not fit on one line, and a partial wrap strands the theme buttons alone. */
+@media (max-width: 1023px) {
   .brand img { height: 30px; }
   .top { gap: var(--space-2) var(--space-3); }
-  .pack-pick { order: 1; flex: 1 1 140px; margin-left: auto; }
+  .pack-pick { order: 1; flex: 1 1 140px; min-width: 0; max-width: none; margin-left: auto; }
   .theme-pick { order: 1; }
   .top nav { order: 2; flex-basis: 100%; justify-content: space-between; margin: 0 calc(-1 * var(--space-2)); }
   .top nav a { padding: 0 var(--space-2); }
 }
-@media (max-width: 479px) {
+/* Spreading the links edge to edge suits a phone; on a tablet it leaves wide gaps. */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .top nav { justify-content: flex-start; gap: var(--space-2); }
+}
+@media (max-width: 539px) {
   .top:has(.pack-pick) .brand .wordmark { display: none; }
   .top:has(.pack-pick) .brand .mark { display: block; }
 }
