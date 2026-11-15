@@ -3,6 +3,7 @@ import { api } from "./api";
 import { RESTORE_MAX_BYTES, type RestoreResult } from "../../shared/backup";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const total = (r: RestoreResult, field: "added" | "skipped") => r.attempts[field] + r.notes[field] + r.flags[field];
 const counts = (r: RestoreResult, field: "added" | "skipped") =>
   [plural(r.attempts[field], "attempt"), plural(r.notes[field], "note"), plural(r.flags[field], "flag")].join(", ");
 
@@ -62,7 +63,7 @@ export default function YourData() {
   }
 
   const result = step.kind === "idle" ? null : step.result;
-  const nothing = step.kind === "preview" && step.result.attempts.added + step.result.notes.added + step.result.flags.added === 0;
+  const nothing = step.kind === "preview" && total(step.result, "added") === 0;
 
   return (
     <section className="your-data" aria-labelledby="your-data">
@@ -87,11 +88,11 @@ export default function YourData() {
           {step.kind === "preview" && (
             <p>
               <strong>{nothing ? "Everything in this file is already here." : `This would add ${counts(step.result, "added")}.`}</strong>{" "}
-              {!nothing && `${counts(step.result, "skipped")} already here would be skipped. `}Nothing is overwritten or deleted.
+              {total(step.result, "skipped") > 0 && !nothing && `${counts(step.result, "skipped")} already here would be skipped. `}Nothing is overwritten or deleted.
             </p>
           )}
           {step.kind === "done" && (
-            <p><strong>Restored: added {counts(step.result, "added")}.</strong> Skipped {counts(step.result, "skipped")} that were already here.</p>
+            <p><strong>Restored: added {counts(step.result, "added")}.</strong>{total(step.result, "skipped") > 0 && <> Skipped {counts(step.result, "skipped")} that were already here.</>}</p>
           )}
           {result && result.packsNotInstalled.length > 0 && (
             <p className="muted">

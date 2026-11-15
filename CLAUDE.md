@@ -13,6 +13,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
   - `attempts.ts`: atomic JSON attempt store. Listing skips, with a warning, a file whose name is not a valid attempt id (a sync tool's `<id> (1).json`) and a record whose `id` differs from its file name.
   - `flags.ts`: the atomic per-pack store of flagged questions (`<dataDir>/flags/<packId>.json`). `review-sets.ts` computes the missed set from finished attempts and the counts for quiz setup. `study-routes.ts` holds the flag routes and `GET /api/packs/:packId/study-sets`.
   - `notes.ts`: personal notes, an atomic JSON store per pack plus the `/api/packs/:packId/notes` routes and the Markdown export. Types and limits are in `shared/notes.ts`.
+  - `backup.ts`: `GET /api/backup` and `POST /api/restore` (and `/restore/preview`). Restore validates the whole file with zod before any write, merges through the attempt, note and flag stores, and carries its own JSON parser with a 20 MB limit (mounted before the app's 100 kb parser). Shared constants in `shared/backup.ts`.
   - `config.ts`: environment settings.
   - `validate-cli.ts`: `npm run validate-pack`.
   - `check-links.ts` and `check-links-cli.ts`: `npm run check-links -- <pack-dir> [--update]`, which checks resource and profile source URLs and rewrites only `lastChecked` values in place.
@@ -20,6 +21,7 @@ A local, exam-agnostic certification practice app. The core knows nothing about 
 - `shared/types.ts`: types shared by the server and the web app.
 - `shared/examFacts.ts`: the one sentence the app states about the real exam (from `exam.itemCount` and `exam.timeLimitMinutes`, else `exam.summary`), used by Home and the profile so neither presents the mock's size as the real exam's.
 - `shared/notice.ts`: the app-wide notice, the one place its text lives. The footer and About page render it, `/api/about` serves it, and a test checks it matches README and DESIGN.md. Packs cannot change or hide it.
+- `shared/project.ts`: the repository URL, stated once, and the issue-form and contributing links built from it (`tests/project.test.ts` checks them against `.github/ISSUE_TEMPLATE/`). The app's participation links (`web/src/Participation.tsx`) and Your data section (`web/src/YourData.tsx`) use it.
 - `web/`: React and Vite client. `src/pages/` holds Catalog (the `/` route), Home, Run (exam and quiz), QuizSetup, Results, History, Guide, Resources and About; `src/api.ts` is the only place that calls the server.
 - Known issues and checks still to run are GitHub issues, not a file in the repository. Close the issue in the change that fixes it.
 - `docs/HOW-PACKS-ARE-BUILT.md`: how questions are written, reviewed and checked (the blind multi-model check and the leak rate), for contributors and learners. Keep it in step with CONTRIBUTING.md's question standard.
