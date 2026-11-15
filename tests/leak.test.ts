@@ -254,3 +254,27 @@ describe("personal notes reveal nothing about an open exam attempt", () => {
     expect(JSON.stringify((await request(app).get(`/api/attempts/${a.id}`)).body)).not.toContain("mine");
   });
 });
+
+describe("backup and participation reveal nothing about an open attempt", () => {
+  it("leaves an open exam and an open quiz out of the backup, with no option id or secret in the file", async () => {
+    const { app } = setup();
+    const exam = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" }).expect(201)).body;
+    const quiz = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", count: 2 }).expect(201)).body;
+    const cur = (await request(app).get(`/api/attempts/${exam.id}/current`).expect(200)).body;
+    await request(app).post(`/api/attempts/${exam.id}/answer`).send({ answer: cur.question.options[0].id, guess: false, secondsSpent: 1 }).expect(200);
+    const res = await request(app).get("/api/backup").expect(200);
+    expect(res.body.attempts).toEqual([]);
+    expectNoPackOptionIds(res.body);
+    const secrets = skewed.questions.flatMap((q) => [q.rationale, ...q.sources]);
+    for (const s of secrets) expect(res.text).not.toContain(s);
+    expect(res.text).not.toContain(exam.id);
+    expect(res.text).not.toContain(quiz.id);
+  });
+
+  it("serves no issue link or repository URL on the question screen's payload", async () => {
+    const { app } = setup();
+    const a = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" }).expect(201)).body;
+    const cur = await request(app).get(`/api/attempts/${a.id}/current`).expect(200);
+    expect(cur.text).not.toMatch(/github|issues\/new|question_error/i);
+  });
+});

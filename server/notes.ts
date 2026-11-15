@@ -16,7 +16,7 @@ const targetSchema = z.discriminatedUnion("kind", [
 ]);
 const textSchema = z.string().max(NOTE_MAX_CHARS, `text is limited to ${NOTE_MAX_CHARS} characters`)
   .refine((t) => t.trim().length > 0, "text must not be empty");
-const noteSchema = z.object({
+export const noteSchema = z.object({
   id: z.string().regex(ID), target: targetSchema, text: textSchema, created: z.string(), updated: z.string(),
 });
 const fileSchema = z.object({ notes: z.array(noteSchema) });
@@ -36,6 +36,12 @@ export class NoteStore {
   private file(packId: string): string {
     if (!ID.test(packId)) throw new Error("bad pack id");
     return path.join(this.dir, `${packId}.json`);
+  }
+
+  /** Pack ids that have a notes file, installed or not. */
+  packIds(): string[] {
+    if (!fs.existsSync(this.dir)) return [];
+    return fs.readdirSync(this.dir).filter((f) => f.endsWith(".json") && ID.test(f.slice(0, -5))).map((f) => f.slice(0, -5)).sort();
   }
 
   /** A damaged or invalid file reads as empty, with a warning, so one bad file cannot break the page. */

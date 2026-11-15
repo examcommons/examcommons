@@ -5,7 +5,7 @@ import { z } from "zod";
 /** Every id that becomes part of a file path is checked against this first. */
 const ID = /^[A-Za-z0-9._-]+$/;
 
-const flagSchema = z.object({ questionId: z.string().regex(ID), at: z.string().min(1) });
+export const flagSchema = z.object({ questionId: z.string().regex(ID), at: z.string().min(1) });
 const fileSchema = z.object({ flags: z.array(flagSchema) });
 export type Flag = z.infer<typeof flagSchema>;
 
@@ -43,6 +43,12 @@ export class FlagStore {
     return [];
   }
 
+  /** Pack ids that have a flags file, installed or not. */
+  packIds(): string[] {
+    if (!fs.existsSync(this.dir)) return [];
+    return fs.readdirSync(this.dir).filter((f) => f.endsWith(".json") && ID.test(f.slice(0, -5))).map((f) => f.slice(0, -5)).sort();
+  }
+
   ids(packId: string): Set<string> {
     return new Set(this.list(packId).map((f) => f.questionId));
   }
@@ -56,6 +62,21 @@ export class FlagStore {
     const flag = { questionId, at };
     this.write(packId, [...flags, flag]);
     return flag;
+  }
+
+  /** Adds the flags the pack does not have yet, in one write. Returns how many were new. */
+  addMany(packId: string, incoming: readonly Flag[]): number {
+    const flags = this.list(packId);
+    const have = new Set(flags.map((f) => f.questionId));
+    const fresh: Flag[] = [];
+    for (const f of incoming) {
+      if (!ID.test(f.questionId)) throw new Error("bad question id");
+      if (have.has(f.questionId)) continue;
+      have.add(f.questionId);
+      fresh.push({ questionId: f.questionId, at: f.at });
+    }
+    if (fresh.length) this.write(packId, [...flags, ...fresh]);
+    return fresh.length;
   }
 
   remove(packId: string, questionId: string): void {

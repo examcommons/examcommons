@@ -3,7 +3,8 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { AttemptStore } from "./attempts";
-import { notesRouter } from "./notes";
+import { notesRouter, NoteStore } from "./notes";
+import { backupRouter } from "./backup";
 import { FlagStore } from "./flags";
 import { studyQuestions, QUIZ_SOURCES } from "./review-sets";
 import { studyRoutes } from "./study-routes";
@@ -127,6 +128,12 @@ export function createApp(opts: AppOptions) {
   };
 
   const app = express();
+  // Backup and restore carry their own JSON parser (restore takes a large body), so they come before the default one.
+  app.use("/api", backupRouter({
+    attempts: store, notes: new NoteStore(opts.dataDir), flags, now,
+    isInstalled: (id) => registry.packs.has(id),
+    fail: (status, message) => new HttpError(status, message),
+  }));
   app.use(express.json({ limit: "100kb" }));
   const api = express.Router();
   app.use("/api", api);
@@ -408,6 +415,9 @@ export function createApp(opts: AppOptions) {
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof HttpError) return res.status(err.status).json({ error: err.message });
     const bad = (err as { status?: number })?.status;
+    const type = (err as { type?: string })?.type;
+    if (type === "entity.too.large") return res.status(413).json({ error: "the request body is too large" });
+    if (type === "entity.parse.failed") return res.status(400).json({ error: "the request body is not valid JSON" });
     if (bad && bad < 500) return res.status(bad).json({ error: "bad request" });
     console.error(err);
     res.status(500).json({ error: "internal error" });
