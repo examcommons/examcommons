@@ -148,6 +148,55 @@ describe("option ids never reach the client", () => {
   });
 });
 
+describe("flags and study sets reveal nothing about an open exam", () => {
+  it("adds only a boolean to the current-question payload, and flagging changes nothing else", async () => {
+    const { app } = setup();
+    const a = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" })).body;
+    const before = (await request(app).get(`/api/attempts/${a.id}/current`).expect(200)).body;
+    expect(Object.keys(before).sort()).toEqual(["attempt", "flagged", "index", "question"]);
+    expect(Object.keys(before.question).sort()).toEqual(["id", "options", "stem"]);
+    expect(before.flagged).toBe(false);
+    const put = (await request(app).put(`/api/packs/skewed/flags/${before.question.id}`).expect(200)).body;
+    expectNoPackOptionIds(put);
+    const after = (await request(app).get(`/api/attempts/${a.id}/current`).expect(200)).body;
+    expect(after.flagged).toBe(true);
+    // The server's clock moves between requests; everything else must be identical.
+    const rest = (c: typeof before) => ({ ...c, flagged: undefined, attempt: { ...c.attempt, serverNow: undefined } });
+    expect(rest(after)).toEqual(rest(before));
+    expectNoPackOptionIds(after);
+    await request(app).delete(`/api/packs/skewed/flags/${before.question.id}`).expect(204);
+    expect((await request(app).get(`/api/attempts/${a.id}/current`)).body.flagged).toBe(false);
+  });
+
+  it("does not let an open exam feed the misses set, and sends no question content from the study routes", async () => {
+    const { app } = setup();
+    const a = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" })).body;
+    const cur = (await request(app).get(`/api/attempts/${a.id}/current`)).body;
+    const wrong = cur.question.options.find((o: { text: string }) => !keyedText.has(o.text));
+    await request(app).post(`/api/attempts/${a.id}/answer`).send({ answer: wrong.id, guess: false, secondsSpent: 1 }).expect(200);
+    const sets = (await request(app).get("/api/packs/skewed/study-sets").expect(200)).body;
+    expect(sets).toEqual({ missed: { reviewed: 0, withDrafts: 0 }, flagged: { reviewed: 0, withDrafts: 0 } });
+    await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source: "missed" }).expect(400);
+    // The client cannot name questions: ids in the body are ignored, and a flagged quiz needs stored flags.
+    await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source: "flagged", questionIds: [cur.question.id] }).expect(400);
+    const flags = (await request(app).get("/api/packs/skewed/flags")).body;
+    expect(flags).toEqual({ flags: [] });
+  });
+
+  it("sends only tokens when a quiz is drawn from misses or flags", async () => {
+    const { app } = setup();
+    await walk(app, { mode: "exam", formId: "all" });
+    const flagged = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "exam", formId: "all" })).body;
+    const first = (await request(app).get(`/api/attempts/${flagged.id}/current`)).body.question.id;
+    await request(app).put(`/api/packs/skewed/flags/${first}`).expect(200);
+    expectNoPackOptionIds((await request(app).get("/api/packs/skewed/flags")).body);
+    expectNoPackOptionIds((await request(app).get("/api/packs/skewed/study-sets")).body);
+    const missed = await walk(app, { mode: "quiz", source: "missed", count: 8 });
+    expect(missed.positions.length).toBeGreaterThan(0);
+    await walk(app, { mode: "quiz", source: "flagged", count: 8 });
+  });
+});
+
 describe("the profile in pack meta carries no answers", () => {
   const example = loadPack(examplePackDir).pack!;
   const secret = new Set(example.questions.flatMap((q) => [q.stem, q.rationale, ...q.options.map((o) => o.text), ...q.sources]));

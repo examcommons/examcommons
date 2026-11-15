@@ -61,9 +61,20 @@ export interface MockPlan { itemCount: number; timeLimitMinutes: number; short: 
 export interface AboutResponse { notice: string }
 export interface GuidePage { title: string; markdown: string }
 
+/** Where a quiz draws its questions: the chosen topics, the learner's misses, or their flagged questions. */
+export type QuizSource = "topics" | "missed" | "flagged";
+/** How many questions a study set holds, with reviewed questions only and with drafts too. */
+export interface StudyCounts { reviewed: number; withDrafts: number }
+export interface StudySets { missed: StudyCounts; flagged: StudyCounts }
+export interface Flag { questionId: string; at: string }
+export interface FlagList { flags: Flag[] }
+export interface FlagResponse { flag: Flag }
+
 export interface StartRequest {
   packId: string;
   mode: Mode;
+  /** Quiz only; defaults to "topics". The server builds the set, so no question ids are ever sent. */
+  source?: QuizSource;
   formId?: string;
   mock?: boolean;
   subdomains?: string[];
@@ -95,7 +106,8 @@ export interface ClientQuestion {
   /** `id` is an opaque per-attempt token, never the pack's option id. */
   options: { id: string; text: string }[];
 }
-export interface CurrentResponse { attempt: AttemptProgress; index: number; question: ClientQuestion }
+/** `flagged` says only whether the learner flagged this question for later; it reveals nothing about the answer. */
+export interface CurrentResponse { attempt: AttemptProgress; index: number; question: ClientQuestion; flagged: boolean }
 
 /** `answer` is the token of the chosen option, as sent in ClientQuestion. */
 export interface AnswerRequest { answer: string; guess: boolean; secondsSpent: number }
@@ -140,6 +152,8 @@ export interface ReviewItem {
   guess: boolean;
   correct: boolean;
   secondsSpent: number;
+  /** Whether the learner has flagged this question for later. */
+  flagged: boolean;
   /** Display letter of the strongest distractor, when the pack names one. */
   strongestDistractor: string | null;
   rationale: string;

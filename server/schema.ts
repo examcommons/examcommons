@@ -205,6 +205,8 @@ export const attemptSchema = z.object({
   formId: z.string().nullable(),
   title: z.string(),
   note: z.string().nullable().default(null),
+  // How a quiz drew its questions; records written before it existed were topic quizzes.
+  source: z.enum(["topics", "missed", "flagged"]).default("topics"),
   startedAt: timestamp,
   finishedAt: timestamp.nullable(),
   timeLimitMinutes: z.number().nullable(),

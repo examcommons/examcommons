@@ -13,7 +13,7 @@ export function shuffle<T>(xs: readonly T[], rng: Rng): T[] {
 }
 
 /** Takes `n` questions from the pool, cycling through subdomains so each is covered evenly. */
-function spread(pool: Question[], n: number, rng: Rng): Question[] {
+export function spread(pool: Question[], n: number, rng: Rng): Question[] {
   const groups = new Map<string, Question[]>();
   for (const q of shuffle(pool, rng)) {
     if (!groups.has(q.subdomain)) groups.set(q.subdomain, []);

@@ -44,6 +44,22 @@ describe("exam flow", () => {
     await request(app).get(`/api/attempts/${a.body.id}/results`).expect(409);
   });
 
+  it("reports a flag on the open question and on its result, and nothing else changes", async () => {
+    const { app } = setup();
+    const a = (await request(app).post("/api/attempts").send({ packId: "example", mode: "exam", formId: "baseline" }).expect(201)).body;
+    const cur = (await request(app).get(`/api/attempts/${a.id}/current`)).body;
+    expect(Object.keys(cur).sort()).toEqual(["attempt", "flagged", "index", "question"]);
+    expect(cur.flagged).toBe(false);
+    expect(JSON.stringify(cur)).not.toMatch(REVEALING);
+    await request(app).put(`/api/packs/example/flags/${cur.question.id}`).expect(200);
+    const flagged = (await request(app).get(`/api/attempts/${a.id}/current`)).body;
+    expect(flagged.flagged).toBe(true);
+    expect(JSON.stringify(flagged)).not.toMatch(REVEALING);
+    await request(app).post(`/api/attempts/${a.id}/finish`).expect(200);
+    const review = (await request(app).get(`/api/attempts/${a.id}/results`).expect(200)).body.review;
+    expect(review.filter((r: { flagged: boolean }) => r.flagged).map((r: { questionId: string }) => r.questionId)).toEqual([cur.question.id]);
+  });
+
   it("acks answers in exam mode without feedback, resumes, and finishes with results", async () => {
     const { app, dataDir } = setup();
     const a = (await request(app).post("/api/attempts").send({ packId: "example", mode: "exam", formId: "baseline" })).body;

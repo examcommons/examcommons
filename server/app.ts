@@ -4,8 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { AttemptStore } from "./attempts";
 import { notesRouter } from "./notes";
+import { FlagStore } from "./flags";
+import { studyQuestions, QUIZ_SOURCES } from "./review-sets";
+import { studyRoutes } from "./study-routes";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
-import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, type Rng } from "./sampling";
+import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, type Rng } from "./sampling";
 import { summarize } from "./scoring";
 import type { Attempt, AttemptItem, Question } from "./schema";
 import { APP_NOTICE } from "../shared/notice";
@@ -50,6 +53,7 @@ export function createApp(opts: AppOptions) {
   const rng = opts.rng ?? Math.random;
   const now = opts.now ?? (() => new Date());
   const store = new AttemptStore(opts.dataDir);
+  const flags = new FlagStore(opts.dataDir);
   let registry = scanPackDirs(opts.packsDirs);
 
   const packOf = (id: string): Pack => {
@@ -173,6 +177,8 @@ export function createApp(opts: AppOptions) {
     res.json(body);
   });
 
+  api.use(studyRoutes({ packOf, attempts: store, flags, now, fail: (status, message) => new HttpError(status, message) }));
+
   api.get("/packs/:packId/guide/:kind/:id", (req, res) => {
     const p = packOf(req.params.packId);
     const { kind, id } = req.params;
@@ -208,6 +214,9 @@ export function createApp(opts: AppOptions) {
     let formId: string | null = null;
     let limit: number | null = null;
     let note: string | null = null;
+    const source = b.source ?? "topics";
+    if (!QUIZ_SOURCES.includes(source)) throw new HttpError(400, `unknown source "${String(source)}"`);
+    if (source !== "topics" && b.mode !== "quiz") throw new HttpError(400, "only a quiz can draw from missed or flagged questions");
 
     if (b.mode === "exam" && b.formId) {
       const f = p.def.forms.find((x) => x.id === b.formId);
@@ -229,9 +238,24 @@ export function createApp(opts: AppOptions) {
       }
       const subs = b.subdomains ?? [];
       for (const s of subs) if (!p.subdomainDomain.has(s)) throw new HttpError(400, `unknown subdomain "${s}"`);
-      const qs = quizSelection(p, subs, count, includeDrafts, rng);
-      if (!qs.length) throw new HttpError(400, "no questions match that selection");
-      kind = "quiz"; title = "Quiz";
+      let qs: Question[];
+      if (source === "topics") {
+        qs = quizSelection(p, subs, count, includeDrafts, rng);
+        if (!qs.length) throw new HttpError(400, "no questions match that selection");
+        title = "Quiz";
+      } else {
+        if (subs.length) throw new HttpError(400, "subdomains apply only to a quiz drawn from topics");
+        // The server builds the set from finished attempts and stored flags; the client names no questions.
+        const pool = studyQuestions(p, source, store.list(), flags.ids(p.def.id), includeDrafts);
+        if (!pool.length) {
+          throw new HttpError(400, source === "missed"
+            ? "there are no missed questions to review: finish an exam or quiz first, or answer them correctly already"
+            : "there are no flagged questions: flag a question for later first");
+        }
+        qs = spread(pool, count, rng);
+        title = source === "missed" ? "Review my misses" : "Flagged questions";
+      }
+      kind = "quiz";
       questionIds = qs.map((q) => q.id);
       if (qs.length < count) note = `Only ${qs.length} questions match that selection.`;
     } else {
@@ -241,7 +265,7 @@ export function createApp(opts: AppOptions) {
     const attempt: Attempt = {
       schemaVersion: 1,
       id: store.newId(startedAt, b.mode, formId ?? kind),
-      packId: p.def.id, mode: b.mode, kind, formId, title, note,
+      packId: p.def.id, mode: b.mode, kind, formId, title, note, source,
       startedAt: startedAt.toISOString(), finishedAt: null,
       timeLimitMinutes: b.mode === "exam" ? limit : null,
       timerExpiredAtIndex: null,
@@ -295,6 +319,7 @@ export function createApp(opts: AppOptions) {
         id: q.id, stem: q.stem,
         options: item.optionOrder.map((oid, i) => ({ id: tokens[i]!, text: optionOf(q, oid, a).text })),
       },
+      flagged: flags.ids(a.packId).has(q.id),
     };
     res.json(body);
   });
@@ -347,6 +372,7 @@ export function createApp(opts: AppOptions) {
     const a = attemptOf(req.params.id);
     if (!a.finishedAt) throw new HttpError(409, "attempt is not finished");
     const p = packOf(a.packId);
+    const flagged = flags.ids(a.packId);
     const review: ReviewItem[] = a.items.map((it, index) => {
       const q = questionOf(a, it);
       const letterOf = (oid: string | null | undefined) => {
@@ -360,6 +386,7 @@ export function createApp(opts: AppOptions) {
           return { letter: letter(i), text: o.text, correct: o.correct === true };
         }),
         answer: letterOf(it.answer), guess: it.guess, correct: it.correct, secondsSpent: it.secondsSpent,
+        flagged: flagged.has(q.id),
         strongestDistractor: letterOf(q.strongestDistractor), rationale: q.rationale, sources: q.sources,
       };
     });
