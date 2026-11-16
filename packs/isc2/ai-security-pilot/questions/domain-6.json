@@ -1086,7 +1086,7 @@
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "The use has three requirements: self-hosting, commercial sale, and training another model on the outputs. Only the open-weight model with commercial use and unrestricted outputs meets all three; its attribution requirement is an obligation to fulfil, not a bar. The hosted-API model is the strongest distractor because its terms place no limit on outputs, but it cannot run in the company's data center. The license that bars training on outputs forbids exactly the planned use, and the research-only license forbids commercial use. Licensing terms bind regardless of how easy the weights are to download.",
+    "rationale": "The use has three requirements: self-hosting, commercial sale, and training another model on the outputs. Only the open-weight model with commercial use and unrestricted outputs meets all three; its attribution requirement is an obligation to fulfill, not a bar. The hosted-API model is the strongest distractor because its terms place no limit on outputs, but it cannot run in the company's data center. The license that bars training on outputs forbids exactly the planned use, and the research-only license forbids commercial use. Licensing terms bind regardless of how easy the weights are to download.",
     "sources": [
       "Outline 6.3, AI acquisition practices, data ownership, licensing, and legal/regulatory considerations",
       "NIST AI 100-1, GOVERN 6.1 (third-party risks, including infringement of intellectual property or other rights)",

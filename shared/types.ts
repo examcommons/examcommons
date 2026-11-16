@@ -148,7 +148,7 @@ export interface ReviewItem {
   questionId: string;
   subdomain: string;
   stem: string;
-  /** Options in the order they were presented, labelled A, B, C... */
+  /** Options in the order they were presented, labeled A, B, C... */
   options: { letter: string; text: string; correct: boolean }[];
   /** Display letter of the chosen option, or null when unanswered. */
   answer: string | null;

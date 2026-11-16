@@ -59,7 +59,7 @@ export function NotesError({ store }: { store: NotesStore }) {
   return <p role="alert" className="error">Your notes could not be loaded: {store.error}</p>;
 }
 
-/** A labelled text box with Save and Cancel. Escape cancels. */
+/** A labeled text box with Save and Cancel. Escape cancels. */
 function NoteEditor({ initial, label, saveLabel, onSave, onCancel }: {
   initial: string; label: string; saveLabel: string; onSave: (text: string) => Promise<void>; onCancel: () => void;
 }) {

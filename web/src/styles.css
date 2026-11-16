@@ -233,7 +233,7 @@ select, input[type="number"], input[type="text"] {
 input[type="number"] { width: 6.5em; }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); }
 /* The box lines up with the first line of its label, so a wrapped label does not push its box (or a
-   neighbouring card's) out of line; the padding keeps a one-line label centred in the tap height. */
+   neighboring card's) out of line; the padding keeps a one-line label centered in the tap height. */
 .check { display: flex; gap: var(--space-3); align-items: flex-start; min-height: var(--tap); padding: 10px 0; cursor: pointer; }
 .check input { width: 20px; height: 20px; margin: calc((var(--leading) * 1em - 20px) / 2) 0 0; flex: none; }
 .check.indent { margin-left: 30px; }
@@ -373,7 +373,7 @@ kbd { font-family: var(--font-mono); font-size: 0.85em; padding: 1px 6px; border
 .cell.rating-3 { border-color: var(--rating-3); background: var(--rating-3-bg); }
 .cell.not-reached { border-color: var(--text-muted); border-style: double; border-width: 4px; background: var(--sunken); }
 .cell .badge { background: var(--panel); }
-/* Bars, subdomain cells and trend charts share row tracks with their neighbours, so a two-line title
+/* Bars, subdomain cells and trend charts share row tracks with their neighbors, so a two-line title
    beside a one-line title does not push one bar, badge or chart out of line with the rest of the row. */
 @supports (grid-template-rows: subgrid) {
   .bars > li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
