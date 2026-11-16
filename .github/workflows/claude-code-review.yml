@@ -10,7 +10,7 @@ permissions:
 
 # One run per pull request at a time. A push cancels the run for the older
 # head, so two runs never race over the sticky comments or read each other's
-# review. review-gate uses !cancelled(), not always(), so a cancelled run
+# review. review-gate uses !cancelled(), not always(), so a canceled run
 # posts no gate comment over the newer run's.
 concurrency:
   group: claude-code-review-${{ github.event.pull_request.number }}
@@ -438,7 +438,7 @@ jobs:
           echo "verdict_line=$line" >> "$GITHUB_OUTPUT"
 
   # A new push voids any `review-ack`. The label is removed on every
-  # synchronize, so an acknowledgement given for older code never carries over
+  # synchronize, so an acknowledgment given for older code never carries over
   # to a new commit. The gate also binds the ack to the head commit on its own
   # (see review-gate), so a removal that fails changes nothing. A fork's token
   # cannot remove labels, so fork pull requests rely on the gate's check alone.
@@ -496,7 +496,7 @@ jobs:
     needs: [claude-review, verdict-extract, clear-stale-ack]
     # !cancelled(): the gate must still run and report INCONCLUSIVE when an
     # earlier job failed or was skipped, because a skipped required check
-    # counts as passing. A run cancelled by a newer push needs no gate.
+    # counts as passing. A run canceled by a newer push needs no gate.
     if: ${{ !cancelled() && github.event.pull_request.user.login != 'dependabot[bot]' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -588,7 +588,7 @@ jobs:
               ack_note="\`${ACK_LABEL}\` does not count: this run checked \`${short}\`, which is no longer the pull request's head."
             elif [ -z "$anchor" ]; then
               if [ "$SAME_REPO" = "true" ]; then
-                ack_note="\`${ACK_LABEL}\` does not count yet: an acknowledgement must follow this comment. Remove and apply \`${ACK_LABEL}\` again, then re-run the \`review-gate\` job."
+                ack_note="\`${ACK_LABEL}\` does not count yet: an acknowledgment must follow this comment. Remove and apply \`${ACK_LABEL}\` again, then re-run the \`review-gate\` job."
               else
                 ack_note="\`${ACK_LABEL}\` does not count: the time \`${short}\` was pushed could not be read. Re-run the \`review-gate\` job."
               fi
