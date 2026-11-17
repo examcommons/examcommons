@@ -75,30 +75,33 @@ export default function Notes() {
             <a className="btn primary" href={api.notesExportUrl(p.id)} download>Download as Markdown</a>
             <span className="muted" role="status">{notes.length} {notes.length === 1 ? "note" : "notes"}</span>
           </p>
-          {groups.map(({ d, subs }) => (
-            <section key={d.id} aria-labelledby={`nd-${d.id}`}>
-              <h2 id={`nd-${d.id}`}>{d.id}. {d.title}</h2>
-              {subs.map(({ s, items }) => (
-                <div key={s.id}>
-                  <h3>{subdomainTitle(p, s.id)}</h3>
-                  <ul className="plain note-list">{items.map((n) => <NoteCard key={n.id} n={n} pack={p} store={store} />)}</ul>
-                </div>
-              ))}
-            </section>
-          ))}
-          {loose.length > 0 && (
-            <section aria-labelledby="nd-loose">
-              <h2 id="nd-loose">Not tied to a subdomain</h2>
-              <ul className="plain note-list">{loose.map((n) => <NoteCard key={n.id} n={n} pack={p} store={store} />)}</ul>
-            </section>
-          )}
-          {gone.length > 0 && (
-            <section aria-labelledby="nd-gone">
-              <h2 id="nd-gone">No longer in this pack</h2>
-              <p className="muted">The pack no longer lists what these notes were written on. You can still read, edit and delete them.</p>
-              <ul className="plain note-list">{gone.map((n) => <NoteCard key={n.id} n={n} pack={p} store={store} />)}</ul>
-            </section>
-          )}
+          {/* One flow of columns for the whole list, so a subdomain with one note does not hold a row alone. */}
+          <div className="notes-flow">
+            {groups.map(({ d, subs }) => (
+              <section key={d.id} aria-labelledby={`nd-${d.id}`}>
+                <h2 id={`nd-${d.id}`}>{d.id}. {d.title}</h2>
+                {subs.map(({ s, items }) => (
+                  <div key={s.id} className="note-group">
+                    <h3>{subdomainTitle(p, s.id)}</h3>
+                    <ul className="plain note-list">{items.map((n) => <NoteCard key={n.id} n={n} pack={p} store={store} />)}</ul>
+                  </div>
+                ))}
+              </section>
+            ))}
+            {loose.length > 0 && (
+              <section aria-labelledby="nd-loose">
+                <h2 id="nd-loose">Not tied to a subdomain</h2>
+                <ul className="plain note-list">{loose.map((n) => <NoteCard key={n.id} n={n} pack={p} store={store} />)}</ul>
+              </section>
+            )}
+            {gone.length > 0 && (
+              <section aria-labelledby="nd-gone">
+                <h2 id="nd-gone">No longer in this pack</h2>
+                <p className="muted">The pack no longer lists what these notes were written on. You can still read, edit and delete them.</p>
+                <ul className="plain note-list">{gone.map((n) => <NoteCard key={n.id} n={n} pack={p} store={store} />)}</ul>
+              </section>
+            )}
+          </div>
         </>
       )}
     </>

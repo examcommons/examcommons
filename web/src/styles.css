@@ -626,8 +626,18 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 /* A resource card's title link covers the card (see .link-card), so its notes sit above that overlay to stay clickable. */
 .card-notes { position: relative; z-index: 1; }
 .guide-notes { max-width: var(--measure); }
-/* Note cards fill rows of columns, like resource cards, so a short note is not stretched across the page. */
-ul.note-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--space-3); margin: var(--space-3) 0; }
+/* My notes: the whole list flows into columns (one on a phone, two on a laptop, three on a wide monitor), so a
+   subdomain with one note neither stretches across the page nor leaves the rest of its row empty. Columns, not
+   a grid, so order reads down, then across, by domain and then subdomain. Columns may break between two notes,
+   which keeps them even when one subdomain holds many notes; a heading never ends a column. */
+.notes-flow { columns: 3 420px; column-gap: var(--space-4); }
+.notes-flow li.card { break-inside: avoid; }
+.notes-flow :is(h2, h3) { break-after: avoid; }
+/* Padding, not margin, above each heading, and the same padding on both levels: a margin is dropped at the top
+   of a column, and either would set that column's first heading out of line with the first column's. */
+.notes-flow :is(h2, h3) { margin-top: 0; padding-top: var(--space-5); }
+.notes-flow h2 + .note-group > h3 { padding-top: var(--space-2); }
+ul.note-list { display: grid; gap: var(--space-3); margin: var(--space-3) 0; }
 .note-list > li.card { margin: 0; min-width: 0; }
 .note-target { margin: 0 0 var(--space-1); }
 /* A long title wraps, so the link stays inline-level (its arrow follows the text) and the padding makes the tap target. */
