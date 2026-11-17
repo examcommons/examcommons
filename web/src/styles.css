@@ -423,7 +423,10 @@ details[open] > summary::before { transform: rotate(45deg); }
 .attempts-table td { vertical-align: middle; }
 /* Numbers align right under a right-aligned header so their digits line up. */
 th.num, td.num { text-align: right; }
-@media (max-width: 599px) { .wide-only { display: none; } }
+/* On a phone the attempts table keeps what a row is for (which attempt, its score, the link to open it)
+   within the screen; the date moves under the title, and Results holds the columns it drops. */
+.narrow-only { display: none; }
+@media (max-width: 599px) { .wide-only { display: none; } .narrow-only { display: block; } }
 
 /* Tables and prose */
 .table-scroll { overflow-x: auto; max-width: 100%; margin: var(--space-4) 0; border: 1px solid var(--border); border-radius: var(--radius); background: var(--panel); }
@@ -494,7 +497,11 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sunken) 45%, 
   .on-this-page h2:first-child { margin-top: 0; }
   .guide-aside .guide-notes h2 { font-size: var(--text-md); margin-top: var(--space-5); }
 }
-.review p a, section ol a { display: inline-block; padding: 10px 0; }
+.review p a { display: inline-block; padding: 10px 0; }
+/* An inline link, not inline-block: a wrapped title keeps its list number beside its first line. The row's
+   padding and the link's matching padding make the 44 px target without overlapping the next row. */
+ol.study-next li { padding: 10px 0; }
+ol.study-next a { padding: 10px 0; }
 
 /* Focus quiz: a card per domain, side by side when there is room. */
 .quiz-domains { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--space-4); align-items: start; margin: var(--space-4) 0; }
@@ -550,6 +557,10 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 .provider-site a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .exam-id { margin: 0.2em 0; }
 .card.invalid { border-color: var(--danger); border-left-width: 4px; }
+/* The filter bar: the choice on the left, the live count of what it shows on the right (below it on a phone). */
+.card.filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
+.card.filter > label { flex: 1 1 26rem; min-width: 0; }
+.filter-count { margin: 0; }
 .filter label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .filter .label-text { font-weight: 600; }
 /* min-width: 0 lets a select with long option labels shrink to its container instead of overflowing the page. */
@@ -562,6 +573,15 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 .about-head { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
 .about-head img { width: 72px; height: 72px; flex: none; }
 .about-head h1 { margin: 0; }
+/* On a wide screen what the project is sits beside what you can do (get involved, back up and restore),
+   each at a reading measure, instead of one column beside an empty half page. */
+@media (min-width: 1100px) {
+  .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head head" "main side"; gap: 0 var(--space-8); align-items: start; }
+  .about-head { grid-area: head; }
+  .about-main { grid-area: main; }
+  .about-side { grid-area: side; }
+  .about-side > :first-child > h2:first-child { margin-top: 0; }
+}
 
 /* Certification profile on a pack's Home */
 .profile > details > summary { padding: var(--space-2) 0; }
@@ -606,7 +626,9 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 /* A resource card's title link covers the card (see .link-card), so its notes sit above that overlay to stay clickable. */
 .card-notes { position: relative; z-index: 1; }
 .guide-notes { max-width: var(--measure); }
-.note-list > li.card { margin: var(--space-3) 0; }
+/* Note cards fill rows of columns, like resource cards, so a short note is not stretched across the page. */
+ul.note-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: var(--space-3); margin: var(--space-3) 0; }
+.note-list > li.card { margin: 0; min-width: 0; }
 .note-target { margin: 0 0 var(--space-1); }
 /* A long title wraps, so the link stays inline-level (its arrow follows the text) and the padding makes the tap target. */
 .note-target a { display: inline-block; min-height: var(--tap); padding: calc((var(--tap) - 1lh) / 2) 0; }
@@ -655,6 +677,16 @@ summary .flag-tag { margin-left: var(--space-2); }
 /* Purpose and participation (web/src/Participation.tsx) and Your data (web/src/YourData.tsx) */
 .participate { max-width: var(--measure); }
 .participate.card { max-width: none; }
+/* The welcome on a wide screen: why the project exists on the left, the three ways in and what they
+   open on the right, so the card's width holds content instead of a band beside a 75-character paragraph. */
+@media (min-width: 1100px) {
+  .participate.card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "head head" "why links" "why public"; gap: 0 var(--space-8); align-items: start; }
+  .participate.card > h2 { grid-area: head; }
+  .participate.card > p:first-of-type { grid-area: why; }
+  /* Lifted so the first link's text, centered in its 44 px target, lines up with the paragraph's first line. */
+  .participate.card > ul { grid-area: links; margin-top: calc((1lh - var(--tap)) / 2); }
+  .participate.card > p:last-child { grid-area: public; }
+}
 .participate-links { display: grid; gap: var(--space-1); margin: 0 0 var(--space-3); padding-left: 1.2em; }
 .participate-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
 .report-question { margin: var(--space-3) 0 0; }

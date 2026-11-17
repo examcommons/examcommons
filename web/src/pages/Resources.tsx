@@ -56,11 +56,11 @@ export default function Resources() {
                 ))}
               </select>
             </label>
+            <p role="status" className="muted filter-count">
+              Showing {shown.length} of {p.resources.length} resources{sub && <> for {nameOf(sub)}</>}.
+            </p>
           </div>
           <NotesError store={notes} />
-          <p role="status" className="muted">
-            Showing {shown.length} of {p.resources.length} resources{sub && <> for {nameOf(sub)}</>}.
-          </p>
           {shown.length === 0 && (
             <p>Nothing is tagged with that subdomain. Choose "All subdomains" to see every resource.</p>
           )}

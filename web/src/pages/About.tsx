@@ -6,11 +6,12 @@ import { BrandMark, usePageTitle } from "../util";
 export default function About() {
   usePageTitle("About");
   return (
-    <div className="prose">
+    <div className="about">
       <div className="about-head">
         <BrandMark size={72} />
         <h1>About Exam Commons</h1>
       </div>
+      <div className="prose about-main">
       <p>
         Exam Commons is free, independent study for certification exams, and it runs on your own computer. It gives you timed practice
         exams, focus quizzes (including Review my misses and your flagged questions), results by domain and subdomain, a study guide,
@@ -29,11 +30,14 @@ export default function About() {
         <li>Every source and every study resource is publicly available. Resource links carry the date someone last checked them.</li>
         <li>Option ids and answers stay on the server until you answer, so a practice exam stays honest.</li>
       </ul>
+      </div>
+      <div className="prose about-side">
       <GetInvolved heading="Get involved">
         Exam Commons exists so that anyone can study for an exam on their own, from public sources, and so that the questions get better
         the more people use them. You can help in three ways.
       </GetInvolved>
       <YourData />
+      </div>
     </div>
   );
 }

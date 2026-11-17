@@ -15,6 +15,7 @@ import Resources from "./pages/Resources";
 import About from "./pages/About";
 import Notes from "./pages/Notes";
 import { APP_NOTICE_SHORT } from "../../shared/notice";
+import { knownPack } from "./packChoice";
 
 const STORE = "examcommons.pack";
 const remembered = () => {
@@ -72,16 +73,19 @@ function Shell({ children, attemptRoute = false, running = false, appScope = fal
   const nav = useNavigate();
   const { data } = useLoad(api.packs, "packs");
   const attempt = useLoad(() => api.attempt(params.id!), attemptRoute && params.id ? params.id : null);
+  const packIds = data?.packs.map((p) => p.id);
   // Until the attempt loads, show no pack rather than the last one viewed, which may differ.
-  const packId = appScope ? "" : (attemptRoute ? attempt.data?.packId : params.packId ?? remembered()) ?? "";
-  const ownPack = attemptRoute ? attempt.data?.packId : params.packId;
+  const packId = appScope ? "" : knownPack(packIds, attemptRoute ? attempt.data?.packId : params.packId ?? remembered());
+  const ownPack = knownPack(packIds, attemptRoute ? attempt.data?.packId : params.packId);
+  // Only a pack the list has confirmed is remembered, so a mistyped address is not offered on every later page.
+  const confirmed = packIds ? ownPack : "";
   useEffect(() => {
-    if (ownPack) {
+    if (confirmed) {
       try {
-        localStorage.setItem(STORE, ownPack);
+        localStorage.setItem(STORE, confirmed);
       } catch { /* storage unavailable */ }
     }
-  }, [ownPack]);
+  }, [confirmed]);
   const base = `/p/${packId}`;
   // The pack's own disclaimer sits beside the app-wide notice, on that pack's pages only.
   const disclaimer = ownPack ? data?.packs.find((p) => p.id === ownPack)?.disclaimer : "";

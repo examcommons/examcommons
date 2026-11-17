@@ -108,7 +108,7 @@ export default function Results() {
       <section aria-labelledby="next">
         <h2 id="next">Study next</h2>
         {s.studyNext.length === 0 ? <p>Nothing to study: every subdomain you answered scored full marks.</p> : (
-          <ol>
+          <ol className="study-next">
             {s.studyNext.slice(0, 10).map((x) => (
               <li key={x.subdomain}>
                 {hasGuide.has(x.subdomain)

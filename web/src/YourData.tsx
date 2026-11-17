@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { RESTORE_MAX_BYTES, type RestoreResult } from "../../shared/backup";
 
@@ -19,6 +19,16 @@ export default function YourData() {
   const [busy, setBusy] = useState(false);
   // A new key empties the file input, so choosing the same file again fires a change.
   const [pick, setPick] = useState(0);
+  // Restore, Close and Cancel remove the button just pressed, so focus moves on to what follows from it
+  // (the result, or the file picker for another try) instead of falling back to the top of the page.
+  const status = useRef<HTMLDivElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const refocus = useRef<"status" | "input" | null>(null);
+  useEffect(() => {
+    if (refocus.current === "status") status.current?.focus();
+    else if (refocus.current === "input") input.current?.focus();
+    refocus.current = null;
+  }, [step]);
 
   async function choose(file: File | undefined) {
     setError(null);
@@ -71,7 +81,9 @@ export default function YourData() {
     setBusy(true);
     setError(null);
     try {
-      setStep({ kind: "done", result: await api.restore(step.file) });
+      const done = await api.restore(step.file);
+      refocus.current = "status";
+      setStep({ kind: "done", result: done });
       setPick((n) => n + 1);
     } catch (e) {
       setError((e as Error).message);
@@ -81,6 +93,7 @@ export default function YourData() {
   }
 
   function cancel() {
+    refocus.current = "input";
     setStep({ kind: "idle" });
     setError(null);
     setPick((n) => n + 1);
@@ -106,10 +119,10 @@ export default function YourData() {
         <h3>Restore from a backup</h3>
         <label className="file-pick">
           <span className="label-text">Backup file (.json)</span>
-          <input key={pick} type="file" accept="application/json,.json" disabled={busy} onChange={(e) => void choose(e.target.files?.[0])} />
+          <input key={pick} ref={input} type="file" accept="application/json,.json" disabled={busy} onChange={(e) => void choose(e.target.files?.[0])} />
         </label>
         {error && <p role="alert" className="error">{error}</p>}
-        <div role="status" className="restore-status">
+        <div role="status" className="restore-status" ref={status} tabIndex={-1}>
           {step.kind === "preview" && (
             <p>
               <strong>{nothing ? "Everything in this file is already here." : `This would add ${counts(step.result, "added")}.`}</strong>{" "}

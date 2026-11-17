@@ -101,15 +101,15 @@ export default function History() {
       {list.data.length > 0 && (
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Attempts, scrolls sideways">
           <table className="attempts-table">
-            <thead><tr><th>Date</th><th>Attempt</th><th className="num">Questions</th><th className="num">Overall</th><th className="num">Readiness</th><th>Open</th></tr></thead>
+            <thead><tr><th className="wide-only">Date</th><th>Attempt</th><th className="num wide-only">Questions</th><th className="num">Overall</th><th className="num wide-only">Readiness</th><th>Open</th></tr></thead>
             <tbody>
               {list.data.map((a) => (
                 <tr key={a.id}>
-                  <td className="nowrap"><DateCell iso={a.startedAt} /></td>
-                  <td>{a.title}</td>
-                  <td className="num">{a.answered}/{a.total}</td>
+                  <td className="nowrap wide-only"><DateCell iso={a.startedAt} /></td>
+                  <td>{a.title}<small className="narrow-only muted"><DateCell iso={a.startedAt} /></small></td>
+                  <td className="num wide-only">{a.answered}/{a.total}</td>
                   <td className="num">{a.summary ? pct(a.summary.overall.score) : "in progress"}</td>
-                  <td className="num">{a.summary ? <>{pct(a.summary.readiness)}{coverage(a.summary, pack.data!) < 1 && <> (partial)</>}</> : "-"}</td>
+                  <td className="num wide-only">{a.summary ? <>{pct(a.summary.readiness)}{coverage(a.summary, pack.data!) < 1 && <> (partial)</>}</> : "-"}</td>
                   <td><Link to={a.finishedAt ? `/results/${a.id}` : `/attempt/${a.id}`}>{a.finishedAt ? "Results" : "Resume"}</Link></td>
                 </tr>
               ))}
