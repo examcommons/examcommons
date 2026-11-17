@@ -198,8 +198,20 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 }
 .theme-pick button:hover { background: var(--sunken); color: var(--text); }
 .theme-pick button[aria-pressed="true"] { background: var(--primary-soft); color: var(--link); box-shadow: inset 0 -3px 0 var(--accent); }
+/* Down to 1024 px the brand, six links, the switcher's 140 px floor and the theme buttons must fit one
+   row, or the theme buttons wrap alone: tighter gaps, link padding and wordmark buy that room. */
 @media (max-width: 1199px) {
   .top { gap: var(--space-2) var(--space-3); }
+  .top nav a { padding: 0 var(--space-2); }
+  .brand img { height: 30px; }
+}
+/* With room to spare the switcher grows to its longest pack title, so the chosen title shows in full.
+   Its zero basis keeps the theme buttons on the row (the header wraps on the 140 px floor, not the
+   title's width), the nav never shrinks into a second row, and the auto margin takes what is left so
+   the switcher stays beside the theme buttons. */
+@media (min-width: 1024px) {
+  .top nav { flex: none; }
+  .pack-pick { flex: 1 1 0; max-width: max-content; margin-left: auto; }
 }
 /* Below 1024 px the nav takes its own row: brand, five links, the pack switcher and the theme
    buttons do not fit on one line, and a partial wrap strands the theme buttons alone. */
@@ -433,20 +445,54 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sunken) 45%, 
 .prose pre code { background: none; border: 0; padding: 0; font-size: inherit; }
 .prose hr { border: 0; border-top: 1px solid var(--border); margin: var(--space-6) 0; }
 
-/* Guide */
-.guide { display: grid; grid-template-columns: 1fr; gap: var(--space-5); }
-.guide-nav { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-1) var(--space-4) var(--space-2); background: var(--panel); box-shadow: var(--shadow-sm); align-self: start; }
+/* Guide: contents, article and a rail of page tools. One column on a phone (contents collapsible);
+   contents beside the article from 800 px, with the rail's tools under the article; from 1280 px the
+   rail takes its own column, and spare width goes to the gutters between columns rather than to one
+   empty band. The article keeps its reading measure throughout. */
+.guide { --guide-measure: 70ch; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.guide-nav { border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-1) var(--space-4) var(--space-3); background: var(--panel); box-shadow: var(--shadow-sm); align-self: start; }
 .guide-nav summary { font-weight: 650; }
-.guide-nav h2 { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: var(--space-3) 0 var(--space-1); }
-.guide-nav h3 { font-size: var(--text-base); margin: var(--space-2) 0 0; }
-.guide-nav ul.plain li { padding: 0; }
-.guide-nav a { display: flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-2); margin: 0 calc(-1 * var(--space-2)); border-radius: var(--radius-sm); text-decoration: none; }
-.guide-nav a:hover { background: var(--sunken); text-decoration: underline; }
-.guide-nav a.active { background: var(--primary-soft); font-weight: 650; box-shadow: inset 3px 0 0 var(--accent); }
-.guide article { min-width: 0; }
+.guide-nav nav { font-size: var(--text-sm); }
+.guide-nav h2, .guide-aside .on-this-page h2 { font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin: var(--space-4) 0 var(--space-1); }
+.guide-nav h3 { font-size: inherit; font-weight: 650; margin: 0; }
+.toc-domain + .toc-domain { margin-top: var(--space-3); }
+.guide-nav ul.plain li, .on-this-page ul.plain li { padding: 0; }
+/* Entries: tight lines within a wrapped title, a clear gap between entries, and a 44 px target. */
+.guide-nav a, .guide-nav .toc-entry, .on-this-page a {
+  display: flex; align-items: center; min-height: var(--tap); padding: 6px var(--space-2); margin: 2px calc(-1 * var(--space-2));
+  border-radius: var(--radius-sm); line-height: 1.35; color: var(--text); text-decoration: none;
+}
+.guide-nav .toc-entry { display: grid; grid-template-columns: minmax(2.25em, max-content) 1fr; column-gap: var(--space-1); align-items: baseline; align-content: center; }
+.toc-num { font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.guide-nav a:hover, .on-this-page a:hover { background: var(--sunken); text-decoration: underline; }
+.guide-nav a.active { background: var(--primary-soft); color: var(--link); font-weight: 650; box-shadow: inset 3px 0 0 var(--accent); }
+.guide-nav a.active .toc-num { color: inherit; }
+.guide article, .guide-aside { min-width: 0; }
+.guide .prose { max-width: none; }
+/* Text keeps the measure; a table may use the article's full width when there is no rail beside it. */
+.guide .prose > :not(.table-scroll, pre) { max-width: var(--guide-measure); }
+.guide .prose h2 { scroll-margin-top: var(--space-4); }
+.guide-aside > :first-child { margin-top: 0; }
+.guide-aside .guide-notes h2 { font-size: var(--text-lg); }
+.on-this-page { display: none; }
 @media (min-width: 800px) {
-  .guide { grid-template-columns: clamp(260px, 22vw, 320px) 1fr; gap: var(--space-7); }
+  .guide { grid-template-columns: clamp(250px, 28vw, 300px) minmax(0, 1fr); gap: var(--space-5) var(--space-7); }
   .guide-nav { position: sticky; top: var(--space-4); max-height: calc(100vh - 2 * var(--space-4)); overflow-y: auto; }
+  .guide-aside { grid-column: 2; }
+}
+@media (min-width: 1280px) {
+  .guide { grid-template-columns: clamp(300px, 21vw, 340px) minmax(0, 1fr); }
+  .guide.has-rail { grid-template-columns: clamp(300px, 21vw, 340px) minmax(0, var(--guide-measure)) clamp(240px, 17vw, 300px); justify-content: space-between; }
+  /* The padding gives focus rings and button shadows room inside the rail's scroll box. */
+  .guide.has-rail .guide-aside {
+    grid-column: 3; grid-row: 1; align-self: start; position: sticky; top: var(--space-4);
+    max-height: calc(100vh - 2 * var(--space-4)); overflow-y: auto; padding: 6px; margin: -6px;
+  }
+  .guide-aside .actions { margin-top: 0; }
+  .guide-aside .actions .btn { width: 100%; }
+  .on-this-page { display: block; }
+  .on-this-page h2:first-child { margin-top: 0; }
+  .guide-aside .guide-notes h2 { font-size: var(--text-md); margin-top: var(--space-5); }
 }
 .review p a, section ol a { display: inline-block; padding: 10px 0; }
 
@@ -455,8 +501,17 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sunken) 45%, 
 .quiz-domains > fieldset.card { margin: 0; }
 
 /* Footer */
-.site-foot { width: var(--page); margin: var(--space-7) auto 0; padding: var(--space-5) 0 var(--space-6); border-top: 1px solid var(--border); color: var(--text-muted); font-size: var(--text-sm); }
-.site-foot p { margin: 0 0 var(--space-2); max-width: 90ch; }
+/* The notes sit side by side once each column keeps a readable line (a pack's note beside the app
+   notice, which a pack can neither hide nor replace), and the link to the full notice closes the row
+   at the right edge, so the full-width rule above frames text that spans it. */
+.site-foot {
+  width: var(--page); margin: var(--space-7) auto 0; padding: var(--space-5) 0 var(--space-6); border-top: 1px solid var(--border);
+  display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-2) var(--space-7); color: var(--text-muted); font-size: var(--text-sm);
+}
+.foot-notes { flex: 1 1 40rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 30rem), 1fr)); gap: var(--space-2) var(--space-7); }
+.site-foot p { margin: 0; max-width: 90ch; }
+/* The link keeps its 44 px target but lifts so its text sits on the notes' first line. */
+.site-foot .foot-links { flex: none; margin-top: calc((1lh - var(--tap)) / 2); }
 /* During an exam the header and footer share the question's column. */
 .top.compact { --content: var(--run); }
 .top.compact ~ .site-foot { width: min(var(--run), 100% - 2 * var(--gutter)); }
@@ -567,7 +622,12 @@ ul.note-list > li.card { padding: var(--space-4) var(--space-5); }
 /* The sixth nav link (My notes) must not break words or overflow on a phone: tighter padding, and wrap as a last resort. */
 .top nav { flex-wrap: wrap; }
 .top nav a { white-space: nowrap; overflow-wrap: normal; }
+/* On a phone six links do not fit one row, and a wrap strands the last one; two even rows of three read as one control. */
 @media (max-width: 539px) { .top nav a { padding: 0 6px; } }
+@media (max-width: 479px) {
+  .top nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin: 0; }
+  .top nav a { justify-content: center; padding: 0 var(--space-1); }
+}
 
 /* Study tools: the flag toggle and the quiz source choices */
 .question-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-5); margin: var(--space-2) 0; }

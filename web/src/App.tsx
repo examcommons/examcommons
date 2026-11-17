@@ -118,9 +118,11 @@ function Shell({ children, attemptRoute = false, running = false, appScope = fal
       )}
       <main id="main" tabIndex={-1}>{children}</main>
       <footer className="site-foot">
-        {disclaimer && <p><strong>This pack:</strong> {disclaimer}</p>}
-        <p>{APP_NOTICE_SHORT}</p>
-        <p><Link to="/about">Read the full notice</Link></p>
+        <div className="foot-notes">
+          {disclaimer && <p><strong>This pack:</strong> {disclaimer}</p>}
+          <p>{APP_NOTICE_SHORT}</p>
+        </div>
+        <p className="foot-links"><Link to="/about">Read the full notice</Link></p>
       </footer>
     </>
   );
