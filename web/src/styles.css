@@ -493,8 +493,10 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sunken) 45%, 
   .guide-aside { grid-column: 2; }
 }
 @media (min-width: 1280px) {
-  .guide { grid-template-columns: clamp(300px, 21vw, 340px) minmax(0, 1fr); }
-  .guide.has-rail { grid-template-columns: clamp(300px, 21vw, 340px) minmax(0, var(--guide-measure)) clamp(240px, 17vw, 300px); justify-content: space-between; }
+  /* Every guide page gets the rail's tracks, so the article starts at the same x whether or not the page has a
+     rail; without one, the article spans the rail's track too, which gives a wide table the room. */
+  .guide { grid-template-columns: clamp(300px, 21vw, 340px) minmax(0, var(--guide-measure)) clamp(240px, 17vw, 300px); justify-content: space-between; }
+  .guide:not(.has-rail) article { grid-column: 2 / -1; }
   /* The padding gives focus rings and button shadows room inside the rail's scroll box. */
   .guide.has-rail .guide-aside {
     grid-column: 3; grid-row: 1; align-self: start; position: sticky; top: var(--space-4);
