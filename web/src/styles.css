@@ -286,9 +286,18 @@ fieldset.card > legend { float: left; width: 100%; padding: 0; margin: 0; }
 fieldset.card > legend + * { clear: both; }
 .page-head { margin-bottom: var(--space-5); }
 .page-head p { max-width: var(--measure); }
-/* Pack Home on a wide screen: where you stand beside what to do next. */
+/* Pack Home on a wide screen: where you stand beside what to do next, with the participation section under the
+   shorter column (Home.tsx picks which) so neither column ends in an empty band. The flexible second row takes
+   whatever the spanning column needs beyond the first, so the section sits right under the column above it. */
 @media (min-width: 1100px) {
-  .home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-7); align-items: start; }
+  .home-grid {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; grid-template-areas: "now next" "now help";
+    gap: 0 var(--space-7); align-items: start;
+  }
+  .home-grid.help-left { grid-template-areas: "now next" "help next"; }
+  .home-now { grid-area: now; }
+  .home-next { grid-area: next; }
+  .home-grid > .participate { grid-area: help; }
 }
 .lede { font-size: var(--text-md); }
 .notice { background: var(--warning-soft); border: 1px solid var(--border); border-left: 4px solid var(--accent-warm); border-radius: var(--radius); padding: var(--space-3) var(--space-4); color: var(--text); }

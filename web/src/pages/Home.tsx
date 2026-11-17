@@ -60,9 +60,11 @@ export default function Home() {
 
       <ProfileSection pack={p} catalog={catalog.data} />
 
-      {/* Two columns on a wide screen: where you stand, and what to do next. */}
-      <div className="home-grid">
-        <div>
+      {/* Two columns on a wide screen: where you stand, and what to do next. "Help improve this pack" comes
+          last in reading order and sits under the shorter column: under Latest exam while that holds only
+          its empty state, otherwise under Study. */}
+      <div className={`home-grid${!latest?.summary && inProgress.length === 0 ? " help-left" : ""}`}>
+        <div className="home-now">
           {inProgress.length > 0 && (
             <section aria-labelledby="resume">
               <h2 id="resume">In progress</h2>
@@ -128,7 +130,7 @@ export default function Home() {
           </section>
         </div>
 
-        <div>
+        <div className="home-next">
           <section aria-labelledby="start">
             <h2 id="start">Practice</h2>
             {/* One primary action: the first form, or the mock exam when the pack has no forms. */}
@@ -173,11 +175,11 @@ export default function Home() {
             </div>
           </section>
         </div>
-      </div>
 
-      <GetInvolved heading="Help improve this pack" packId={packId}>
-        This pack is written and checked by the people who use it. If a question looks wrong or something is missing, you can say so or fix it.
-      </GetInvolved>
+        <GetInvolved heading="Help improve this pack" packId={packId}>
+          This pack is written and checked by the people who use it. If a question looks wrong or something is missing, you can say so or fix it.
+        </GetInvolved>
+      </div>
     </>
   );
 }
