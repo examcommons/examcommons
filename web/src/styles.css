@@ -640,10 +640,10 @@ ul.catalog > li.card { margin: 0; display: flex; flex-direction: column; }
 /* My notes: the whole list flows into columns (one on a phone, two on a laptop, three on a wide monitor), so a
    subdomain with one note neither stretches across the page nor leaves the rest of its row empty. Columns, not
    a grid, so order reads down, then across, by domain and then subdomain. Columns may break between two notes,
-   which keeps them even when one subdomain holds many notes; a heading never ends a column. */
+   which keeps them even when one subdomain holds many notes; a heading never ends a column or splits across two. */
 .notes-flow { columns: 3 420px; column-gap: var(--space-4); }
 .notes-flow li.card { break-inside: avoid; }
-.notes-flow :is(h2, h3) { break-after: avoid; }
+.notes-flow :is(h2, h3) { break-inside: avoid; break-after: avoid; }
 /* Padding, not margin, above each heading, and the same padding on both levels: a margin is dropped at the top
    of a column, and either would set that column's first heading out of line with the first column's. */
 .notes-flow :is(h2, h3) { margin-top: 0; padding-top: var(--space-5); }
