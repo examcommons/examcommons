@@ -497,7 +497,7 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sunken) 45%, 
   .on-this-page h2:first-child { margin-top: 0; }
   .guide-aside .guide-notes h2 { font-size: var(--text-md); margin-top: var(--space-5); }
 }
-.review p a { display: inline-block; padding: 10px 0; }
+.review p a, section ol:not(.study-next) a { display: inline-block; padding: 10px 0; }
 /* An inline link, not inline-block: a wrapped title keeps its list number beside its first line. The row's
    padding and the link's matching padding make the 44 px target without overlapping the next row. */
 ol.study-next li { padding: 10px 0; }
