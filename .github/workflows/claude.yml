@@ -156,6 +156,10 @@ jobs:
           # and a denied tool wins, so Bash is denied outright. Allowing even
           # read-only git is not safe: git accepts abbreviated long options
           # (--outp for --output), so no pattern list can pin its arguments.
+          # --permission-mode default keeps the tool lists below the only grants: from
+          # claude-code-action 1.0.273 a step with no mode starts in auto mode, where
+          # --allowedTools is no longer a strict list.
           claude_args: |
+            --permission-mode default
             --allowedTools "Read,Grep,Glob"
             --disallowedTools "Bash,Edit,MultiEdit,Write,NotebookEdit,WebFetch,WebSearch,mcp__github_file_ops__commit_files,mcp__github_file_ops__delete_files"
