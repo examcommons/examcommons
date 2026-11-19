@@ -84,14 +84,18 @@ jobs:
             if [ "$COUNT" -eq 0 ]; then
               printf '%s: no findings\n\n_Clean scan. Posted before the Claude review._\n' "$MARKER" > semgrep-comment.md
             else
-              HIGH=$(jq '[.results[]|select(.extra.severity=="ERROR")]|length' semgrep.json)
-              MED=$(jq '[.results[]|select(.extra.severity=="WARNING")]|length' semgrep.json)
-              LOW=$(jq '[.results[]|select(.extra.severity=="INFO")]|length' semgrep.json)
+              # Semgrep rules report either the older names (ERROR, WARNING, INFO)
+              # or the newer ones (CRITICAL, HIGH, MEDIUM, LOW). Both the summary
+              # counts and the table use this one mapping, so they cannot disagree.
+              SEV='def sev: if .=="ERROR" or .=="CRITICAL" or .=="HIGH" then "HIGH" elif .=="WARNING" or .=="MEDIUM" then "MEDIUM" else "LOW" end;'
+              HIGH=$(jq "$SEV"'[.results[]|select((.extra.severity|sev)=="HIGH")]|length' semgrep.json)
+              MED=$(jq "$SEV"'[.results[]|select((.extra.severity|sev)=="MEDIUM")]|length' semgrep.json)
+              LOW=$(jq "$SEV"'[.results[]|select((.extra.severity|sev)=="LOW")]|length' semgrep.json)
               {
                 printf '%s: %s findings\n\n' "$MARKER" "$COUNT"
                 printf '<details><summary>HIGH (%s) · MEDIUM (%s) · LOW (%s)</summary>\n\n' "$HIGH" "$MED" "$LOW"
                 printf '| Sev | Rule | Location | Message |\n|---|---|---|---|\n'
-                jq -r '.results[] | "| \(.extra.severity|if .=="ERROR" then "HIGH" elif .=="WARNING" then "MEDIUM" else "LOW" end) | \(.check_id|split(".")|last) | \(.path):\(.start.line) | \(.extra.message|gsub("[\n|]";" ")|.[0:120]) |"' semgrep.json
+                jq -r "$SEV"'.results[] | "| \(.extra.severity|sev) | \(.check_id|split(".")|last) | \(.path):\(.start.line) | \(.extra.message|gsub("[\n|]";" ")|.[0:120]) |"' semgrep.json
                 printf '\n</details>\n\n_Posted before the Claude review so findings are folded into the review._\n'
               } > semgrep-comment.md
             fi
@@ -206,7 +210,7 @@ jobs:
 
       - name: Run Claude Code Review
         id: claude-review
-        uses: anthropics/claude-code-action@4036a180cf690f49529f5d8c79c998855287f590 # v1.0.230
+        uses: anthropics/claude-code-action@469588f42e6b1e94cd14ad09dccfeaec772ce0fd # v1.0.280
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           plugin_marketplaces: 'https://github.com/anthropics/claude-code.git'
@@ -401,7 +405,7 @@ jobs:
 
       - name: Extract the merge verdict
         id: extract
-        uses: anthropics/claude-code-action@4036a180cf690f49529f5d8c79c998855287f590 # v1.0.230
+        uses: anthropics/claude-code-action@469588f42e6b1e94cd14ad09dccfeaec772ce0fd # v1.0.280
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           track_progress: false
@@ -422,7 +426,11 @@ jobs:
             Read the file ./REVIEW.md in the repository. It is an automated code review of this
             pull request. Your ONLY task is to report its merge verdict. Count the findings the
             review itself rates HIGH or CRITICAL severity (a "CI Tests" FAILURE called out in the
-            review also counts). Do NOT re-judge the diff, do NOT add findings of your own, and do
+            review also counts). The review also restates the Semgrep scan's and the CI's own
+            results, for example "Semgrep reported 11 findings (5 HIGH, 6 MEDIUM)"; those are
+            scanner counts over the whole repository, not findings of the review, so never count
+            them. When the review says it has no findings, return PASS with count=0. Do NOT
+            re-judge the diff, do NOT add findings of your own, and do
             NOT count MEDIUM or LOW findings, missing-test notes, or anything the review did not
             label HIGH or CRITICAL. Return verdict="PASS" with count=0 when the review has zero
             HIGH or CRITICAL findings; otherwise verdict="BLOCK" with count set to the number of
