@@ -78,8 +78,9 @@ jobs:
         # Express API and React client, p/secrets for committed credentials,
         # p/ci for workflow misconfiguration, p/dockerfile for the Dockerfile.
         # `|| true` keeps findings advisory (the Claude review and a human
-        # decide). A scan that errors out is caught below, because semgrep.json
-        # would then be missing or unparseable.
+        # decide). A scan that fails is caught below: a crash leaves semgrep.json
+        # missing or unparseable, and a rule pack that cannot be fetched still
+        # writes `results: []` plus an `errors` entry at level `error`.
         run: |
           semgrep scan --json --output semgrep.json \
             --config p/javascript \
@@ -95,13 +96,27 @@ jobs:
         env:
           MARKER: '### Semgrep (OSS)'
         run: |
-          if ! jq -e '.results' semgrep.json > /dev/null 2>&1; then
+          if ! jq -e '.results | type == "array"' semgrep.json > /dev/null 2>&1; then
             printf '%s: scan did not complete\n\nSemgrep produced no readable results. Treat this PR as unscanned.\n' "$MARKER" > semgrep-comment.md
             cat semgrep-comment.md >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
+          ERRS=$(jq '[.errors[]? | select(.level == "error")] | length' semgrep.json)
           COUNT=$(jq '.results | length' semgrep.json)
-          if [ "$COUNT" -eq 0 ]; then
+          if [ "$ERRS" -gt 0 ]; then
+            {
+              printf '%s: scan incomplete, %s findings\n\n' "$MARKER" "$COUNT"
+              printf 'Semgrep reported %s error(s), so part of this PR may be unscanned. Treat a missing finding as unchecked, not clean:\n\n' "$ERRS"
+              jq -r '[.errors[]? | select(.level == "error")][0:5][] | "- \(.type // "error"): \((.message // "") | gsub("[\n|]";" ") | .[0:160])"' semgrep.json
+              printf '\n'
+              if [ "$COUNT" -gt 0 ]; then
+                SEV='def sev: if .=="ERROR" or .=="CRITICAL" or .=="HIGH" then "HIGH" elif .=="WARNING" or .=="MEDIUM" then "MEDIUM" else "LOW" end;'
+                printf '| Sev | Rule | Location | Message |\n|---|---|---|---|\n'
+                jq -r "$SEV"'.results[] | "| \(.extra.severity|sev) | \(.check_id|split(".")|last) | \(.path):\(.start.line) | \(.extra.message|gsub("[\n|]";" ")|.[0:120]) |"' semgrep.json
+              fi
+              printf '\n_Posted before the Claude review so findings are folded into the review._\n'
+            } > semgrep-comment.md
+          elif [ "$COUNT" -eq 0 ]; then
             printf '%s: no findings\n\n_Clean scan. Posted before the Claude review._\n' "$MARKER" > semgrep-comment.md
           else
             # Semgrep rules report either the older names (ERROR, WARNING, INFO)
@@ -173,7 +188,10 @@ jobs:
           # (typecheck, lint, the unit suite, the build, pack validation and the
           # hygiene check), not the whole run's. ci.yml names that job; renaming
           # it breaks this poll.
-          status="missing"; conclusion=""; runid=""
+          # A run that finished without a `test` job (a ci.yml that fails to
+          # start, or a renamed job) settles at once on the run's own conclusion
+          # instead of polling out the window.
+          status="missing"; conclusion=""; runid=""; nojob=""
           for _ in $(seq 1 60); do
             run=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$SHA&event=pull_request&per_page=1" 2>/dev/null || echo '{}')
             runid=$(echo "$run" | jq -r '.workflow_runs[0].id // empty')
@@ -184,6 +202,11 @@ jobs:
                 conclusion=$(echo "$jobs" | jq -r '[.jobs[]? | select(.name == "test")][0].conclusion')
                 break
               fi
+              if [ "$status" = "missing" ] && [ "$(echo "$run" | jq -r '.workflow_runs[0].status // empty')" = "completed" ]; then
+                conclusion=$(echo "$run" | jq -r '.workflow_runs[0].conclusion // "unknown"')
+                nojob=yes
+                break
+              fi
             fi
             sleep 30
           done
@@ -192,18 +215,22 @@ jobs:
           # shellcheck disable=SC2016
           {
             printf '%s\n\n' "$MARKER"
-            if [ "$conclusion" = "success" ]; then
+            if [ -n "$nojob" ]; then
+              printf '❌ **Tests failed** on `%s`: the CI run finished (%s) without a `test` job. Check that ci.yml starts and still names its job `test`.\n' "${SHA:0:9}" "$conclusion"
+            elif [ "$conclusion" = "success" ]; then
               printf '✅ **Tests passed**: typecheck, lint, the unit suite, the build, pack validation and the hygiene check are green on `%s`.\n' "${SHA:0:9}"
-            elif [ "$conclusion" = "failure" ]; then
-              printf '❌ **Tests failed** on `%s`. Failing output (truncated):\n\n```\n' "${SHA:0:9}"
+            elif [ "$conclusion" = "failure" ] || [ "$conclusion" = "timed_out" ]; then
+              printf '❌ **Tests failed** on `%s` (%s). Failing output (truncated):\n\n```\n' "${SHA:0:9}" "$conclusion"
               gh api "repos/$REPO/actions/runs/$runid/jobs?per_page=100" --paginate --slurp 2>/dev/null \
-                | jq -r '.[]?.jobs[]? | select(.name == "test" and .conclusion == "failure") | .id' \
+                | jq -r '.[]?.jobs[]? | select(.name == "test" and (.conclusion == "failure" or .conclusion == "timed_out")) | .id' \
                 | while read -r JOB_ID; do curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "${GITHUB_API_URL:-https://api.github.com}/repos/$REPO/actions/jobs/$JOB_ID/logs" 2>/dev/null | sed 's/\x1b\[[0-9;]*[A-Za-z]//g' || true; done \
-                | grep -iE 'FAIL |AssertionError|Error:|error TS|error:|✗|×|Expected|validate-pack failed|must not contain' \
+                | grep -iE 'FAIL |AssertionError|Error:|error TS|error:|  error  |✗|✖|×|Expected|validate-pack failed|machine path:|must not contain' \
                 | head -40 || true
               printf '```\n'
+            elif [ -n "$conclusion" ]; then
+              printf '⚠️ The `test` job on `%s` ended as `%s`, neither a pass nor a failure. The review proceeds without a test result; re-run CI and confirm the check before merge.\n' "${SHA:0:9}" "$conclusion"
             else
-              printf '⚠️ CI did not complete within the wait window (last status: %s). The review proceeds without a final test result; confirm the CI check before merge.\n' "${conclusion:-$status}"
+              printf '⚠️ CI did not finish within the 30-minute wait (last status: %s). The review proceeds without a final test result; confirm the CI check before merge.\n' "$status"
             fi
             printf '\n_Posted before the Claude review so the test outcome is folded into the review._\n'
           } > ci-tests-comment.md

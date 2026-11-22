@@ -59,12 +59,17 @@ jobs:
       # Mirrors rule 4 in CLAUDE.md. The bracketed characters keep this
       # pattern from matching its own line. The GitHub runner's home folder,
       # which the Claude workflows' tool deny rules name, is not a machine
-      # path, so the sed strips it before the second grep decides.
+      # path, so the sed replaces it with a single slash before the second grep
+      # decides. Keeping the slash means a path that follows it, as in
+      # <runner home>home/<user>/, is still caught. Each hit is printed with a
+      # "machine path:" prefix, which the CI Tests comment's filter keeps.
       - name: Repository hygiene (no machine paths)
         run: |
-          if git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge" \
-            | sed -E 's#/hom[e]/runner/##g' \
-            | grep -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"; then
+          hits=$(git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge" \
+            | sed -E 's#/hom[e]/runner/#/#g' \
+            | grep -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge" || true)
+          if [ -n "$hits" ]; then
+            printf '%s\n' "$hits" | sed 's/^/machine path: /'
             echo "::error::Tracked files must not contain machine-specific paths."
             exit 1
           fi
