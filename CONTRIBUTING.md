@@ -114,7 +114,7 @@ Every pull request runs the same checks. Each one reports on the pull request, s
 Contributors work from a fork of the repository; only maintainers have write access to it (see [SECURITY.md](SECURITY.md) for why). Pull requests from outside the project wait for a maintainer to approve the automated runs before they start. That is normal and not a comment on your change. Pack links are also re-checked on a weekly schedule, so a link that breaks later is reported to the maintainers without blocking your pull request.
 
 **For maintainers: overriding the gate.** Apply the `review-ack` label, then re-run the `review-gate` job of the latest run (applying a label does not start a run). The label counts only for the commit it was applied for, and never from the pull request's author:
-- on a same-repository pull request, apply it after the gate's comment for the current head commit; a label applied earlier, or left over from an older commit, does not count, and a push removes it;
+- on a same-repository pull request, apply it after the gate's comment for the current head commit; a label applied earlier, or left over from an older commit, does not count, and a push tries to remove it (if it is still there, remove it and apply it again after the current gate comment);
 - on a fork pull request, review the change locally first, check that the head commit in the gate's job summary is the one you reviewed, then apply it; a push after that turns the gate red again.
 
 If the gate's "Acknowledgment:" line says the label does not count, remove it, apply it again and re-run the job. On your own pull request the label cannot count; another maintainer acknowledges it, or an admin merges past the red check.

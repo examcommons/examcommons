@@ -190,13 +190,20 @@ jobs:
           # it breaks this poll.
           # A run that finished without a `test` job (a ci.yml that fails to
           # start, or a renamed job) settles at once on the run's own conclusion
-          # instead of polling out the window.
+          # instead of polling out the window. Only a jobs list that was read
+          # correctly can show the job is absent: a failed or malformed lookup
+          # polls again, or a transient API error would report green CI as failed.
           status="missing"; conclusion=""; runid=""; nojob=""
           for _ in $(seq 1 60); do
             run=$(gh api "repos/$REPO/actions/workflows/ci.yml/runs?head_sha=$SHA&event=pull_request&per_page=1" 2>/dev/null || echo '{}')
             runid=$(echo "$run" | jq -r '.workflow_runs[0].id // empty')
             if [ -n "$runid" ]; then
-              jobs=$(gh api "repos/$REPO/actions/runs/$runid/jobs?per_page=100" 2>/dev/null || echo '{}')
+              if ! jobs=$(gh api "repos/$REPO/actions/runs/$runid/jobs?per_page=100" 2>/dev/null) || \
+                 ! echo "$jobs" | jq -e '.jobs | type == "array"' >/dev/null 2>&1; then
+                status="unreadable"
+                sleep 30
+                continue
+              fi
               status=$(echo "$jobs" | jq -r '[.jobs[]? | select(.name == "test")][0].status // "missing"')
               if [ "$status" = "completed" ]; then
                 conclusion=$(echo "$jobs" | jq -r '[.jobs[]? | select(.name == "test")][0].conclusion')
