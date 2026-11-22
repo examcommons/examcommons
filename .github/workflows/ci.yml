@@ -57,10 +57,14 @@ jobs:
           exit "$failed"
 
       # Mirrors rule 4 in CLAUDE.md. The bracketed characters keep this
-      # pattern from matching its own line.
+      # pattern from matching its own line. The GitHub runner's home folder,
+      # which the Claude workflows' tool deny rules name, is not a machine
+      # path, so the sed strips it before the second grep decides.
       - name: Repository hygiene (no machine paths)
         run: |
-          if git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"; then
+          if git grep -n -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge" \
+            | sed -E 's#/hom[e]/runner/##g' \
+            | grep -i -E "/Use[r]s/|/hom[e]/|CloudStor[a]ge"; then
             echo "::error::Tracked files must not contain machine-specific paths."
             exit 1
           fi
