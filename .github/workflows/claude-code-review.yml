@@ -491,7 +491,7 @@ jobs:
       # starts. The action turns it on only with allowed_non_write_users.
       - name: Run Claude code review
         id: claude-review
-        uses: anthropics/claude-code-action@469588f42e6b1e94cd14ad09dccfeaec772ce0fd # v1.0.280
+        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
         env:
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
         with:
@@ -718,7 +718,7 @@ jobs:
       # mode, where a safety review can approve a tool no allow rule covers.
       - name: Extract the merge verdict
         id: extract
-        uses: anthropics/claude-code-action@469588f42e6b1e94cd14ad09dccfeaec772ce0fd # v1.0.280
+        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
         env:
           # Strips Anthropic, cloud and Actions credentials (the OAuth token,
           # the OIDC request token) from the environment of the processes the
