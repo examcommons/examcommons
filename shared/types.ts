@@ -65,9 +65,10 @@ export interface GuidePage { title: string; markdown: string }
 export type QuizSource = "topics" | "missed" | "flagged";
 /**
  * How many questions a study set holds, with reviewed questions only and with drafts too. Both leave
- * out the questions still unanswered in an open exam of the pack; `held` is how many those are.
+ * out the questions still unanswered in an open exam of the pack; `held` (reviewed only) and
+ * `heldWithDrafts` (drafts included) count how many those are.
  */
-export interface StudyCounts { reviewed: number; withDrafts: number; held: number }
+export interface StudyCounts { reviewed: number; withDrafts: number; held: number; heldWithDrafts: number }
 export interface StudySets { missed: StudyCounts; flagged: StudyCounts }
 export interface Flag { questionId: string; at: string }
 export interface FlagList { flags: Flag[] }

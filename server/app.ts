@@ -6,10 +6,10 @@ import { AttemptStore } from "./attempts";
 import { notesRouter, NoteStore } from "./notes";
 import { backupRouter } from "./backup";
 import { FlagStore } from "./flags";
-import { studyQuestions, QUIZ_SOURCES } from "./review-sets";
+import { heldForOpenExams, studyQuestions, QUIZ_SOURCES } from "./review-sets";
 import { studyRoutes } from "./study-routes";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
-import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, type Rng } from "./sampling";
+import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, topicPool, type Rng } from "./sampling";
 import { summarize } from "./scoring";
 import type { Attempt, AttemptItem, Question } from "./schema";
 import { APP_NOTICE } from "../shared/notice";
@@ -246,14 +246,24 @@ export function createApp(opts: AppOptions) {
       const subs = b.subdomains ?? [];
       for (const s of subs) if (!p.subdomainDomain.has(s)) throw new HttpError(400, `unknown subdomain "${s}"`);
       let qs: Question[];
+      let heldCount = 0;
       if (source === "topics") {
-        qs = quizSelection(p, subs, count, includeDrafts, rng);
-        if (!qs.length) throw new HttpError(400, "no questions match that selection");
+        // Leave out questions unanswered in an open exam of this pack so quiz feedback cannot reveal them.
+        const heldIds = heldForOpenExams(store.list(), p.def.id);
+        const matching = topicPool(p, subs, includeDrafts);
+        heldCount = matching.filter((q) => heldIds.has(q.id)).length;
+        qs = quizSelection(p, subs, count, includeDrafts, rng, heldIds);
+        if (!qs.length) {
+          throw new HttpError(400, heldCount
+            ? "the matching questions are all unanswered in an exam you have not finished: finish or end that exam first"
+            : "no questions match that selection");
+        }
         title = "Quiz";
       } else {
         if (subs.length) throw new HttpError(400, "subdomains apply only to a quiz drawn from topics");
         // The server builds the set from finished attempts and stored flags; the client names no questions.
         const { questions: pool, held } = studyQuestions(p, source, store.list(), flags.ids(p.def.id), includeDrafts);
+        heldCount = held;
         if (!pool.length) {
           throw new HttpError(400, held
             ? `the ${source === "missed" ? "missed" : "flagged"} questions are all unanswered in an exam you have not finished: finish or end that exam first`
@@ -266,7 +276,12 @@ export function createApp(opts: AppOptions) {
       }
       kind = "quiz";
       questionIds = qs.map((q) => q.id);
-      if (qs.length < count) note = `Only ${qs.length} questions match that selection.`;
+      const notes: string[] = [];
+      if (qs.length < count) notes.push(`Only ${qs.length} ${qs.length === 1 ? "question matches" : "questions match"} that selection.`);
+      if (heldCount > 0) {
+        notes.push(`${heldCount} ${heldCount === 1 ? "question was" : "questions were"} held back because ${heldCount === 1 ? "it is" : "they are"} unanswered in an exam you have not finished.`);
+      }
+      if (notes.length) note = notes.join(" ");
     } else {
       throw new HttpError(400, "choose a form, a mock exam or a quiz");
     }

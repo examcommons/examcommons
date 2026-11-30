@@ -31,14 +31,14 @@ export function missedQuestionIds(attempts: readonly Attempt[], packId: string):
 }
 
 /**
- * Questions still unanswered in an open exam of the pack. A quiz shows the key and rationale after
- * each answer, and the exam can be resumed, so a missed or flagged quiz must not serve these until
- * the exam is finished. Topic quizzes draw from the bank and are not covered by this.
+ * Questions still unanswered in an open exam of the pack (excluding `excludeAttemptId`, if given).
+ * A quiz shows the key and rationale after each answer and on its results page, and an open exam
+ * can be resumed, so quizzes must not serve or reveal these until that exam answers them or ends.
  */
-export function heldForOpenExams(attempts: readonly Attempt[], packId: string): Set<string> {
+export function heldForOpenExams(attempts: readonly Attempt[], packId: string, excludeAttemptId?: string): Set<string> {
   const out = new Set<string>();
   for (const a of attempts) {
-    if (a.packId !== packId || a.mode !== "exam" || a.finishedAt !== null) continue;
+    if (a.packId !== packId || a.mode !== "exam" || a.finishedAt !== null || a.id === excludeAttemptId) continue;
     for (const it of a.items) if (it.answer === null) out.add(it.questionId);
   }
   return out;
@@ -62,13 +62,21 @@ export function studyQuestions(
 
 /**
  * Counts for the quiz setup screen, with reviewed questions only and with drafts too, both less
- * what an open exam holds back. `held` counts the held-back questions, drafts included.
+ * what an open exam holds back. `held` counts held reviewed questions only and `heldWithDrafts`
+ * includes drafts, so the UI never claims a held set made up solely of hidden drafts.
  */
 export function studySets(pack: Pack, attempts: readonly Attempt[], flagged: ReadonlySet<string>): StudySets {
   const held = heldForOpenExams(attempts, pack.def.id);
   const count = (ids: ReadonlySet<string>) => {
     const free = new Set([...ids].filter((id) => !held.has(id)));
-    return { reviewed: eligible(pack, free, false).length, withDrafts: eligible(pack, free, true).length, held: eligible(pack, ids, true).length - eligible(pack, free, true).length };
+    const reviewed = eligible(pack, free, false).length;
+    const withDrafts = eligible(pack, free, true).length;
+    return {
+      reviewed,
+      withDrafts,
+      held: eligible(pack, ids, false).length - reviewed,
+      heldWithDrafts: eligible(pack, ids, true).length - withDrafts,
+    };
   };
   return { missed: count(missedQuestionIds(attempts, pack.def.id)), flagged: count(flagged) };
 }
