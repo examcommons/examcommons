@@ -121,11 +121,18 @@ export default function Home() {
               </div>
             )}
             {quizIsNewer && latestQuiz.summary && (
-              <p>
-                Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
-                {latestQuiz.summary.overall.asked} correct) on the {Object.keys(latestQuiz.summary.bySubdomain).length === 1 ? "subdomain" : "subdomains"} it covered.{" "}
-                <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
-              </p>
+              latestQuiz.summary.overall.asked > 0 ? (
+                <p>
+                  Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
+                  {latestQuiz.summary.overall.asked} correct) on the {Object.keys(latestQuiz.summary.bySubdomain).length === 1 ? "subdomain" : "subdomains"} it covered.{" "}
+                  <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
+                </p>
+              ) : (
+                <p>
+                  Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: answers hidden while an exam is in progress.{" "}
+                  <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
+                </p>
+              )
             )}
           </section>
         </div>

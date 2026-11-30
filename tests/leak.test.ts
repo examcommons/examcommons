@@ -402,6 +402,145 @@ describe("a study quiz never serves a question that is unanswered in an open exa
     expect(full.note).toBeNull();
   });
 
+  it("hides answer feedback and quiz results while an exam started later holds the question, then reveals them after the exam finishes", async () => {
+    const { app, dataDir } = setup();
+    // Flag one question, start a flagged quiz without answering it, then start an exam containing it.
+    await request(app).put("/api/packs/skewed/flags/sk-01").expect(200);
+    const quiz = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source: "flagged", count: 10 }).expect(201)).body;
+    expect(quiz.total).toBe(1);
+    const exam = await startExam(app);
+
+    // Answer the held question in the already-open quiz with the keyed option.
+    const cur = await current(app, quiz.id);
+    expect(cur.question.id).toBe("sk-01");
+    const keyed = cur.question.options.find((o: { text: string }) => keyedText.has(o.text))!;
+    const ans = (await request(app).post(`/api/attempts/${quiz.id}/answer`).send({ answer: keyed.id, guess: true, secondsSpent: 12 }).expect(200)).body;
+    expect(ans.feedback).toEqual({ held: true });
+    const q = skewed.byId.get("sk-01")!;
+    expect(JSON.stringify(ans)).not.toMatch(/correct|rationale|sources|strongestDistractor/i);
+    expect(JSON.stringify(ans)).not.toContain(q.rationale);
+    for (const src of q.sources) expect(JSON.stringify(ans)).not.toContain(src);
+
+    // The server still recorded the answer, guess, correctness and time on disk.
+    const onDisk = JSON.parse(fs.readFileSync(path.join(dataDir, "attempts", `${quiz.id}.json`), "utf8"));
+    expect(onDisk.items[0]).toMatchObject({ questionId: "sk-01", answer: "a", guess: true, correct: true, secondsSpent: 12 });
+
+    // Finish the quiz while the exam is still open: stored summary keeps the real score,
+    // but results and the attempt list withhold the item and score over non-held items only.
+    await request(app).post(`/api/attempts/${quiz.id}/finish`).expect(200);
+    const storedAfterFinish = JSON.parse(fs.readFileSync(path.join(dataDir, "attempts", `${quiz.id}.json`), "utf8"));
+    expect(storedAfterFinish.summary.overall).toMatchObject({ asked: 1, correct: 1, guessed: 1 });
+
+    const heldResults = (await request(app).get(`/api/attempts/${quiz.id}/results`).expect(200)).body;
+    expect(heldResults.review).toHaveLength(1);
+    const heldItem = heldResults.review[0];
+    expect(heldItem.held).toBe(true);
+    expect(heldItem.answer).toMatch(/^[A-D]$/);
+    expect(heldItem.guess).toBe(true);
+    expect(heldItem.secondsSpent).toBe(12);
+    expect(heldItem.flagged).toBe(true);
+    for (const o of heldItem.options) expect(Object.keys(o).sort()).toEqual(["letter", "text"]);
+    expect(JSON.stringify(heldItem)).not.toMatch(/correct|rationale|sources|strongestDistractor/i);
+    expect(JSON.stringify(heldItem)).not.toContain(q.rationale);
+    for (const src of q.sources) expect(JSON.stringify(heldItem)).not.toContain(src);
+    expect(heldResults.summary.overall).toMatchObject({ asked: 0, correct: 0, guessed: 0, points: 0, score: 0, answered: 0 });
+    expect(heldResults.summary.byDomain).toEqual({});
+    expect(heldResults.summary.bySubdomain).toEqual({});
+    expect(heldResults.summary.studyNext).toEqual([]);
+
+    const listWhileOpen = (await request(app).get("/api/attempts?packId=skewed").expect(200)).body;
+    const quizRow = listWhileOpen.find((a: { id: string }) => a.id === quiz.id);
+    expect(quizRow.summary.overall).toMatchObject({ asked: 0, correct: 0, score: 0 });
+
+    // Viewing held results must not overwrite the stored summary on disk.
+    const storedStill = JSON.parse(fs.readFileSync(path.join(dataDir, "attempts", `${quiz.id}.json`), "utf8"));
+    expect(storedStill.summary.overall).toMatchObject({ asked: 1, correct: 1, guessed: 1 });
+
+    // Once the exam finishes, the quiz results and attempt list show everything as before.
+    await request(app).post(`/api/attempts/${exam.id}/finish`).expect(200);
+    const fullResults = (await request(app).get(`/api/attempts/${quiz.id}/results`).expect(200)).body;
+    expect(fullResults.review[0].held).toBeUndefined();
+    expect(fullResults.review[0].correct).toBe(true);
+    expect(fullResults.review[0].rationale).toBe(q.rationale);
+    expect(fullResults.review[0].sources).toEqual(q.sources);
+    expect(fullResults.review[0].strongestDistractor).toMatch(/^[A-D]$/);
+    expect(fullResults.review[0].options.filter((o: { correct: boolean }) => o.correct)).toHaveLength(1);
+    expect(fullResults.summary.overall).toMatchObject({ asked: 1, correct: 1, guessed: 1 });
+    const listAfterClose = (await request(app).get("/api/attempts?packId=skewed").expect(200)).body;
+    expect(listAfterClose.find((a: { id: string }) => a.id === quiz.id).summary.overall).toMatchObject({ asked: 1, correct: 1 });
+  });
+
+  it("withholds only held items in a mixed quiz and scores results over the non-held items", async () => {
+    const { app } = setup();
+    await request(app).put("/api/packs/skewed/flags/sk-01").expect(200);
+    await request(app).put("/api/packs/skewed/flags/sk-02").expect(200);
+    const quiz = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", source: "flagged", count: 10 }).expect(201)).body;
+    expect(quiz.total).toBe(2);
+
+    // Start the exam and answer only sk-01, leaving sk-02 unanswered in the open exam.
+    const exam = await startExam(app);
+    const answeredInExam = await answerCurrent(app, exam.id);
+    expect(answeredInExam).toBe("sk-01");
+
+    for (let i = 0; i < 2; i++) {
+      const cur = await current(app, quiz.id);
+      const keyed = cur.question.options.find((o: { text: string }) => keyedText.has(o.text))!;
+      const ans = (await request(app).post(`/api/attempts/${quiz.id}/answer`).send({ answer: keyed.id, guess: false, secondsSpent: 2 }).expect(200)).body;
+      if (cur.question.id === "sk-02") {
+        expect(ans.feedback).toEqual({ held: true });
+      } else {
+        expect(ans.feedback.held).toBeUndefined();
+        expect(ans.feedback.correct).toBe(true);
+        expect(ans.feedback.correctOption).toBe(keyed.id);
+        expect(ans.feedback.rationale).toBe(skewed.byId.get("sk-01")!.rationale);
+      }
+    }
+
+    await request(app).post(`/api/attempts/${quiz.id}/finish`).expect(200);
+    const partial = (await request(app).get(`/api/attempts/${quiz.id}/results`).expect(200)).body;
+    expect(partial.summary.overall).toMatchObject({ asked: 1, correct: 1, score: 1 });
+    const item1 = partial.review.find((r: { questionId: string }) => r.questionId === "sk-01");
+    const item2 = partial.review.find((r: { questionId: string }) => r.questionId === "sk-02");
+    expect(item1.held).toBeUndefined();
+    expect(item1.correct).toBe(true);
+    expect(item2.held).toBe(true);
+    expect(JSON.stringify(item2)).not.toMatch(/correct|rationale|sources|strongestDistractor/i);
+
+    // Answering sk-02 in the still-open exam releases it in the quiz's results immediately.
+    expect(await answerCurrent(app, exam.id)).toBe("sk-02");
+    const released = (await request(app).get(`/api/attempts/${quiz.id}/results`).expect(200)).body;
+    expect(released.summary.overall).toMatchObject({ asked: 2, correct: 2, score: 1 });
+    expect(released.review.every((r: { held?: boolean }) => r.held === undefined)).toBe(true);
+  });
+
+  it("leaves a quiz with no held questions unchanged (full feedback, full results, no held flags or note)", async () => {
+    const dataDir = tmpDir();
+    const app = createApp({ packsDirs: [fixturePacksRoot, path.dirname(examplePackDir)], dataDir, rng: mulberry32(7) });
+    // An open exam in a different pack must not hold questions in this pack.
+    await request(app).post("/api/attempts").send({ packId: "example", mode: "exam", formId: "baseline" }).expect(201);
+    const quiz = (await request(app).post("/api/attempts").send({ packId: "skewed", mode: "quiz", count: 2 }).expect(201)).body;
+    expect(quiz.total).toBe(2);
+    expect(quiz.note).toBeNull();
+    for (let i = 0; i < 2; i++) {
+      const cur = await current(app, quiz.id);
+      const ans = (await request(app).post(`/api/attempts/${quiz.id}/answer`).send({ answer: cur.question.options[0].id, guess: false, secondsSpent: 1 }).expect(200)).body;
+      expect(ans.feedback.held).toBeUndefined();
+      expect(typeof ans.feedback.correct).toBe("boolean");
+      expect(ans.feedback.rationale.length).toBeGreaterThan(0);
+      expect(ans.feedback.sources.length).toBeGreaterThan(0);
+    }
+    await request(app).post(`/api/attempts/${quiz.id}/finish`).expect(200);
+    const res = (await request(app).get(`/api/attempts/${quiz.id}/results`).expect(200)).body;
+    expect(res.summary.overall.asked).toBe(2);
+    expect(res.review).toHaveLength(2);
+    for (const r of res.review) {
+      expect(r.held).toBeUndefined();
+      expect(typeof r.correct).toBe("boolean");
+      expect(r.options.filter((o: { correct: boolean }) => o.correct)).toHaveLength(1);
+      expect(r.rationale.length).toBeGreaterThan(0);
+    }
+  });
+
   it("refuses to restore an unfinished attempt, so crafted tokens can never reach the question screen", async () => {
     const { app, dataDir } = setup();
     const done = await walk(app, { mode: "exam", formId: "all" });

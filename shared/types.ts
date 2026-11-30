@@ -115,14 +115,20 @@ export interface CurrentResponse { attempt: AttemptProgress; index: number; ques
 
 /** `answer` is the token of the chosen option, as sent in ClientQuestion. */
 export interface AnswerRequest { answer: string; guess: boolean; secondsSpent: number }
-export interface AnswerFeedback {
-  correct: boolean;
-  /** Token of the keyed option. */
-  correctOption: string;
-  rationale: string;
-  sources: string[];
-  subdomain: string;
-}
+export type AnswerFeedback =
+  | {
+      held?: false;
+      correct: boolean;
+      /** Token of the keyed option. */
+      correctOption: string;
+      rationale: string;
+      sources: string[];
+      subdomain: string;
+    }
+  | {
+      /** Set when the question is still unanswered in an open exam of the same pack. */
+      held: true;
+    };
 export interface AnswerResponse { ok: true; answered: number; total: number; done: boolean; feedback?: AnswerFeedback }
 
 export interface Score { asked: number; correct: number; guessed: number; points: number; score: number }
@@ -144,25 +150,36 @@ export interface Summary {
   studyNext: StudyItem[];
 }
 
-export interface ReviewItem {
+interface ReviewItemBase {
   index: number;
   questionId: string;
   subdomain: string;
   stem: string;
-  /** Options in the order they were presented, labeled A, B, C... */
-  options: { letter: string; text: string; correct: boolean }[];
   /** Display letter of the chosen option, or null when unanswered. */
   answer: string | null;
   guess: boolean;
-  correct: boolean;
   secondsSpent: number;
   /** Whether the learner has flagged this question for later. */
   flagged: boolean;
-  /** Display letter of the strongest distractor, when the pack names one. */
-  strongestDistractor: string | null;
-  rationale: string;
-  sources: string[];
 }
+
+export type ReviewItem =
+  | (ReviewItemBase & {
+      held?: false;
+      /** Options in the order they were presented, labeled A, B, C... */
+      options: { letter: string; text: string; correct: boolean }[];
+      correct: boolean;
+      /** Display letter of the strongest distractor, when the pack names one. */
+      strongestDistractor: string | null;
+      rationale: string;
+      sources: string[];
+    })
+  | (ReviewItemBase & {
+      /** Set when the question is still unanswered in an open exam of the same pack. */
+      held: true;
+      /** Options in the order they were presented, labeled A, B, C..., without their `correct` flags. */
+      options: { letter: string; text: string }[];
+    });
 export interface ResultsResponse {
   attempt: AttemptProgress;
   summary: Summary;

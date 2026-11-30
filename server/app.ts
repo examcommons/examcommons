@@ -309,14 +309,34 @@ export function createApp(opts: AppOptions) {
 
   api.get("/attempts", (req, res) => {
     const packId = typeof req.query.packId === "string" ? req.query.packId : null;
-    const body: AttemptListItem[] = store
-      .list()
+    const all = store.list();
+    const heldByPack = new Map<string, Set<string>>();
+    const heldFor = (pid: string) => {
+      let s = heldByPack.get(pid);
+      if (!s) {
+        s = heldForOpenExams(all, pid);
+        heldByPack.set(pid, s);
+      }
+      return s;
+    };
+    const body: AttemptListItem[] = all
       .filter((a) => !packId || a.packId === packId)
-      .map((a) => ({
-        id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, title: a.title, startedAt: a.startedAt,
-        finishedAt: a.finishedAt, total: a.items.length,
-        answered: a.items.filter((i) => i.answer !== null).length, summary: a.summary ?? null,
-      }));
+      .map((a) => {
+        let summary = a.summary ?? null;
+        if (summary && a.finishedAt) {
+          const held = heldFor(a.packId);
+          // Recompute over non-held items so a short attempt's listed score cannot reveal a held answer.
+          if (a.items.some((it) => held.has(it.questionId))) {
+            const p = registry.packs.get(a.packId);
+            summary = p ? summarize(p, a.items.filter((it) => !held.has(it.questionId))) : null;
+          }
+        }
+        return {
+          id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, title: a.title, startedAt: a.startedAt,
+          finishedAt: a.finishedAt, total: a.items.length,
+          answered: a.items.filter((i) => i.answer !== null).length, summary,
+        };
+      });
     res.json(body);
   });
 
@@ -370,11 +390,15 @@ export function createApp(opts: AppOptions) {
     const answered = a.items.filter((i) => i.answer !== null).length;
     const body: AnswerResponse = { ok: true, answered, total: a.items.length, done: answered === a.items.length };
     if (a.mode === "quiz") {
-      body.feedback = {
-        correct: item.correct,
-        correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)?.id ?? "")] ?? "",
-        rationale: q.rationale, sources: q.sources, subdomain: q.subdomain,
-      };
+      // Never send the key, correctness, rationale or sources while an open exam of this pack has this question unanswered.
+      const held = heldForOpenExams(store.list(), a.packId, a.id);
+      body.feedback = held.has(q.id)
+        ? { held: true }
+        : {
+            correct: item.correct,
+            correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)?.id ?? "")] ?? "",
+            rationale: q.rationale, sources: q.sources, subdomain: q.subdomain,
+          };
     }
     res.json(body);
   });
@@ -397,26 +421,43 @@ export function createApp(opts: AppOptions) {
     if (!a.finishedAt) throw new HttpError(409, "attempt is not finished");
     const p = packOf(a.packId);
     const flagged = flags.ids(a.packId);
+    // Withhold revealing fields for any question still unanswered in an open exam of the same pack.
+    const held = heldForOpenExams(store.list(), a.packId, a.id);
+    const hasHeld = a.items.some((it) => held.has(it.questionId));
     const review: ReviewItem[] = a.items.map((it, index) => {
       const q = questionOf(a, it);
       const letterOf = (oid: string | null | undefined) => {
         const i = oid == null ? -1 : it.optionOrder.indexOf(oid);
         return i < 0 ? null : letter(i);
       };
-      return {
+      const base = {
         index, questionId: q.id, subdomain: q.subdomain, stem: q.stem,
+        answer: letterOf(it.answer), guess: it.guess, secondsSpent: it.secondsSpent,
+        flagged: flagged.has(q.id),
+      };
+      if (held.has(q.id)) {
+        return {
+          ...base,
+          held: true,
+          options: it.optionOrder.map((oid, i) => ({ letter: letter(i), text: optionOf(q, oid, a).text })),
+        };
+      }
+      return {
+        ...base,
         options: it.optionOrder.map((oid, i) => {
           const o = optionOf(q, oid, a);
           return { letter: letter(i), text: o.text, correct: o.correct === true };
         }),
-        answer: letterOf(it.answer), guess: it.guess, correct: it.correct, secondsSpent: it.secondsSpent,
-        flagged: flagged.has(q.id),
+        correct: it.correct,
         strongestDistractor: letterOf(q.strongestDistractor), rationale: q.rationale, sources: q.sources,
       };
     });
     const idx = a.timerExpiredAtIndex;
-    const inTime = idx === null ? null : { answered: idx, score: idx ? summarize(p, a.items.slice(0, idx)).overall.score : 0 };
-    const body: ResultsResponse = { attempt: progress(a), summary: a.summary ?? summarize(p, a.items), inTime, review };
+    const inTimeItems = idx === null ? null : (hasHeld ? a.items.slice(0, idx).filter((it) => !held.has(it.questionId)) : a.items.slice(0, idx));
+    const inTime = inTimeItems === null ? null : { answered: inTimeItems.length, score: inTimeItems.length ? summarize(p, inTimeItems).overall.score : 0 };
+    // Compute the returned summary over non-held items only so the score cannot reveal a held answer; the stored summary stays intact.
+    const summary = hasHeld ? summarize(p, a.items.filter((it) => !held.has(it.questionId))) : (a.summary ?? summarize(p, a.items));
+    const body: ResultsResponse = { attempt: progress(a), summary, inTime, review };
     res.json(body);
   });
 
