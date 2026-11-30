@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 export const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-export interface Config { packsDirs: string[]; dataDir: string; port: number; host: string; webDir: string }
+export interface Config { packsDirs: string[]; dataDir: string; port: number; host: string; allowedHosts: string[]; webDir: string }
 
 /** Reads .env in the repo root (without overriding real environment variables), then the environment. */
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
@@ -17,6 +17,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     port: Number(env.EXAMCOMMONS_PORT) || 5317,
     // Loopback unless told otherwise: a container must listen on all interfaces to be reachable.
     host: env.EXAMCOMMONS_HOST || "127.0.0.1",
+    allowedHosts: (env.EXAMCOMMONS_ALLOWED_HOSTS || "").split(",").map((host) => host.trim().toLowerCase()).filter(Boolean),
     webDir: path.join(repoRoot, "dist", "web"),
   };
 }

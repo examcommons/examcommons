@@ -1,5 +1,6 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import { randomBytes } from "node:crypto";
+import { isIP } from "node:net";
 import fs from "node:fs";
 import path from "node:path";
 import { AttemptStore } from "./attempts";
@@ -48,7 +49,18 @@ const tokensOf = (item: AttemptItem): string[] => {
   return item.optionTokens;
 };
 
-export interface AppOptions { packsDirs: string[]; dataDir: string; webDir?: string; rng?: Rng; now?: () => Date }
+export interface AppOptions { packsDirs: string[]; dataDir: string; webDir?: string; host?: string; allowedHosts?: string[]; rng?: Rng; now?: () => Date }
+
+function requestHost(value: string | undefined): string | null {
+  if (!value) return null;
+  const host = value.toLowerCase();
+  if (host.startsWith("[")) {
+    const match = /^\[([^\]]+)\](?::\d+)?$/.exec(host);
+    return match && isIP(match[1]!) === 6 ? match[1]! : null;
+  }
+  if (isIP(host) === 6) return host;
+  return /^([^:\s]+)(?::\d+)?$/.exec(host)?.[1] ?? null;
+}
 
 export function createApp(opts: AppOptions) {
   const rng = opts.rng ?? Math.random;
@@ -128,6 +140,13 @@ export function createApp(opts: AppOptions) {
   };
 
   const app = express();
+  const allowedHosts = new Set(["localhost", "127.0.0.1", "::1", ...(opts.allowedHosts ?? []).map((host) => host.trim().toLowerCase())]);
+  if (opts.host && opts.host !== "0.0.0.0" && opts.host !== "::") allowedHosts.add(opts.host.toLowerCase());
+  app.use((req, res, next) => {
+    const host = requestHost(req.headers.host);
+    if (host && allowedHosts.has(host)) return next();
+    res.status(421).type("text/plain").send("Host not allowed. Set EXAMCOMMONS_ALLOWED_HOSTS to allow this name.");
+  });
   // Backup and restore carry their own JSON parser (restore takes a large body), so they come before the default one.
   app.use("/api", backupRouter({
     attempts: store, notes: new NoteStore(opts.dataDir), flags, now,

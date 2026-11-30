@@ -8,6 +8,8 @@ A useful report says what you did, what you expected and what happened, and name
 
 ## What counts as a vulnerability
 
+The server checks each request's Host header and refuses names it does not serve, which prevents a DNS-rebinding page from using the learner's browser to read local endpoints such as `/api/backup`. Loopback names are always accepted; set `EXAMCOMMONS_ALLOWED_HOSTS` for any other name used to reach the app.
+
 Exam Commons runs on one person's machine and has no accounts, so the usual web-service concerns are narrow. The following are in scope:
 
 - **An answer that reaches the client before the user answers.** The app's central guarantee is that while an attempt is open, for an unanswered question the client never receives `correct`, `rationale`, `sources` or `strongestDistractor`, and it never sees a pack's real option ids (it sees per-attempt tokens). A leak of any of these, from any endpoint, in any mode, while the attempt is open, is a vulnerability. Once an attempt is finished, its results show every item with its answer and rationale, including items left unanswered by an early finish; that is by design (the Results screen in `docs/DESIGN.md`) and not a leak. The practice and mock-exam results are only meaningful because of this property.
