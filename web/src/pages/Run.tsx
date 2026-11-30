@@ -5,7 +5,7 @@ import type { AnswerFeedback, CurrentResponse } from "../../../shared/types";
 import { QuestionNotes } from "../Notes";
 import { ReportQuestion } from "../Participation";
 import FlagToggle from "../FlagToggle";
-import { Loading, fmtClock, usePageTitle } from "../util";
+import { HELD_ANSWER_NOTICE, Loading, fmtClock, usePageTitle } from "../util";
 
 function Countdown({ deadline, serverNow, onExpire }: { deadline: string; serverNow: string; onExpire: () => void }) {
   const offset = useRef(new Date(serverNow).getTime() - Date.now());
@@ -39,6 +39,7 @@ export default function Run() {
   const shownAt = useRef(Date.now());
   const heading = useRef<HTMLHeadingElement>(null);
   const feedbackHeading = useRef<HTMLHeadingElement>(null);
+  const heldNotice = useRef<HTMLDivElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
   const endButton = useRef<HTMLButtonElement>(null);
   const yesButton = useRef<HTMLButtonElement>(null);
@@ -80,14 +81,14 @@ export default function Run() {
     if (questionKey) heading.current?.focus();
   }, [questionKey]);
 
-  // Feedback appears below the options, often below the fold on a phone: bring it into view and
-  // put focus on its heading, where Enter moves on.
+  // Feedback can appear below the fold. Focus the visible notice or heading, where Enter moves on.
   useEffect(() => {
-    const h = feedbackHeading.current;
-    if (!feedback || !h) return;
-    h.focus({ preventScroll: true });
+    if (!feedback) return;
+    const target = feedback.held ? heldNotice.current : feedbackHeading.current;
+    target?.focus({ preventScroll: true });
     // "nearest" shows the whole section when it fits, keeping as much of the marked options above it as possible.
-    h.parentElement?.scrollIntoView({ block: "nearest" });
+    const section = feedback.held ? target : target?.parentElement;
+    section?.scrollIntoView({ block: "nearest" });
   }, [feedback]);
 
   // The confirmation replaces "End early": focus its first button, and return to "End early" on cancel.
@@ -145,8 +146,8 @@ export default function Run() {
   if (!cur) return <Loading error={error} />;
   const a = cur.attempt;
   const q = cur.question;
-  const subTitle = feedback && pack.data?.domains.flatMap((d) => d.subdomains).find((s) => s.id === feedback.subdomain);
-  const hasGuide = feedback && pack.data?.guide.subdomains.includes(feedback.subdomain);
+  const subTitle = feedback && !feedback.held && pack.data?.domains.flatMap((d) => d.subdomains).find((s) => s.id === feedback.subdomain);
+  const hasGuide = feedback && !feedback.held && pack.data?.guide.subdomains.includes(feedback.subdomain);
 
   return (
     <div className="run">
@@ -169,7 +170,7 @@ export default function Run() {
         <legend><h1 tabIndex={-1} ref={heading} className="stem">{q.stem}</h1></legend>
         <div className="options">
           {q.options.map((o, i) => {
-            const state = feedback ? (o.id === feedback.correctOption ? "right" : o.id === selected ? "wrong" : "") : "";
+            const state = feedback && !feedback.held ? (o.id === feedback.correctOption ? "right" : o.id === selected ? "wrong" : "") : "";
             return (
               <label key={o.id} className={`option ${selected === o.id ? "chosen" : ""} ${state}`}>
                 <input type="radio" name="answer" value={o.id} checked={selected === o.id} onChange={() => setSelected(o.id)} />
@@ -198,29 +199,35 @@ export default function Run() {
       </div>
 
       {feedback && (
-        <section className={`feedback ${feedback.correct ? "right" : "wrong"}`}>
-          <h2 tabIndex={-1} ref={feedbackHeading}>{feedback.correct ? "Correct" : "Not quite"}</h2>
-          <p>{feedback.rationale}</p>
-          {feedback.sources.length > 0 && (
-            <p><strong>Sources:</strong> {feedback.sources.join("; ")}</p>
-          )}
-          {hasGuide && (
-            <p>
-              {/* The page opens in a new tab; focus moves to "Next question" so Enter moves on, as the hint says. */}
-              <Link
-                to={`/p/${a.packId}/guide/subdomain/${feedback.subdomain}`} target="_blank"
-                onClick={() => setTimeout(() => nextButton.current?.focus(), 0)}
-              >
-                Guide: {subTitle ? `${subTitle.id} ${subTitle.title}` : feedback.subdomain}
-              </Link>{" "}
-              (opens in a new tab)
-            </p>
-          )}
-          {/* Only here, after the answer is checked: an open exam's question screen never links out. */}
-          <ReportQuestion packId={a.packId} questionId={q.id} />
-        </section>
+        feedback.held ? (
+          <div className="notice" role="status" tabIndex={-1} ref={heldNotice}>
+            {HELD_ANSWER_NOTICE}
+          </div>
+        ) : (
+          <section className={`feedback ${feedback.correct ? "right" : "wrong"}`}>
+            <h2 tabIndex={-1} ref={feedbackHeading}>{feedback.correct ? "Correct" : "Not quite"}</h2>
+            <p>{feedback.rationale}</p>
+            {feedback.sources.length > 0 && (
+              <p><strong>Sources:</strong> {feedback.sources.join("; ")}</p>
+            )}
+            {hasGuide && (
+              <p>
+                {/* The page opens in a new tab; focus moves to "Next question" so Enter moves on, as the hint says. */}
+                <Link
+                  to={`/p/${a.packId}/guide/subdomain/${feedback.subdomain}`} target="_blank"
+                  onClick={() => setTimeout(() => nextButton.current?.focus(), 0)}
+                >
+                  Guide: {subTitle ? `${subTitle.id} ${subTitle.title}` : feedback.subdomain}
+                </Link>{" "}
+                (opens in a new tab)
+              </p>
+            )}
+            {/* Only here, after the answer is checked: an open exam's question screen never links out. */}
+            <ReportQuestion packId={a.packId} questionId={q.id} />
+          </section>
+        )
       )}
-      {feedback && <QuestionNotes key={q.id} packId={a.packId} questionId={q.id} label="this question" />}
+      {feedback && !feedback.held && <QuestionNotes key={q.id} packId={a.packId} questionId={q.id} label="this question" />}
 
       {error && <p role="alert" className="error">{error}</p>}
       <div className="actions">

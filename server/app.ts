@@ -1,15 +1,16 @@
 import express, { type NextFunction, type Request, type Response } from "express";
 import { randomBytes } from "node:crypto";
+import { isIP } from "node:net";
 import fs from "node:fs";
 import path from "node:path";
 import { AttemptStore } from "./attempts";
 import { notesRouter, NoteStore } from "./notes";
 import { backupRouter } from "./backup";
 import { FlagStore } from "./flags";
-import { studyQuestions, QUIZ_SOURCES } from "./review-sets";
+import { openExamHolds, studyQuestions, QUIZ_SOURCES } from "./review-sets";
 import { studyRoutes } from "./study-routes";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
-import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, type Rng } from "./sampling";
+import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, topicPool, type Rng } from "./sampling";
 import { summarize } from "./scoring";
 import type { Attempt, AttemptItem, Question } from "./schema";
 import { APP_NOTICE } from "../shared/notice";
@@ -48,7 +49,18 @@ const tokensOf = (item: AttemptItem): string[] => {
   return item.optionTokens;
 };
 
-export interface AppOptions { packsDirs: string[]; dataDir: string; webDir?: string; rng?: Rng; now?: () => Date }
+export interface AppOptions { packsDirs: string[]; dataDir: string; webDir?: string; host?: string; allowedHosts?: string[]; rng?: Rng; now?: () => Date }
+
+function requestHost(value: string | undefined): string | null {
+  if (!value) return null;
+  const host = value.toLowerCase();
+  if (host.startsWith("[")) {
+    const match = /^\[([^\]]+)\](?::\d+)?$/.exec(host);
+    return match && isIP(match[1]!) === 6 ? match[1]! : null;
+  }
+  if (isIP(host) === 6) return host;
+  return /^([^:\s]+)(?::\d+)?$/.exec(host)?.[1] ?? null;
+}
 
 export function createApp(opts: AppOptions) {
   const rng = opts.rng ?? Math.random;
@@ -128,6 +140,13 @@ export function createApp(opts: AppOptions) {
   };
 
   const app = express();
+  const allowedHosts = new Set(["localhost", "127.0.0.1", "::1", ...(opts.allowedHosts ?? []).map((host) => host.trim().toLowerCase())]);
+  if (opts.host && opts.host !== "0.0.0.0" && opts.host !== "::") allowedHosts.add(opts.host.toLowerCase());
+  app.use((req, res, next) => {
+    const host = requestHost(req.headers.host);
+    if (host && allowedHosts.has(host)) return next();
+    res.status(421).type("text/plain").send("Host not allowed. Set EXAMCOMMONS_ALLOWED_HOSTS to allow this name.");
+  });
   // Backup and restore carry their own JSON parser (restore takes a large body), so they come before the default one.
   app.use("/api", backupRouter({
     attempts: store, notes: new NoteStore(opts.dataDir), flags, now,
@@ -222,18 +241,18 @@ export function createApp(opts: AppOptions) {
     let limit: number | null = null;
     let note: string | null = null;
     const source = b.source ?? "topics";
-    if (!QUIZ_SOURCES.includes(source)) throw new HttpError(400, `unknown source "${String(source)}"`);
-    if (source !== "topics" && b.mode !== "quiz") throw new HttpError(400, "only a quiz can draw from missed or flagged questions");
+    if (!QUIZ_SOURCES.includes(source)) throw new HttpError(400, `Unknown source "${String(source)}"`);
+    if (source !== "topics" && b.mode !== "quiz") throw new HttpError(400, "Only a quiz can draw from missed or flagged questions");
 
     if (b.mode === "exam" && b.formId) {
       const f = p.def.forms.find((x) => x.id === b.formId);
-      if (!f) throw new HttpError(400, `unknown form "${b.formId}"`);
+      if (!f) throw new HttpError(400, `Unknown form "${b.formId}"`);
       kind = "form"; formId = f.id; title = f.title;
       questionIds = f.questionIds;
       limit = f.timeLimitMinutes ?? null;
     } else if (b.mode === "exam" && b.mock) {
       const sel = mockExam(p, includeDrafts, rng);
-      if (!sel.questions.length) throw new HttpError(400, "the pack has no questions to draw from");
+      if (!sel.questions.length) throw new HttpError(400, "The pack has no questions to draw from");
       kind = "mock"; title = "Mock exam";
       questionIds = sel.questions.map((q) => q.id);
       limit = mockTimeLimit(p, questionIds.length);
@@ -241,34 +260,53 @@ export function createApp(opts: AppOptions) {
     } else if (b.mode === "quiz") {
       const count = Math.max(1, Math.min(500, Math.floor(Number(b.count) || 10)));
       if (b.subdomains !== undefined && (!Array.isArray(b.subdomains) || b.subdomains.some((s) => typeof s !== "string"))) {
-        throw new HttpError(400, "subdomains must be an array of subdomain id strings");
+        throw new HttpError(400, "Subdomains must be an array of subdomain id strings");
       }
       const subs = b.subdomains ?? [];
-      for (const s of subs) if (!p.subdomainDomain.has(s)) throw new HttpError(400, `unknown subdomain "${s}"`);
+      for (const s of subs) if (!p.subdomainDomain.has(s)) throw new HttpError(400, `Unknown subdomain "${s}"`);
       let qs: Question[];
+      let heldCount = 0;
       if (source === "topics") {
-        qs = quizSelection(p, subs, count, includeDrafts, rng);
-        if (!qs.length) throw new HttpError(400, "no questions match that selection");
+        // Leave out questions unanswered in an open exam of this pack so quiz feedback cannot reveal them.
+        const heldIds = openExamHolds(store.list())({ packId: p.def.id, finishedAt: null });
+        const matching = topicPool(p, subs, includeDrafts);
+        heldCount = matching.filter((q) => heldIds.has(q.id)).length;
+        qs = quizSelection(p, subs, count, includeDrafts, rng, heldIds);
+        if (!qs.length) {
+          throw new HttpError(400, heldCount
+            ? "The matching questions are all unanswered in an exam you have not finished. Finish or end that exam first."
+            : "No questions match that selection.");
+        }
         title = "Quiz";
       } else {
-        if (subs.length) throw new HttpError(400, "subdomains apply only to a quiz drawn from topics");
+        if (subs.length) throw new HttpError(400, "Subdomains apply only to a quiz drawn from topics");
         // The server builds the set from finished attempts and stored flags; the client names no questions.
         const { questions: pool, held } = studyQuestions(p, source, store.list(), flags.ids(p.def.id), includeDrafts);
+        heldCount = held;
         if (!pool.length) {
           throw new HttpError(400, held
-            ? `the ${source === "missed" ? "missed" : "flagged"} questions are all unanswered in an exam you have not finished: finish or end that exam first`
+            ? `The ${source === "missed" ? "missed" : "flagged"} questions are all unanswered in an exam you have not finished. Finish or end that exam first.`
             : source === "missed"
-              ? "there are no missed questions to review: finish an exam or quiz first, or answer them correctly already"
-              : "there are no flagged questions: flag a question for later first");
+              ? "There are no missed questions to review. Finish an exam or quiz first, or answer them correctly already."
+              : "There are no flagged questions. Flag a question for later first.");
         }
         qs = spread(pool, count, rng);
         title = source === "missed" ? "Review my misses" : "Flagged questions";
       }
       kind = "quiz";
       questionIds = qs.map((q) => q.id);
-      if (qs.length < count) note = `Only ${qs.length} questions match that selection.`;
+      const notes: string[] = [];
+      if (qs.length < count) {
+        notes.push(heldCount > 0
+          ? `Only ${qs.length} ${qs.length === 1 ? "question is" : "questions are"} available.`
+          : `Only ${qs.length} ${qs.length === 1 ? "question matches" : "questions match"} that selection.`);
+      }
+      if (heldCount > 0) {
+        notes.push(`${heldCount} ${heldCount === 1 ? "question was" : "questions were"} held back because ${heldCount === 1 ? "it is" : "they are"} unanswered in an exam you have not finished.`);
+      }
+      if (notes.length) note = notes.join(" ");
     } else {
-      throw new HttpError(400, "choose a form, a mock exam or a quiz");
+      throw new HttpError(400, "Choose a form, a mock exam or a quiz");
     }
 
     const attempt: Attempt = {
@@ -294,14 +332,26 @@ export function createApp(opts: AppOptions) {
 
   api.get("/attempts", (req, res) => {
     const packId = typeof req.query.packId === "string" ? req.query.packId : null;
-    const body: AttemptListItem[] = store
-      .list()
+    const all = store.list();
+    const heldFor = openExamHolds(all);
+    const body: AttemptListItem[] = all
       .filter((a) => !packId || a.packId === packId)
-      .map((a) => ({
-        id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, title: a.title, startedAt: a.startedAt,
-        finishedAt: a.finishedAt, total: a.items.length,
-        answered: a.items.filter((i) => i.answer !== null).length, summary: a.summary ?? null,
-      }));
+      .map((a) => {
+        let summary = a.summary ?? null;
+        const held = heldFor(a);
+        const visible = held.size ? a.items.filter((it) => !held.has(it.questionId)) : a.items;
+        const heldCount = a.items.length - visible.length;
+        // Recompute the listed score without held items so the score cannot reveal their answers.
+        if (summary && a.finishedAt !== null && heldCount > 0) {
+          const p = registry.packs.get(a.packId);
+          summary = p ? summarize(p, visible) : null;
+        }
+        return {
+          id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, title: a.title, startedAt: a.startedAt,
+          finishedAt: a.finishedAt, total: a.items.length,
+          answered: a.items.filter((i) => i.answer !== null).length, heldCount, summary,
+        };
+      });
     res.json(body);
   });
 
@@ -355,11 +405,15 @@ export function createApp(opts: AppOptions) {
     const answered = a.items.filter((i) => i.answer !== null).length;
     const body: AnswerResponse = { ok: true, answered, total: a.items.length, done: answered === a.items.length };
     if (a.mode === "quiz") {
-      body.feedback = {
-        correct: item.correct,
-        correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)?.id ?? "")] ?? "",
-        rationale: q.rationale, sources: q.sources, subdomain: q.subdomain,
-      };
+      // Never send the key, correctness, rationale or sources while an open exam of this pack has this question unanswered.
+      const held = openExamHolds(store.list())(a);
+      body.feedback = held.has(q.id)
+        ? { held: true }
+        : {
+            correct: item.correct,
+            correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)?.id ?? "")] ?? "",
+            rationale: q.rationale, sources: q.sources, subdomain: q.subdomain,
+          };
     }
     res.json(body);
   });
@@ -382,26 +436,42 @@ export function createApp(opts: AppOptions) {
     if (!a.finishedAt) throw new HttpError(409, "attempt is not finished");
     const p = packOf(a.packId);
     const flagged = flags.ids(a.packId);
+    const held = openExamHolds(store.list())(a);
+    const hasHeld = a.items.some((it) => held.has(it.questionId));
     const review: ReviewItem[] = a.items.map((it, index) => {
       const q = questionOf(a, it);
       const letterOf = (oid: string | null | undefined) => {
         const i = oid == null ? -1 : it.optionOrder.indexOf(oid);
         return i < 0 ? null : letter(i);
       };
-      return {
+      const base = {
         index, questionId: q.id, subdomain: q.subdomain, stem: q.stem,
+        answer: letterOf(it.answer), guess: it.guess, secondsSpent: it.secondsSpent,
+        flagged: flagged.has(q.id),
+      };
+      if (held.has(q.id)) {
+        return {
+          ...base,
+          held: true,
+          options: it.optionOrder.map((oid, i) => ({ letter: letter(i), text: optionOf(q, oid, a).text })),
+        };
+      }
+      return {
+        ...base,
         options: it.optionOrder.map((oid, i) => {
           const o = optionOf(q, oid, a);
           return { letter: letter(i), text: o.text, correct: o.correct === true };
         }),
-        answer: letterOf(it.answer), guess: it.guess, correct: it.correct, secondsSpent: it.secondsSpent,
-        flagged: flagged.has(q.id),
+        correct: it.correct,
         strongestDistractor: letterOf(q.strongestDistractor), rationale: q.rationale, sources: q.sources,
       };
     });
     const idx = a.timerExpiredAtIndex;
-    const inTime = idx === null ? null : { answered: idx, score: idx ? summarize(p, a.items.slice(0, idx)).overall.score : 0 };
-    const body: ResultsResponse = { attempt: progress(a), summary: a.summary ?? summarize(p, a.items), inTime, review };
+    const inTimeItems = idx === null ? [] : a.items.slice(0, idx).filter((it) => !held.has(it.questionId));
+    const inTime = idx === null ? null : { answered: idx, score: inTimeItems.length ? summarize(p, inTimeItems).overall.score : null };
+    // Compute the returned summary over non-held items only so the score cannot reveal a held answer; the stored summary stays intact.
+    const summary = hasHeld ? summarize(p, a.items.filter((it) => !held.has(it.questionId))) : (a.summary ?? summarize(p, a.items));
+    const body: ResultsResponse = { attempt: progress(a), summary, inTime, review };
     res.json(body);
   });
 

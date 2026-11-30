@@ -71,7 +71,7 @@ describe("starting a quiz", () => {
     const { app } = setup();
     for (const subdomains of ["1.1", { a: 1 }, [1, 2], ["1.1", null]]) {
       const r = await request(app).post("/api/attempts").send({ packId: "example", mode: "quiz", subdomains }).expect(400);
-      expect(r.body.error).toMatch(/subdomains must be an array/);
+      expect(r.body.error).toMatch(/^Subdomains must be an array/);
     }
   });
 });

@@ -58,6 +58,12 @@ describe("quizSelection", () => {
   it("uses every subdomain when none is chosen", () => {
     expect(quizSelection(pack, [], 12, false, mulberry32(7))).toHaveLength(12);
   });
+  it("leaves out excluded question ids", () => {
+    const exclude = new Set(["ex-0001", "ex-0004"]);
+    const qs = quizSelection(pack, [], 12, false, mulberry32(8), exclude);
+    expect(qs).toHaveLength(10);
+    for (const id of exclude) expect(qs.map((q) => q.id)).not.toContain(id);
+  });
 });
 
 describe("mockPlan", () => {

@@ -65,9 +65,10 @@ export interface GuidePage { title: string; markdown: string }
 export type QuizSource = "topics" | "missed" | "flagged";
 /**
  * How many questions a study set holds, with reviewed questions only and with drafts too. Both leave
- * out the questions still unanswered in an open exam of the pack; `held` is how many those are.
+ * out the questions still unanswered in an open exam of the pack; `held` (reviewed only) and
+ * `heldWithDrafts` (drafts included) count how many those are.
  */
-export interface StudyCounts { reviewed: number; withDrafts: number; held: number }
+export interface StudyCounts { reviewed: number; withDrafts: number; held: number; heldWithDrafts: number }
 export interface StudySets { missed: StudyCounts; flagged: StudyCounts }
 export interface Flag { questionId: string; at: string }
 export interface FlagList { flags: Flag[] }
@@ -114,14 +115,20 @@ export interface CurrentResponse { attempt: AttemptProgress; index: number; ques
 
 /** `answer` is the token of the chosen option, as sent in ClientQuestion. */
 export interface AnswerRequest { answer: string; guess: boolean; secondsSpent: number }
-export interface AnswerFeedback {
-  correct: boolean;
-  /** Token of the keyed option. */
-  correctOption: string;
-  rationale: string;
-  sources: string[];
-  subdomain: string;
-}
+export type AnswerFeedback =
+  | {
+      held?: false;
+      correct: boolean;
+      /** Token of the keyed option. */
+      correctOption: string;
+      rationale: string;
+      sources: string[];
+      subdomain: string;
+    }
+  | {
+      /** Set when another open exam of the pack holds this question. */
+      held: true;
+    };
 export interface AnswerResponse { ok: true; answered: number; total: number; done: boolean; feedback?: AnswerFeedback }
 
 export interface Score { asked: number; correct: number; guessed: number; points: number; score: number }
@@ -143,29 +150,41 @@ export interface Summary {
   studyNext: StudyItem[];
 }
 
-export interface ReviewItem {
+interface ReviewItemBase {
   index: number;
   questionId: string;
   subdomain: string;
   stem: string;
-  /** Options in the order they were presented, labeled A, B, C... */
-  options: { letter: string; text: string; correct: boolean }[];
   /** Display letter of the chosen option, or null when unanswered. */
   answer: string | null;
   guess: boolean;
-  correct: boolean;
   secondsSpent: number;
   /** Whether the learner has flagged this question for later. */
   flagged: boolean;
-  /** Display letter of the strongest distractor, when the pack names one. */
-  strongestDistractor: string | null;
-  rationale: string;
-  sources: string[];
 }
+
+export type ReviewItem =
+  | (ReviewItemBase & {
+      held?: false;
+      /** Options in the order they were presented, labeled A, B, C... */
+      options: { letter: string; text: string; correct: boolean }[];
+      correct: boolean;
+      /** Display letter of the strongest distractor, when the pack names one. */
+      strongestDistractor: string | null;
+      rationale: string;
+      sources: string[];
+    })
+  | (ReviewItemBase & {
+      /** Set when another open exam of the pack holds this question. */
+      held: true;
+      /** Options in the order they were presented, labeled A, B, C..., without their `correct` flags. */
+      options: { letter: string; text: string }[];
+    });
 export interface ResultsResponse {
   attempt: AttemptProgress;
   summary: Summary;
-  inTime: { answered: number; score: number } | null;
+  /** The recorded cutoff and the score over visible in-time items, if any. */
+  inTime: { answered: number; score: number | null } | null;
   review: ReviewItem[];
 }
 
@@ -179,5 +198,6 @@ export interface AttemptListItem {
   finishedAt: string | null;
   total: number;
   answered: number;
+  heldCount: number;
   summary: Summary | null;
 }

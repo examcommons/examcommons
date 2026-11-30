@@ -42,6 +42,10 @@ export function coverage(summary: Summary, pack: PackMeta): number {
 
 export const pct = (x: number) => `${Math.round(x * 100)}%`;
 
+export const HELD_ANSWER_NOTICE = "This question is also in an exam you have not finished, so its answer stays hidden until that exam ends or answers it.";
+
+export const hiddenAnswersNote = (count: number) => `Leaving out ${count} hidden ${count === 1 ? "answer" : "answers"}.`;
+
 export const RATING_LABEL: Record<Rating, string> = { 1: "1 of 3: needs work", 2: "2 of 3: developing", 3: "3 of 3: solid" };
 export const RATING_SHORT: Record<Rating, string> = { 1: "Needs work", 2: "Developing", 3: "Solid" };
 

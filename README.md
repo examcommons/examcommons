@@ -144,6 +144,8 @@ docker compose down         # stops it
 
 Packs and data stay on your machine. `docker-compose.yml` mounts `./packs-local` (put your own packs there, one folder per pack) at `/packs`, and keeps your attempts, notes and flags in a Docker volume at `/data`, which works on a fresh clone with no setup. Docker prefixes the volume with the project name (`examcommons_examcommons-data` for a default clone; `docker volume ls` shows it). To copy them out, run `docker compose cp examcommons:/data ./data-export`, or download a backup from the About page. The image includes every pack in `packs/`, runs as a non-root user and is published on `127.0.0.1` only. To keep them in a folder you can open instead, change the volume line in `docker-compose.yml` to `./data:/data` and, on Linux, run `mkdir -p data && chown 1000 data` first (the container's user is uid 1000, and Docker would otherwise create `data` owned by root).
 
+If you change the Docker port binding or listen address to reach the app by a name other than localhost, add `EXAMCOMMONS_ALLOWED_HOSTS` with that name to the service's `environment` section.
+
 The app loads every pack under `packs/`, a growing catalog of community-built exam packs grouped by provider (`packs/<provider>/<exam>/`). A small fictional pack in `examples/example-pack` shows the whole pack format; the app does not list it. To look at it in the app, run `EXAMCOMMONS_PACKS_DIR=examples ./start.sh`. To add packs you are still drafting, point `EXAMCOMMONS_PACKS_DIR` at them (see below).
 
 For development, `npm run dev` runs the API on port 5317 and Vite on port 5318. Open http://localhost:5318, which proxies `/api` to the server.
@@ -158,6 +160,7 @@ Set these in the environment or in a `.env` file in the repo root. `.env` is git
 | `EXAMCOMMONS_DATA_DIR` | Where your attempts, notes and flags are written, as plain JSON | `./data` |
 | `EXAMCOMMONS_PORT` | Server port | `5317` |
 | `EXAMCOMMONS_HOST` | Address to listen on. Leave it alone unless you run in a container. | `127.0.0.1` |
+| `EXAMCOMMONS_ALLOWED_HOSTS` | Additional host names accepted in requests, separated by commas. | None |
 
 ```sh
 EXAMCOMMONS_PACKS_DIR=./packs:/path/to/my/packs

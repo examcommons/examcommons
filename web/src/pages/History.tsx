@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
 import type { AttemptListItem, PackMeta } from "../../../shared/types";
-import { EmptyState, Loading, coverage, fmtDate, pct, usePageTitle } from "../util";
+import { EmptyState, Loading, coverage, fmtDate, hiddenAnswersNote, pct, usePageTitle } from "../util";
 
 /** A short date, with the time only where there is room for it. */
 function DateCell({ iso }: { iso: string }) {
@@ -108,8 +108,15 @@ export default function History() {
                   <td className="nowrap wide-only"><DateCell iso={a.startedAt} /></td>
                   <td>{a.title}<small className="narrow-only muted"><DateCell iso={a.startedAt} /></small></td>
                   <td className="num wide-only">{a.answered}/{a.total}</td>
-                  <td className="num">{a.summary ? pct(a.summary.overall.score) : "in progress"}</td>
-                  <td className="num wide-only">{a.summary ? <>{pct(a.summary.readiness)}{coverage(a.summary, pack.data!) < 1 && <> (partial)</>}</> : "-"}</td>
+                  <td className="num">
+                    {!a.finishedAt ? "in progress" : a.summary && a.summary.overall.asked > 0 ? (
+                      <>
+                        {pct(a.summary.overall.score)}
+                        {a.heldCount > 0 && <><br /><small className="muted">{hiddenAnswersNote(a.heldCount)}</small></>}
+                      </>
+                    ) : "-"}
+                  </td>
+                  <td className="num wide-only">{a.summary && a.summary.overall.asked > 0 ? <>{pct(a.summary.readiness)}{coverage(a.summary, pack.data!) < 1 && <> (partial)</>}</> : "-"}</td>
                   <td><Link to={a.finishedAt ? `/results/${a.id}` : `/attempt/${a.id}`}>{a.finishedAt ? "Results" : "Resume"}</Link></td>
                 </tr>
               ))}

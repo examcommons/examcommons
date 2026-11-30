@@ -79,10 +79,17 @@ export function mockExam(pack: Pack, includeDrafts: boolean, rng: Rng): MockSele
   return { questions: shuffle(picked, rng), requested, short: false };
 }
 
-/** A focus quiz: up to `count` questions from the chosen subdomains (all subdomains when none are chosen). */
-export function quizSelection(pack: Pack, subdomains: string[], count: number, includeDrafts: boolean, rng: Rng): Question[] {
+/** Eligible questions for a topic quiz: in the chosen subdomains (or all when none are chosen), respecting drafts. */
+export function topicPool(pack: Pack, subdomains: string[], includeDrafts: boolean): Question[] {
   const chosen = new Set(subdomains);
-  const pool = pack.questions.filter((q) => (chosen.size === 0 || chosen.has(q.subdomain)) && (includeDrafts || q.status === "reviewed"));
+  return pack.questions.filter((q) => (chosen.size === 0 || chosen.has(q.subdomain)) && (includeDrafts || q.status === "reviewed"));
+}
+
+/** A focus quiz: up to `count` questions from the chosen subdomains (all subdomains when none are chosen), leaving out excluded ids. */
+export function quizSelection(
+  pack: Pack, subdomains: string[], count: number, includeDrafts: boolean, rng: Rng, exclude?: ReadonlySet<string>,
+): Question[] {
+  const pool = exclude?.size ? topicPool(pack, subdomains, includeDrafts).filter((q) => !exclude.has(q.id)) : topicPool(pack, subdomains, includeDrafts);
   return spread(pool, count, rng);
 }
 
