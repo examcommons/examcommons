@@ -147,7 +147,7 @@ export default function Results() {
             <input type="checkbox" checked={showAll} onChange={(e) => setShowAll(e.target.checked)} /> Show every answered question ({answered.length}), not only missed or guessed ({flagged.length})
           </label>
         )}
-        {answered.length > 0 && shown.length === 0 && <p>No missed or guessed questions.</p>}
+        {answered.length > 0 && shown.length === 0 && <p>{held.length > 0 ? "No missed or guessed questions among the visible answers." : "No missed or guessed questions."}</p>}
         <NotesError store={notes} />
         {display.map((r) => <ReviewCard key={r.index} r={r} pack={p} notes={notes} />)}
         {unanswered.length > 0 && (
