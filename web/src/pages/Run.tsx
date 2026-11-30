@@ -39,6 +39,7 @@ export default function Run() {
   const shownAt = useRef(Date.now());
   const heading = useRef<HTMLHeadingElement>(null);
   const feedbackHeading = useRef<HTMLHeadingElement>(null);
+  const heldNotice = useRef<HTMLDivElement>(null);
   const nextButton = useRef<HTMLButtonElement>(null);
   const endButton = useRef<HTMLButtonElement>(null);
   const yesButton = useRef<HTMLButtonElement>(null);
@@ -80,14 +81,14 @@ export default function Run() {
     if (questionKey) heading.current?.focus();
   }, [questionKey]);
 
-  // Feedback appears below the options, often below the fold on a phone: bring it into view and
-  // put focus on its heading, where Enter moves on.
+  // Feedback can appear below the fold. Focus the visible notice or heading, where Enter moves on.
   useEffect(() => {
-    const h = feedbackHeading.current;
-    if (!feedback || !h) return;
-    h.focus({ preventScroll: true });
+    if (!feedback) return;
+    const target = feedback.held ? heldNotice.current : feedbackHeading.current;
+    target?.focus({ preventScroll: true });
     // "nearest" shows the whole section when it fits, keeping as much of the marked options above it as possible.
-    h.parentElement?.scrollIntoView({ block: "nearest" });
+    const section = feedback.held ? target : target?.parentElement;
+    section?.scrollIntoView({ block: "nearest" });
   }, [feedback]);
 
   // The confirmation replaces "End early": focus its first button, and return to "End early" on cancel.
@@ -199,8 +200,7 @@ export default function Run() {
 
       {feedback && (
         feedback.held ? (
-          <div className="notice" role="status">
-            <h2 tabIndex={-1} ref={feedbackHeading} className="sr-only">Answer hidden</h2>
+          <div className="notice" role="status" tabIndex={-1} ref={heldNotice}>
             {HELD_ANSWER_NOTICE}
           </div>
         ) : (

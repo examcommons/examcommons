@@ -5,7 +5,7 @@ import type { PackMeta, ReviewItem } from "../../../shared/types";
 import { NotesError, NotesFor, useNotes, type NotesStore } from "../Notes";
 import FlagToggle from "../FlagToggle";
 import { ReportQuestion } from "../Participation";
-import { HELD_ANSWER_NOTICE, Loading, RatingBadge, NotReachedBadge, partialNote, coverage, fmtClock, fmtDate, pct, subdomainTitle, usePageTitle, ResourcesLink } from "../util";
+import { HELD_ANSWER_NOTICE, Loading, RatingBadge, NotReachedBadge, partialNote, coverage, fmtClock, fmtDate, hiddenAnswersNote, pct, subdomainTitle, usePageTitle, ResourcesLink } from "../util";
 
 export default function Results() {
   const { id = "" } = useParams();
@@ -18,6 +18,7 @@ export default function Results() {
   const { attempt: a, summary: s, review, inTime } = res.data;
   const p = pack.data;
   const held = review.filter((r) => r.held);
+  const heldInTime = inTime ? held.filter((r) => r.index < inTime.answered).length : 0;
   const answered = review.filter((r) => !r.held && r.answer !== null);
   const unanswered = review.filter((r) => !r.held && r.answer === null);
   const flagged = answered.filter((r) => !r.held && (!r.correct || r.guess));
@@ -34,13 +35,19 @@ export default function Results() {
       {held.length > 0 && (
         <p className="notice" role="status">
           {held.length === 1 ? "1 question in this attempt is" : `${held.length} questions in this attempt are`} also in an exam you have not finished, so{" "}
-          {held.length === 1 ? "it is left out of the scores below and its answer stays" : "they are left out of the scores below and their answers stay"} hidden until that exam ends.
+          {held.length === 1
+            ? "it is left out of the scores below and its answer stays hidden until that exam ends or answers it."
+            : "they are left out of the scores below and their answers stay hidden until the exam ends or answers them."}
         </p>
       )}
       {inTime && (
         <p className="notice" role="status">
-          Time ran out at question {inTime.answered + 1}. {inTime.answered} questions were answered in time
-          {inTime.answered ? ` (${pct(inTime.score)} of available credit)` : ""}; the rest were answered without a timer and are included below.
+          Time ran out at question {inTime.answered + 1}. {inTime.answered} {inTime.answered === 1 ? "question was" : "questions were"} answered in time
+          {inTime.score !== null ? ` (${pct(inTime.score)} of available credit)` : ""}.{" "}
+          {heldInTime > 0 && (inTime.score === null
+            ? "The in-time score is hidden while an exam is in progress. "
+            : `${hiddenAnswersNote(heldInTime)} `)}
+          Any later answers were untimed.
         </p>
       )}
 

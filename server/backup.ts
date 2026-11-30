@@ -3,6 +3,7 @@ import { z } from "zod";
 import type { AttemptStore } from "./attempts";
 import { flagSchema, type FlagStore } from "./flags";
 import { noteSchema, type NoteStore } from "./notes";
+import { openExamHolds } from "./review-sets";
 import { attemptSchema } from "./schema";
 import { BACKUP_FORMAT, BACKUP_VERSION, RESTORE_MAX_BYTES, type MergeCount, type RestoreResult } from "../shared/backup";
 import { NOTES_PER_PACK_MAX } from "../shared/notes";
@@ -89,9 +90,17 @@ export function backupRouter(deps: BackupDeps): Router {
   const r = Router();
 
   r.get("/backup", (_req, res) => {
-    // An open attempt's items hold pack option ids and, once answered, `correct`. Only finished
-    // attempts, whose results are shown in full anyway, leave the server in this file.
-    const finished = attempts.list().filter((a) => a.finishedAt !== null);
+    // The export contains complete attempt records, including pack option ids and correctness.
+    // Open attempts are excluded. Refuse the whole download if any finished record has held items.
+    const all = attempts.list();
+    const finished = all.filter((a) => a.finishedAt !== null);
+    const heldFor = openExamHolds(all);
+    if (finished.some((a) => {
+      const held = heldFor(a);
+      return held.size > 0 && a.items.some((it) => held.has(it.questionId));
+    })) {
+      throw fail(409, "Finish or end the open exam before downloading a backup. Some answers are still hidden.");
+    }
     const group = <T>(ids: string[], read: (id: string) => T[]) => {
       const out: Record<string, T[]> = {};
       for (const id of ids) {

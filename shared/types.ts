@@ -126,7 +126,7 @@ export type AnswerFeedback =
       subdomain: string;
     }
   | {
-      /** Set when the question is still unanswered in an open exam of the same pack. */
+      /** Set when another open exam of the pack holds this question. */
       held: true;
     };
 export interface AnswerResponse { ok: true; answered: number; total: number; done: boolean; feedback?: AnswerFeedback }
@@ -175,7 +175,7 @@ export type ReviewItem =
       sources: string[];
     })
   | (ReviewItemBase & {
-      /** Set when the question is still unanswered in an open exam of the same pack. */
+      /** Set when another open exam of the pack holds this question. */
       held: true;
       /** Options in the order they were presented, labeled A, B, C..., without their `correct` flags. */
       options: { letter: string; text: string }[];
@@ -183,7 +183,8 @@ export type ReviewItem =
 export interface ResultsResponse {
   attempt: AttemptProgress;
   summary: Summary;
-  inTime: { answered: number; score: number } | null;
+  /** The recorded cutoff and the score over visible in-time items, if any. */
+  inTime: { answered: number; score: number | null } | null;
   review: ReviewItem[];
 }
 
@@ -197,5 +198,6 @@ export interface AttemptListItem {
   finishedAt: string | null;
   total: number;
   answered: number;
+  heldCount: number;
   summary: Summary | null;
 }

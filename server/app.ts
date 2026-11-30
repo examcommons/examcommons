@@ -7,7 +7,7 @@ import { AttemptStore } from "./attempts";
 import { notesRouter, NoteStore } from "./notes";
 import { backupRouter } from "./backup";
 import { FlagStore } from "./flags";
-import { heldForOpenExams, studyQuestions, QUIZ_SOURCES } from "./review-sets";
+import { openExamHolds, studyQuestions, QUIZ_SOURCES } from "./review-sets";
 import { studyRoutes } from "./study-routes";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
 import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, topicPool, type Rng } from "./sampling";
@@ -241,18 +241,18 @@ export function createApp(opts: AppOptions) {
     let limit: number | null = null;
     let note: string | null = null;
     const source = b.source ?? "topics";
-    if (!QUIZ_SOURCES.includes(source)) throw new HttpError(400, `unknown source "${String(source)}"`);
-    if (source !== "topics" && b.mode !== "quiz") throw new HttpError(400, "only a quiz can draw from missed or flagged questions");
+    if (!QUIZ_SOURCES.includes(source)) throw new HttpError(400, `Unknown source "${String(source)}"`);
+    if (source !== "topics" && b.mode !== "quiz") throw new HttpError(400, "Only a quiz can draw from missed or flagged questions");
 
     if (b.mode === "exam" && b.formId) {
       const f = p.def.forms.find((x) => x.id === b.formId);
-      if (!f) throw new HttpError(400, `unknown form "${b.formId}"`);
+      if (!f) throw new HttpError(400, `Unknown form "${b.formId}"`);
       kind = "form"; formId = f.id; title = f.title;
       questionIds = f.questionIds;
       limit = f.timeLimitMinutes ?? null;
     } else if (b.mode === "exam" && b.mock) {
       const sel = mockExam(p, includeDrafts, rng);
-      if (!sel.questions.length) throw new HttpError(400, "the pack has no questions to draw from");
+      if (!sel.questions.length) throw new HttpError(400, "The pack has no questions to draw from");
       kind = "mock"; title = "Mock exam";
       questionIds = sel.questions.map((q) => q.id);
       limit = mockTimeLimit(p, questionIds.length);
@@ -260,35 +260,35 @@ export function createApp(opts: AppOptions) {
     } else if (b.mode === "quiz") {
       const count = Math.max(1, Math.min(500, Math.floor(Number(b.count) || 10)));
       if (b.subdomains !== undefined && (!Array.isArray(b.subdomains) || b.subdomains.some((s) => typeof s !== "string"))) {
-        throw new HttpError(400, "subdomains must be an array of subdomain id strings");
+        throw new HttpError(400, "Subdomains must be an array of subdomain id strings");
       }
       const subs = b.subdomains ?? [];
-      for (const s of subs) if (!p.subdomainDomain.has(s)) throw new HttpError(400, `unknown subdomain "${s}"`);
+      for (const s of subs) if (!p.subdomainDomain.has(s)) throw new HttpError(400, `Unknown subdomain "${s}"`);
       let qs: Question[];
       let heldCount = 0;
       if (source === "topics") {
         // Leave out questions unanswered in an open exam of this pack so quiz feedback cannot reveal them.
-        const heldIds = heldForOpenExams(store.list(), p.def.id);
+        const heldIds = openExamHolds(store.list())({ packId: p.def.id, finishedAt: null });
         const matching = topicPool(p, subs, includeDrafts);
         heldCount = matching.filter((q) => heldIds.has(q.id)).length;
         qs = quizSelection(p, subs, count, includeDrafts, rng, heldIds);
         if (!qs.length) {
           throw new HttpError(400, heldCount
-            ? "the matching questions are all unanswered in an exam you have not finished: finish or end that exam first"
-            : "no questions match that selection");
+            ? "The matching questions are all unanswered in an exam you have not finished. Finish or end that exam first."
+            : "No questions match that selection.");
         }
         title = "Quiz";
       } else {
-        if (subs.length) throw new HttpError(400, "subdomains apply only to a quiz drawn from topics");
+        if (subs.length) throw new HttpError(400, "Subdomains apply only to a quiz drawn from topics");
         // The server builds the set from finished attempts and stored flags; the client names no questions.
         const { questions: pool, held } = studyQuestions(p, source, store.list(), flags.ids(p.def.id), includeDrafts);
         heldCount = held;
         if (!pool.length) {
           throw new HttpError(400, held
-            ? `the ${source === "missed" ? "missed" : "flagged"} questions are all unanswered in an exam you have not finished: finish or end that exam first`
+            ? `The ${source === "missed" ? "missed" : "flagged"} questions are all unanswered in an exam you have not finished. Finish or end that exam first.`
             : source === "missed"
-              ? "there are no missed questions to review: finish an exam or quiz first, or answer them correctly already"
-              : "there are no flagged questions: flag a question for later first");
+              ? "There are no missed questions to review. Finish an exam or quiz first, or answer them correctly already."
+              : "There are no flagged questions. Flag a question for later first.");
         }
         qs = spread(pool, count, rng);
         title = source === "missed" ? "Review my misses" : "Flagged questions";
@@ -296,13 +296,17 @@ export function createApp(opts: AppOptions) {
       kind = "quiz";
       questionIds = qs.map((q) => q.id);
       const notes: string[] = [];
-      if (qs.length < count) notes.push(`Only ${qs.length} ${qs.length === 1 ? "question matches" : "questions match"} that selection.`);
+      if (qs.length < count) {
+        notes.push(heldCount > 0
+          ? `Only ${qs.length} ${qs.length === 1 ? "question is" : "questions are"} available.`
+          : `Only ${qs.length} ${qs.length === 1 ? "question matches" : "questions match"} that selection.`);
+      }
       if (heldCount > 0) {
         notes.push(`${heldCount} ${heldCount === 1 ? "question was" : "questions were"} held back because ${heldCount === 1 ? "it is" : "they are"} unanswered in an exam you have not finished.`);
       }
       if (notes.length) note = notes.join(" ");
     } else {
-      throw new HttpError(400, "choose a form, a mock exam or a quiz");
+      throw new HttpError(400, "Choose a form, a mock exam or a quiz");
     }
 
     const attempt: Attempt = {
@@ -329,31 +333,23 @@ export function createApp(opts: AppOptions) {
   api.get("/attempts", (req, res) => {
     const packId = typeof req.query.packId === "string" ? req.query.packId : null;
     const all = store.list();
-    const heldByPack = new Map<string, Set<string>>();
-    const heldFor = (pid: string) => {
-      let s = heldByPack.get(pid);
-      if (!s) {
-        s = heldForOpenExams(all, pid);
-        heldByPack.set(pid, s);
-      }
-      return s;
-    };
+    const heldFor = openExamHolds(all);
     const body: AttemptListItem[] = all
       .filter((a) => !packId || a.packId === packId)
       .map((a) => {
         let summary = a.summary ?? null;
-        if (summary && a.finishedAt) {
-          const held = heldFor(a.packId);
-          // Recompute over non-held items so a short attempt's listed score cannot reveal a held answer.
-          if (a.items.some((it) => held.has(it.questionId))) {
-            const p = registry.packs.get(a.packId);
-            summary = p ? summarize(p, a.items.filter((it) => !held.has(it.questionId))) : null;
-          }
+        const held = heldFor(a);
+        const visible = held.size ? a.items.filter((it) => !held.has(it.questionId)) : a.items;
+        const heldCount = a.items.length - visible.length;
+        // Recompute the listed score without held items so the score cannot reveal their answers.
+        if (summary && a.finishedAt !== null && heldCount > 0) {
+          const p = registry.packs.get(a.packId);
+          summary = p ? summarize(p, visible) : null;
         }
         return {
           id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, title: a.title, startedAt: a.startedAt,
           finishedAt: a.finishedAt, total: a.items.length,
-          answered: a.items.filter((i) => i.answer !== null).length, summary,
+          answered: a.items.filter((i) => i.answer !== null).length, heldCount, summary,
         };
       });
     res.json(body);
@@ -410,7 +406,7 @@ export function createApp(opts: AppOptions) {
     const body: AnswerResponse = { ok: true, answered, total: a.items.length, done: answered === a.items.length };
     if (a.mode === "quiz") {
       // Never send the key, correctness, rationale or sources while an open exam of this pack has this question unanswered.
-      const held = heldForOpenExams(store.list(), a.packId, a.id);
+      const held = openExamHolds(store.list())(a);
       body.feedback = held.has(q.id)
         ? { held: true }
         : {
@@ -440,8 +436,7 @@ export function createApp(opts: AppOptions) {
     if (!a.finishedAt) throw new HttpError(409, "attempt is not finished");
     const p = packOf(a.packId);
     const flagged = flags.ids(a.packId);
-    // Withhold revealing fields for any question still unanswered in an open exam of the same pack.
-    const held = heldForOpenExams(store.list(), a.packId, a.id);
+    const held = openExamHolds(store.list())(a);
     const hasHeld = a.items.some((it) => held.has(it.questionId));
     const review: ReviewItem[] = a.items.map((it, index) => {
       const q = questionOf(a, it);
@@ -472,8 +467,8 @@ export function createApp(opts: AppOptions) {
       };
     });
     const idx = a.timerExpiredAtIndex;
-    const inTimeItems = idx === null ? null : (hasHeld ? a.items.slice(0, idx).filter((it) => !held.has(it.questionId)) : a.items.slice(0, idx));
-    const inTime = inTimeItems === null ? null : { answered: inTimeItems.length, score: inTimeItems.length ? summarize(p, inTimeItems).overall.score : 0 };
+    const inTimeItems = idx === null ? [] : a.items.slice(0, idx).filter((it) => !held.has(it.questionId));
+    const inTime = idx === null ? null : { answered: idx, score: inTimeItems.length ? summarize(p, inTimeItems).overall.score : null };
     // Compute the returned summary over non-held items only so the score cannot reveal a held answer; the stored summary stays intact.
     const summary = hasHeld ? summarize(p, a.items.filter((it) => !held.has(it.questionId))) : (a.summary ?? summarize(p, a.items));
     const body: ResultsResponse = { attempt: progress(a), summary, inTime, review };

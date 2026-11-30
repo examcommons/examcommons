@@ -5,7 +5,7 @@ import type { StartRequest } from "../../../shared/types";
 import { realExamText } from "../../../shared/examFacts";
 import { GetInvolved } from "../Participation";
 import ProfileSection from "../ProfileSection";
-import { EmptyState, Loading, coverage, fmtDate, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
+import { EmptyState, Loading, coverage, fmtDate, hiddenAnswersNote, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
 
 export default function Home() {
   const { packId = "" } = useParams();
@@ -93,30 +93,37 @@ export default function Home() {
                   <span><strong>{latest.title}</strong> <span className="muted">{fmtDate(latest.finishedAt!)}</span></span>
                   <Link className="res-link" to={`/results/${latest.id}`}>Open results<span className="sr-only"> of {latest.title}</span></Link>
                 </p>
-                <div className="stats compact">
-                  <div className="stat">
-                    <span className="n">{pct(latest.summary.readiness)}</span>
-                    <span>readiness{coverage(latest.summary, p) < 1 && <> (for the domains covered only)</>}</span>
-                  </div>
-                  <div className="stat">
-                    <span className="n">{pct(latest.summary.overall.score)}</span>
-                    <span>overall, {latest.summary.overall.correct} of {latest.summary.overall.asked} correct</span>
-                  </div>
-                </div>
-                {latest.summary.studyNext.length > 0 && (
+                {latest.summary.overall.asked > 0 ? (
                   <>
-                    <h3>Weakest subdomains</h3>
-                    <ol className="plain list-rows">
-                      {latest.summary.studyNext.slice(0, 5).map((s) => (
-                        <li key={s.subdomain}>
-                          {p.guide.subdomains.includes(s.subdomain)
-                            ? <Link to={`/p/${packId}/guide/subdomain/${s.subdomain}`}>{subdomainTitle(p, s.subdomain)}</Link>
-                            : subdomainTitle(p, s.subdomain)}{" "}
-                          <RatingBadge rating={s.rating} />
-                        </li>
-                      ))}
-                    </ol>
+                    <div className="stats compact">
+                      <div className="stat">
+                        <span className="n">{pct(latest.summary.readiness)}</span>
+                        <span>readiness{coverage(latest.summary, p) < 1 && <> (for the domains covered only)</>}</span>
+                      </div>
+                      <div className="stat">
+                        <span className="n">{pct(latest.summary.overall.score)}</span>
+                        <span>overall, {latest.summary.overall.correct} of {latest.summary.overall.asked} correct</span>
+                      </div>
+                    </div>
+                    {latest.heldCount > 0 && <p className="muted">{hiddenAnswersNote(latest.heldCount)}</p>}
+                    {latest.summary.studyNext.length > 0 && (
+                      <>
+                        <h3>Weakest subdomains</h3>
+                        <ol className="plain list-rows">
+                          {latest.summary.studyNext.slice(0, 5).map((s) => (
+                            <li key={s.subdomain}>
+                              {p.guide.subdomains.includes(s.subdomain)
+                                ? <Link to={`/p/${packId}/guide/subdomain/${s.subdomain}`}>{subdomainTitle(p, s.subdomain)}</Link>
+                                : subdomainTitle(p, s.subdomain)}{" "}
+                              <RatingBadge rating={s.rating} />
+                            </li>
+                          ))}
+                        </ol>
+                      </>
+                    )}
                   </>
+                ) : (
+                  <p className="muted">Answers hidden while an exam is in progress.</p>
                 )}
               </div>
             )}
@@ -125,6 +132,7 @@ export default function Home() {
                 <p>
                   Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
                   {latestQuiz.summary.overall.asked} correct) on the {Object.keys(latestQuiz.summary.bySubdomain).length === 1 ? "subdomain" : "subdomains"} it covered.{" "}
+                  {latestQuiz.heldCount > 0 && `${hiddenAnswersNote(latestQuiz.heldCount)} `}
                   <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
                 </p>
               ) : (
