@@ -48,7 +48,7 @@ export default function QuizSetup() {
   if (!pack.data || (!sets.data && !sets.error)) return <Loading error={pack.error ?? sets.error} />;
   const p = pack.data;
   const setSize = (id: QuizSource) => (id === "topics" || !sets.data ? 0 : sets.data[id][drafts ? "withDrafts" : "reviewed"]);
-  const heldOf = (id: QuizSource) => (id === "topics" || !sets.data ? 0 : sets.data[id].held);
+  const heldOf = (id: QuizSource) => (id === "topics" || !sets.data ? 0 : sets.data[id][drafts ? "heldWithDrafts" : "held"]);
   // A set that has run dry (for example after hiding drafts) falls back to topics rather than leaving a disabled choice selected.
   const source: QuizSource = chosen !== "topics" && setSize(chosen) === 0 ? "topics" : chosen;
   const toggle = (ids: string[], on: boolean) =>

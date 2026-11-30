@@ -7,10 +7,10 @@ import { AttemptStore } from "./attempts";
 import { notesRouter, NoteStore } from "./notes";
 import { backupRouter } from "./backup";
 import { FlagStore } from "./flags";
-import { studyQuestions, QUIZ_SOURCES } from "./review-sets";
+import { heldForOpenExams, studyQuestions, QUIZ_SOURCES } from "./review-sets";
 import { studyRoutes } from "./study-routes";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
-import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, type Rng } from "./sampling";
+import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, topicPool, type Rng } from "./sampling";
 import { summarize } from "./scoring";
 import type { Attempt, AttemptItem, Question } from "./schema";
 import { APP_NOTICE } from "../shared/notice";
@@ -265,14 +265,24 @@ export function createApp(opts: AppOptions) {
       const subs = b.subdomains ?? [];
       for (const s of subs) if (!p.subdomainDomain.has(s)) throw new HttpError(400, `unknown subdomain "${s}"`);
       let qs: Question[];
+      let heldCount = 0;
       if (source === "topics") {
-        qs = quizSelection(p, subs, count, includeDrafts, rng);
-        if (!qs.length) throw new HttpError(400, "no questions match that selection");
+        // Leave out questions unanswered in an open exam of this pack so quiz feedback cannot reveal them.
+        const heldIds = heldForOpenExams(store.list(), p.def.id);
+        const matching = topicPool(p, subs, includeDrafts);
+        heldCount = matching.filter((q) => heldIds.has(q.id)).length;
+        qs = quizSelection(p, subs, count, includeDrafts, rng, heldIds);
+        if (!qs.length) {
+          throw new HttpError(400, heldCount
+            ? "the matching questions are all unanswered in an exam you have not finished: finish or end that exam first"
+            : "no questions match that selection");
+        }
         title = "Quiz";
       } else {
         if (subs.length) throw new HttpError(400, "subdomains apply only to a quiz drawn from topics");
         // The server builds the set from finished attempts and stored flags; the client names no questions.
         const { questions: pool, held } = studyQuestions(p, source, store.list(), flags.ids(p.def.id), includeDrafts);
+        heldCount = held;
         if (!pool.length) {
           throw new HttpError(400, held
             ? `the ${source === "missed" ? "missed" : "flagged"} questions are all unanswered in an exam you have not finished: finish or end that exam first`
@@ -285,7 +295,12 @@ export function createApp(opts: AppOptions) {
       }
       kind = "quiz";
       questionIds = qs.map((q) => q.id);
-      if (qs.length < count) note = `Only ${qs.length} questions match that selection.`;
+      const notes: string[] = [];
+      if (qs.length < count) notes.push(`Only ${qs.length} ${qs.length === 1 ? "question matches" : "questions match"} that selection.`);
+      if (heldCount > 0) {
+        notes.push(`${heldCount} ${heldCount === 1 ? "question was" : "questions were"} held back because ${heldCount === 1 ? "it is" : "they are"} unanswered in an exam you have not finished.`);
+      }
+      if (notes.length) note = notes.join(" ");
     } else {
       throw new HttpError(400, "choose a form, a mock exam or a quiz");
     }
@@ -313,14 +328,34 @@ export function createApp(opts: AppOptions) {
 
   api.get("/attempts", (req, res) => {
     const packId = typeof req.query.packId === "string" ? req.query.packId : null;
-    const body: AttemptListItem[] = store
-      .list()
+    const all = store.list();
+    const heldByPack = new Map<string, Set<string>>();
+    const heldFor = (pid: string) => {
+      let s = heldByPack.get(pid);
+      if (!s) {
+        s = heldForOpenExams(all, pid);
+        heldByPack.set(pid, s);
+      }
+      return s;
+    };
+    const body: AttemptListItem[] = all
       .filter((a) => !packId || a.packId === packId)
-      .map((a) => ({
-        id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, title: a.title, startedAt: a.startedAt,
-        finishedAt: a.finishedAt, total: a.items.length,
-        answered: a.items.filter((i) => i.answer !== null).length, summary: a.summary ?? null,
-      }));
+      .map((a) => {
+        let summary = a.summary ?? null;
+        if (summary && a.finishedAt) {
+          const held = heldFor(a.packId);
+          // Recompute over non-held items so a short attempt's listed score cannot reveal a held answer.
+          if (a.items.some((it) => held.has(it.questionId))) {
+            const p = registry.packs.get(a.packId);
+            summary = p ? summarize(p, a.items.filter((it) => !held.has(it.questionId))) : null;
+          }
+        }
+        return {
+          id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, title: a.title, startedAt: a.startedAt,
+          finishedAt: a.finishedAt, total: a.items.length,
+          answered: a.items.filter((i) => i.answer !== null).length, summary,
+        };
+      });
     res.json(body);
   });
 
@@ -374,11 +409,15 @@ export function createApp(opts: AppOptions) {
     const answered = a.items.filter((i) => i.answer !== null).length;
     const body: AnswerResponse = { ok: true, answered, total: a.items.length, done: answered === a.items.length };
     if (a.mode === "quiz") {
-      body.feedback = {
-        correct: item.correct,
-        correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)?.id ?? "")] ?? "",
-        rationale: q.rationale, sources: q.sources, subdomain: q.subdomain,
-      };
+      // Never send the key, correctness, rationale or sources while an open exam of this pack has this question unanswered.
+      const held = heldForOpenExams(store.list(), a.packId, a.id);
+      body.feedback = held.has(q.id)
+        ? { held: true }
+        : {
+            correct: item.correct,
+            correctOption: tokens[item.optionOrder.indexOf(q.options.find((o) => o.correct)?.id ?? "")] ?? "",
+            rationale: q.rationale, sources: q.sources, subdomain: q.subdomain,
+          };
     }
     res.json(body);
   });
@@ -401,26 +440,43 @@ export function createApp(opts: AppOptions) {
     if (!a.finishedAt) throw new HttpError(409, "attempt is not finished");
     const p = packOf(a.packId);
     const flagged = flags.ids(a.packId);
+    // Withhold revealing fields for any question still unanswered in an open exam of the same pack.
+    const held = heldForOpenExams(store.list(), a.packId, a.id);
+    const hasHeld = a.items.some((it) => held.has(it.questionId));
     const review: ReviewItem[] = a.items.map((it, index) => {
       const q = questionOf(a, it);
       const letterOf = (oid: string | null | undefined) => {
         const i = oid == null ? -1 : it.optionOrder.indexOf(oid);
         return i < 0 ? null : letter(i);
       };
-      return {
+      const base = {
         index, questionId: q.id, subdomain: q.subdomain, stem: q.stem,
+        answer: letterOf(it.answer), guess: it.guess, secondsSpent: it.secondsSpent,
+        flagged: flagged.has(q.id),
+      };
+      if (held.has(q.id)) {
+        return {
+          ...base,
+          held: true,
+          options: it.optionOrder.map((oid, i) => ({ letter: letter(i), text: optionOf(q, oid, a).text })),
+        };
+      }
+      return {
+        ...base,
         options: it.optionOrder.map((oid, i) => {
           const o = optionOf(q, oid, a);
           return { letter: letter(i), text: o.text, correct: o.correct === true };
         }),
-        answer: letterOf(it.answer), guess: it.guess, correct: it.correct, secondsSpent: it.secondsSpent,
-        flagged: flagged.has(q.id),
+        correct: it.correct,
         strongestDistractor: letterOf(q.strongestDistractor), rationale: q.rationale, sources: q.sources,
       };
     });
     const idx = a.timerExpiredAtIndex;
-    const inTime = idx === null ? null : { answered: idx, score: idx ? summarize(p, a.items.slice(0, idx)).overall.score : 0 };
-    const body: ResultsResponse = { attempt: progress(a), summary: a.summary ?? summarize(p, a.items), inTime, review };
+    const inTimeItems = idx === null ? null : (hasHeld ? a.items.slice(0, idx).filter((it) => !held.has(it.questionId)) : a.items.slice(0, idx));
+    const inTime = inTimeItems === null ? null : { answered: inTimeItems.length, score: inTimeItems.length ? summarize(p, inTimeItems).overall.score : 0 };
+    // Compute the returned summary over non-held items only so the score cannot reveal a held answer; the stored summary stays intact.
+    const summary = hasHeld ? summarize(p, a.items.filter((it) => !held.has(it.questionId))) : (a.summary ?? summarize(p, a.items));
+    const body: ResultsResponse = { attempt: progress(a), summary, inTime, review };
     res.json(body);
   });
 
