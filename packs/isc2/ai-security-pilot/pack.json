@@ -1083,7 +1083,7 @@
       "url": "https://github.com/port502/isc2-AI-Cert-Book",
       "category": "community",
       "cost": "free",
-      "note": "A free study guide (PDF, CC BY-SA 4.0) by a pilot volunteer, drafted with Claude from the public outline: a chapter per domain, flashcards and two 160-question practice exams. Checks held up, but it uses the 2025 OWASP LLM Top 10 numbering and splits Domain 1 into sections the outline does not have, so check the outline for numbering.",
+      "note": "A free study guide (PDF, CC BY-SA 4.0) that a pilot volunteer wrote before sitting the exam, from the public outline and frameworks only, drafted with Claude: a chapter per domain, flashcards and two 160-question practice exams. Our spot checks of its facts and answer keys found no errors, but it uses the 2025 OWASP LLM Top 10 numbering and splits Domain 1 into sections the outline does not have, so go by the outline's numbering.",
       "lastChecked": "2026-12-01"
     },
     {
@@ -1217,7 +1217,7 @@
         "3.2",
         "2.4"
       ],
-      "note": "The payment card standard the outline names; card data must stay out of prompts, logs and training sets.",
+      "note": "The payment card standard the outline names. An AI system that stores, processes or transmits card data is in PCI DSS scope; keeping card data out of prompts, logs and training sets keeps AI components out of scope, and sensitive authentication data may never be stored after authorization.",
       "lastChecked": "2026-12-01"
     },
     {
@@ -1246,12 +1246,12 @@
       "title": "ISO/IEC 22989:2022 AI concepts and terminology (iso.org listing)",
       "url": "https://www.iso.org/standard/74296.html",
       "category": "free",
-      "cost": "paid",
+      "cost": "free",
       "subdomains": [
         "1.1",
         "2.1"
       ],
-      "note": "The international vocabulary for AI concepts used across the other AI standards.",
+      "note": "The international vocabulary for AI concepts used across the other AI standards; ISO offers it at no charge through its webstore.",
       "lastChecked": "2026-12-01"
     },
     {

@@ -154,6 +154,8 @@ describe("bot-blocking hosts", () => {
   it("lists the known hosts in one place", () => {
     expect(BOT_BLOCKING_HOSTS).toContain("www.iso.org");
     expect(BOT_BLOCKING_HOSTS).toContain("iso.org");
+    expect(BOT_BLOCKING_HOSTS).toContain("www.hhs.gov");
+    expect(BOT_BLOCKING_HOSTS).toContain("help.offsec.com");
   });
   it("reports a 403 or 429 on a listed host as unverified, not failed", async () => {
     expect(await checkUrl(`${base}/blocked`, listed)).toMatchObject({ ok: false, unverified: true, status: 403 });
