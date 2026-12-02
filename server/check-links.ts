@@ -12,6 +12,8 @@ export const CONCURRENCY = 4;
 export const BOT_BLOCKING_HOSTS: readonly string[] = [
   "www.iso.org", // answers non-browser clients with 403
   "iso.org", // the bare domain redirects to www.iso.org and is blocked the same way
+  "www.hhs.gov", // its CDN answers some automated requests with 403, from CI runners and at times locally
+  "help.offsec.com", // OffSec's help center answers automated clients with 403
 ];
 /** The statuses a bot-blocking host uses to refuse an automated client. */
 export const BOT_BLOCK_STATUSES: readonly number[] = [403, 429];
