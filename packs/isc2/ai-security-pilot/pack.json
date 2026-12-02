@@ -1077,6 +1077,229 @@
       ],
       "note": "The reference open-source library for evasion, poisoning, extraction and inference attacks and defenses on classic ML models.",
       "lastChecked": "2026-11-12"
+    },
+    {
+      "title": "Unofficial Study Guide: ISC2 AI Security Certification Pilot Exam (port502, GitHub)",
+      "url": "https://github.com/port502/isc2-AI-Cert-Book",
+      "category": "community",
+      "cost": "free",
+      "note": "A free study guide (PDF, CC BY-SA 4.0) by a pilot volunteer, drafted with Claude from the public outline: a chapter per domain, flashcards and two 160-question practice exams. Checks held up, but it uses the 2025 OWASP LLM Top 10 numbering and splits Domain 1 into sections the outline does not have, so check the outline for numbering.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.6",
+        "5.7",
+        "6.1"
+      ],
+      "note": "The adversary-technique knowledge base ATLAS is modeled on; the shared vocabulary for TTP registers, kill-chain reconstruction and attribution.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "RFC 8693: OAuth 2.0 Token Exchange",
+      "url": "https://www.rfc-editor.org/rfc/rfc8693.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.5",
+        "4.6"
+      ],
+      "note": "The IETF standard for exchanging a user's token for a narrower, delegated one, the basis of on-behalf-of access for agents.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "SPIFFE: Secure Production Identity Framework for Everyone",
+      "url": "https://spiffe.io/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.5",
+        "4.7"
+      ],
+      "note": "The CNCF standard for verifiable workload identities without stored secrets, matching the outline's non-human identity bullets.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "C2PA Specifications",
+      "url": "https://spec.c2pa.org/specifications/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.6",
+        "6.6"
+      ],
+      "note": "The Content Credentials standard for signed provenance on media, behind synthetic-content labeling and deepfake disclosure.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "SPDX Specification 3.0.1 (AI and Dataset profiles)",
+      "url": "https://spdx.github.io/spdx-spec/v3.0.1/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.5",
+        "6.3",
+        "3.7"
+      ],
+      "note": "The second major bill-of-materials format; its AI and Dataset profiles record models, training data and their provenance for an AIBOM.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "Sigstore model-transparency: model signing",
+      "url": "https://github.com/sigstore/model-transparency",
+      "category": "tool",
+      "cost": "free",
+      "subdomains": [
+        "3.6",
+        "3.7",
+        "6.3"
+      ],
+      "note": "Open-source signing and verification of ML model files with Sigstore, showing model signing and pedigree checks in practice.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "CVSS v4.0 Specification Document (FIRST)",
+      "url": "https://www.first.org/cvss/v4.0/specification-document",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.4",
+        "6.5"
+      ],
+      "note": "The severity scale used to triage findings; know that it measures technical severity, not contextual risk.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "Exploit Prediction Scoring System (EPSS) (FIRST)",
+      "url": "https://www.first.org/epss/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "5.4"
+      ],
+      "note": "Probability-of-exploitation scores that complement CVSS for context and consequence prioritization of AI pipeline vulnerabilities.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "Directive (EU) 2019/790 on copyright in the Digital Single Market (EUR-Lex)",
+      "url": "https://eur-lex.europa.eu/eli/dir/2019/790/oj",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "2.4",
+        "6.3"
+      ],
+      "note": "Sets the EU text and data mining exceptions and the rights-holder opt-out that AI Act copyright duties build on.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "HHS: Guidance Regarding Methods for De-identification of Protected Health Information",
+      "url": "https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2",
+        "2.4"
+      ],
+      "note": "The HIPAA Safe Harbor and Expert Determination methods, the outline's named US health privacy rule applied to training data.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "PCI DSS (PCI Security Standards Council)",
+      "url": "https://www.pcisecuritystandards.org/standards/pci-dss/",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.2",
+        "2.4"
+      ],
+      "note": "The payment card standard the outline names; card data must stay out of prompts, logs and training sets.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "ISO/IEC 42005:2025 AI system impact assessment (iso.org listing)",
+      "url": "https://www.iso.org/standard/42005",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "2.3"
+      ],
+      "note": "Guidance on assessing an AI system's impact on people and society; the public listing gives scope, and the standard must be bought.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "ISO/IEC 23894:2023 AI guidance on risk management (iso.org listing)",
+      "url": "https://www.iso.org/standard/77304.html",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "2.3"
+      ],
+      "note": "Applies ISO 31000 risk management to AI; the public listing gives scope, and the standard must be bought.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "ISO/IEC 22989:2022 AI concepts and terminology (iso.org listing)",
+      "url": "https://www.iso.org/standard/74296.html",
+      "category": "free",
+      "cost": "paid",
+      "subdomains": [
+        "1.1",
+        "2.1"
+      ],
+      "note": "The international vocabulary for AI concepts used across the other AI standards.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "Model Cards for Model Reporting (Mitchell et al., FAT* 2019)",
+      "url": "https://arxiv.org/abs/1810.03993",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.5",
+        "2.6"
+      ],
+      "note": "The paper that defined model cards, the model documentation artifact the outline names.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "Datasheets for Datasets (Gebru et al., CACM 2021)",
+      "url": "https://arxiv.org/abs/1803.09010",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "3.1",
+        "3.5"
+      ],
+      "note": "The standard template for documenting a dataset's origin, composition, collection and intended uses.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "Machine Unlearning (Bourtoule et al., IEEE S&P 2021)",
+      "url": "https://arxiv.org/abs/1912.03817",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.3",
+        "5.7"
+      ],
+      "note": "Introduces SISA training, the sharded design that makes removing a record's influence practical for the outline's unlearning bullets.",
+      "lastChecked": "2026-12-01"
+    },
+    {
+      "title": "CIS Benchmarks (Center for Internet Security)",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "category": "free",
+      "cost": "free",
+      "subdomains": [
+        "4.2"
+      ],
+      "note": "Consensus secure-configuration guides for the cloud, OS and container platforms that host AI workloads; free PDFs with registration.",
+      "lastChecked": "2026-12-01"
     }
   ],
   "rating": {
