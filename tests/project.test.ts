@@ -81,16 +81,31 @@ describe("the web client's server calls", () => {
 
 describe("the citation file", () => {
   // GitHub's "Cite this repository" and Zenodo's archive of each release read CITATION.cff, so it
-  // must name the same version and repository as package.json and the app.
-  const cff = read("CITATION.cff");
-  const field = (k: string) => cff.match(new RegExp(`^${k}:\\s*"?([^"\\n]+)"?\\s*$`, "m"))?.[1];
+  // must be well formed and name the same version, license and repository as the project. There is
+  // no YAML parser among the dependencies; these checks read top-level `key: value` lines, which is
+  // the only shape the file uses, and fail on a duplicated key or an unbalanced quote.
+  const lines = read("CITATION.cff").replace(/\r/g, "").split("\n");
+  const top = (k: string) =>
+    lines.filter((l) => l.startsWith(`${k}:`)).map((l) => l.slice(k.length + 1).trim().replace(/^(["'])(.*)\1$/, "$2"));
+  const pkg = JSON.parse(read("package.json"));
 
-  it("carries the package version", () => {
-    expect(field("version")).toBe(JSON.parse(read("package.json")).version);
+  it("has each required CFF 1.2.0 key once, and every author has a name", () => {
+    expect(top("cff-version")).toEqual(["1.2.0"]);
+    for (const k of ["message", "title", "authors"]) expect(top(k)).toHaveLength(1);
+    const from = lines.indexOf("authors:") + 1;
+    const end = lines.findIndex((l, i) => i >= from && /^\S/.test(l));
+    const entries = lines.slice(from, end).join("\n").split(/^ {2}- /m).slice(1);
+    expect(entries.length).toBeGreaterThan(0);
+    for (const e of entries) expect(e).toMatch(/^(family-names|name): \S/m);
   });
 
-  it("points at the one repository URL and the license in LICENSE", () => {
-    expect(field("repository-code")).toBe(REPO_URL);
-    expect(field("license")).toBe(JSON.parse(read("package.json")).license);
+  it("carries the package version", () => {
+    expect(top("version")).toEqual([pkg.version]);
+  });
+
+  it("points at the one repository URL, and names the license in package.json and LICENSE", () => {
+    expect(top("repository-code")).toEqual([REPO_URL]);
+    expect(top("license")).toEqual([pkg.license]);
+    expect(read("LICENSE").split("\n")[0]).toBe(`${pkg.license} License`);
   });
 });

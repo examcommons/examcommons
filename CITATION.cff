@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Exam Commons, please cite it using the metadata below."
 type: software
 title: "Exam Commons"
-abstract: "A self-hosted practice exam app with open, community-built study packs for certification exams. Every question is original and written from public information: published exam outlines, public reference lists and public standards."
+abstract: "A practice exam app you run on your own computer, with open, community-built study packs for certification exams. Every question is original and written only from publicly available information, such as published exam outlines, public reference lists and FAQs, and public standards and documentation."
 authors:
   - family-names: Pittman
     given-names: Daniel
