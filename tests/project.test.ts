@@ -78,3 +78,19 @@ describe("the web client's server calls", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("the citation file", () => {
+  // GitHub's "Cite this repository" and Zenodo's archive of each release read CITATION.cff, so it
+  // must name the same version and repository as package.json and the app.
+  const cff = read("CITATION.cff");
+  const field = (k: string) => cff.match(new RegExp(`^${k}:\\s*"?([^"\\n]+)"?\\s*$`, "m"))?.[1];
+
+  it("carries the package version", () => {
+    expect(field("version")).toBe(JSON.parse(read("package.json")).version);
+  });
+
+  it("points at the one repository URL and the license in LICENSE", () => {
+    expect(field("repository-code")).toBe(REPO_URL);
+    expect(field("license")).toBe(JSON.parse(read("package.json")).license);
+  });
+});
