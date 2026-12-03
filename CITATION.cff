@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Exam Commons, please cite it using the metadata below."
+type: software
+title: "Exam Commons"
+abstract: "A practice exam app you run on your own computer, with open, community-built study packs for certification exams. Every question is original and written only from publicly available information, such as published exam outlines, public reference lists and FAQs, and public standards and documentation."
+authors:
+  - family-names: Pittman
+    given-names: Daniel
+    orcid: "https://orcid.org/0000-0002-0888-3587"
+  - name: "Exam Commons contributors"
+version: 0.3.3
+license: MIT
+repository-code: "https://github.com/examcommons/examcommons"
+keywords:
+  - certification
+  - exam preparation
+  - practice exams
+  - open educational resources
