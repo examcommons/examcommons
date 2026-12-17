@@ -2108,24 +2108,24 @@
     "options": [
       {
         "id": "a",
-        "text": "Relabel a sample of each month's submissions by two analysts and resolve any disagreements"
+        "text": "Have two analysts independently relabel a sample of each month's submissions"
       },
       {
         "id": "b",
-        "text": "Hash each monthly training snapshot and verify the hash before every training run"
+        "text": "Hash the approved monthly snapshot and verify it before each training run"
       },
       {
         "id": "c",
-        "text": "Vet submissions by submitter history and screen them for feature-space outliers before training",
+        "text": "Weight samples by submitter history and hold back files from new submitters",
         "correct": true
       },
       {
         "id": "d",
-        "text": "Rate-limit the scoring API and return verdicts without confidence scores"
+        "text": "Remove duplicate files and train the classifier with differential privacy"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "This is clean-label poisoning: the attacker controls the samples but not their labels, so every poisoned sample is correctly labeled. NIST AI 100-2 gives exactly this setting (malware submitted to threat intelligence platforms, labeled by antivirus signatures) as the realistic case. Defenses have to act on the data itself: source vetting and provenance, and anomaly screening of the samples. More labelers (a) is the right answer to label flipping, but here the labels are already correct, so relabeling finds nothing. Hashing (b) proves the approved snapshot was not altered later, yet the poisoned files were in the snapshot when it was approved. Rate limiting and hiding confidence scores (d) slow query-based attacks such as extraction or evasion, not poisoning of training data.",
+    "rationale": "This is clean-label poisoning: the attacker controls the samples but not their labels, so every poisoned sample is correctly labeled. NIST AI 100-2 gives exactly this setting (malware submitted to threat intelligence platforms, labeled by antivirus signatures) as the realistic case. The defense has to act on where the data comes from: trust each sample according to its source's history and keep unvetted submitters' files out of training until they can be checked. More labelers (a) is the right answer to label flipping, but here the labels are already correct, so relabeling finds nothing. Hashing (b) proves the approved snapshot was not altered later, yet the poisoned files were in the snapshot when it was approved. Deduplication and differential privacy (d) reduce memorization and the risk of extracting training records; they do not keep crafted samples out of the training set.",
     "sources": [
       "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations, Section 2.1.3 (label limit) and Section 2.3.1 (clean-label poisoning, NISTAML.012)."
     ],
@@ -2141,24 +2141,24 @@
     "options": [
       {
         "id": "a",
-        "text": "It cannot succeed, because a backdoor needs the attacker to choose the target label"
+        "text": "It needs fewer poisoned samples, and a label review is unlikely to flag them"
       },
       {
         "id": "b",
-        "text": "It needs fewer poisoned samples, because correct labels make the trigger easier to learn"
+        "text": "It needs more poisoned samples, and a label review is unlikely to flag them",
+        "correct": true
       },
       {
         "id": "c",
-        "text": "It needs white-box access to the model weights to make up for the missing label control"
+        "text": "It needs more poisoned samples, and a label review is likely to flag them as mislabeled"
       },
       {
         "id": "d",
-        "text": "It needs more poisoned samples, but those samples will pass a review of their labels",
-        "correct": true
+        "text": "It needs about the same number of samples, but works only on models trained from scratch"
       }
     ],
-    "strongestDistractor": "a",
-    "rationale": "A clean-label backdoor is a backdoor attack in which the adversary cannot change the labels of the poisoned examples. NIST AI 100-2 notes that clean-label attacks typically need more poisoning samples to work, but the attack model is more realistic, and because every label is correct, label review does not reveal the poisoned samples. The belief that a backdoor needs label control (a) is the common misconception that clean-label research disproved. Fewer samples (b) reverses NIST's finding, and clean-label attacks do not require white-box access to the weights (c).",
+    "strongestDistractor": "c",
+    "rationale": "A clean-label backdoor is a backdoor attack in which the adversary cannot change the labels of the poisoned examples. NIST AI 100-2 notes that clean-label attacks typically need more poisoning samples to work, but the attack model is more realistic. Because the vendor assigns every label and the labels are correct, a label review has nothing to flag. Option c gets the sample count right but assumes the poisoned samples carry wrong labels, which is the ordinary, label-controlling backdoor. Fewer samples (a) reverses NIST's finding, and nothing limits clean-label backdoors to models trained from scratch (d).",
     "sources": [
       "NIST AI 100-2 E2025, Section 2.1.3 (label limit) and Section 2.3.3 (backdoor poisoning; clean-label backdoor, NISTAML.021)."
     ],

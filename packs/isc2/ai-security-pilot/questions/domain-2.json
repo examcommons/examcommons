@@ -2138,7 +2138,7 @@
     "options": [
       {
         "id": "a",
-        "text": "The vendor's internal fairness test results, kept on file and supplied to regulators on request"
+        "text": "A conformity assessment of the tool and its registration in a government database"
       },
       {
         "id": "b",
@@ -2147,15 +2147,15 @@
       },
       {
         "id": "c",
-        "text": "Impact ratios of at least four-fifths in every category, confirmed by the employer's own HR analysts"
+        "text": "An adverse impact analysis under the four-fifths rule, documented by the employer"
       },
       {
         "id": "d",
-        "text": "Notice to candidates and an alternative selection process for anyone who declines the tool"
+        "text": "A data protection impact assessment, and notice to candidates of the logic involved"
       }
     ],
-    "strongestDistractor": "d",
-    "rationale": "Local Law 144 bars employers and employment agencies from using an automated employment decision tool unless it has had a bias audit within one year of use, information about the audit is public, and candidates or employees have been notified. The audit must be by an independent auditor, and the employer, not the vendor, is responsible for it. Notice is required, but the city's rules state that nothing requires an alternative selection process (d). Vendor test results on file (a) are neither independent nor public. The law requires an audit and disclosure, not a passing result, and the employer's own staff are not independent auditors (c).",
+    "strongestDistractor": "c",
+    "rationale": "Local Law 144 bars employers and employment agencies from using an automated employment decision tool unless it has had a bias audit by an independent auditor within one year of use, a summary of the results is public, and candidates or employees have been notified. The employer, not the vendor, is responsible for the audit. The four-fifths analysis (c) comes from the federal EEOC Uniform Guidelines; the city's audit computes similar impact ratios, but the law requires an independent auditor and public disclosure, which an employer's own documented analysis does not supply. A conformity assessment and database registration (a) is what the EU AI Act asks of providers of high-risk systems, which include many hiring tools, and a DPIA with notice of the logic involved (d) comes from the GDPR. Neither is what this city law requires.",
     "sources": [
       "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools page and FAQ (https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page).",
       "Rules of the City of New York, Title 6, Sections 5-300 to 5-304 (AEDT rules; 5-304(a) on alternative selection processes)."
