@@ -2130,5 +2130,76 @@
       "unfairness-recognition-training"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-2050",
+    "subdomain": "2.6",
+    "stem": "An employer in New York City licenses a resume-screening tool that ranks applicants, and recruiters rely on its ranking to decide whom to interview. The vendor says the tool is \"bias-tested.\" Under NYC Local Law 144, what must be in place before the employer uses the tool?",
+    "options": [
+      {
+        "id": "a",
+        "text": "The vendor's internal fairness test results, kept on file and supplied to regulators on request"
+      },
+      {
+        "id": "b",
+        "text": "An independent bias audit from the past year, a public summary of it, and notice to candidates",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "Impact ratios of at least four-fifths in every category, confirmed by the employer's own HR analysts"
+      },
+      {
+        "id": "d",
+        "text": "Notice to candidates and an alternative selection process for anyone who declines the tool"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Local Law 144 bars employers and employment agencies from using an automated employment decision tool unless it has had a bias audit within one year of use, information about the audit is public, and candidates or employees have been notified. The audit must be by an independent auditor, and the employer, not the vendor, is responsible for it. Notice is required, but the city's rules state that nothing requires an alternative selection process (d). Vendor test results on file (a) are neither independent nor public. The law requires an audit and disclosure, not a passing result, and the employer's own staff are not independent auditors (c).",
+    "sources": [
+      "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools page and FAQ (https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page).",
+      "Rules of the City of New York, Title 6, Sections 5-300 to 5-304 (AEDT rules; 5-304(a) on alternative selection processes)."
+    ],
+    "tags": [
+      "nyc-local-law-144",
+      "bias-audit"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-2051",
+    "subdomain": "2.6",
+    "stem": "A bias audit of a promotion-screening tool used in New York City finds a selection rate of 50 percent for one sex category and 35 percent for the other. What impact ratio does the audit report for the lower category, and what does NYC Local Law 144 require the employer to do with it?",
+    "options": [
+      {
+        "id": "a",
+        "text": "0.15, and publish it in the audit summary; the law requires no specific corrective action"
+      },
+      {
+        "id": "b",
+        "text": "1.43, and publish it in the audit summary; the law requires no specific corrective action"
+      },
+      {
+        "id": "c",
+        "text": "0.70, and publish it in the audit summary; the law requires no specific corrective action",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "0.70, and stop using the tool until the ratio for every category reaches at least 0.80"
+      }
+    ],
+    "strongestDistractor": "d",
+    "rationale": "Under the city's rules, an impact ratio is a category's selection rate divided by the selection rate of the most selected category: 35 / 50 = 0.70. The summary of the most recent audit, including the impact ratios, must be made public. The 0.80 threshold in d is the EEOC's four-fifths rule of thumb for adverse impact, which the audit calculation mirrors, but Local Law 144 itself requires an audit and disclosure, not any particular result or action. The difference of the rates (a) and the inverted ratio (b) are not the defined measure.",
+    "sources": [
+      "Rules of the City of New York, Title 6, Section 5-300 (definition of impact ratio), 5-301 (bias audit) and 5-303 (published results).",
+      "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools FAQ.",
+      "29 C.F.R. 1607.4(D) (EEOC Uniform Guidelines, four-fifths rule)."
+    ],
+    "tags": [
+      "nyc-local-law-144",
+      "impact-ratio"
+    ],
+    "status": "draft"
   }
 ]

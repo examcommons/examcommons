@@ -2100,5 +2100,72 @@
       "gpai-downstream-information"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3050",
+    "subdomain": "3.3",
+    "stem": "A malware classifier is retrained each month on files that the public submits to a threat intelligence service, and each file's label comes from the service's antivirus signature engine. An attacker submits crafted files that are labeled correctly yet shift the model's decision boundary, and an audit confirms every label is accurate. Which control BEST addresses this attack?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Relabel a sample of each month's submissions by two analysts and resolve any disagreements"
+      },
+      {
+        "id": "b",
+        "text": "Hash each monthly training snapshot and verify the hash before every training run"
+      },
+      {
+        "id": "c",
+        "text": "Vet submissions by submitter history and screen them for feature-space outliers before training",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Rate-limit the scoring API and return verdicts without confidence scores"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "This is clean-label poisoning: the attacker controls the samples but not their labels, so every poisoned sample is correctly labeled. NIST AI 100-2 gives exactly this setting (malware submitted to threat intelligence platforms, labeled by antivirus signatures) as the realistic case. Defenses have to act on the data itself: source vetting and provenance, and anomaly screening of the samples. More labelers (a) is the right answer to label flipping, but here the labels are already correct, so relabeling finds nothing. Hashing (b) proves the approved snapshot was not altered later, yet the poisoned files were in the snapshot when it was approved. Rate limiting and hiding confidence scores (d) slow query-based attacks such as extraction or evasion, not poisoning of training data.",
+    "sources": [
+      "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations, Section 2.1.3 (label limit) and Section 2.3.1 (clean-label poisoning, NISTAML.012)."
+    ],
+    "tags": [
+      "clean-label-poisoning"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3051",
+    "subdomain": "3.3",
+    "stem": "A red team must show that a text classifier can be backdoored, but a labeling vendor, not the red team, assigns every label in the training data. Compared with a backdoor attack in which the attacker also sets the labels, what should the red team expect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It cannot succeed, because a backdoor needs the attacker to choose the target label"
+      },
+      {
+        "id": "b",
+        "text": "It needs fewer poisoned samples, because correct labels make the trigger easier to learn"
+      },
+      {
+        "id": "c",
+        "text": "It needs white-box access to the model weights to make up for the missing label control"
+      },
+      {
+        "id": "d",
+        "text": "It needs more poisoned samples, but those samples will pass a review of their labels",
+        "correct": true
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "A clean-label backdoor is a backdoor attack in which the adversary cannot change the labels of the poisoned examples. NIST AI 100-2 notes that clean-label attacks typically need more poisoning samples to work, but the attack model is more realistic, and because every label is correct, label review does not reveal the poisoned samples. The belief that a backdoor needs label control (a) is the common misconception that clean-label research disproved. Fewer samples (b) reverses NIST's finding, and clean-label attacks do not require white-box access to the weights (c).",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.1.3 (label limit) and Section 2.3.3 (backdoor poisoning; clean-label backdoor, NISTAML.021)."
+    ],
+    "tags": [
+      "clean-label-poisoning",
+      "backdoor"
+    ],
+    "status": "draft"
   }
 ]
