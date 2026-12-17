@@ -2134,31 +2134,31 @@
   {
     "id": "isc2ai-2050",
     "subdomain": "2.6",
-    "stem": "An employer in New York City licenses a resume-screening tool that ranks applicants, and recruiters rely on its ranking to decide whom to interview. The vendor says the tool is \"bias-tested.\" Under NYC Local Law 144, what must be in place before the employer uses the tool?",
+    "stem": "An employer fills positions at its New York City office using a resume-screening tool, and the tool's ranking alone decides which applicants are interviewed. Under NYC Local Law 144, what must be in place before the employer uses the tool?",
     "options": [
       {
         "id": "a",
-        "text": "A conformity assessment of the tool and its registration in a government database"
+        "text": "A conformity assessment, technical documentation, and registration in a government database"
       },
       {
         "id": "b",
-        "text": "An independent bias audit from the past year, a public summary of it, and notice to candidates",
+        "text": "An independent bias audit from the past year, a public summary of it, and notice to applicants",
         "correct": true
       },
       {
         "id": "c",
-        "text": "An adverse impact analysis under the four-fifths rule, documented by the employer"
+        "text": "An adverse impact analysis, a validation study of the tool, and records kept for regulators"
       },
       {
         "id": "d",
-        "text": "A data protection impact assessment, and notice to candidates of the logic involved"
+        "text": "A data protection impact assessment, notice of the logic involved, and a right to human review"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Local Law 144 bars employers and employment agencies from using an automated employment decision tool unless it has had a bias audit by an independent auditor within one year of use, a summary of the results is public, and candidates or employees have been notified. The employer, not the vendor, is responsible for the audit. The four-fifths analysis (c) comes from the federal EEOC Uniform Guidelines; the city's audit computes similar impact ratios, but the law requires an independent auditor and public disclosure, which an employer's own documented analysis does not supply. A conformity assessment and database registration (a) is what the EU AI Act asks of providers of high-risk systems, which include many hiring tools, and a DPIA with notice of the logic involved (d) comes from the GDPR. Neither is what this city law requires.",
+    "rationale": "Local Law 144 applies to employers and employment agencies using an automated employment decision tool for jobs located in New York City, and a tool whose output alone decides who advances substantially assists the decision. Before use, the tool must have had a bias audit by an independent auditor within the past year, a summary of the results must be public, and candidates who live in the city must get notice. The employer, not the vendor, is responsible for the audit. An adverse impact analysis with validation and records comes from the federal EEOC Uniform Guidelines on Employee Selection Procedures; the city's audit computes similar impact ratios, but the law requires an independent auditor and public disclosure, which an employer's own analysis does not supply. A conformity assessment, technical documentation and database registration are EU AI Act obligations for providers of high-risk systems, which include many hiring tools, and a DPIA, information about the logic involved and a right to human intervention come from the GDPR. Neither set is what this city law requires.",
     "sources": [
       "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools page and FAQ (https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page).",
-      "Rules of the City of New York, Title 6, Sections 5-300 to 5-304 (AEDT rules; 5-304(a) on alternative selection processes)."
+      "Rules of the City of New York, Title 6, Sections 5-300 (definitions, including substantially assist or replace) to 5-304 (notice)."
     ],
     "tags": [
       "nyc-local-law-144",
@@ -2177,7 +2177,7 @@
       },
       {
         "id": "b",
-        "text": "1.43, and publish it in the audit summary; the law requires no specific corrective action"
+        "text": "0.15, and stop using the tool until the ratio for every category reaches at least 0.80"
       },
       {
         "id": "c",
@@ -2190,7 +2190,7 @@
       }
     ],
     "strongestDistractor": "d",
-    "rationale": "Under the city's rules, an impact ratio is a category's selection rate divided by the selection rate of the most selected category: 35 / 50 = 0.70. The summary of the most recent audit, including the impact ratios, must be made public. The 0.80 threshold in d is the EEOC's four-fifths rule of thumb for adverse impact, which the audit calculation mirrors, but Local Law 144 itself requires an audit and disclosure, not any particular result or action. The difference of the rates (a) and the inverted ratio (b) are not the defined measure.",
+    "rationale": "Under the city's rules, an impact ratio is a category's selection rate divided by the selection rate of the most selected category: 35 / 50 = 0.70. The difference between the two rates, 0.15, is not the defined measure. The summary of the most recent audit, including the impact ratios, must be made public. The 0.80 threshold is the EEOC's four-fifths rule of thumb for adverse impact, which the audit's calculation mirrors, but Local Law 144 itself requires an audit and disclosure, not any particular result or corrective action.",
     "sources": [
       "Rules of the City of New York, Title 6, Section 5-300 (definition of impact ratio), 5-301 (bias audit) and 5-303 (published results).",
       "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools FAQ.",
