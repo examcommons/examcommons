@@ -1,0 +1,268 @@
+[
+  {
+    "id": "isc2ai-c61-1",
+    "subdomain": "6.1",
+    "front": "Which threat modeling method was built for agentic, multi-agent AI and uses seven layers?",
+    "back": "MAESTRO.",
+    "sources": [
+      "CSA MAESTRO (February 2025)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c61-2",
+    "subdomain": "6.1",
+    "front": "Where does a PASTA threat modeling exercise start, and where does it end?",
+    "back": "It starts by defining business objectives and ends with risk and impact analysis, seven stages in all.",
+    "sources": [
+      "UcedaVélez and Morana, Risk Centric Threat Modeling (PASTA)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c61-3",
+    "subdomain": "6.1",
+    "front": "What separates membership inference from model inversion?",
+    "back": "Membership inference determines whether a specific record was in the training set. Inversion reconstructs representative training inputs or sensitive attributes.",
+    "sources": [
+      "NIST AI 100-2 E2025"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c61-4",
+    "subdomain": "6.1",
+    "front": "What is an evasion attack, and when does it happen?",
+    "back": "A crafted input that causes misclassification, applied at inference time.",
+    "sources": [
+      "NIST AI 100-2 E2025"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c61-5",
+    "subdomain": "6.1",
+    "front": "Which STRIDE category applies when an agent's actions cannot be traced to who authorized them?",
+    "back": "Repudiation.",
+    "sources": [
+      "Microsoft Threat Modeling Tool, STRIDE threat categories",
+      "Shostack, Threat Modeling: Designing for Security (STRIDE)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c62-1",
+    "subdomain": "6.2",
+    "front": "What separates a canary deployment from a shadow deployment?",
+    "back": "A canary serves a small share of live traffic with the new model. A shadow model gets copies of real traffic, but its output is not used.",
+    "sources": [
+      "Google, The Site Reliability Workbook, \"Canarying Releases\"",
+      "Amazon SageMaker AI documentation, \"Shadow tests\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c62-2",
+    "subdomain": "6.2",
+    "front": "How should a change to a production system prompt be handled?",
+    "back": "Like a code change: versioned, impact-analyzed, tested, approved and able to be rolled back.",
+    "sources": [
+      "UK NCSC and partners, Guidelines for Secure AI System Development (prompt changes can change behavior)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c62-3",
+    "subdomain": "6.2",
+    "front": "Data scientists want realistic data in development environments. What should they get?",
+    "back": "Masked or synthetic data in a separated environment, not copies of production data.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5 SA-3(2) (use of live or operational data)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c62-4",
+    "subdomain": "6.2",
+    "front": "When should rollback criteria for a new model version be set?",
+    "back": "Before the rollout, with the prior version kept ready.",
+    "sources": [
+      "NIST SP 800-218A RV.2.2 (criteria for rolling back to a previous version)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c63-1",
+    "subdomain": "6.3",
+    "front": "What does an AIBOM let you do quickly when a framework vulnerability is announced?",
+    "back": "Query it to find the affected AI systems.",
+    "sources": [
+      "CycloneDX ML-BOM and SPDX specifications"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c63-2",
+    "subdomain": "6.3",
+    "front": "What separates pedigree from provenance for an AI component?",
+    "back": "Pedigree is how it was derived: ancestors, modifications and fixes. Provenance is where it came from: author, supplier, distribution path and chain of custody.",
+    "sources": [
+      "CycloneDX use cases, Pedigree and Provenance"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c63-3",
+    "subdomain": "6.3",
+    "front": "Under the EU AI Act, what can turn a deployer of a high-risk system into its provider?",
+    "back": "Putting its name on the system, substantially modifying it, or changing the purpose of another AI system so that it becomes high-risk.",
+    "sources": [
+      "EU AI Act Art. 25(1)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c63-4",
+    "subdomain": "6.3",
+    "front": "How do you confirm that a downloaded model has not been altered?",
+    "back": "Verify its digital signature or hash against the publisher's value.",
+    "sources": [
+      "OpenSSF model signing"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c64-1",
+    "subdomain": "6.4",
+    "front": "What must be in place before red teaming a production AI system?",
+    "back": "A defined scope, rules of engagement and written authorization.",
+    "sources": [
+      "NIST SP 800-115 (assessment planning and rules of engagement)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c64-2",
+    "subdomain": "6.4",
+    "front": "Why should each adversarial prompt be run many times in AI testing?",
+    "back": "LLM output is probabilistic, so an attack that fails once may succeed later. Report success rates.",
+    "sources": [
+      "NIST, \"Strengthening AI Agent Hijacking Evaluations\" (2025)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c64-3",
+    "subdomain": "6.4",
+    "front": "What kind of tools are Microsoft's PyRIT and NVIDIA's garak?",
+    "back": "Automated red-teaming tools that generate or run attacks against models at scale and help score the responses.",
+    "sources": [
+      "Munoz et al., \"PyRIT\" (2024)",
+      "NVIDIA garak project documentation"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c64-4",
+    "subdomain": "6.4",
+    "front": "An automated AI scanner reports no findings. Why does that not show the system is secure?",
+    "back": "Automated tools mostly find known patterns and can miss novel, context-specific and business-logic attacks. Human experts are still needed.",
+    "sources": [
+      "Bullwinkel et al., \"Lessons From Red Teaming 100 Generative AI Products\" (2025)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c64-5",
+    "subdomain": "6.4",
+    "front": "For which models does the EU AI Act require adversarial testing as a provider obligation?",
+    "back": "General-purpose AI models with systemic risk.",
+    "sources": [
+      "EU AI Act Art. 55"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c65-1",
+    "subdomain": "6.5",
+    "front": "What separates a security vulnerability from a model limitation?",
+    "back": "A vulnerability lets an adversary violate a security property or policy. A limitation is an inherent shortcoming of the model, and becomes a security finding when it creates exploitable impact.",
+    "sources": [
+      "NIST SP 800-30 Rev. 1 (vulnerability)",
+      "OWASP Top 10 for LLM Applications (Misinformation)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c65-2",
+    "subdomain": "6.5",
+    "front": "When does a hallucinated software package name become a security issue?",
+    "back": "When an attacker can register that name, so users who follow the output install malicious code.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Misinformation)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c65-3",
+    "subdomain": "6.5",
+    "front": "A finding affects a probabilistic system. What evidence shows how reliably it reproduces?",
+    "back": "The success rate over a stated number of attempts, with the conditions and steps needed to repeat it.",
+    "sources": [
+      "NIST, \"Strengthening AI Agent Hijacking Evaluations\" (2025)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c65-5",
+    "subdomain": "6.5",
+    "front": "Why map AI findings to MITRE ATLAS and OWASP categories?",
+    "back": "A shared taxonomy supports prioritization, trend analysis, compliance evidence and communication.",
+    "sources": [
+      "MITRE ATLAS",
+      "OWASP Top 10 for LLM Applications"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c66-1",
+    "subdomain": "6.6",
+    "front": "What are the main limits of adversarial training as a defense against evasion?",
+    "back": "It is costly, gives only partial protection and can reduce accuracy on clean inputs.",
+    "sources": [
+      "NIST AI 100-2 E2025 Sections 2.2 and 4.1.1"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c66-2",
+    "subdomain": "6.6",
+    "front": "How do you confirm that a fix for a jailbreak works?",
+    "back": "Turn the finding into regression tests, including paraphrased, encoded and multi-turn variants, rerun the full suite and keep monitoring.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Prompt Injection: adversarial testing)",
+      "NIST SP 800-218A"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c66-3",
+    "subdomain": "6.6",
+    "front": "What should drive the order of mitigation when budget is limited?",
+    "back": "Risk in context first, weighed against feasibility and business needs, with compensating controls and documented risk acceptance for the rest.",
+    "sources": [
+      "NIST AI RMF MANAGE 1.2 to 1.4"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c66-4",
+    "subdomain": "6.6",
+    "front": "Why is monitoring still needed after a mitigation passes its tests?",
+    "back": "No mitigation is complete against probabilistic systems and adaptive attackers, so residual risk remains.",
+    "sources": [
+      "NIST AI 100-2 E2025 (mitigation sections and Section 4 on trade-offs and limits)"
+    ],
+    "status": "reviewed"
+  }
+]
