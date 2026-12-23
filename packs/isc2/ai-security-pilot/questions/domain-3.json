@@ -2104,7 +2104,7 @@
   {
     "id": "isc2ai-3050",
     "subdomain": "3.3",
-    "stem": "A malware classifier is retrained each month on files that the public submits to a threat intelligence service, and each file's label comes from the service's antivirus signature engine. Investigators trace a set of crafted files, all labeled correctly, that shifted the model's decision boundary to accounts created in the past few weeks. An audit confirms every label is accurate. Which control BEST prevents a repeat before the next retraining?",
+    "stem": "A malware classifier is retrained each month on files that the public submits to a threat intelligence service, and each file's label comes from the service's antivirus signature engine. A set of crafted files has shifted the model's decision boundary. Investigators trace the files to hundreds of accounts opened in the past few weeks, each of which sent only a few files. An audit confirms that every label is accurate. Which control BEST prevents a repeat before the next retraining?",
     "options": [
       {
         "id": "a",
@@ -2121,11 +2121,11 @@
       },
       {
         "id": "d",
-        "text": "Encrypt each monthly snapshot at rest and limit who can read the training data"
+        "text": "Cap how many files any one account can add to each month's training set"
       }
     ],
     "strongestDistractor": "a",
-    "rationale": "This is clean-label poisoning: the attacker controls the samples but not their labels, so every poisoned sample is correctly labeled. NIST AI 100-2 gives exactly this setting (malware submitted to threat intelligence platforms, labeled by antivirus signatures) as the realistic case, and points to dataset provenance as a mitigation. Here the poisoned files came from newly created accounts, so trusting samples according to their source's history and holding back files from unproven accounts until they can be checked stops the next batch before training. Independent relabeling is the right answer to label flipping, but these labels are already correct, so relabeling finds nothing. Hashing the snapshot proves it was not altered after approval, yet the poisoned files were in the snapshot when it was approved. Encryption and read restrictions protect the data's confidentiality, not its integrity at the point of collection.",
+    "rationale": "This is clean-label poisoning: the attacker controls the samples but not their labels, so every poisoned sample is correctly labeled. NIST AI 100-2 gives exactly this setting (malware submitted to threat intelligence platforms, labeled by antivirus signatures) as the realistic case, and points to dataset provenance as a mitigation. Here the poisoned files came from newly opened accounts, so trusting samples according to their source's history and holding back files from unproven accounts until they can be checked stops the next batch before training. Independent relabeling is the right answer to label flipping, but these labels are already correct, so relabeling finds nothing. Hashing the snapshot proves it was not altered after approval, yet the poisoned files were in the snapshot when it was approved. A cap per account does not help when each account sent only a few files, because the attacker opens more accounts.",
     "sources": [
       "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations, Section 2.1.3 (label limit), Section 2.3.1 (clean-label poisoning, NISTAML.012) and Section 2.3.2 (mitigations, including dataset provenance)."
     ],

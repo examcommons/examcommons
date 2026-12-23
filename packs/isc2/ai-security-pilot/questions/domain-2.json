@@ -2134,28 +2134,28 @@
   {
     "id": "isc2ai-2050",
     "subdomain": "2.6",
-    "stem": "An employer fills positions at its New York City office using a resume-screening tool, and the tool's ranking alone decides which applicants are interviewed. Under NYC Local Law 144, what must be in place before the employer uses the tool?",
+    "stem": "On Monday, an employer will start using a tool whose ranking alone decides which applicants for jobs at its New York City office are interviewed. An outside auditor completed a bias audit of the tool eight months ago, and the employer posted a summary of the results on its careers page last month. Three business days ago, it told applicants who live in the city about the tool. Under NYC Local Law 144, what should the employer do before using the tool?",
     "options": [
       {
         "id": "a",
-        "text": "A conformity assessment, technical documentation, and registration in a government database"
+        "text": "Commission a new bias audit, since this one is too old to rely on"
       },
       {
         "id": "b",
-        "text": "An independent bias audit from the past year, a public summary of it, and notice to applicants",
+        "text": "Hold off on using the tool until the applicant notice period has run",
         "correct": true
       },
       {
         "id": "c",
-        "text": "An adverse impact analysis, a validation study of the tool, and records kept for regulators"
+        "text": "Let applicants opt out of the tool and have a person review them"
       },
       {
         "id": "d",
-        "text": "A data protection impact assessment, notice of the logic involved, and a right to human review"
+        "text": "File the audit summary with the city and wait for its approval"
       }
     ],
     "strongestDistractor": "c",
-    "rationale": "Local Law 144 applies to employers and employment agencies using an automated employment decision tool for jobs located in New York City, and a tool whose output alone decides who advances substantially assists the decision. Before use, the tool must have had a bias audit by an independent auditor within the past year, a summary of the results must be public, and candidates who live in the city must get notice. The employer, not the vendor, is responsible for the audit. An adverse impact analysis with validation and records comes from the federal EEOC Uniform Guidelines on Employee Selection Procedures; the city's audit computes similar impact ratios, but the law requires an independent auditor and public disclosure, which an employer's own analysis does not supply. A conformity assessment, technical documentation and database registration are EU AI Act obligations for providers of high-risk systems, which include many hiring tools, and a DPIA, information about the logic involved and a right to human intervention come from the GDPR. Neither set is what this city law requires.",
+    "rationale": "Local Law 144 applies here because the tool's output alone decides who advances. It asks for three things before use: an independent bias audit within the past year, a public summary of its results, and notice to candidates who live in the city at least 10 business days ahead. The audit is eight months old and the summary is posted, but notice went out only three business days ago, so the employer has to wait. Letting applicants opt out is the strongest distractor: the notice must explain how to request an alternative process or an accommodation where one is available, but the law does not require the employer to offer one. An audit is current for a year, so a new one is not due yet. The law calls for publishing the summary, not for filing it with the city or getting approval.",
     "sources": [
       "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools page and FAQ (https://www.nyc.gov/site/dca/about/automated-employment-decision-tools.page).",
       "Rules of the City of New York, Title 6, Sections 5-300 (definitions, including substantially assist or replace) to 5-304 (notice)."
