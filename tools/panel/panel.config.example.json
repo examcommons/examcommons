@@ -17,9 +17,9 @@
     {
       "name": "claude",
       "family": "Anthropic (Claude Code CLI)",
-      "description": "Isolated: no tools, no settings files, no MCP servers and a plain system prompt, so it answers from its own knowledge without the operator's instructions or plugins.",
+      "description": "Isolated: no tools, no settings files, no MCP servers, no saved session and a plain system prompt, so it answers from its own knowledge without the operator's instructions or plugins.",
       "argv": [
-        "claude", "-p", "--model", "claude-sonnet-5-5", "--output-format", "text",
+        "claude", "-p", "--no-session-persistence", "--model", "claude-sonnet-5-5", "--output-format", "text",
         "--tools", "", "--setting-sources", "", "--strict-mcp-config",
         "--system-prompt", "You are a certification exam candidate. Follow the user's instructions exactly."
       ],
@@ -30,9 +30,9 @@
     {
       "name": "gemini",
       "family": "Google (Antigravity CLI)",
-      "description": "agy takes the prompt as a command-line argument. The answer sits in its JSON envelope under structured_output, or as text under response. A leak probe has taken this model close to 15 minutes, so the limit is 30.",
+      "description": "agy takes the prompt as a command-line argument. Plan mode keeps it from writing files, but nothing turns off its web search (see the README). The answer sits in its JSON envelope under structured_output, or as text under response. A leak probe has taken this model close to 15 minutes, so the limit is 30.",
       "argv": [
-        "agy", "-p", "{promptText}", "--model", "gemini-4-carbon", "--effort", "high",
+        "agy", "-p", "{promptText}", "--mode", "plan", "--model", "gemini-4-carbon", "--effort", "high",
         "--output-format", "json", "--json-schema", "{schemaFile}", "--print-timeout", "{cliTimeoutSeconds}s"
       ],
       "prompt": "argument",
@@ -46,7 +46,7 @@
       "family": "Open weights (gpt-oss through the Antigravity CLI)",
       "description": "An open-weights model through the same CLI. It often leaves structured_output empty and answers in response, wrapped in prose or a code fence.",
       "argv": [
-        "agy", "-p", "{promptText}", "--model", "gpt-oss-120b", "--effort", "medium",
+        "agy", "-p", "{promptText}", "--mode", "plan", "--model", "gpt-oss-120b", "--effort", "medium",
         "--output-format", "json", "--json-schema", "{schemaFile}", "--print-timeout", "{cliTimeoutSeconds}s"
       ],
       "prompt": "argument",
