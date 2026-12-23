@@ -59,6 +59,17 @@ A pack may carry a `profile` that tells a visitor whether the exam is right for 
 
 Add them to the pack's `questions/` folder with new, unique ids and `"status": "draft"`. Never reuse or renumber an existing id, because saved attempts refer to them. To retire a question, set it back to `draft`; do not delete it.
 
+## Add flashcards
+
+Add them to the pack's `cards/` folder with unique ids and `"status": "draft"`. A pack with no such folder can start one. Each card holds one idea:
+
+- **The front** is a question with one clear answer, answerable from memory without options, and it does not hint at the answer.
+- **The back** gives the answer first, then at most a sentence or two of why.
+- **At least one source** supports that card's fact, checked like a question's.
+- Do not turn a question from the bank into a card; write to the same outline topic instead.
+
+Someone other than the author reviews each card before it becomes `reviewed`. Keep an id once it is released, because learners' schedules refer to it.
+
 ## The question standard
 
 - **One defensible best answer.** All four options are plausible, and the distractors are ideally true statements. To someone who knows the material, the key is clearly best.

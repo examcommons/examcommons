@@ -305,3 +305,47 @@ describe("restore: a bad file writes nothing", () => {
     expect(res.headers["access-control-allow-methods"]).toBeUndefined();
   });
 });
+
+describe("flashcard schedules and exam dates", () => {
+  const filled = async () => {
+    const s = setup();
+    await request(s.app).post("/api/packs/example/cards/ex-c-0001/review").send({ knew: true }).expect(200);
+    await request(s.app).put("/api/packs/example/plan").send({ examDate: "2027-01-08" }).expect(200);
+    return s;
+  };
+  it("travel in the backup and come back the same", async () => {
+    const src = await filled();
+    const file = await backupOf(src.app);
+    const dst = setup();
+    const res = await restore(dst.app, file).expect(200);
+    expect(res.body).toMatchObject({ cards: { added: 1, skipped: 0 }, plans: { added: 1, skipped: 0 } });
+    for (const url of ["/api/packs/example/cards", "/api/packs/example/plan"]) {
+      expect((await request(dst.app).get(url)).body).toEqual((await request(src.app).get(url)).body);
+    }
+  });
+  it("never replace what is already here", async () => {
+    const file = await backupOf((await filled()).app);
+    const dst = setup();
+    await request(dst.app).post("/api/packs/example/cards/ex-c-0001/review").send({ knew: false }).expect(200);
+    await request(dst.app).post("/api/packs/example/cards/ex-c-0002/review").send({ knew: true }).expect(200);
+    await request(dst.app).put("/api/packs/example/plan").send({ examDate: "2027-02-01" }).expect(200);
+    const before = (await request(dst.app).get("/api/packs/example/cards")).body;
+    const res = await restore(dst.app, file).expect(200);
+    expect(res.body).toMatchObject({ cards: { added: 0, skipped: 1 }, plans: { added: 0, skipped: 1 } });
+    expect((await request(dst.app).get("/api/packs/example/cards")).body).toEqual(before);
+    expect((await request(dst.app).get("/api/packs/example/plan")).body.examDate).toBe("2027-02-01");
+  });
+  it("may be missing, as in a backup from before they existed", async () => {
+    const { cards: _c, plans: _p, ...old } = await backupOf((await filled()).app);
+    const res = await restore(setup().app, old).expect(200);
+    expect(res.body).toMatchObject({ cards: { added: 0, skipped: 0 }, plans: { added: 0, skipped: 0 } });
+  });
+  it("are checked before anything is written", async () => {
+    const file = await backupOf((await filled()).app);
+    const dst = setup();
+    await restore(dst.app, { ...file, plans: { example: { examDate: "2027-02-30", setAt: "2026-11-14T10:00:00Z" } } }).expect(400);
+    await restore(dst.app, { ...file, cards: { example: [{ cardId: "../x", step: 1, dueAt: "2026-11-14T10:00:00Z", reviewedAt: "2026-11-14T10:00:00Z" }] } }).expect(400);
+    await restore(dst.app, { ...file, plans: { "../../x": { examDate: "2027-01-08", setAt: "2026-11-14T10:00:00Z" } } }).expect(400);
+    expect(fs.readdirSync(dst.dataDir)).toEqual([]);
+  });
+});

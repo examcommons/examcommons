@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { packSchema, questionSchema, type PackDef, type Question } from "./schema";
+import { cardSchema, packSchema, questionSchema, type Card, type PackDef, type Question } from "./schema";
 
 export interface GuideOverview { slug: string; title: string; markdown: string }
 export interface Pack {
@@ -8,6 +8,7 @@ export interface Pack {
   def: PackDef;
   questions: Question[];
   byId: Map<string, Question>;
+  cards: Card[];
   subdomainDomain: Map<string, string>;
   subdomainTitle: Map<string, string>;
   guide: {
@@ -137,6 +138,35 @@ export function loadPack(dir: string): PackResult {
     });
   }
 
+  const cards: Card[] = [];
+  const cardIds = new Set<string>();
+  const cdir = path.join(dir, "cards");
+  const cardsIsFile = fs.existsSync(cdir) && !fs.statSync(cdir).isDirectory();
+  if (cardsIsFile) errors.push("cards: must be a folder of card files");
+  for (const f of cardsIsFile ? [] : listFiles(cdir, ".json")) {
+    const r = readJson(path.join(cdir, f));
+    if (r.error) {
+      errors.push(`cards/${r.error}`);
+      continue;
+    }
+    if (!Array.isArray(r.value)) {
+      errors.push(`cards/${f}: must contain an array of cards`);
+      continue;
+    }
+    r.value.forEach((raw, i) => {
+      const label = `cards/${f}[${i}]${typeof raw?.id === "string" ? ` (${raw.id})` : ""}`;
+      const c = cardSchema.safeParse(raw);
+      if (!c.success) {
+        for (const iss of c.error.issues) errors.push(`${label}: ${iss.path.join(".")}: ${iss.message}`);
+        return;
+      }
+      if (cardIds.has(c.data.id)) errors.push(`${label}: duplicate card id "${c.data.id}"`);
+      if (!subdomainDomain.has(c.data.subdomain)) errors.push(`${label}: unknown subdomain "${c.data.subdomain}"`);
+      cardIds.add(c.data.id);
+      cards.push(c.data);
+    });
+  }
+
   for (const form of d.forms) {
     const seen = new Set<string>();
     for (const qid of form.questionIds) {
@@ -186,7 +216,7 @@ export function loadPack(dir: string): PackResult {
   }
 
   if (errors.length) return fail();
-  return { dir, pack: { dir, def: d, questions, byId, subdomainDomain, subdomainTitle, guide }, errors, warnings };
+  return { dir, pack: { dir, def: d, questions, byId, cards, subdomainDomain, subdomainTitle, guide }, errors, warnings };
 }
 
 /**

@@ -196,6 +196,14 @@ describe("config validation", () => {
     for (const p of config!.panelists) expect(path.isAbsolute(p.argv[0]!)).toBe(false);
   });
 
+  it("ships an example whose agy entries cannot write files and whose claude entry saves no session", () => {
+    const { config } = parseConfig(JSON.parse(fs.readFileSync(exampleConfig, "utf8")));
+    const agy = config!.panelists.filter((p) => p.argv[0] === "agy");
+    expect(agy).toHaveLength(2);
+    for (const p of agy) expect(p.argv[p.argv.indexOf("--mode") + 1]).toBe("plan");
+    for (const p of config!.panelists.filter((x) => x.argv[0] === "claude")) expect(p.argv).toContain("--no-session-persistence");
+  });
+
   it("rejects bad entries with the field and a clear message, all at once", () => {
     const bad = {
       panelists: [

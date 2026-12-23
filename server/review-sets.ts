@@ -59,6 +59,30 @@ export function missedQuestionIds(attempts: readonly Attempt[], packId: string):
   return out;
 }
 
+/**
+ * How strongly a leaning exam favors each domain: the share of credit missed there, over the
+ * finished attempts' answers. One extra half-right answer pair keeps a domain with little or no
+ * history in the middle, and the floor keeps a strong domain in the exam. Held answers are left
+ * out, so the draw cannot hint at them. Null when there is no history to lean on.
+ */
+export function leanFactors(pack: Pack, attempts: readonly Attempt[]): Map<string, number> | null {
+  const heldFor = openExamHolds(attempts);
+  const tally = new Map(pack.def.domains.map((d) => [d.id, { points: 1, asked: 2 }]));
+  let any = false;
+  for (const a of attempts) {
+    if (a.packId !== pack.def.id || a.finishedAt === null) continue;
+    const held = heldFor(a);
+    for (const it of a.items) {
+      const t = tally.get(pack.subdomainDomain.get(it.subdomain) ?? "");
+      if (!t || it.answer === null || held.has(it.questionId)) continue;
+      t.asked++;
+      if (it.correct) t.points += it.guess ? pack.def.rating.guessCredit : 1;
+      any = true;
+    }
+  }
+  return any ? new Map([...tally].map(([id, t]) => [id, Math.max(0.2, 1 - t.points / t.asked)])) : null;
+}
+
 /** The ids that are still questions of the pack, in the pack's order, with drafts only when asked for. */
 function eligible(pack: Pack, ids: ReadonlySet<string>, includeDrafts: boolean): Question[] {
   return pack.questions.filter((q) => ids.has(q.id) && (includeDrafts || q.status === "reviewed"));

@@ -1,5 +1,6 @@
 import type { Pack } from "./packs";
 import type { Question } from "./schema";
+import type { MockLength, MockPlan } from "../shared/types";
 
 export type Rng = () => number;
 
@@ -47,23 +48,40 @@ export function allocate(total: number, weights: number[]): number[] {
   return base;
 }
 
+/** Questions in a quick exam. */
+export const QUICK_ITEMS = 20;
+
+const eligibleFor = (pack: Pack, includeDrafts: boolean) => pack.questions.filter((q) => includeDrafts || q.status === "reviewed");
+
 /**
- * Draws `itemCount` questions spread across domains by weight. A domain with too few questions
+ * Draws a mock exam's questions, spread across domains by weight. A domain with too few questions
  * gives up what it has and its shortfall moves to the heaviest domains with spare questions.
- * When the whole bank is smaller than `itemCount`, every question is used and `short` is set.
+ * When the whole bank is smaller than a full mock, a full one uses every question and sets `short`.
+ * A shorter exam still asks at least one question from every domain that has any. `lean` holds a
+ * multiplier for each domain's weight, from `leanFactors`.
  */
-export function mockExam(pack: Pack, includeDrafts: boolean, rng: Rng): MockSelection {
-  const requested = mockSize(pack).itemCount;
-  const eligible = pack.questions.filter((q) => includeDrafts || q.status === "reviewed");
-  if (eligible.length <= requested) {
-    return { questions: shuffle(eligible, rng), requested, short: eligible.length < requested };
+export function mockExam(pack: Pack, includeDrafts: boolean, rng: Rng, length: MockLength = "full", lean?: ReadonlyMap<string, number>): MockSelection {
+  const eligible = eligibleFor(pack, includeDrafts);
+  const full = mockSize(pack).itemCount;
+  if (length === "full" && eligible.length <= full) {
+    return { questions: shuffle(eligible, rng), requested: full, short: eligible.length < full };
   }
+  const requested = length === "full" ? full : mockPlan(pack, includeDrafts).shorter.find((s) => s.length === length)?.itemCount ?? 0;
+  if (!requested) return { questions: [], requested, short: false };
   const domains = pack.def.domains;
   const pools = domains.map((d) => eligible.filter((q) => pack.subdomainDomain.get(q.subdomain) === d.id));
-  const want = allocate(requested, domains.map((d) => d.weight));
+  const want = allocate(requested, domains.map((d) => d.weight * (lean?.get(d.id) ?? 1)));
+  if (length !== "full") {
+    want.forEach((w, i) => {
+      if (w > 0 || !pools[i]!.length) return;
+      const most = want.indexOf(Math.max(...want));
+      want[most] = want[most]! - 1;
+      want[i] = 1;
+    });
+  }
   const take = want.map((w, i) => Math.min(w, (pools[i] as Question[]).length));
-  let shortfall = requested - take.reduce((a, b) => a + b, 0);
-  const byWeight = domains.map((d, i) => ({ i, w: d.weight })).sort((a, b) => b.w - a.w);
+  let shortfall = requested - take.reduce((x, y) => x + y, 0);
+  const byWeight = domains.map((d, i) => ({ i, w: d.weight })).sort((x, y) => y.w - x.w);
   while (shortfall > 0) {
     let moved = false;
     for (const { i } of byWeight) {
@@ -105,10 +123,21 @@ export function mockTimeLimit(pack: Pack, count: number): number {
   return count < itemCount ? Math.max(1, Math.ceil((timeLimitMinutes * count) / itemCount)) : timeLimitMinutes;
 }
 
-/** What a mock exam drawn now would hold, so the UI can state the real count and time before it starts. */
-export function mockPlan(pack: Pack, includeDrafts: boolean): { itemCount: number; timeLimitMinutes: number; short: boolean } {
-  const eligible = pack.questions.filter((q) => includeDrafts || q.status === "reviewed").length;
+/**
+ * What a mock exam drawn now would hold, so the UI can state the real count and time before it
+ * starts. A shorter exam is offered only when it is shorter than the next one up and has room for
+ * every domain.
+ */
+export function mockPlan(pack: Pack, includeDrafts: boolean): MockPlan {
+  const eligible = eligibleFor(pack, includeDrafts).length;
   const full = mockSize(pack).itemCount;
   const itemCount = Math.min(eligible, full);
-  return { itemCount, timeLimitMinutes: mockTimeLimit(pack, itemCount), short: itemCount < full };
+  const half = Math.ceil(itemCount / 2);
+  const shorter: MockPlan["shorter"] = [];
+  const offer = (length: "quick" | "half", n: number) => {
+    if (n >= pack.def.domains.length && n < itemCount) shorter.push({ length, itemCount: n, timeLimitMinutes: mockTimeLimit(pack, n) });
+  };
+  offer("half", half);
+  if (QUICK_ITEMS < half) offer("quick", QUICK_ITEMS);
+  return { itemCount, timeLimitMinutes: mockTimeLimit(pack, itemCount), short: itemCount < full, shorter };
 }

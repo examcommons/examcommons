@@ -1,21 +1,29 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { api, useLoad } from "../api";
-import type { StartRequest } from "../../../shared/types";
+import type { AttemptListItem, StartRequest } from "../../../shared/types";
 import { realExamText } from "../../../shared/examFacts";
 import { GetInvolved } from "../Participation";
+import ExamCountdown from "../ExamCountdown";
 import ProfileSection from "../ProfileSection";
 import { EmptyState, Loading, coverage, fmtDate, hiddenAnswersNote, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
 
+/** Keyed by pack, so a choice or an error on one pack never carries over to the next. */
 export default function Home() {
   const { packId = "" } = useParams();
+  return <PackHome key={packId} packId={packId} />;
+}
+
+function PackHome({ packId }: { packId: string }) {
   const nav = useNavigate();
   const pack = useLoad(() => api.pack(packId), packId);
   const attempts = useLoad(() => api.attempts(packId), packId);
   const catalog = useLoad(api.packs, "packs");
   const [error, setError] = useState<string | null>(null);
   const [drafts, setDrafts] = useState(false);
+  const [lean, setLean] = useState(false);
   const [starting, setStarting] = useState(false);
+  const cards = useLoad(() => api.cards(packId), pack.data?.cardCount ? packId : null);
   usePageTitle(pack.data ? pack.data.title : null);
 
   async function start(req: Omit<StartRequest, "packId">) {
@@ -36,10 +44,12 @@ export default function Home() {
   const list = attempts.data ?? [];
   const inProgress = list.filter((a) => !a.finishedAt);
   const finished = list.filter((a) => a.finishedAt && a.summary);
-  // Readiness and the weakest subdomains come from the latest exam: a short quiz covers too little
-  // of the outline to stand for either.
-  const latest = finished.find((a) => a.kind !== "quiz");
-  const latestQuiz = finished.find((a) => a.kind === "quiz");
+  // Readiness and the weakest subdomains come from the latest exam: a quiz or a quick exam asks too
+  // little of the outline to stand for either.
+  const brief = (a: AttemptListItem) => a.kind === "quiz" || a.length === "quick";
+  const latest = finished.find((a) => !brief(a));
+  const latestQuiz = finished.find(brief);
+  const quizName = latestQuiz?.kind === "quiz" ? "quiz" : "quick exam";
   const quizIsNewer = latestQuiz && (!latest || latestQuiz.finishedAt! > latest.finishedAt!);
   const realText = realExamText(p.exam);
   const mock = drafts ? p.mock.withDrafts : p.mock.reviewed;
@@ -65,6 +75,7 @@ export default function Home() {
           its empty state, otherwise under Study. */}
       <div className={`home-grid${!latest?.summary && inProgress.length === 0 ? " help-left" : ""}`}>
         <div className="home-now">
+          <ExamCountdown packId={packId} />
           {inProgress.length > 0 && (
             <section aria-labelledby="resume">
               <h2 id="resume">In progress</h2>
@@ -130,15 +141,15 @@ export default function Home() {
             {quizIsNewer && latestQuiz.summary && (
               latestQuiz.summary.overall.asked > 0 ? (
                 <p>
-                  Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
+                  Latest {quizName}, {fmtDate(latestQuiz.finishedAt!)}: <strong>{pct(latestQuiz.summary.overall.score)}</strong> ({latestQuiz.summary.overall.correct} of{" "}
                   {latestQuiz.summary.overall.asked} correct) on the {Object.keys(latestQuiz.summary.bySubdomain).length === 1 ? "subdomain" : "subdomains"} it covered.{" "}
                   {latestQuiz.heldCount > 0 && `${hiddenAnswersNote(latestQuiz.heldCount)} `}
-                  <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
+                  <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest {quizName}</span></Link>
                 </p>
               ) : (
                 <p>
-                  Latest quiz, {fmtDate(latestQuiz.finishedAt!)}: answers hidden while an exam is in progress.{" "}
-                  <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest quiz</span></Link>
+                  Latest {quizName}, {fmtDate(latestQuiz.finishedAt!)}: answers hidden while an exam is in progress.{" "}
+                  <Link className="res-link" to={`/results/${latestQuiz.id}`}>Open results<span className="sr-only"> of the latest {quizName}</span></Link>
                 </p>
               )
             )}
@@ -160,12 +171,24 @@ export default function Home() {
                 <span>Mock exam</span>{" "}
                 <span className="choice-meta">{mock.itemCount} items, {mock.timeLimitMinutes} min</span>
               </button>
+              {mock.shorter.map((s) => (
+                <button key={s.length} className="btn choice" disabled={starting} onClick={() => start({ mode: "exam", mock: true, length: s.length, lean })}>
+                  <span>{s.length === "half" ? "Half-length exam" : "Quick exam"}</span>{" "}
+                  <span className="choice-meta">{s.itemCount} items, {s.timeLimitMinutes} min</span>
+                </button>
+              ))}
               <Link className="btn choice" to={`/p/${packId}/quiz`}>
                 <span>Focus quiz</span>{" "}
                 <span className="choice-meta">Topics, misses or flagged</span>
               </Link>
             </div>
             {p.forms.map((f) => f.description && <p key={f.id} className="muted"><small><strong>{f.title}:</strong> {f.description}</small></p>)}
+            {mock.shorter.length > 0 && (
+              <label className="check">
+                <input type="checkbox" checked={lean} onChange={(e) => setLean(e.target.checked)} />
+                Ask more from my weakest domains in shorter exams
+              </label>
+            )}
             {draftCount > 0 && (
               <label className="check">
                 <input type="checkbox" checked={drafts} onChange={(e) => setDrafts(e.target.checked)} />
@@ -186,6 +209,9 @@ export default function Home() {
             <div className="choices">
               <Link className="btn" to={`/p/${packId}/guide`}>Study guide</Link>
               <Link className="btn" to={`/p/${packId}/resources`}>Study resources</Link>
+              {p.cardCount > 0 && (
+                <Link className="btn" to={`/p/${packId}/cards`}>Flashcards{cards.data && cards.data.due > 0 ? ` (${cards.data.due} due)` : ""}</Link>
+              )}
               <Link className="btn" to={`/p/${packId}/history`}>History</Link>
             </div>
           </section>

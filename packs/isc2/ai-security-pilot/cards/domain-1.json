@@ -1,0 +1,155 @@
+[
+  {
+    "id": "isc2ai-c11-1",
+    "subdomain": "1.1",
+    "front": "Why is a hand-written rules engine not exposed to data poisoning, even though it counts as AI?",
+    "back": "It is symbolic AI, not machine learning: its behavior comes from written rules and logic, not from training data that an attacker could corrupt.",
+    "sources": [
+      "ISO/IEC 22989:2022 (terminology)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c11-2",
+    "subdomain": "1.1",
+    "front": "In which learning paradigm does the data supply its own labels, as in next-token prediction?",
+    "back": "Self-supervised learning. It is how large language models are pretrained.",
+    "sources": [
+      "NIST AI 100-2 E2025 Section 3.1 (self-supervised pretraining of foundation models)",
+      "ISO/IEC 22989:2022 (terminology)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c11-3",
+    "subdomain": "1.1",
+    "front": "What failure can a reinforcement learning agent show when its reward signal does not capture what the designer wanted?",
+    "back": "Reward hacking, also called specification gaming: the agent earns high reward in ways that miss the designer's intent.",
+    "sources": [
+      "Amodei et al., \"Concrete Problems in AI Safety\" (2016)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c11-4",
+    "subdomain": "1.1",
+    "front": "How do symbolic and connectionist AI trade off against each other?",
+    "back": "Symbolic AI (rules, logic, expert systems) is explainable but brittle. Connectionist or statistical AI learns from data and is flexible but opaque.",
+    "sources": [
+      "ISO/IEC 22989:2022 (terminology)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c11-5",
+    "subdomain": "1.1",
+    "front": "What mechanism in a transformer lets tokens take account of one another across the context, with training done in parallel?",
+    "back": "Self-attention. Transformers built on it are the basis of LLMs and most multimodal models.",
+    "sources": [
+      "Vaswani et al., \"Attention Is All You Need\" (2017)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c12-1",
+    "subdomain": "1.2",
+    "front": "How does LoRA adapt a model without updating all of its weights?",
+    "back": "It freezes the base weights and trains small low-rank matrices added to selected layers. QLoRA does the same on a quantized base model.",
+    "sources": [
+      "Hu et al., \"LoRA\" (2021)",
+      "Dettmers et al., \"QLoRA\" (2023)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c12-2",
+    "subdomain": "1.2",
+    "front": "When in a RAG request must the user's access rights be enforced to stop cross-user leakage?",
+    "back": "At retrieval time, so that documents the user may not see never enter the prompt.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Vector and Embedding Weaknesses, Sensitive Information Disclosure)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c12-3",
+    "subdomain": "1.2",
+    "front": "Why should secrets and authorization logic never be placed in a system prompt?",
+    "back": "The system prompt is not a security boundary: it can leak and it can be overridden.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (System Prompt Leakage; Hidden Context Exposure in the 2026 edition)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c12-4",
+    "subdomain": "1.2",
+    "front": "Why is long-term agent memory a more lasting injection target than the context window?",
+    "back": "Long-term memory persists in vector stores, files or databases, so a single injection that poisons it keeps working in later sessions.",
+    "sources": [
+      "OWASP Agentic AI Threats and Mitigations (2025)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c12-5",
+    "subdomain": "1.2",
+    "front": "What abuse of token-metered AI services is called denial of wallet?",
+    "back": "A form of unbounded consumption: an attacker drives up usage to run up the victim's bill. Token limits, per-user quotas and spend monitoring counter it.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Unbounded Consumption)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c13-1",
+    "subdomain": "1.3",
+    "front": "What separates data drift from concept drift?",
+    "back": "Data drift is a change in the input distribution. Concept drift is a change in the relationship between inputs and the correct output.",
+    "sources": [
+      "Gama et al., \"A Survey on Concept Drift Adaptation\" (2014)",
+      "\"Time to Retrain? Detecting Concept Drifts in Machine Learning Systems\" (arXiv:2410.09190, 2024)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c13-2",
+    "subdomain": "1.3",
+    "front": "Which classification metric answers: of the real positive cases, how many did the model find?",
+    "back": "Recall. Precision instead asks how many of the flagged items are right.",
+    "sources": [
+      "Google Machine Learning Crash Course, \"Classification: Accuracy, recall, precision, and related metrics\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c13-3",
+    "subdomain": "1.3",
+    "front": "What is model collapse, and what causes it?",
+    "back": "Degradation over generations, with the tails of the original distribution lost, caused by training models recursively on model-generated data.",
+    "sources": [
+      "Shumailov et al., \"AI models collapse when trained on recursively generated data\" (Nature, 2024)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c13-4",
+    "subdomain": "1.3",
+    "front": "What separates human-in-the-loop from human-on-the-loop operation?",
+    "back": "In the loop, a human approves each decision or action before it takes effect. On the loop, the system acts while a human monitors and can intervene or stop it.",
+    "sources": [
+      "IDC, \"What Is Human-on-the-Loop AI Supervision?\" (definitions of both modes)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c13-5",
+    "subdomain": "1.3",
+    "front": "Why is accuracy a misleading metric for something like fraud detection?",
+    "back": "Fraud is rare, so the classes are imbalanced: a model can score very high accuracy while missing most fraud. Look at precision and recall.",
+    "sources": [
+      "Google Machine Learning Crash Course, \"Classification: Accuracy, recall, precision, and related metrics\""
+    ],
+    "status": "reviewed"
+  }
+]

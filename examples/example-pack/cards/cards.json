@@ -1,0 +1,34 @@
+[
+  {
+    "id": "ex-c-0001",
+    "subdomain": "1.1",
+    "front": "Which OSI layer moves frames between devices on the same network segment?",
+    "back": "The data link layer (layer 2). It uses hardware addresses, while the network layer above it routes between networks.",
+    "sources": ["Example Networking Basics, guide page 1.1"],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-c-0002",
+    "subdomain": "1.2",
+    "front": "How many usable host addresses does an IPv4 /26 subnet have?",
+    "back": "62. Six host bits give 64 addresses, less the network and broadcast addresses.",
+    "sources": ["Example Networking Basics, guide page 1.2"],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-c-0003",
+    "subdomain": "2.1",
+    "front": "What does a DHCP server give a host besides an IP address?",
+    "back": "Its subnet mask and lease time, and usually the default gateway and DNS servers.",
+    "sources": ["Example Networking Basics, guide page 2.1"],
+    "status": "reviewed"
+  },
+  {
+    "id": "ex-c-0004",
+    "subdomain": "2.2",
+    "front": "A draft card: what should a troubleshooter do after a fix works?",
+    "back": "Confirm full function with the user, then write down the cause and the fix.",
+    "sources": ["Example Networking Basics, guide page 2.2"],
+    "status": "draft"
+  }
+]

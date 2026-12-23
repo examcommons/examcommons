@@ -1,6 +1,6 @@
 # Model panel
 
-The model panel is the blind multi-model check described in [How packs are built](../../docs/HOW-PACKS-ARE-BUILT.md#the-blind-multi-model-check). It gives a batch of a pack's questions to several AI models, closed-book, and compares their answers with the pack's keys. A disagreement or a low-confidence correct answer goes to the human reviewer. With `--no-stem` it runs the leak probe: the models see only the options, and the report counts the questions whose options gave the key away.
+The model panel is the blind multi-model check described in [How packs are built](../../docs/HOW-PACKS-ARE-BUILT.md#the-blind-multi-model-check). It gives a batch of a pack's questions to several AI models, tells them to answer closed-book, and compares their answers with the pack's keys. A disagreement or a low-confidence correct answer goes to the human reviewer. With `--no-stem` it runs the leak probe: the models see only the options, and the report counts the questions whose options gave the key away.
 
 Contributors do not need it. Maintainers run it on every batch before review.
 
@@ -14,6 +14,8 @@ This project ran the panel with four model families: Claude (the Claude Code CLI
 - The prompt holds the stem (unless `--no-stem`) and the option texts, labeled A, B, C, D. It never holds the key, the rationale, the sources, the strongest distractor or the pack's option ids.
 - The answer keys are written only to the run folder. Each panelist runs from its own new, empty working folder, and nothing it is given (its arguments, its prompt, its environment) points at the run folder. The tool removes the variables npm and the shell set to the folder it was started from (`INIT_CWD`, `PWD`, `OLDPWD`, `_` and every `npm_*`), the repository's `node_modules/.bin` folders on `PATH`, and any other variable whose value names the repository or the run folder. `PWD` is set to the panelist's working folder.
 - Panelists are started with an argument array, never through a shell, and the config rejects a shell (`sh`, `bash`, `zsh`, `cmd`, `powershell` and the like, also behind `env`) as the program. The prompt goes in on stdin, in a prompt file, or (for a CLI that only takes it that way) as one whole argument; it is never spliced into another argument.
+
+**Closed-book is an instruction, not always a guarantee.** Every prompt says to answer from knowledge, without tools or the web. In the example config, the Claude entry also has no tools, and the Codex entry runs in a read-only sandbox without web search. The Antigravity CLI (checked on 1.6.1) has no setting that turns off its web search, and `--mode plan` only stops it from changing files. A published pack and its keys can be found on the web, so treat the `gemini` and `gptoss` results as weaker evidence, or check that CLI's own conversation log for a search after a run.
 
 ## Setup
 

@@ -45,6 +45,7 @@ This is best-effort study material. Coverage follows each public outline closely
 **Practice under exam conditions**
 
 - **Practice exams:** a countdown timer, one question at a time, no going back, one best answer, and an "I am guessing" box for answers you are not sure of. Take a fixed form, such as the baseline diagnostic, or a mock exam drawn from the bank by domain weight.
+- **Shorter exams:** when time is short, take a quick exam (20 questions) or a half-length one, with the time limit scaled to match. Every domain still appears, and a checkbox asks more from your weakest ones.
 - **Focus quizzes:** pick domains or subdomains and a question count. After each answer you see whether it was right, the rationale, the sources and a link to the study page.
 - **Review my misses:** a quiz drawn from the questions you last got wrong or marked as a guess. Answer one correctly without guessing and it leaves the list, so the list shrinks as you improve.
 - **Flag for later:** flag any question while you take an exam or quiz, or from its Results item, then quiz on your flagged questions whenever you like. A flag stays until you remove it. A question you have not yet answered in an unfinished exam waits until you answer it there or the exam ends, so a quiz never shows you its answer first.
@@ -52,15 +53,17 @@ This is best-effort study material. Coverage follows each public outline closely
 **See where you stand**
 
 - **Results that point to the next step:** overall score and weighted readiness, a bar for each domain, a 1 to 3 rating for every subdomain, a "study next" list ranked by weakness times domain weight, and a review of every missed or guessed question (or every answered one), with a button that starts Review my misses.
+- **Exam countdown:** set your exam date on a pack's Home to see the days left and how many questions a day would cover the ones you have not answered yet.
 - **History:** every attempt is saved, with a trend chart for each domain.
 - **Honest by design:** the server never sends an answer, rationale or source for a question you have not answered yet. The browser sees each option only as a random per-attempt token, never the pack's option id, so a pack whose answer is always option "a" gives nothing away.
 
 **Study and keep your own notes**
 
 - **Study guide:** overview pages, domain introductions and one page per subdomain, rendered from Markdown, tables included.
+- **Flashcards:** answer from memory, show the card and say whether you knew it. A card you know comes back after a longer and longer gap, and one you miss comes right back. Cards on topics an unfinished exam still has to ask about wait until it is done. A pack can include cards; not every pack has them yet.
 - **Study resources:** each pack's Resources page lists curated public sources (official, free, books, courses, labs, community, tools) with cost, a one-line note and a last-checked date, filterable by subdomain. Guide pages and results link to the resources for a subdomain.
 - **My notes:** write notes on a resource, a guide page, or a question once you have seen its answer. A My notes page gathers them by domain and subdomain and downloads them as Markdown. They stay in your data folder.
-- **Back up and restore:** download your attempts, notes and flags as one file from the About page, and restore it on this or another computer. A restore shows what it would add first, and only ever adds what is missing.
+- **Back up and restore:** download your attempts, notes, flags, flashcard schedule and exam dates as one file from the About page, and restore it on this or another computer. A restore shows what it would add first, and only ever adds what is missing.
 
 **Choose an exam**
 
@@ -177,6 +180,7 @@ A pack is a folder:
 my-pack/
   pack.json                 title, domains and weights, forms, exam settings, rating rules
   questions/*.json          arrays of questions
+  cards/*.json              optional flashcards
   guide/overview/*.md       optional front matter pages, in filename order
   guide/domains/<id>.md     optional domain introductions
   guide/subdomains/<id>.md  one study page per subdomain
@@ -202,6 +206,8 @@ A question has a subdomain, a stem, two to six options (the packs here use four)
   "status": "reviewed"
 }
 ```
+
+A flashcard has an `id`, a `subdomain`, a `front`, a `back`, at least one entry in `sources`, and the same `status`. [docs/DESIGN.md](docs/DESIGN.md#flashcard-optional-still-schemaversion-1) shows one.
 
 The app shuffles the options each time it shows a question and never sends option ids to the browser, so the ids carry no meaning. To check a pack and see every problem at once:
 
@@ -282,13 +288,15 @@ Everything you do is saved as plain JSON in `EXAMCOMMONS_DATA_DIR`, and nothing 
 - `attempts/`: one file per attempt, saved after every answer, so reloading the page resumes an exam in progress. If a sync tool leaves a copy of a record (such as `<id> (1).json`), the app skips the copy with a warning in the server log.
 - `notes/<packId>.json`: your notes for that pack.
 - `flags/<packId>.json`: the questions you flagged for later.
+- `cards/<packId>.json`: when each flashcard you have rated comes back.
+- `plans/<packId>.json`: your exam date for that pack.
 
-To move to another computer or keep a copy, use **Your data** on the About page. "Download backup" saves your finished attempts, notes and flags as one JSON file. "Restore from a backup" shows what the file would add, then adds only what is missing and never overwrites or deletes anything. Attempts still in progress are left out of a backup, so finish or end them first. A backup can be up to 100 MB; [docs/DESIGN.md](docs/DESIGN.md#back-up-and-restore) has the details.
+To move to another computer or keep a copy, use **Your data** on the About page. "Download backup" saves your finished attempts, notes, flags, flashcard schedule and exam dates as one JSON file. "Restore from a backup" shows what the file would add, then adds only what is missing and never overwrites or deletes anything. Attempts still in progress are left out of a backup, so finish or end them first. A backup can be up to 100 MB; [docs/DESIGN.md](docs/DESIGN.md#back-up-and-restore) has the details.
 
 ## Development
 
 ```sh
-npm test            # Vitest: scoring, sampling, pack and profile validation, the link checker, the attempt, note and flag stores, misses, backup and restore, the API and leak tests
+npm test            # Vitest: scoring, sampling, pack and profile validation, the link checker, the attempt, note and flag stores, misses, flashcards, the exam date, backup and restore, the API and leak tests
 npm run typecheck
 npm run lint
 ```
@@ -301,6 +309,7 @@ Change code and tests together, then run the app and use the change in a browser
 
 - **A new exam:** copy `examples/example-pack` to `packs/<provider>/<exam>/`, then fill in the outline's domains and weights, the study resources, the guide pages and a first batch of questions.
 - **More questions:** add them to an existing pack's `questions/` folder as `draft`. Another contributor reviews them and marks them `reviewed`, so reviewing drafts is a contribution too.
+- **Flashcards:** add them to a pack's `cards/` folder as `draft`, reviewed the same way.
 - **Every pack must:**
   - be built from public information only;
   - contain original questions;

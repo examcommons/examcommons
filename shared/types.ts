@@ -9,6 +9,8 @@ export interface CardFacts { level?: "entry" | "intermediate" | "advanced" | "ex
 
 export type Rating = 1 | 2 | 3;
 export type Mode = "exam" | "quiz";
+/** How much of a mock exam to draw. */
+export type MockLength = "quick" | "half" | "full";
 export type AttemptKind = "form" | "mock" | "quiz";
 
 export interface SubdomainMeta { id: string; title: string; reviewed: number; draft: number }
@@ -55,9 +57,17 @@ export interface PackMeta extends PackSummary {
   /** What a mock exam drawn now would hold, with reviewed questions only and with drafts too. */
   mock: { reviewed: MockPlan; withDrafts: MockPlan };
   forms: FormMeta[];
+  /** Reviewed flashcards; 0 when the pack has none. */
+  cardCount: number;
   guide: GuideIndex;
 }
-export interface MockPlan { itemCount: number; timeLimitMinutes: number; short: boolean }
+export interface MockPlan {
+  itemCount: number;
+  timeLimitMinutes: number;
+  short: boolean;
+  /** The shorter exams the bank has room for, longest first. */
+  shorter: { length: "quick" | "half"; itemCount: number; timeLimitMinutes: number }[];
+}
 export interface AboutResponse { notice: string }
 export interface GuidePage { title: string; markdown: string }
 
@@ -81,6 +91,10 @@ export interface StartRequest {
   source?: QuizSource;
   formId?: string;
   mock?: boolean;
+  /** Mock exam only; defaults to "full". */
+  length?: MockLength;
+  /** Quick and half-length exams only: draw more from the domains with the weakest results. */
+  lean?: boolean;
   subdomains?: string[];
   count?: number;
   includeDrafts?: boolean;
@@ -193,6 +207,7 @@ export interface AttemptListItem {
   packId: string;
   mode: Mode;
   kind: AttemptKind;
+  length: MockLength;
   title: string;
   startedAt: string;
   finishedAt: string | null;

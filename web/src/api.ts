@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { RestoreResult } from "../../shared/backup";
+import type { CardReview, CardsResponse, PlanResponse } from "../../shared/cards";
 import type { NoteCreateRequest, NoteView, NotesResponse } from "../../shared/notes";
 import type {
   AboutResponse, AnswerRequest, AnswerResponse, AttemptListItem, AttemptProgress, CurrentResponse, GuidePage,
@@ -54,6 +55,11 @@ export const api = {
   /** `file` is the parsed backup; the server validates all of it. The preview writes nothing. */
   restorePreview: (file: unknown) => post<RestoreResult>("/restore/preview", file),
   restore: (file: unknown) => post<RestoreResult>("/restore", file),
+  cards: (packId: string) => call<CardsResponse>(`/packs/${packId}/cards`),
+  reviewCard: (packId: string, cardId: string, knew: boolean) => post<CardReview>(`/packs/${packId}/cards/${cardId}/review`, { knew }),
+  plan: (packId: string) => call<PlanResponse>(`/packs/${packId}/plan`),
+  setPlan: (packId: string, examDate: string) => call<PlanResponse>(`/packs/${packId}/plan`, { method: "PUT", body: JSON.stringify({ examDate }) }),
+  clearPlan: (packId: string) => call<PlanResponse>(`/packs/${packId}/plan`, { method: "DELETE" }),
   studySets: (packId: string) => call<StudySets>(`/packs/${packId}/study-sets`),
   flag: (packId: string, questionId: string) => call<unknown>(`/packs/${packId}/flags/${questionId}`, { method: "PUT" }),
   unflag: (packId: string, questionId: string) => call<unknown>(`/packs/${packId}/flags/${questionId}`, { method: "DELETE" }),

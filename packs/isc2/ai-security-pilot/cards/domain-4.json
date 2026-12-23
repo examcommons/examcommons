@@ -1,0 +1,337 @@
+[
+  {
+    "id": "isc2ai-c41-1",
+    "subdomain": "4.1",
+    "front": "In a Zero Trust design for AI, how should model output be treated?",
+    "back": "As untrusted input. Every model-to-tool and agent-to-agent request is also authenticated and authorized, regardless of network location.",
+    "sources": [
+      "NIST SP 800-207 (Zero Trust)",
+      "OWASP Top 10 for LLM Applications (Improper Output Handling)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c41-2",
+    "subdomain": "4.1",
+    "front": "How do A2A agents discover another agent's skills, endpoint and required authentication?",
+    "back": "Through its Agent Card, a JSON metadata document. Spoofed or tampered cards are a risk.",
+    "sources": [
+      "A2A specification (a2a-protocol.org)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c41-3",
+    "subdomain": "4.1",
+    "front": "What is tool poisoning in MCP?",
+    "back": "Hiding instructions in a tool's description or responses, which the model then treats as trusted input. It is a form of indirect prompt injection.",
+    "sources": [
+      "OWASP, \"MCP Tool Poisoning\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c41-4",
+    "subdomain": "4.1",
+    "front": "What must an MCP server check about an access token's audience, and what must it not do with other tokens?",
+    "back": "It must validate that the token was issued for it, and must not accept or pass through other tokens.",
+    "sources": [
+      "MCP specification, authorization and security best practices (modelcontextprotocol.io)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c41-5",
+    "subdomain": "4.1",
+    "front": "What most effectively limits data exfiltration when prompt injection reaches an agent with tools?",
+    "back": "Limiting what the tools can do: least privilege, authorization outside the model and human approval. A stronger system prompt is not enough.",
+    "sources": [
+      "OWASP LLM Top 10 (Excessive Agency, Improper Output Handling)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c42-1",
+    "subdomain": "4.2",
+    "front": "How should an agent's model-generated code be executed?",
+    "back": "In a sandbox with no secrets, a restricted file system and controlled egress.",
+    "sources": [
+      "OWASP Top 10 for Agentic Applications 2026 (ASI05 Unexpected Code Execution)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c42-2",
+    "subdomain": "4.2",
+    "front": "How can training jobs be kept from starving a customer-facing inference service of accelerators?",
+    "back": "Isolate or reserve accelerator capacity for critical inference and apply quotas.",
+    "sources": [
+      "Kubernetes documentation, \"Resource Quotas\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c42-3",
+    "subdomain": "4.2",
+    "front": "Which controls stop an agent loop from exhausting resources?",
+    "back": "Step and time limits, backed by budgets and circuit breakers.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Unbounded Consumption)",
+      "OWASP Top 10 for Agentic Applications 2026 (ASI08 Cascading Failures)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c42-4",
+    "subdomain": "4.2",
+    "front": "What can be used to give a sensitive workload its own slice of a GPU?",
+    "back": "GPU partitioning such as NVIDIA Multi-Instance GPU, or a dedicated GPU, with memory cleared between jobs.",
+    "sources": [
+      "NVIDIA Multi-Instance GPU User Guide"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c43-1",
+    "subdomain": "4.3",
+    "front": "How does sharded (SISA) training make exact unlearning cheaper?",
+    "back": "Data is split into shards, so removing a record means retraining only the affected shard instead of the whole model.",
+    "sources": [
+      "Bourtoule et al., \"Machine Unlearning\" (2021, SISA)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c43-2",
+    "subdomain": "4.3",
+    "front": "What separates exact from approximate unlearning?",
+    "back": "Exact unlearning retrains without the data. Approximate unlearning adjusts weights to reduce its influence, which is cheaper but harder to verify.",
+    "sources": [
+      "Bourtoule et al., \"Machine Unlearning\" (2021, SISA)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c43-3",
+    "subdomain": "4.3",
+    "front": "A document must be removed from an LLM application's answers and it exists only in the RAG index. What is required?",
+    "back": "Delete the document and its embeddings and rebuild the index. No retraining is needed.",
+    "sources": [
+      "Lewis et al., \"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\" (2020) (index can be replaced without retraining)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c43-4",
+    "subdomain": "4.3",
+    "front": "What record answers which models were trained on a particular dataset?",
+    "back": "Lineage tracking of each training run: base model, adapters, dataset versions, hyperparameters, code commit, environment and results.",
+    "sources": [
+      "NIST SP 800-218A PS.3.2 (model provenance data)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c43-5",
+    "subdomain": "4.3",
+    "front": "What does separation of duties require between training a model and promoting it?",
+    "back": "The person who trains a model cannot alone promote it to production.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5 AC-5 (separation of duties) and CM-5(4) (dual authorization for changes)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c44-1",
+    "subdomain": "4.4",
+    "front": "Model output is placed in a web page and runs an attacker's script. What control was missing?",
+    "back": "Output handling: treat model output as untrusted, validate it and encode it before rendering.",
+    "sources": [
+      "OWASP LLM Top 10 (Prompt Injection, Improper Output Handling, Unbounded Consumption, Excessive Agency)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c44-2",
+    "subdomain": "4.4",
+    "front": "In an AI agent, what is the harness?",
+    "back": "The code around the model that controls what it can see and do, such as tool allowlists, step and time budgets, approval checkpoints and stop conditions.",
+    "sources": [
+      "Google Cloud, \"What is an agent harness?\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c44-3",
+    "subdomain": "4.4",
+    "front": "How should authority to act be divided between a planning model and the rest of the system?",
+    "back": "The model proposes; deterministic code and policy decide whether the action happens.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Excessive Agency; System Prompt Leakage)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c44-4",
+    "subdomain": "4.4",
+    "front": "What separates load testing from stress testing of an AI application?",
+    "back": "Load testing checks behavior at expected normal and peak use. Stress testing pushes past the limits to find the breaking point and confirm the system fails safely.",
+    "sources": [
+      "Microsoft Azure Well-Architected Framework, performance testing guidance"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c44-5",
+    "subdomain": "4.4",
+    "front": "What is context boundary validation meant to keep apart?",
+    "back": "Trusted instructions and untrusted data, for example by marking retrieved content as data and limiting what it can trigger.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Prompt Injection)",
+      "NIST AI 100-2 E2025 Section 3.4.4 (separating trusted and untrusted data)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c45-1",
+    "subdomain": "4.5",
+    "front": "Several agents share one service account. What security property is lost?",
+    "back": "Accountability: actions can no longer be attributed to a specific agent. Each agent needs its own identity.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5 IA-2 and AU-10 (identification and non-repudiation)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c45-2",
+    "subdomain": "4.5",
+    "front": "When an agent calls a downstream API for a user, which OAuth mechanism carries both the user and the acting agent?",
+    "back": "Token Exchange (RFC 8693), using the act claim.",
+    "sources": [
+      "RFC 8693"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c45-3",
+    "subdomain": "4.5",
+    "front": "What does DPoP add to an access token?",
+    "back": "It binds the token to a key held by the client, so a stolen token alone is not enough.",
+    "sources": [
+      "RFC 9449"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c45-4",
+    "subdomain": "4.5",
+    "front": "What replaces static API keys for authenticating one workload to another?",
+    "back": "Short-lived workload identity, such as SPIFFE credentials issued by SPIRE, or mutual TLS with short-lived certificates.",
+    "sources": [
+      "SPIFFE specification"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c45-5",
+    "subdomain": "4.5",
+    "front": "What is LLMjacking?",
+    "back": "Using stolen credentials or API keys to run someone else's LLM service at the owner's expense.",
+    "sources": [
+      "Sysdig Threat Research, \"LLMjacking\" (2024)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c46-1",
+    "subdomain": "4.6",
+    "front": "What are the three kinds of excess in OWASP's excessive agency?",
+    "back": "Too much functionality, too much permission and too much autonomy.",
+    "sources": [
+      "OWASP LLM Top 10 (Excessive Agency)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c46-2",
+    "subdomain": "4.6",
+    "front": "Which authorization model decides on attributes of the subject, resource, action and environment?",
+    "back": "Attribute-based access control (ABAC). It suits decisions that weigh data classification, purpose, time or risk.",
+    "sources": [
+      "NIST SP 800-162 (ABAC)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c46-3",
+    "subdomain": "4.6",
+    "front": "What does just-in-time access remove?",
+    "back": "Standing privilege: access is granted on demand for a task and time window, then revoked automatically.",
+    "sources": [
+      "Microsoft Entra, \"What is Privileged Identity Management?\" (just-in-time access)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c46-4",
+    "subdomain": "4.6",
+    "front": "Where should an agent's API scope limits be enforced?",
+    "back": "In the API gateway and resource server, not in the prompt.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Excessive Agency: enforce authorization outside the model)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c46-5",
+    "subdomain": "4.6",
+    "front": "What is over-delegation between agents, and what limits it?",
+    "back": "An agent hands a sub-agent its full authority instead of narrowing scope to the task. Short-lived, task-scoped tokens limit it.",
+    "sources": [
+      "OWASP Top 10 for Agentic Applications 2026 (ASI03 Identity and Privilege Abuse: un-scoped privilege inheritance)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c47-1",
+    "subdomain": "4.7",
+    "front": "How does ISPM differ from a periodic access review?",
+    "back": "In a review, owners recertify access on a schedule. ISPM continuously analyzes identity configuration across identity providers, cloud and SaaS for risks.",
+    "sources": [
+      "CrowdStrike, \"Identity Security Posture Management (ISPM) Explained\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c47-2",
+    "subdomain": "4.7",
+    "front": "What must happen to an agent's identity and credentials when the agent is retired?",
+    "back": "Revoke its tokens and keys, remove its role bindings and delete its service accounts.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5 AC-2 (account management)",
+      "OWASP Non-Human Identities Top 10 (NHI1 Improper Offboarding)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c47-3",
+    "subdomain": "4.7",
+    "front": "What should a sudden spike in tokens consumed by a single key prompt you to investigate?",
+    "back": "A stolen key, an extraction attempt or a runaway agent.",
+    "sources": [
+      "OWASP LLM Top 10 (Unbounded Consumption)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c47-4",
+    "subdomain": "4.7",
+    "front": "In a review of an AI identity inventory, why flag identities that have no owner or no recent use?",
+    "back": "Nobody is accountable for them or would notice misuse. Assign an owner or disable them.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5 AC-2(3) (disable unassociated or inactive accounts)",
+      "OWASP Non-Human Identities Top 10 (NHI1 Improper Offboarding)"
+    ],
+    "status": "reviewed"
+  }
+]

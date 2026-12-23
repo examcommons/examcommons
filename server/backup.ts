@@ -1,6 +1,7 @@
 import express, { Router, type NextFunction, type Request, type Response } from "express";
 import { z } from "zod";
 import type { AttemptStore } from "./attempts";
+import { cardReviewSchema, examPlanSchema, type CardStore, type PlanStore } from "./cards";
 import { flagSchema, type FlagStore } from "./flags";
 import { noteSchema, type NoteStore } from "./notes";
 import { openExamHolds } from "./review-sets";
@@ -42,6 +43,7 @@ const restoreAttempt = attemptSchema.extend({
 });
 const restoreNote = noteSchema.extend({ id: safeId });
 const restoreFlag = flagSchema.extend({ questionId: safeId });
+const restoreCard = cardReviewSchema.extend({ cardId: safeId });
 
 const fileSchema = z.object({
   format: z.literal(BACKUP_FORMAT),
@@ -50,6 +52,9 @@ const fileSchema = z.object({
   attempts: z.array(restoreAttempt),
   notes: z.record(safeId, z.array(restoreNote).max(NOTES_PER_PACK_MAX)),
   flags: z.record(safeId, z.array(restoreFlag)),
+  // Added after version 1 shipped: older backups lack them and older apps ignore them, so the version stays.
+  cards: z.record(safeId, z.array(restoreCard)).default({}),
+  plans: z.record(safeId, examPlanSchema).default({}),
 });
 type BackupFile = z.infer<typeof fileSchema>;
 
@@ -57,6 +62,8 @@ export interface BackupDeps {
   attempts: AttemptStore;
   notes: NoteStore;
   flags: FlagStore;
+  cards: CardStore;
+  plans: PlanStore;
   isInstalled: (packId: string) => boolean;
   now: () => Date;
   /** Builds the error the app's handler turns into a JSON response with this status. */
@@ -86,7 +93,7 @@ export function parseBackup(body: unknown, fail: BackupDeps["fail"]): BackupFile
  * the server never answers.
  */
 export function backupRouter(deps: BackupDeps): Router {
-  const { attempts, notes, flags, now, fail } = deps;
+  const { attempts, notes, flags, cards, plans, now, fail } = deps;
   const r = Router();
 
   r.get("/backup", (_req, res) => {
@@ -117,6 +124,11 @@ export function backupRouter(deps: BackupDeps): Router {
       attempts: finished as BackupFile["attempts"],
       notes: group(notes.packIds(), (id) => notes.list(id)),
       flags: group(flags.packIds(), (id) => flags.list(id)),
+      cards: group(cards.packIds(), (id) => cards.list(id)),
+      plans: Object.fromEntries(plans.packIds().flatMap((id) => {
+        const plan = plans.read(id);
+        return plan ? [[id, plan]] : [];
+      })),
     };
     const text = JSON.stringify(file, null, 2);
     // A file over the restore limit could never be restored, so none is offered.
@@ -143,7 +155,12 @@ export function backupRouter(deps: BackupDeps): Router {
       attempts: [] as z.infer<typeof restoreAttempt>[],
       newNotes: new Map<string, z.infer<typeof restoreNote>[]>(),
       flagsNew: new Map<string, z.infer<typeof restoreFlag>[]>(),
-      counts: { attempts: { added: 0, skipped: 0 }, notes: { added: 0, skipped: 0 }, flags: { added: 0, skipped: 0 } } as Record<"attempts" | "notes" | "flags", MergeCount>,
+      cardsNew: new Map<string, z.infer<typeof restoreCard>[]>(),
+      plansNew: new Map<string, z.infer<typeof examPlanSchema>>(),
+      counts: {
+        attempts: { added: 0, skipped: 0 }, notes: { added: 0, skipped: 0 }, flags: { added: 0, skipped: 0 },
+        cards: { added: 0, skipped: 0 }, plans: { added: 0, skipped: 0 },
+      } as Record<"attempts" | "notes" | "flags" | "cards" | "plans", MergeCount>,
       warnings: [] as string[],
     };
     const seen = new Set<string>();
@@ -179,6 +196,18 @@ export function backupRouter(deps: BackupDeps): Router {
       out.counts.flags.added += fresh.length;
       if (fresh.length) out.flagsNew.set(packId, fresh);
     }
+    for (const [packId, incoming] of Object.entries(file.cards)) {
+      const ids = new Set(cards.list(packId).map((c) => c.cardId));
+      const fresh = incoming.filter((c) => !ids.has(c.cardId) && ids.add(c.cardId));
+      out.counts.cards.added += fresh.length;
+      out.counts.cards.skipped += incoming.length - fresh.length;
+      if (fresh.length) out.cardsNew.set(packId, fresh);
+    }
+    for (const [packId, incoming] of Object.entries(file.plans)) {
+      if (plans.read(packId)) { out.counts.plans.skipped++; continue; }
+      out.counts.plans.added++;
+      out.plansNew.set(packId, incoming);
+    }
     return out;
   }
 
@@ -194,8 +223,10 @@ export function backupRouter(deps: BackupDeps): Router {
       for (const a of p.attempts) attempts.save(a);
       for (const [packId, fresh] of p.newNotes) notes.save(packId, [...notes.list(packId), ...fresh]);
       for (const [packId, fresh] of p.flagsNew) flags.addMany(packId, fresh);
+      for (const [packId, fresh] of p.cardsNew) cards.write(packId, { reviews: [...cards.list(packId), ...fresh] });
+      for (const [packId, plan] of p.plansNew) plans.write(packId, plan);
     }
-    const packs = new Set([...file.attempts.map((a) => a.packId), ...Object.keys(file.notes), ...Object.keys(file.flags)]);
+    const packs = new Set([...file.attempts.map((a) => a.packId), ...Object.keys(file.notes), ...Object.keys(file.flags), ...Object.keys(file.cards), ...Object.keys(file.plans)]);
     const body: RestoreResult = {
       dryRun: !apply, ...p.counts,
       packsNotInstalled: [...packs].filter((id) => !deps.isInstalled(id)).sort(),

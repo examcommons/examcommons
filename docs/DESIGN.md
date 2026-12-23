@@ -18,7 +18,7 @@ A local web app for independent study for a certification exam: timed practice e
 ## Architecture
 
 - **Server** (`server/`, Node 22, TypeScript, Express). It loads packs, serves questions without their answers, grades submissions, and writes attempt records. In production it also serves the built web app on a single port.
-- **Web** (`web/`, React, TypeScript, Vite). Handles the catalog, exam, quiz, results, history, guide, resources, notes and About screens. In development Vite proxies `/api` to the server.
+- **Web** (`web/`, React, TypeScript, Vite). Handles the catalog, exam, quiz, results, history, guide, resources, flashcards, notes and About screens. In development Vite proxies `/api` to the server.
 - **Answers stay on the server until a question is answered.** The client never receives `correct` flags or rationales for an unanswered question, so a practice exam stays honest even with the developer tools open.
 - **Pack option ids never reach the client.** A pack may assign ids in a pattern (the key always `a`), so the ids themselves could give the answer away. When an attempt starts, the server gives each option of each question an opaque token (8 random hex characters, unique within the question and never equal to one of its option ids) and stores the mapping in the attempt record. The question endpoint sends tokens, the answer endpoint takes a token and translates it back, and quiz feedback names the keyed option by its token. Results and review label options with display letters (A, B, C... in the order they were shown), never with pack ids.
 
@@ -29,7 +29,7 @@ These are read from the environment, or from `.env` in the repo root (gitignored
 | Variable | Meaning | Default |
 |---|---|---|
 | `EXAMCOMMONS_PACKS_DIR` | One or more directories (separated by `:`) that hold packs, one or two levels down | `./packs` |
-| `EXAMCOMMONS_DATA_DIR` | Where attempt records, notes and flags are written | `./data` |
+| `EXAMCOMMONS_DATA_DIR` | Where attempt records, notes, flags, flashcard schedules and exam dates are written | `./data` |
 | `EXAMCOMMONS_PORT` | Server port | `5317` |
 | `EXAMCOMMONS_HOST` | Listen address; the container sets `0.0.0.0` | `127.0.0.1` |
 
@@ -41,6 +41,7 @@ Packs are found at `<root>/<pack>/` or `<root>/<provider>/<pack>/` under each pa
 <pack>/
   pack.json
   questions/*.json        each file is an array of questions
+  cards/*.json            optional flashcards, each file an array of cards
   guide/overview/*.md     optional front matter pages, in filename order
   guide/domains/<domainId>.md       optional domain introduction
   guide/subdomains/<subdomainId>.md
@@ -98,6 +99,22 @@ Packs are found at `<root>/<pack>/` or `<root>/<provider>/<pack>/` under each pa
 
 - A question has two to six options (the packs in the repo use four), and exactly one has `"correct": true`. The app shuffles the options each time it presents a question and shows the client only per-attempt tokens, so the ids a, b, c and d carry no meaning and never reach the browser.
 - `status` is `reviewed` or `draft`, and a question without one is `reviewed`. Mock exams and quizzes include drafts only when the user asks for them; a form always presents the questions it lists.
+
+### Flashcard (optional, still schemaVersion 1)
+
+```json
+{
+  "id": "c-0001",
+  "subdomain": "1.1",
+  "front": "A question that can be answered from memory, without options",
+  "back": "The answer first, then at most a sentence or two of why.",
+  "sources": ["Reference to study"],
+  "status": "reviewed"
+}
+```
+
+- A card needs at least one source, a subdomain the pack has and an id no other card uses. `status` works as it does for questions, and the app shows only `reviewed` cards. `validate-pack` checks all of this.
+- Cards are written for the pack, not derived from its questions. A stem such as "which control is BEST" has no single answer once its options are gone, so it makes a poor card.
 
 ### Provider, exam identity and study resources (v0.2, optional fields, still schemaVersion 1)
 
@@ -211,7 +228,7 @@ For each subdomain:
 
 Each domain's score is computed over its answered questions. **Readiness** is the weighted average of the domain scores, using the pack's weights. Treat it as a guide only: certifying bodies rarely publish how they score.
 
-Readiness is averaged over the domains the attempt asked about. A domain that was not asked is unknown, not a full score, so when an attempt covers less than every domain (a focus quiz, usually), the app labels its readiness "for the domains covered only" and shows the share of the exam's weight covered. Home takes readiness and the weakest subdomains from the latest exam (a form or a mock), never from a quiz.
+Readiness is averaged over the domains the attempt asked about. A domain that was not asked is unknown, not a full score, so when an attempt covers less than every domain (a focus quiz, usually), the app labels its readiness "for the domains covered only" and shows the share of the exam's weight covered. Home takes readiness and the weakest subdomains from the latest exam (a form, or a full or half-length mock), never from a quiz or a quick exam, which ask too little of the outline.
 
 **Overall score** is the exception: it counts every unanswered item as asked and worth 0, as the real exam does, and reports `answered` beside it.
 
@@ -231,6 +248,8 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
   "formId": "baseline",
   "title": "Baseline diagnostic",
   "note": null,
+  "length": "quick | half | full",
+  "lean": false,
   "startedAt": "ISO 8601",
   "finishedAt": "ISO 8601 or null while in progress",
   "timeLimitMinutes": 30,
@@ -247,12 +266,36 @@ Readiness is averaged over the domains the attempt asked about. A domain that wa
 - `optionOrder` holds pack option ids in the order the options were presented. `optionTokens` runs parallel to it: `optionTokens[i]` is the token the client saw for `optionOrder[i]`. `answer` stays a pack option id, so tools that read records need no mapping.
 - `optionTokens` was added after the first release without a `schemaVersion` bump, because it is a new field. Records written before it lack it. An unfinished one gets fresh tokens the first time the server loads it, and is then saved with them, so it can be resumed. A finished one needs no tokens: results use display letters.
 - Finishing a quiz drops its unanswered items from the stored record, so a quiz's record holds only what was answered. An exam keeps every item, answered or not.
+- `length` and `lean` say how a mock was drawn (see Shorter exams). They were added without a `schemaVersion` bump; a record without them was full length and drawn by weight.
 - `kind` says how the attempt was built, `title` is what the screens call it, and `note` (or `null`) explains a shortened attempt, such as a mock drawn from a small bank.
 - Listing attempts skips, with a warning naming the file each time it lists, a record that is damaged or fails the schema, a file whose name is not a valid attempt id (a sync tool's conflict copy such as `<id> (1).json`), and a record whose `id` differs from its file name (a copy of another record, which a save would write over the original). Such a record answers 404 when fetched by id.
 - If a pack later drops a question or option that an existing attempt refers to, the endpoints that need it answer 409 with a message naming the question, rather than failing. Results is one of them, so that attempt's Results stay unavailable until the question returns. Dropping an id is off-contract for that reason: retire a question by setting it to `draft` (CLAUDE.md, "Working on question banks").
 - Writes are atomic: the server writes a temporary file and then renames it. An in-progress attempt is saved after every answer, so reloading the browser resumes it.
 - When the time limit runs out, the exam goes on untimed and records `timerExpiredAtIndex`. The diagnostic still covers every subdomain, and the results show what you reached in time.
 - The records are plain JSON so that other tools can read them.
+
+## Shorter exams
+
+`POST /api/attempts` `{ mode: "exam", mock: true, length, lean }` takes `length` `full` (the default), `half` or `quick`.
+
+- **Size.** Half is half of the mock the bank gives now, rounded up. Quick is 20 questions. Each is offered only when it is shorter than the next one up and has room for a question from every domain; `mock.reviewed.shorter` and `mock.withDrafts.shorter` in the pack meta list the ones on offer. Asking for another is a 400. The time limit scales with the count.
+- **Draw.** By domain weight, as for a full mock, and a domain too light to earn a question still gets one.
+- **Lean.** With `lean: true` (quick and half only), each domain's weight is multiplied by the share of credit the learner missed there, over the answered items of finished attempts. One extra half-right pair of answers steadies a domain with little history, and the multiplier never falls below 0.2, so strong domains stay in. Items an open exam holds are left out, so the draw cannot hint at their answers. With no history the draw follows the weights and the attempt's `note` says so.
+- The attempt's title and note say which kind it was, so the exam header, Results and History do too.
+
+## Flashcards (`<dataDir>/cards/<packId>.json`)
+
+The learner reads the front, answers from memory, shows the back and says "Knew it" or "Missed it". The file is `{ "reviews": [{ "cardId", "step", "dueAt", "reviewedAt" }] }`, one entry per rated card.
+
+- **Schedule.** `step` counts how many times in a row the card was known. Knowing it sets the next gap to 1, 3, 7, 14, 30, then 60 days, less four hours so that studying a little earlier than yesterday still counts. A miss sets `step` to 0 and makes the card due at once; the page also returns it to the end of the sitting.
+- **API.** `GET /api/packs/:packId/cards` returns `{ total, held, due, fresh, nextDueAt, session }`. `session` holds up to 20 cards, due ones first (longest overdue first), then new ones in pack order. `POST .../cards/:cardId/review` `{ knew }` records a rating and returns the schedule entry. Rating a card that is not due changes nothing and returns the entry it already has, so a retry or a second tab cannot count twice.
+- **Held back by an open exam.** A card states facts about its subdomain and is not tied to single questions, so while an open exam of the pack has an unanswered question on a subdomain, none of that subdomain's cards are sent, front or back. A question counts for the subdomain the attempt recorded and the one the pack gives it now. They are counted in `held`, and the page says why. A full mock usually pauses the whole deck until it ends. `tests/cards.test.ts` checks this after every answer of an exam.
+
+## Exam date (`<dataDir>/plans/<packId>.json`)
+
+`{ "examDate": "YYYY-MM-DD", "setAt" }`. The date is a calendar day with no time zone, and the browser counts the days on the learner's own calendar, because the server may run in a container set to UTC. `GET /api/packs/:packId/plan` returns `{ examDate, bank, remaining }`: the reviewed questions in the bank, and how many no attempt has answered yet. `PUT` with `{ examDate }` sets or changes it and `DELETE` clears it. The daily pace is `remaining` over the days before exam day, counting today, rounded up. Exam day, a past date, a finished bank and a bank with no reviewed questions each get a plain sentence instead of a pace.
+
+Flashcard schedules and exam dates share `server/pack-file.ts`: one validated JSON file per pack, written atomically. A damaged file reads as empty with a warning and is moved aside (`<packId>.json.damaged-<time>`) before the next write. A read the system refuses is an error, never treated as an empty file.
 
 ## Review my misses and flags
 
@@ -278,11 +321,13 @@ A learner's own notes, stored as `{ "notes": [Note] }` and written atomically li
 
 ## Back up and restore
 
-`GET /api/backup` downloads one JSON file with the shape `{ format: "examcommons-backup", version: 1, exportedAt, attempts, notes: { <packId>: [Note] }, flags: { <packId>: [Flag] } }`. It includes complete finished attempts, with their `source`, pack option ids, correctness and stored summaries. If any finished attempt has a held item, the endpoint returns 409 and asks the learner to finish or end the open exam first. A backup larger than the restore limit returns 413 with the data size and suggested steps. The About page displays these errors.
+`GET /api/backup` downloads one JSON file with the shape `{ format: "examcommons-backup", version: 1, exportedAt, attempts, notes: { <packId>: [Note] }, flags: { <packId>: [Flag] }, cards: { <packId>: [review] }, plans: { <packId>: { examDate, setAt } } }`. It includes complete finished attempts, with their `source`, pack option ids, correctness and stored summaries. If any finished attempt has a held item, the endpoint returns 409 and asks the learner to finish or end the open exam first. A backup larger than the restore limit returns 413 with the data size and suggested steps. The About page displays these errors.
 
 `POST /api/restore` takes that file as `application/json` (any other content type is a 415; there is no text or form parser, so a cross-site page cannot post it without a CORS preflight, which the server never answers). Its body limit is 100 MB on this route only; every other route keeps 100 kb. That covers two packs at the notes limits (about 40 MB each) plus attempts. The whole file is validated with zod before anything is written: format, version, every attempt against the attempt schema, which must be finished (an open attempt is a 400: the backup never holds one, and its option tokens are what the question screen serves, so a crafted one could show pack option ids for an unanswered question), with a `summary` whose every field that Home, History and Results read has its real type (unknown fields are kept), every note and flag, and every id, pack key and question id against `^[A-Za-z0-9._-]+$` (all-dot ids are refused too). A bad file is a 400 naming the first problems and writes nothing.
 
-The merge goes through the attempt, note and flag stores and never overwrites: an attempt or note whose id exists is skipped (also a repeat inside the file), flags are a union, and notes stop at the 2,000-per-pack limit with a warning. Records for a pack that is not installed are kept, and the response lists them in `packsNotInstalled`. The result is `{ dryRun, attempts, notes, flags: { added, skipped }, packsNotInstalled, warnings }`. `POST /api/restore/preview` returns the same counts and writes nothing; the About page's "Your data" section uses it to show what a restore would add before asking for confirmation. Each write is atomic, so a failure midway leaves only whole records, and repeating the restore finishes it.
+`cards` and `plans` were added later without a version bump: a file without them still restores, and an older app ignores them.
+
+The merge goes through the stores and never overwrites: a card schedule or exam date that is already here is kept; an attempt or note whose id exists is skipped (also a repeat inside the file), flags are a union, and notes stop at the 2,000-per-pack limit with a warning. Records for a pack that is not installed are kept, and the response lists them in `packsNotInstalled`. The result is `{ dryRun, attempts, notes, flags, cards, plans, packsNotInstalled, warnings }`, where each of the five kinds is `{ added, skipped }`. `POST /api/restore/preview` returns the same counts and writes nothing; the About page's "Your data" section uses it to show what a restore would add before asking for confirmation. Each write is atomic, so a failure midway leaves only whole records, and repeating the restore finishes it.
 
 ## Purpose and participation
 
@@ -293,9 +338,10 @@ The repository URL is the constant `REPO_URL` in `shared/project.ts`; every link
 - **Catalog (v0.2):** a short welcome (see Purpose and participation; on a wide screen its text sits beside its three links), then every loaded pack, grouped by provider, with its exam code, name and question count. A pack with a profile also shows its level, format and fee on its card. Question count and level are short chips; format and fee are a small label and value list. The card's description shows its first four lines (the full text stays available to screen readers and is shown in full on the pack's Home page), and each part of a card lines up with the same part of the cards beside it.
 - **Resources (v0.2):** the pack's study sources grouped by category (official, free, books, courses, labs, community, tools), filterable by subdomain (the filter bar shows how many resources the choice leaves), each showing its cost, note and last-checked date. A subdomain's guide page and its results row link to the resources tagged with it.
 - **About (v0.2):** what the app is, the app-wide notice in full, how packs are built, Get involved, and Your data (download a backup, or choose a file, see what a restore would add and confirm). On a wide screen the first three sit beside Get involved and Your data. After a restore, focus moves to its result; after Close or Cancel, to the file picker.
-- **Home:** the pack and its disclaimer; a **Profile** section above the actions when the pack has one (a native `details` element: open on a desktop, collapsed on a phone) with the six sections in order, each fact followed by a small "Source" link and "checked <date>", and related packs that are loaded linked inside the app (others shown by name, with the official link when given); the latest exam's readiness and weakest subdomains, the latest quiz's score when it is newer, and buttons for the forms, a mock exam, a quiz and the guide. On a wide screen the profile's sections flow into two columns, and the latest exam sits beside the practice and study buttons, with "Help improve this pack" under the shorter of the two (under Latest exam while it holds only its empty state, otherwise under Study); on a phone it comes last. The mock exam button states the count and time limit the mock will actually have, which are smaller than a full mock's when the bank is short. The note under the buttons names the full mock's size when the bank is short and states the real exam's facts (see `exam` and `mock` above).
+- **Home:** the pack and its disclaimer; a **Profile** section above the actions when the pack has one (a native `details` element: open on a desktop, collapsed on a phone) with the six sections in order, each fact followed by a small "Source" link and "checked <date>", and related packs that are loaded linked inside the app (others shown by name, with the official link when given); the exam date with the days left and a daily pace (or a date field to set one); the latest exam's readiness and weakest subdomains, the latest quiz's or quick exam's score when it is newer, and buttons for the forms, a mock exam, the shorter exams (with a checkbox to ask more from the weakest domains), a quiz, the guide, and flashcards when the pack has any, with the number due. On a wide screen the profile's sections flow into two columns, and the latest exam sits beside the practice and study buttons, with "Help improve this pack" under the shorter of the two (under Latest exam while it holds only its empty state, otherwise under Study); on a phone it comes last. The mock exam button states the count and time limit the mock will actually have, which are smaller than a full mock's when the bank is short. The note under the buttons names the full mock's size when the bank is short and states the real exam's facts (see `exam` and `mock` above).
 - **Exam:** one question at a time, a countdown, progress, the "I am guessing" box, Flag for later, and Next. In linear mode there is no Back. While an attempt runs, the header is compact: the mark, the attempt's title and a "Leave exam" (or "Leave quiz") button, with no nav or pack switcher, so a stray tap cannot leave mid-question. Leaving asks first in the page, like "End early"; the attempt stays resumable from Home and a timed one keeps its clock running.
 - **Quiz:** choose what to practice (topics, "Review my misses" or "Flagged questions", each non-topic choice showing its count and disabled with a reason when it is empty), then a question count. For topics, choose domains or subdomains. After each answer you see whether it was right, the rationale, the sources and a link to the guide section.
+- **Flashcards:** one card at a time: the front, "Show answer", then the back with its sources and "Missed it" or "Knew it". Focus moves to the answer when it is shown and to the next front after a rating. The end of a sitting offers to check for more. Reached from Home.
 - **Results:** overall and readiness, a bar chart by domain, a grid of subdomains colored by rating (a subdomain with no answered item shows "Not reached" with its own glyph and a double border instead of a rating, and a partly answered one notes "1 of 2 answered"), the study-next list (answered subdomains only), and a review of every missed or guessed question (a checkbox shows every answered one) with its rationale, guide link, Flag for later, "Report a problem with this question" and notes. Questions left unanswered by an early finish sit in their own collapsed section. A "Review my misses" button starts that quiz when there is anything to review.
 - **History:** every attempt, with a trend for each domain. Each trend chart labels its first and last dates; the attempts table shows the time only where there is room, right-aligns its number columns under their headers, and puts each row's Results or Resume link under an "Open" heading. On a phone the table keeps the attempt (with its date beneath), the overall score and the link, so nothing a row is for sits off screen; Results holds the question count and readiness it drops. With no attempts, it offers to start the first form.
 - **My notes:** every note for the pack grouped by domain and subdomain, each with its target and a link back to where it was written (Resources, the guide page, or History for a question), editing and deleting in place, and a Markdown download. On a wider screen the whole list flows into columns (two on a laptop, three on a wide monitor), reading down then across, so a subdomain with one note does not leave the rest of its row empty; a heading never ends a column and a note is never split. Reached from the nav link beside History.

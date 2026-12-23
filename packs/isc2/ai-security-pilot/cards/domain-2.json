@@ -1,0 +1,322 @@
+[
+  {
+    "id": "isc2ai-c21-1",
+    "subdomain": "2.1",
+    "front": "Which standard can an organization's AI management system be certified against?",
+    "back": "ISO/IEC 42001. It specifies a certifiable management system; the NIST AI RMF is a voluntary framework that cannot be certified against.",
+    "sources": [
+      "ISO/IEC 42001:2023",
+      "NIST AI RMF 1.0 (voluntary framework)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c21-2",
+    "subdomain": "2.1",
+    "front": "What are the four functions of the NIST AI RMF?",
+    "back": "Govern, Map, Measure and Manage. Govern is cross-cutting.",
+    "sources": [
+      "NIST AI RMF 1.0 (Core)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c21-3",
+    "subdomain": "2.1",
+    "front": "In a policy stack, what separates a policy from a guideline?",
+    "back": "A policy states management intent and is mandatory. A guideline is recommended and can be met in more than one way.",
+    "sources": [
+      "NIST SP 800-12 Rev. 1 Chapter 5 (policy, standards, guidelines and procedures)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c21-5",
+    "subdomain": "2.1",
+    "front": "What does a centralized AI use-case inventory give an organization?",
+    "back": "One register of every AI system and its owner, purpose, data, model and risk tier. It supports risk tiering, spotting shadow AI, regulatory reporting and incident response.",
+    "sources": [
+      "NIST AI RMF Playbook, GOVERN 1.6 (AI system inventory)",
+      "OMB M-25-21 (agency AI use case inventories)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c22-1",
+    "subdomain": "2.2",
+    "front": "Why does removing the protected attribute from a model's inputs not remove bias?",
+    "back": "Proxies remain, for example a zip code that correlates with race. Measure outcomes with a fairness metric and investigate the data.",
+    "sources": [
+      "NIST SP 1270, Towards a Standard for Identifying and Managing Bias in AI (2022)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c22-2",
+    "subdomain": "2.2",
+    "front": "What must be equal across groups under equal opportunity, compared with equalized odds?",
+    "back": "Equal opportunity requires equal true positive rates. Equalized odds requires equal true positive and false positive rates.",
+    "sources": [
+      "Hardt, Price and Srebro, \"Equality of Opportunity in Supervised Learning\" (2016)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c22-3",
+    "subdomain": "2.2",
+    "front": "Adjusting decision thresholds per group, where lawful, belongs to which stage of bias mitigation?",
+    "back": "Post-processing. Pre-processing fixes the data, and in-processing adds fairness constraints during training.",
+    "sources": [
+      "NIST SP 1270, Towards a Standard for Identifying and Managing Bias in AI (2022)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c22-4",
+    "subdomain": "2.2",
+    "front": "What is the difference between transparency and explainability?",
+    "back": "Transparency is disclosing that AI is used, what it does, its limits and its data. Explainability is showing how a particular output came about.",
+    "sources": [
+      "NIST AI RMF 1.0 Sections 3.4 and 3.5"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c22-5",
+    "subdomain": "2.2",
+    "front": "What kind of explanation tells a rejected applicant what change would have led to approval?",
+    "back": "A counterfactual explanation, which is a local explanation of one decision.",
+    "sources": [
+      "Wachter, Mittelstadt and Russell, \"Counterfactual Explanations without Opening the Black Box\" (2017)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c23-1",
+    "subdomain": "2.3",
+    "front": "Which two factors does the ISC2 outline name as the basis for use-case risk tiers?",
+    "back": "Human impact (rights, safety, livelihood, vulnerable groups) and technical complexity (autonomy, opacity, integrations, novelty).",
+    "sources": [
+      "ISC2 AI Security Pilot Exam Outline, 2.3"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c23-2",
+    "subdomain": "2.3",
+    "front": "In AI impact assessment, what does blast radius describe?",
+    "back": "How far damage spreads if a component fails or is compromised: users, systems and records affected, and the permissions it holds.",
+    "sources": [
+      "Cloud Security Alliance, \"Understanding the Blast Radius: How Cloud Threat Detection Speeds Up Incident Scoping\" (2026)",
+      "ISC2 AI Security Pilot Exam Outline, 2.3"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c23-3",
+    "subdomain": "2.3",
+    "front": "Who should formally accept the residual risk of an AI system?",
+    "back": "The business or system owner with the authority to do so, documented with a review date. Not the security team or the data scientist.",
+    "sources": [
+      "NIST SP 800-37 Rev. 2 (risk acceptance by the authorizing official)",
+      "NIST AI RMF MANAGE 1.4"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c23-4",
+    "subdomain": "2.3",
+    "front": "Does buying insurance or signing an indemnity transfer accountability for an AI system's harms?",
+    "back": "No. Transfer shifts some financial consequence, but accountability stays with the organization.",
+    "sources": [
+      "NIST SP 800-40 Rev. 4 (risk transfer shares some of the consequences)",
+      "NIST SP 800-53 Rev. 5 SA-9 (responsibility for external service risk stays with the organization)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c23-5",
+    "subdomain": "2.3",
+    "front": "A vendor silently updates the model behind an API you use. What should this trigger in risk management?",
+    "back": "A reassessment of the use case's risk: the system you assessed has changed, even though you changed nothing.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5 RA-3 (update the risk assessment when the system changes significantly)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c24-1",
+    "subdomain": "2.4",
+    "front": "What are the four factors of US fair use?",
+    "back": "Purpose and character of the use, nature of the work, amount used, and effect on the market.",
+    "sources": [
+      "17 U.S.C. 107"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c24-2",
+    "subdomain": "2.4",
+    "front": "How can a rights holder keep a work out of commercial text-and-data mining under the EU's 2019 copyright directive?",
+    "back": "By opting out. The EU AI Act also requires GPAI providers to have a copyright policy that respects such opt-outs.",
+    "sources": [
+      "Directive (EU) 2019/790 Arts. 3 and 4",
+      "EU AI Act Art. 53"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c24-3",
+    "subdomain": "2.4",
+    "front": "Why can a model trained on regulated data inherit that data's obligations?",
+    "back": "Weights, embeddings and other derived artifacts can still contain or reveal the source data. The EDPB says a model trained on personal data is not automatically anonymous.",
+    "sources": [
+      "EDPB Opinion 28/2024 on AI models"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c24-4",
+    "subdomain": "2.4",
+    "front": "Can personal data be freely used for training because it is publicly available?",
+    "back": "No. Public personal data is still personal data and needs a lawful basis; terms, licenses and opt-outs also apply.",
+    "sources": [
+      "GDPR Arts. 4 to 6",
+      "EDPB Opinion 28/2024 on AI models"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c24-5",
+    "subdomain": "2.4",
+    "front": "What options exist when a person requests erasure of data already used to train a model?",
+    "back": "Retrain without it, apply machine unlearning, or suppress the outputs, and document the response.",
+    "sources": [
+      "GDPR Art. 17",
+      "EDPB Opinion 28/2024 on AI models (unlearning, suppression and output filters as measures)",
+      "Bourtoule et al., \"Machine Unlearning\" (2021)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c25-1",
+    "subdomain": "2.5",
+    "front": "You call a vendor's model through an API. Who is responsible for prompt injection defenses in your application?",
+    "back": "You are. The provider owns the model and infrastructure; you own prompts, application logic, guardrails, identity, data handling and output use.",
+    "sources": [
+      "Microsoft, \"Artificial intelligence (AI) shared responsibility model\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c25-2",
+    "subdomain": "2.5",
+    "front": "What does confidential computing protect that encryption at rest and in transit do not?",
+    "back": "Data in use. Computation runs inside an attested trusted execution environment, so even the cloud operator cannot read weights or prompts.",
+    "sources": [
+      "Confidential Computing Consortium, \"A Technical Analysis of Confidential Computing\" v1.3"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c25-3",
+    "subdomain": "2.5",
+    "front": "What should be checked before releasing keys or data to a trusted execution environment?",
+    "back": "Its remote attestation: verifiable evidence of what code is running and in what state.",
+    "sources": [
+      "Confidential Computing Consortium, \"A Technical Analysis of Confidential Computing\" v1.3"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c25-4",
+    "subdomain": "2.5",
+    "front": "Which contract clause protects a customer when an AI vendor plans to change or retire a model?",
+    "back": "A requirement for advance notice of model changes and deprecations.",
+    "sources": [
+      "OMB M-25-22 (vendor notification before new AI features or components are integrated)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c25-5",
+    "subdomain": "2.5",
+    "front": "Why is a vendor's SOC 2 report not enough due diligence for an AI service?",
+    "back": "It reports on criteria such as security, availability and confidentiality, and may not cover AI-specific risks such as model behavior or training data provenance.",
+    "sources": [
+      "AICPA & CIMA, SOC 2 resources (Trust Services Criteria; SOC 2 plus AIUC-1 for AI assurance)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c26-1",
+    "subdomain": "2.6",
+    "front": "Under NYC Local Law 144, who is responsible for the bias audit of an automated employment decision tool?",
+    "back": "The employer or employment agency using the tool, not its vendor. An independent auditor performs the audit.",
+    "sources": [
+      "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools and its FAQ, and the AEDT rules (6 RCNY §§ 5-300 to 5-304)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c26-2",
+    "subdomain": "2.6",
+    "front": "How much notice does NYC Local Law 144 require before an automated employment decision tool is used on a city resident?",
+    "back": "At least 10 business days.",
+    "sources": [
+      "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools and its FAQ, and the AEDT rules (6 RCNY §§ 5-300 to 5-304)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c26-3",
+    "subdomain": "2.6",
+    "front": "For a tool that selects candidates, how is the impact ratio calculated in an NYC bias audit?",
+    "back": "A category's selection rate divided by the selection rate of the most selected category.",
+    "sources": [
+      "NYC Department of Consumer and Worker Protection, Automated Employment Decision Tools and its FAQ, and the AEDT rules (6 RCNY §§ 5-300 to 5-304)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c26-4",
+    "subdomain": "2.6",
+    "front": "What makes human oversight of an AI system meaningful rather than a rubber stamp?",
+    "back": "Overseers who are competent and trained, with the authority, time and information to override or stop the system.",
+    "sources": [
+      "EU AI Act Arts. 14 and 26(2)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c26-5",
+    "subdomain": "2.6",
+    "front": "Why is blocking alone a weak response to shadow AI, and what should come first?",
+    "back": "Blocking alone drives use further underground. Provide approved alternatives, an easy intake process, policy and training, then block what remains high risk.",
+    "sources": [
+      "UK NCSC, Shadow IT guidance"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c27-1",
+    "subdomain": "2.7",
+    "front": "Why are completion rates weak evidence that AI security training worked?",
+    "back": "They show who finished, not whether behavior changed. Measures such as fewer DLP events from prompts or faster incident reporting are stronger.",
+    "sources": [
+      "Kirkpatrick Partners, The Kirkpatrick Model (behavior and results levels)",
+      "NIST SP 800-50 Rev. 1 (learning program measurements)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c27-2",
+    "subdomain": "2.7",
+    "front": "Which role needs specialized training on model limitations, automation bias and override procedure?",
+    "back": "The designated human overseers.",
+    "sources": [
+      "EU AI Act Arts. 14 and 26(2)"
+    ],
+    "status": "reviewed"
+  }
+]

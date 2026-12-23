@@ -1,0 +1,290 @@
+[
+  {
+    "id": "isc2ai-c51-1",
+    "subdomain": "5.1",
+    "front": "What separates an incident playbook from a runbook?",
+    "back": "Usage varies, but commonly a playbook is the decision flow (who, when, escalation) and a runbook is the step-by-step technical procedure, such as rolling back a model.",
+    "sources": [
+      "Rootly, \"Runbook vs Playbook: What's the Difference?\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c51-2",
+    "subdomain": "5.1",
+    "front": "What is a human override baseline for, once a model is in production?",
+    "back": "It is the expected rate at which reviewers overturn the model. A rise above it calls for investigation, because the model may have degraded or been tampered with.",
+    "sources": [
+      "NIST AI 600-1, MS-4.2-004 (monitor and evaluate human overrides)",
+      "ISC2 AI Security Pilot Exam Outline, 5.1"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c51-3",
+    "subdomain": "5.1",
+    "front": "Which exercise walks stakeholders through an AI incident scenario to reveal gaps in authority, contacts and tooling?",
+    "back": "A tabletop exercise.",
+    "sources": [
+      "NIST SP 800-84 (test, training and exercise programs)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c52-1",
+    "subdomain": "5.2",
+    "front": "To reconstruct what an agent was told and what it then did, which two logs are essential?",
+    "back": "Prompt logs and tool-call logs.",
+    "sources": [
+      "OWASP Top 10 for Agentic Applications 2026 (ASI08 Cascading Failures: logging and non-repudiation)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c52-2",
+    "subdomain": "5.2",
+    "front": "Prompt logs contain customer PII. What is the right response?",
+    "back": "Redact or tokenize it before storage and apply retention limits and access control, instead of turning logging off.",
+    "sources": [
+      "OWASP Logging Cheat Sheet",
+      "NIST SP 800-92 (log management)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c52-3",
+    "subdomain": "5.2",
+    "front": "Which controls make centralized logs trustworthy as evidence?",
+    "back": "Write-once or append-only storage, hashing or signing, synchronized time, restricted and monitored access, and chain of custody.",
+    "sources": [
+      "NIST SP 800-92 (log management)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c52-4",
+    "subdomain": "5.2",
+    "front": "For an agent, what must be monitored beyond the text it produces?",
+    "back": "Its action stream: tool calls, targets, volume and loops.",
+    "sources": [
+      "OWASP Top 10 for Agentic Applications 2026 (ASI10 Rogue Agents: monitoring and detection)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c53-1",
+    "subdomain": "5.3",
+    "front": "Why do input filters on the user's prompt miss indirect prompt injection?",
+    "back": "The instructions arrive in retrieved content. Monitor retrieved content, outputs and tool calls as well.",
+    "sources": [
+      "NIST AI 100-2 E2025 Section 3.4",
+      "OWASP Top 10 for LLM Applications (Prompt Injection)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c53-2",
+    "subdomain": "5.3",
+    "front": "Which output element is a common covert channel for exfiltrating data from an LLM application?",
+    "back": "A markdown image or link whose URL carries the data to an attacker's server when it is rendered or clicked.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Prompt Injection)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c53-3",
+    "subdomain": "5.3",
+    "front": "Why is log content an attack path against an LLM used in security operations?",
+    "back": "Attackers control some of what gets logged, so planted text can act as indirect prompt injection. Keep a human on consequential decisions.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Prompt Injection)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c53-4",
+    "subdomain": "5.3",
+    "front": "A production model's hash differs from the registry's. How should this be treated?",
+    "back": "As an integrity compromise and a security incident.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5 SI-7(7) (feed unauthorized changes into incident response)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c54-1",
+    "subdomain": "5.4",
+    "front": "Two AI findings have the same severity. What decides which to fix first?",
+    "back": "Context and consequence: exposure, data sensitivity, autonomy and tools, exploitability, business criticality and regulatory impact.",
+    "sources": [
+      "CISA, Stakeholder-Specific Vulnerability Categorization (SSVC)",
+      "NIST AI RMF MANAGE 1.2"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c54-2",
+    "subdomain": "5.4",
+    "front": "What is done when a legacy model cannot be retrained or patched but must stay in service?",
+    "back": "Apply compensating controls and usage restrictions, document a time-bound exception and plan its replacement.",
+    "sources": [
+      "NIST SP 800-40 Rev. 4 (enterprise patch management)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c54-3",
+    "subdomain": "5.4",
+    "front": "Why must patches in an AI stack go through the gated pipeline for testing?",
+    "back": "A patch to a framework, library or model can change the model's outputs, so the evaluations must be rerun.",
+    "sources": [
+      "PyTorch documentation, \"Reproducibility\" (results can differ across releases)",
+      "UK NCSC and partners, Guidelines for Secure AI System Development"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c55-1",
+    "subdomain": "5.5",
+    "front": "How long does a controller have under GDPR to notify the supervisory authority of a personal data breach?",
+    "back": "Without undue delay and, where feasible, within 72 hours of becoming aware of it, unless the breach is unlikely to put people's rights and freedoms at risk.",
+    "sources": [
+      "GDPR Art. 33"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c55-2",
+    "subdomain": "5.5",
+    "front": "What must be done before rolling back or changing a compromised AI system?",
+    "back": "Preserve evidence: snapshot and hash weights, configurations, prompts, data and vector stores, agent memory and logs, with chain of custody.",
+    "sources": [
+      "NIST SP 800-61 Rev. 3"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c55-3",
+    "subdomain": "5.5",
+    "front": "How does jailbreaking relate to prompt attacks in AI incident triage?",
+    "back": "It is a form of prompt attack that bypasses the model's safety restrictions to get prohibited output.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Prompt Injection)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c55-4",
+    "subdomain": "5.5",
+    "front": "What is the containment for an agent that is taking unauthorized actions?",
+    "back": "Terminate or pause it, revoke its tokens and stop its queued tasks.",
+    "sources": [
+      "OWASP Top 10 for Agentic Applications 2026 (ASI10 Rogue Agents: kill switches and credential revocation)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c55-5",
+    "subdomain": "5.5",
+    "front": "Why freeze training and deployment pipelines during an AI incident?",
+    "back": "So that tainted data or models do not propagate.",
+    "sources": [
+      "NIST SP 800-61 Rev. 3 (contain incidents)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c56-1",
+    "subdomain": "5.6",
+    "front": "Following order of volatility, what is collected before disk and log evidence?",
+    "back": "Memory and running agent state.",
+    "sources": [
+      "RFC 3227 (evidence collection and order of volatility)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c56-2",
+    "subdomain": "5.6",
+    "front": "What should root cause analysis of an AI attack aim at, beyond the trigger?",
+    "back": "The control failure or systemic cause that let the trigger succeed.",
+    "sources": [
+      "NIST SP 800-61 Rev. 3 (RS.AN-03, underlying or systemic root causes)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c56-3",
+    "subdomain": "5.6",
+    "front": "What must a model or agent pass before it returns to production after an incident?",
+    "back": "The full evaluation suite plus tests for the specific attack, hash and signature checks and formal sign-off, followed by a staged rollout.",
+    "sources": [
+      "NIST SP 800-61 Rev. 3 (RC.RP-05, verify restored assets)",
+      "OWASP Top 10 for Agentic Applications 2026 (ASI10 Rogue Agents: recovery and reintegration)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c56-4",
+    "subdomain": "5.6",
+    "front": "Should eradication and recovery wait until the threat actor is identified?",
+    "back": "No. Attribution is often uncertain and is not required to remediate.",
+    "sources": [
+      "NIST SP 800-86 Section 6.4.4 (attacker identification)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c56-5",
+    "subdomain": "5.6",
+    "front": "Why can replaying a logged prompt against the preserved model fail to reproduce the output, and what helps?",
+    "back": "Models are non-deterministic. Fixing seeds and temperature and matching the software and hardware helps, but does not guarantee identical output.",
+    "sources": [
+      "PyTorch documentation, \"Reproducibility\"",
+      "vLLM documentation, \"Reproducibility\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c57-1",
+    "subdomain": "5.7",
+    "front": "What separates an AI circuit breaker from a kill switch?",
+    "back": "A circuit breaker trips automatically when thresholds are crossed. A kill switch is a deliberate, authorized action to stop a model or agent immediately.",
+    "sources": [
+      "Microsoft Azure Architecture Center, \"Circuit Breaker pattern\"",
+      "EU AI Act Art. 14 (ability to interrupt the system)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c57-2",
+    "subdomain": "5.7",
+    "front": "If a vector index is rebuilt with a different embedding model, what must be done?",
+    "back": "Re-embed all documents, using the same model that the queries use.",
+    "sources": [
+      "Google, Gemini API embeddings documentation (embedding spaces of different models are incompatible)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c57-3",
+    "subdomain": "5.7",
+    "front": "In BC/DR planning, what do RTO and RPO each measure?",
+    "back": "Recovery time objective: the longest a resource can stay down before the impact is unacceptable. Recovery point objective: the point in time to which data must be recoverable, so how much data loss is tolerable.",
+    "sources": [
+      "NIST SP 800-34 Rev. 1 (contingency planning)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c57-5",
+    "subdomain": "5.7",
+    "front": "What makes the output of a post-incident review useful?",
+    "back": "Actionable improvements with owners and dates, fed back into controls, detections, playbooks and the risk register.",
+    "sources": [
+      "NIST SP 800-61 Rev. 3 (ID.IM Improvement)"
+    ],
+    "status": "reviewed"
+  }
+]

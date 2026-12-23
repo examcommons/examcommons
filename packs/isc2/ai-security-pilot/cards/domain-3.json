@@ -1,0 +1,341 @@
+[
+  {
+    "id": "isc2ai-c31-1",
+    "subdomain": "3.1",
+    "front": "Who decides whether a dataset may be used to train a model?",
+    "back": "The information (data) owner, with legal or privacy input. Not the data scientist or the custodian.",
+    "sources": [
+      "NIST CSRC Glossary, \"information owner\" (CNSSI 4009)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c31-2",
+    "subdomain": "3.1",
+    "front": "What separates data provenance from data lineage?",
+    "back": "Provenance is where data originated and who created it. Lineage is every transformation and movement from source to model.",
+    "sources": [
+      "IBM, \"What is data provenance?\" (provenance versus lineage)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c31-3",
+    "subdomain": "3.1",
+    "front": "Under GDPR, what separates a controller from a processor?",
+    "back": "The controller decides the purposes and means of processing personal data. The processor processes it on the controller's behalf.",
+    "sources": [
+      "GDPR Arts. 4, 24, 28, 44 to 49"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c31-4",
+    "subdomain": "3.1",
+    "front": "What separates an information owner from a data custodian?",
+    "back": "The owner is accountable for the data and decides its classification and use. The custodian is usually an IT role that implements the technical controls.",
+    "sources": [
+      "UCL, information security definitions (data owner)",
+      "Western University, data role definitions (data custodian)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c31-5",
+    "subdomain": "3.1",
+    "front": "Which record shows, tamper-evidently, who held and changed a dataset or model, when and why?",
+    "back": "Chain of custody, supported by hashes at each handoff, signed commits, access logs and immutable reference copies.",
+    "sources": [
+      "NIST CSRC Glossary, \"chain of custody\"",
+      "CISA and partners, AI Data Security guidance (2025)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c32-1",
+    "subdomain": "3.2",
+    "front": "Is pseudonymized data still personal data under GDPR, and how does anonymized data differ?",
+    "back": "Yes. Anonymization is irreversible, the data no longer relates to an identifiable person, and it falls outside GDPR.",
+    "sources": [
+      "GDPR Arts. 4(5), 25, 35 and Recital 26"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c32-2",
+    "subdomain": "3.2",
+    "front": "In differential privacy, what does a smaller epsilon mean?",
+    "back": "Stronger privacy and lower utility. Epsilon is the privacy budget.",
+    "sources": [
+      "NIST SP 800-226 (evaluating differential privacy guarantees)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c32-3",
+    "subdomain": "3.2",
+    "front": "Which technique swaps a sensitive value for a surrogate, keeping the mapping in a secured vault for authorized reversal?",
+    "back": "Tokenization. It is common for payment card numbers and can reduce PCI scope.",
+    "sources": [
+      "PCI DSS v4.0.1"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c32-4",
+    "subdomain": "3.2",
+    "front": "What are the two HIPAA methods of de-identification?",
+    "back": "Safe Harbor (removing 18 identifiers) and Expert Determination.",
+    "sources": [
+      "HIPAA 45 CFR 164.514 (de-identification)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c32-5",
+    "subdomain": "3.2",
+    "front": "What property does k-anonymity guarantee?",
+    "back": "Each record is indistinguishable from at least k-1 others on its quasi-identifiers (attributes that could be linked to a person).",
+    "sources": [
+      "Sweeney, \"k-Anonymity: A Model for Protecting Privacy\" (2002)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c33-1",
+    "subdomain": "3.3",
+    "front": "What is the signature behavior of a backdoored model?",
+    "back": "It looks normal on ordinary inputs but produces attacker-chosen output when a hidden trigger, such as a phrase or pixel pattern, appears.",
+    "sources": [
+      "Gu et al., \"BadNets\" (2017)",
+      "MITRE ATLAS (training-data poisoning and model backdoor techniques)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c33-2",
+    "subdomain": "3.3",
+    "front": "Why do label audits and independent labelers fail against clean-label poisoning?",
+    "back": "The attacker changes training examples but not labels, so every poisoned sample is labeled correctly. The defense starts with data provenance and source vetting.",
+    "sources": [
+      "NIST AI 100-2 E2025 Sections 2.1.3 (label limit), 2.3 (clean-label poisoning, NISTAML.012; clean-label backdoor, NISTAML.021) and 3.2"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c33-3",
+    "subdomain": "3.3",
+    "front": "Why do clean holdout accuracy metrics miss a backdoor but catch availability poisoning?",
+    "back": "A backdoor leaves normal accuracy intact, while availability poisoning degrades accuracy overall.",
+    "sources": [
+      "NIST AI 100-2 E2025 Sections 2.1.3 (label limit), 2.3 (clean-label poisoning, NISTAML.012; clean-label backdoor, NISTAML.021) and 3.2"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c33-4",
+    "subdomain": "3.3",
+    "front": "How can attackers poison web-scale training corpora without access to your pipeline?",
+    "back": "By buying expired domains or editing pages that are scraped. Pinning dataset snapshots and verifying hashes counters it.",
+    "sources": [
+      "Carlini et al., \"Poisoning Web-Scale Training Datasets is Practical\" (2023)",
+      "CISA and partners, AI Data Security guidance (2025)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c33-5",
+    "subdomain": "3.3",
+    "front": "Which control detects that a training set changed between approval and training?",
+    "back": "Cryptographic hashes or signatures of the dataset, verified by the pipeline at training time.",
+    "sources": [
+      "CISA and partners, AI Data Security (2025)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c34-1",
+    "subdomain": "3.4",
+    "front": "Under what conditions does cryptographic erase count as a Purge of storage media?",
+    "back": "The data was always encrypted with a strong key, the key is truly destroyed, and no copies of the key exist.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2 (Sec. 3.1 sanitization methods, Sec. 3.1.3 destroy, Sec. 3.2 cryptographic erase)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c34-2",
+    "subdomain": "3.4",
+    "front": "Why is degaussing the wrong way to sanitize an SSD?",
+    "back": "Degaussing works on magnetic media and has no effect on flash storage, so the data remains.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2 (Sec. 3.1 sanitization methods, Sec. 3.1.3 destroy, Sec. 3.2 cryptographic erase)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c34-3",
+    "subdomain": "3.4",
+    "front": "Why does NIST SP 800-88 Rev. 2 advise against shredding or pulverizing media that held sensitive data?",
+    "back": "Data density and material hardness have increased, so those techniques can fail. It says to avoid them for all but the lowest security categories of data.",
+    "sources": [
+      "NIST SP 800-88 Rev. 2 (Sec. 3.1 sanitization methods, Sec. 3.1.3 destroy, Sec. 3.2 cryptographic erase)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c34-4",
+    "subdomain": "3.4",
+    "front": "How does BYOK differ from HYOK or external key management?",
+    "back": "With BYOK the customer's key is placed in the provider's KMS while the customer controls its lifecycle. With HYOK the key never leaves the customer's system.",
+    "sources": [
+      "AWS KMS Developer Guide, \"Importing key material\" (BYOK)",
+      "Google Cloud, \"Cloud External Key Manager\" (externally held keys)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c34-5",
+    "subdomain": "3.4",
+    "front": "Why add semantic classification to DLP on AI inputs and outputs?",
+    "back": "Pattern matching misses paraphrased or summarized sensitive content; ML or LLM classifiers can catch it.",
+    "sources": [
+      "Microsoft Purview, \"Learn about trainable classifiers\""
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c35-1",
+    "subdomain": "3.5",
+    "front": "Which document tells deployers a model's intended use, evaluation results and limitations?",
+    "back": "The model card.",
+    "sources": [
+      "Mitchell et al., \"Model Cards for Model Reporting\" (2019)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c35-2",
+    "subdomain": "3.5",
+    "front": "What rule makes a model registry an effective control over what runs in production?",
+    "back": "Production may pull only from the registry, which holds the approved versions with lineage, hashes, signatures and approval status.",
+    "sources": [
+      "NIST SP 800-53 Rev. 5 CM-14 (install only components verified as signed and approved)",
+      "NIST SP 800-218A (model registry protection)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c35-3",
+    "subdomain": "3.5",
+    "front": "Why is safetensors preferred over pickle-based model formats?",
+    "back": "Pickle-based formats can execute code when the file is loaded. Safetensors stores tensors without executable code.",
+    "sources": [
+      "Hugging Face, Safetensors documentation",
+      "OWASP Top 10 for LLM Applications (Supply Chain; Data and Model Poisoning)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c35-4",
+    "subdomain": "3.5",
+    "front": "How can an AI audit trail prove who did what without becoming a new store of sensitive data?",
+    "back": "Redact or tokenize PII, hash prompts where full text is not needed, restrict log access, set retention and protect integrity.",
+    "sources": [
+      "OWASP Logging Cheat Sheet"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c36-1",
+    "subdomain": "3.6",
+    "front": "What separates model watermarking from model fingerprinting?",
+    "back": "Watermarking embeds a secret, verifiable signal in the model. Fingerprinting identifies the model by its existing behavior or properties without modifying it.",
+    "sources": [
+      "Sun et al., \"Deep Intellectual Property Protection: A Survey\" (2023)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c36-2",
+    "subdomain": "3.6",
+    "front": "Which changes to what an inference API returns make model extraction harder?",
+    "back": "Return labels instead of full probability scores, round confidence values, or add slight output perturbation.",
+    "sources": [
+      "OWASP Top 10 for LLM Applications (Unbounded Consumption)",
+      "Tramer et al., \"Stealing Machine Learning Models via Prediction APIs\" (2016)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c36-3",
+    "subdomain": "3.6",
+    "front": "How do you verify that the model in production is the one that was approved?",
+    "back": "Check its cryptographic hash or signature against the registry, including at load time.",
+    "sources": [
+      "OpenSSF model signing project"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c36-4",
+    "subdomain": "3.6",
+    "front": "What are sponge inputs?",
+    "back": "Inputs crafted to maximize compute, energy or latency per query, an attack on availability.",
+    "sources": [
+      "Shumailov et al., \"Sponge Examples: Energy-Latency Attacks on Neural Networks\" (2020)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c36-5",
+    "subdomain": "3.6",
+    "front": "What does graceful degradation look like when a model service is overloaded or failing?",
+    "back": "Fall back to a smaller model, cached answers or a non-AI path instead of failing outright.",
+    "sources": [
+      "OWASP LLM Top 10 (Unbounded Consumption)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c37-1",
+    "subdomain": "3.7",
+    "front": "What happens to fine-tuned models built on a foundation model that carries a hidden backdoor?",
+    "back": "They can inherit it: a backdoor can persist even after the model is retrained for another task.",
+    "sources": [
+      "Gu et al., \"BadNets\" (2017)",
+      "NIST AI 100-2 E2025 Section 3.2"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c37-2",
+    "subdomain": "3.7",
+    "front": "What is the first thing to do before adopting an open-weight model from a public hub?",
+    "back": "Verify its provenance and integrity and assess it (scan, evaluate, review the license) before any fine-tuning or use.",
+    "sources": [
+      "OWASP LLM Top 10 (Supply Chain)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c37-3",
+    "subdomain": "3.7",
+    "front": "Which naming trick should be checked for when pulling models or packages from public sources?",
+    "back": "Typosquatting: a malicious artifact published under a name that looks like a trusted one.",
+    "sources": [
+      "OWASP Top 10 for Agentic Applications 2026 (ASI04 Agentic Supply Chain Vulnerabilities)"
+    ],
+    "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-c37-4",
+    "subdomain": "3.7",
+    "front": "What kind of evidence shows how a vendor-built model was built?",
+    "back": "A build provenance attestation, in the style of SLSA.",
+    "sources": [
+      "SLSA specification"
+    ],
+    "status": "reviewed"
+  }
+]

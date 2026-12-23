@@ -17,6 +17,10 @@ export interface RestoreResult {
   attempts: MergeCount;
   notes: MergeCount;
   flags: MergeCount;
+  /** Flashcard schedules, one per rated card. */
+  cards: MergeCount;
+  /** Exam dates, one per pack. */
+  plans: MergeCount;
   /** Pack ids in the file that are not installed here. Their records are kept and show up when the pack is added. */
   packsNotInstalled: string[];
   warnings: string[];
