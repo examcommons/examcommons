@@ -238,7 +238,7 @@ h1[tabindex="-1"]:focus, h2[tabindex="-1"]:focus, h3[tabindex="-1"]:focus { outl
 .top.compact .confirm-bar { flex-basis: 100%; }
 
 /* Form controls */
-select, input[type="number"], input[type="text"] {
+select, input[type="number"], input[type="text"], input[type="date"] {
   min-height: var(--tap); max-width: 100%; padding: 0 var(--space-3); font: inherit; color: var(--text);
   background-color: var(--panel); border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
 }
@@ -719,3 +719,12 @@ summary .flag-tag { margin-left: var(--space-2); }
 .file-pick input[type="file"] { max-width: 100%; min-height: var(--tap); font: inherit; color: var(--text); }
 .restore-status > p:first-child { margin-top: var(--space-3); }
 .data-card .actions { margin-bottom: 0; }
+
+/* Exam countdown and flashcards */
+.countdown .actions { align-items: flex-end; }
+.date-field { display: flex; flex-direction: column; gap: var(--space-1); }
+.date-field input { min-height: var(--tap); }
+.flashcard h2 { font-size: var(--text-xl); }
+.card-back { border-left: 4px solid var(--primary); padding: var(--space-1) var(--space-4); margin: var(--space-4) 0; }
+.card-back > :first-child { margin-top: 0; }
+.card-back > :last-child { margin-bottom: 0; }

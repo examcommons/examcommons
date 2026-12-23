@@ -204,3 +204,29 @@ describe("catalog, resources and notice", () => {
     expect(APP_NOTICE_SHORT.length).toBeLessThan(APP_NOTICE.length / 2);
   });
 });
+
+describe("shorter mock exams", () => {
+  const app = () => createApp({ packsDirs: [packsRoot], dataDir: tmpDir(), rng: mulberry32(5) });
+  const start = (a: ReturnType<typeof app>, body: object) => request(a).post("/api/attempts").send({ packId: "example", mode: "exam", ...body });
+
+  it("starts the length asked for and says so in the title, the note and the list", async () => {
+    const a = app();
+    const half = (await request(a).get("/api/packs/example")).body.mock.reviewed.shorter[0];
+    const res = await start(a, { mock: true, length: "half", lean: true }).expect(201);
+    expect(res.body).toMatchObject({ kind: "mock", title: "Half-length exam, weak domains first", total: half.itemCount, timeLimitMinutes: half.timeLimitMinutes });
+    expect(res.body.note).toContain("no finished attempts to lean on yet");
+    expect((await request(a).get("/api/attempts?packId=example")).body[0]).toMatchObject({ length: "half", summary: null });
+  });
+  it("leaves an exam started without a length as it was", async () => {
+    const res = await start(app(), { mock: true }).expect(201);
+    expect(res.body.title).toBe("Mock exam");
+  });
+  it("refuses a length or a lean that does not apply", async () => {
+    const a = app();
+    await start(a, { mock: true, length: "tiny" }).expect(400);
+    await start(a, { mock: true, lean: true }).expect(400);
+    await start(a, { mock: true, length: "quick" }).expect(400); // the example bank is too small for 20 questions
+    await start(a, { formId: "baseline", length: "half" }).expect(400);
+    await start(a, { mode: "quiz", count: 3, lean: true }).expect(400);
+  });
+});

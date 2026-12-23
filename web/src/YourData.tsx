@@ -3,9 +3,14 @@ import { api } from "./api";
 import { RESTORE_MAX_BYTES, type RestoreResult } from "../../shared/backup";
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const total = (r: RestoreResult, field: "added" | "skipped") => r.attempts[field] + r.notes[field] + r.flags[field];
+const total = (r: RestoreResult, field: "added" | "skipped") => r.attempts[field] + r.notes[field] + r.flags[field] + r.cards[field] + r.plans[field];
 const counts = (r: RestoreResult, field: "added" | "skipped") =>
-  [plural(r.attempts[field], "attempt"), plural(r.notes[field], "note"), plural(r.flags[field], "flag")].join(", ");
+  [
+    plural(r.attempts[field], "attempt"), plural(r.notes[field], "note"), plural(r.flags[field], "flag"),
+    // Named only when there are some, so a backup from before they existed reads as it always did.
+    ...(r.cards[field] ? [plural(r.cards[field], "flashcard schedule")] : []),
+    ...(r.plans[field] ? [plural(r.plans[field], "exam date")] : []),
+  ].join(", ");
 
 type Step =
   | { kind: "idle" }
@@ -106,7 +111,7 @@ export default function YourData() {
     <section className="your-data" aria-labelledby="your-data">
       <h2 id="your-data">Your data</h2>
       <p>
-        Your attempts, notes and flagged questions are saved in the data folder on this computer. A backup is one file you can keep, or
+        Your attempts, notes, flagged questions, flashcard schedule and exam dates are saved in the data folder on this computer. A backup is one file you can keep, or
         copy to another computer and restore there. Restoring only adds what is missing: it never overwrites or deletes anything you already have.
         Attempts still in progress are left out of a backup, so finish or end them first.
       </p>

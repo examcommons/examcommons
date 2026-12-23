@@ -108,7 +108,7 @@ describe("which questions count as missed", () => {
     const item = (questionId: string, answer: string | null, correct: boolean, guess = false) =>
       ({ questionId, subdomain: "1.1", optionOrder: [], answer, guess, correct, secondsSpent: 0 });
     const att = (id: string, startedAt: string, finishedAt: string | null, items: Attempt["items"], packId = "example"): Attempt => ({
-      schemaVersion: 1, id, packId, mode: "quiz", kind: "quiz", formId: null, title: "t", note: null, source: "topics",
+      schemaVersion: 1, id, packId, mode: "quiz", kind: "quiz", formId: null, title: "t", note: null, source: "topics", length: "full", lean: false,
       startedAt, finishedAt, timeLimitMinutes: null, timerExpiredAtIndex: null, items, summary: null,
     });
     // "slow" started first but finished last, so its wrong answer is the most recent one.

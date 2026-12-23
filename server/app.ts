@@ -7,7 +7,8 @@ import { AttemptStore } from "./attempts";
 import { notesRouter, NoteStore } from "./notes";
 import { backupRouter } from "./backup";
 import { FlagStore } from "./flags";
-import { openExamHolds, studyQuestions, QUIZ_SOURCES } from "./review-sets";
+import { cardRoutes, CardStore, PlanStore } from "./cards";
+import { leanFactors, openExamHolds, studyQuestions, QUIZ_SOURCES } from "./review-sets";
 import { studyRoutes } from "./study-routes";
 import { scanPackDirs, pageTitle, type Pack } from "./packs";
 import { mockExam, mockPlan, mockSize, mockTimeLimit, quizSelection, shuffle, spread, topicPool, type Rng } from "./sampling";
@@ -67,6 +68,8 @@ export function createApp(opts: AppOptions) {
   const now = opts.now ?? (() => new Date());
   const store = new AttemptStore(opts.dataDir);
   const flags = new FlagStore(opts.dataDir);
+  const cards = new CardStore(opts.dataDir);
+  const plans = new PlanStore(opts.dataDir);
   let registry = scanPackDirs(opts.packsDirs);
 
   const packOf = (id: string): Pack => {
@@ -149,7 +152,7 @@ export function createApp(opts: AppOptions) {
   });
   // Backup and restore carry their own JSON parser (restore takes a large body), so they come before the default one.
   app.use("/api", backupRouter({
-    attempts: store, notes: new NoteStore(opts.dataDir), flags, now,
+    attempts: store, notes: new NoteStore(opts.dataDir), flags, cards, plans, now,
     isInstalled: (id) => registry.packs.has(id),
     fail: (status, message) => new HttpError(status, message),
   }));
@@ -194,6 +197,7 @@ export function createApp(opts: AppOptions) {
         id: f.id, title: f.title, description: f.description, itemCount: f.questionIds.length,
         timeLimitMinutes: f.timeLimitMinutes ?? null,
       })),
+      cardCount: p.cards.filter((c) => c.status === "reviewed").length,
       guide: {
         overview: p.guide.overview.map((o) => ({ slug: o.slug, title: o.title })),
         domains: [...p.guide.domains.keys()],
@@ -204,6 +208,8 @@ export function createApp(opts: AppOptions) {
   });
 
   api.use(studyRoutes({ packOf, attempts: store, flags, now, fail: (status, message) => new HttpError(status, message) }));
+
+  api.use(cardRoutes({ packOf, attempts: store, cards, plans, now, fail: (status, message) => new HttpError(status, message) }));
 
   api.get("/packs/:packId/guide/:kind/:id", (req, res) => {
     const p = packOf(req.params.packId);
@@ -240,6 +246,11 @@ export function createApp(opts: AppOptions) {
     let formId: string | null = null;
     let limit: number | null = null;
     let note: string | null = null;
+    const length = b.length ?? "full";
+    const lean = b.lean === true;
+    if (!["quick", "half", "full"].includes(length)) throw new HttpError(400, `Unknown length "${String(length)}"`);
+    if ((length !== "full" || lean) && (b.mode !== "exam" || b.formId || !b.mock)) throw new HttpError(400, "Only a mock exam has a length or leans toward weak domains");
+    if (lean && length === "full") throw new HttpError(400, "Only a quick or half-length exam can lean toward weak domains");
     const source = b.source ?? "topics";
     if (!QUIZ_SOURCES.includes(source)) throw new HttpError(400, `Unknown source "${String(source)}"`);
     if (source !== "topics" && b.mode !== "quiz") throw new HttpError(400, "Only a quiz can draw from missed or flagged questions");
@@ -251,12 +262,22 @@ export function createApp(opts: AppOptions) {
       questionIds = f.questionIds;
       limit = f.timeLimitMinutes ?? null;
     } else if (b.mode === "exam" && b.mock) {
-      const sel = mockExam(p, includeDrafts, rng);
-      if (!sel.questions.length) throw new HttpError(400, "The pack has no questions to draw from");
-      kind = "mock"; title = "Mock exam";
+      const factors = lean ? leanFactors(p, store.list()) : null;
+      const sel = mockExam(p, includeDrafts, rng, length, factors ?? undefined);
+      if (!sel.questions.length) throw new HttpError(400, length === "full" ? "The pack has no questions to draw from" : "The question bank is too small for that length");
+      kind = "mock";
+      title = `${{ quick: "Quick exam", half: "Half-length exam", full: "Mock exam" }[length]}${lean ? ", weak domains first" : ""}`;
       questionIds = sel.questions.map((q) => q.id);
       limit = mockTimeLimit(p, questionIds.length);
       if (sel.short) note = `The question bank has ${questionIds.length} of the ${sel.requested} questions a full mock exam has, so this mock uses all of them with a proportional time limit.`;
+      if (length !== "full") {
+        note = `This is a ${length === "quick" ? "quick" : "half-length"} exam: ${questionIds.length} questions from every domain, with the time limit scaled to match.`;
+        if (lean) {
+          note += factors
+            ? " It asks more from the domains where your results so far are weakest."
+            : " You have no finished attempts to lean on yet, so it follows the exam's domain weights.";
+        }
+      }
     } else if (b.mode === "quiz") {
       const count = Math.max(1, Math.min(500, Math.floor(Number(b.count) || 10)));
       if (b.subdomains !== undefined && (!Array.isArray(b.subdomains) || b.subdomains.some((s) => typeof s !== "string"))) {
@@ -312,7 +333,7 @@ export function createApp(opts: AppOptions) {
     const attempt: Attempt = {
       schemaVersion: 1,
       id: store.newId(startedAt, b.mode, formId ?? kind),
-      packId: p.def.id, mode: b.mode, kind, formId, title, note, source,
+      packId: p.def.id, mode: b.mode, kind, formId, title, note, source, length, lean,
       startedAt: startedAt.toISOString(), finishedAt: null,
       timeLimitMinutes: b.mode === "exam" ? limit : null,
       timerExpiredAtIndex: null,
@@ -347,7 +368,7 @@ export function createApp(opts: AppOptions) {
           summary = p ? summarize(p, visible) : null;
         }
         return {
-          id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, title: a.title, startedAt: a.startedAt,
+          id: a.id, packId: a.packId, mode: a.mode, kind: a.kind, length: a.length, title: a.title, startedAt: a.startedAt,
           finishedAt: a.finishedAt, total: a.items.length,
           answered: a.items.filter((i) => i.answer !== null).length, heldCount, summary,
         };

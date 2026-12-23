@@ -22,6 +22,17 @@ export const questionSchema = z.object({
 });
 export type Question = z.infer<typeof questionSchema>;
 
+/** A flashcard. It has no options, so the front must be answerable from memory. */
+export const cardSchema = z.object({
+  id,
+  subdomain: z.string().min(1),
+  front: z.string().min(1),
+  back: z.string().min(1),
+  sources: z.array(z.string().min(1)).min(1, "name at least one source"),
+  status: z.enum(["reviewed", "draft"]).default("reviewed"),
+});
+export type Card = z.infer<typeof cardSchema>;
+
 const subdomainSchema = z.object({ id: z.string().min(1), title: z.string().min(1) });
 const domainSchema = z.object({
   id: z.string().min(1),
@@ -48,7 +59,7 @@ const httpsUrl = z.string().refine((u) => {
 }, "must be a valid https URL");
 
 /** A real calendar date written YYYY-MM-DD. */
-const isoDate = z
+export const isoDate = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}$/, "must be a date written YYYY-MM-DD")
   .refine((d) => {
@@ -207,6 +218,10 @@ export const attemptSchema = z.object({
   note: z.string().nullable().default(null),
   // How a quiz drew its questions; records written before it existed were topic quizzes.
   source: z.enum(["topics", "missed", "flagged"]).default("topics"),
+  // How long a mock exam was, and whether its draw leaned toward weak domains. Every mock drawn
+  // before these existed was full length and drawn by weight.
+  length: z.enum(["quick", "half", "full"]).default("full"),
+  lean: z.boolean().default(false),
   startedAt: timestamp,
   finishedAt: timestamp.nullable(),
   timeLimitMinutes: z.number().nullable(),

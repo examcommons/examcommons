@@ -14,6 +14,7 @@ import Catalog from "./pages/Catalog";
 import Resources from "./pages/Resources";
 import About from "./pages/About";
 import Notes from "./pages/Notes";
+import Flashcards from "./pages/Flashcards";
 import { APP_NOTICE_SHORT } from "../../shared/notice";
 import { knownPack } from "./packChoice";
 
@@ -146,6 +147,7 @@ export default function App() {
       <Route path="/about" element={<Shell appScope><About /></Shell>} />
       <Route path="/p/:packId" element={wrap(<Home />)} />
       <Route path="/p/:packId/quiz" element={wrap(<QuizSetup />)} />
+      <Route path="/p/:packId/cards" element={wrap(<Flashcards />)} />
       <Route path="/p/:packId/history" element={wrap(<History />)} />
       <Route path="/p/:packId/notes" element={wrap(<Notes />)} />
       <Route path="/p/:packId/resources" element={wrap(<Resources />)} />
