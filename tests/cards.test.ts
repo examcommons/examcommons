@@ -81,6 +81,34 @@ describe("flashcards", () => {
   });
 });
 
+describe("what keeps a schedule whole", () => {
+  const seed = (s: ReturnType<typeof setup>, reviews: object[]) => {
+    fs.mkdirSync(path.join(s.dataDir, "cards"), { recursive: true });
+    fs.writeFileSync(path.join(s.dataDir, "cards", "example.json"), JSON.stringify({ reviews }));
+  };
+  it("counts a repeated rating once", async () => {
+    const s = setup();
+    const first = (await s.rate("ex-c-0001", true).expect(200)).body;
+    expect((await s.rate("ex-c-0001", true).expect(200)).body).toEqual(first);
+    s.clock.at = hours(20);
+    expect((await s.rate("ex-c-0001", true).expect(200)).body.step).toBe(2);
+  });
+  it("never saves a step the file format refuses", async () => {
+    const s = setup();
+    seed(s, [{ cardId: "ex-c-0001", step: 1000, dueAt: T0, reviewedAt: T0 }, { cardId: "ex-c-0002", step: 2, dueAt: T0, reviewedAt: T0 }]);
+    await s.rate("ex-c-0001", true).expect(200);
+    expect(await s.cards()).toMatchObject({ due: 1, fresh: 1 });
+  });
+  it("fails rather than replace a file the system will not read", async () => {
+    const s = setup();
+    fs.mkdirSync(path.join(s.dataDir, "plans", "example.json"), { recursive: true });
+    const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    await request(s.app).put("/api/packs/example/plan").send({ examDate: "2027-01-08" }).expect(500);
+    expect(fs.readdirSync(path.join(s.dataDir, "plans"))).toEqual(["example.json"]);
+    error.mockRestore();
+  });
+});
+
 describe("no answers before answering: flashcards", () => {
   const sub = (qid: string) => pack.byId.get(qid)!.subdomain;
 
@@ -109,6 +137,17 @@ describe("no answers before answering: flashcards", () => {
     await request(s.app).post(`/api/attempts/${exam.id}/finish`).expect(200);
     await s.start({ mode: "quiz", count: 5 });
     expect((await s.cards()).held).toBe(0);
+  });
+
+  it("holds by the subdomain the attempt recorded, even after the pack moves the question", async () => {
+    const root = tmpDir();
+    fs.cpSync(path.join(packsRoot, "example-pack"), path.join(root, "p"), { recursive: true });
+    const app = createApp({ packsDirs: [root], dataDir: tmpDir(), rng: mulberry32(3) });
+    await request(app).post("/api/attempts").send({ packId: "example", mode: "exam", mock: true }).expect(201);
+    const file = path.join(root, "p", "questions", "domain-1.json");
+    fs.writeFileSync(file, fs.readFileSync(file, "utf8").replaceAll('"subdomain": "1.1"', '"subdomain": "1.2"'));
+    await request(app).get("/api/packs").expect(200); // reloads the packs
+    expect((await request(app).get("/api/packs/example/cards")).body).toMatchObject({ total: 3, held: 3, session: [] });
   });
 
   it("answers a rating with the schedule only, never the card", async () => {
@@ -155,6 +194,12 @@ describe("cards in a pack", () => {
     const dir = copyExample();
     fs.rmSync(path.join(dir, "cards"), { recursive: true });
     expect(loadPack(dir).pack!.cards).toEqual([]);
+  });
+  it("report a file where the folder belongs, without stopping other packs", () => {
+    const dir = copyExample();
+    fs.rmSync(path.join(dir, "cards"), { recursive: true });
+    fs.writeFileSync(path.join(dir, "cards"), "[]");
+    expect(loadPack(dir).errors).toEqual(["cards: must be a folder of card files"]);
   });
   it("report every problem at once, with the file and field", () => {
     const ok = { id: "c1", subdomain: "1.1", front: "f", back: "b", sources: ["s"] };

@@ -7,8 +7,9 @@ const ID = /^[A-Za-z0-9._-]+$/;
 
 /**
  * One small JSON file per pack at `<dataDir>/<folder>/<packId>.json`, validated on read and
- * written atomically (temp file, then rename). A file that cannot be read counts as absent, with
- * a warning, and is moved aside before a new one takes its name, so nothing is destroyed.
+ * written atomically (temp file, then rename). A file with damaged content counts as absent, with
+ * a warning, and is moved aside before a new one takes its name, so nothing is destroyed. A file
+ * the system fails to read throws: calling it absent would let the next write replace good data.
  */
 export class PackFile<T> {
   private dir: string;
@@ -27,7 +28,7 @@ export class PackFile<T> {
       raw = fs.readFileSync(this.file(packId), "utf8");
     } catch (e) {
       if ((e as NodeJS.ErrnoException).code === "ENOENT") return { found: false, value: null };
-      return { found: true, value: null };
+      throw e;
     }
     try {
       const r = this.schema.safeParse(JSON.parse(raw));

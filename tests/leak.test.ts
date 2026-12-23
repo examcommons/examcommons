@@ -80,6 +80,13 @@ describe("option ids never reach the client", () => {
     expect(r.warnings.join("\n")).toContain('option id "a" is the correct answer in 8 of 8 questions');
   });
 
+  it("sends only opaque tokens in a shorter exam that leans on earlier results", async () => {
+    const { app } = setup();
+    await walk(app, { mode: "exam", formId: "all" });
+    const { positions } = await walk(app, { mode: "exam", mock: true, length: "half", lean: true });
+    expect(positions).toHaveLength(4);
+  });
+
   for (const [mode, start] of [
     ["exam form", { mode: "exam", formId: "all" }],
     ["mock exam", { mode: "exam", mock: true }],

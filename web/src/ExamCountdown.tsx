@@ -9,6 +9,7 @@ const count = (n: number, one: string) => `${n} ${one}${n === 1 ? "" : "s"}`;
 export function Pace({ plan, days }: { plan: PlanResponse; days: number }) {
   if (days < 0) return <p>That date has passed. Change it if you have another exam booked, or clear it.</p>;
   if (days === 0) return <p>Good luck. There is no daily goal today.</p>;
+  if (plan.bank === 0) return <p>This pack has no reviewed questions yet, so there is no daily goal.</p>;
   if (plan.remaining === 0) return <p>You have answered all {plan.bank} questions in this bank. Use the time left on your misses and a full mock exam.</p>;
   return (
     <p>
@@ -48,6 +49,7 @@ export default function ExamCountdown({ packId }: { packId: string }) {
       refocus.current = "heading";
       setSaved({ packId, plan: next });
       setEditing(false);
+      setDate("");
     } catch (e) {
       setError((e as Error).message);
     } finally {
@@ -83,7 +85,7 @@ export default function ExamCountdown({ packId }: { packId: string }) {
               <input ref={input} type="date" required min={localDay()} value={date} onChange={(e) => setDate(e.target.value)} />
             </label>
             <button className="btn" disabled={busy}>Save date</button>
-            {editing && <button type="button" className="btn quiet" onClick={() => { refocus.current = "heading"; setError(null); setEditing(false); }}>Cancel</button>}
+            {editing && <button type="button" className="btn quiet" onClick={() => { refocus.current = "heading"; setError(null); setDate(""); setEditing(false); }}>Cancel</button>}
           </div>
         </form>
       )}

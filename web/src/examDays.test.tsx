@@ -25,6 +25,9 @@ describe("days to the exam", () => {
 
 describe("what the countdown says", () => {
   const say = (remaining: number, days: number) => renderToStaticMarkup(<Pace plan={{ examDate: "2027-01-08", bank: 40, remaining }} days={days} />);
+  it("gives no goal for a bank with only drafts", () => {
+    expect(renderToStaticMarkup(<Pace plan={{ examDate: "2027-01-08", bank: 0, remaining: 0 }} days={9} />)).toContain("no reviewed questions yet");
+  });
   it("covers a normal day, the last day, exam day, a past date and a finished bank", () => {
     expect(say(30, 10)).toContain("3 questions a day");
     expect(say(30, 1)).toContain("all of them today");

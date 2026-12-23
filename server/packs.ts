@@ -141,7 +141,9 @@ export function loadPack(dir: string): PackResult {
   const cards: Card[] = [];
   const cardIds = new Set<string>();
   const cdir = path.join(dir, "cards");
-  for (const f of listFiles(cdir, ".json")) {
+  const cardsIsFile = fs.existsSync(cdir) && !fs.statSync(cdir).isDirectory();
+  if (cardsIsFile) errors.push("cards: must be a folder of card files");
+  for (const f of cardsIsFile ? [] : listFiles(cdir, ".json")) {
     const r = readJson(path.join(cdir, f));
     if (r.error) {
       errors.push(`cards/${r.error}`);

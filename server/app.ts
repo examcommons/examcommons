@@ -271,11 +271,11 @@ export function createApp(opts: AppOptions) {
       limit = mockTimeLimit(p, questionIds.length);
       if (sel.short) note = `The question bank has ${questionIds.length} of the ${sel.requested} questions a full mock exam has, so this mock uses all of them with a proportional time limit.`;
       if (length !== "full") {
-        note = `This is a ${length === "quick" ? "quick" : "half-length"} exam: ${questionIds.length} questions from every domain, with the time limit scaled to match.`;
+        note = `This is a ${length === "quick" ? "quick" : "half-length"} exam of ${questionIds.length} questions. It asks something from every domain that has questions, and its time limit is scaled to match.`;
         if (lean) {
           note += factors
             ? " It asks more from the domains where your results so far are weakest."
-            : " You have no finished attempts to lean on yet, so it follows the exam's domain weights.";
+            : " There are no earlier results it can use yet, so it follows the exam's domain weights.";
         }
       }
     } else if (b.mode === "quiz") {

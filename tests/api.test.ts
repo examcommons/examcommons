@@ -214,7 +214,7 @@ describe("shorter mock exams", () => {
     const half = (await request(a).get("/api/packs/example")).body.mock.reviewed.shorter[0];
     const res = await start(a, { mock: true, length: "half", lean: true }).expect(201);
     expect(res.body).toMatchObject({ kind: "mock", title: "Half-length exam, weak domains first", total: half.itemCount, timeLimitMinutes: half.timeLimitMinutes });
-    expect(res.body.note).toContain("no finished attempts to lean on yet");
+    expect(res.body.note).toContain("no earlier results it can use yet");
     expect((await request(a).get("/api/attempts?packId=example")).body[0]).toMatchObject({ length: "half", summary: null });
   });
   it("leaves an exam started without a length as it was", async () => {

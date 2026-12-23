@@ -3,16 +3,17 @@ import { z } from "zod";
 import type { AttemptStore } from "./attempts";
 import { PackFile } from "./pack-file";
 import type { Pack } from "./packs";
-import { openExamHolds } from "./review-sets";
 import { isoDate } from "./schema";
 import {
   CARD_GAPS_DAYS, CARD_SESSION_MAX, type CardReview, type CardReviewRequest, type CardsResponse, type ExamPlan, type PlanResponse,
 } from "../shared/cards";
 
 const ID = /^[A-Za-z0-9._-]+$/;
+/** Far past the last gap. A saved step may never pass it, or the whole file would fail to load. */
+const STEP_MAX = 1000;
 const instant = z.string().refine((s) => !Number.isNaN(Date.parse(s)), "must be a date and time");
 export const cardReviewSchema = z.object({
-  cardId: z.string().regex(ID), step: z.number().int().min(0).max(1000), dueAt: instant, reviewedAt: instant,
+  cardId: z.string().regex(ID), step: z.number().int().min(0).max(STEP_MAX), dueAt: instant, reviewedAt: instant,
 });
 export const examPlanSchema = z.object({ examDate: isoDate, setAt: instant });
 
@@ -36,7 +37,7 @@ const EARLY_HOURS = 4;
 
 /** A known card waits for the next, longer gap; a missed one starts over and is due at once. */
 export function nextReview(cardId: string, previous: CardReview | undefined, knew: boolean, at: Date): CardReview {
-  const step = knew ? (previous?.step ?? 0) + 1 : 0;
+  const step = knew ? Math.min((previous?.step ?? 0) + 1, STEP_MAX) : 0;
   const days = CARD_GAPS_DAYS[Math.min(step, CARD_GAPS_DAYS.length) - 1];
   const wait = days === undefined ? 0 : (days * 24 - EARLY_HOURS) * HOUR;
   return { cardId, step, dueAt: new Date(at.getTime() + wait).toISOString(), reviewedAt: at.toISOString() };
@@ -58,11 +59,13 @@ export function cardRoutes({ packOf, attempts, cards, plans, now, fail }: CardDe
   /**
    * A card states facts about its subdomain and nothing ties it to single questions, so while an
    * open exam has an unanswered question on a subdomain, none of that subdomain's cards leave the
-   * server: any of them could answer it.
+   * server: any of them could answer it. The subdomain counts both as the attempt recorded it and
+   * as the pack has it now, since an update may have moved the question.
    */
   const heldSubdomains = (pack: Pack): Set<string> => {
-    const held = openExamHolds(attempts.list())({ packId: pack.def.id, finishedAt: null });
-    return new Set([...held].flatMap((id) => pack.byId.get(id)?.subdomain ?? []));
+    const open = attempts.list().filter((a) => a.packId === pack.def.id && a.mode === "exam" && a.finishedAt === null);
+    const pending = open.flatMap((a) => a.items.filter((i) => i.answer === null));
+    return new Set(pending.flatMap((i) => [i.subdomain, pack.byId.get(i.questionId)?.subdomain ?? i.subdomain]));
   };
 
   r.get("/packs/:packId/cards", (req, res) => {
@@ -93,7 +96,11 @@ export function cardRoutes({ packOf, attempts, cards, plans, now, fail }: CardDe
     const knew = (req.body as CardReviewRequest | undefined)?.knew;
     if (typeof knew !== "boolean") throw fail(400, "Say whether you knew the card");
     const list = cards.list(pack.def.id);
-    const review = nextReview(card.id, list.find((x) => x.cardId === card.id), knew, now());
+    const previous = list.find((x) => x.cardId === card.id);
+    // Only due and new cards are served, so a rating for one that is not due repeats a request
+    // already recorded (a retry, or a second tab). Counting it again would stretch the gap.
+    if (previous && Date.parse(previous.dueAt) > now().getTime()) return void res.json(previous);
+    const review = nextReview(card.id, previous, knew, now());
     cards.write(pack.def.id, { reviews: [...list.filter((x) => x.cardId !== card.id), review] });
     res.json(review);
   });

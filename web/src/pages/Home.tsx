@@ -8,8 +8,13 @@ import ExamCountdown from "../ExamCountdown";
 import ProfileSection from "../ProfileSection";
 import { EmptyState, Loading, coverage, fmtDate, hiddenAnswersNote, pct, subdomainTitle, RatingBadge, usePageTitle } from "../util";
 
+/** Keyed by pack, so a choice or an error on one pack never carries over to the next. */
 export default function Home() {
   const { packId = "" } = useParams();
+  return <PackHome key={packId} packId={packId} />;
+}
+
+function PackHome({ packId }: { packId: string }) {
   const nav = useNavigate();
   const pack = useLoad(() => api.pack(packId), packId);
   const attempts = useLoad(() => api.attempts(packId), packId);
@@ -70,7 +75,7 @@ export default function Home() {
           its empty state, otherwise under Study. */}
       <div className={`home-grid${!latest?.summary && inProgress.length === 0 ? " help-left" : ""}`}>
         <div className="home-now">
-          <ExamCountdown key={packId} packId={packId} />
+          <ExamCountdown packId={packId} />
           {inProgress.length > 0 && (
             <section aria-labelledby="resume">
               <h2 id="resume">In progress</h2>
