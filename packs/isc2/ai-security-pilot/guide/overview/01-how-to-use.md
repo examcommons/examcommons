@@ -20,7 +20,7 @@ Written November 10, 2026, from the ISC2 *AI Security Pilot Exam Outline* (effec
 | Items | 160, multiple choice | Outline p. 3 |
 | Language | English | Outline p. 3 |
 | Delivery | Pearson Professional Center (PPC) | Outline p. 3 |
-| Pace | About 67 seconds per item | Arithmetic |
+| Pace | About 67 seconds per item: item 40 by 45 minutes, item 80 by 90, item 120 by 135. Because the exam is linear, there is no review pass at the end to bank time for | Arithmetic |
 | Linear (no going back) | Not in the outline PDF; stated on isc2.org/new-ai-certification ("standard, linear exam format"; FAQ: items cannot be skipped and returned to) | Confirm again when registering |
 
 **Experience requirement (outline p. 2):** four years cumulative paid full-time experience in cybersecurity or AI-related fields. Two of those years must be in cybersecurity, and one year must be in two or more of the outline's domains. An active CISSP, ISSAP, ISSEP, ISSMP, CCSP or CSSLP substitutes for the **entire** requirement. A bachelor's or master's in CS, IT, STEM or a related field can waive one year (one year maximum). Part-time work and internships can count.

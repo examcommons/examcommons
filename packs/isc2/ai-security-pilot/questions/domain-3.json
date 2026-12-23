@@ -2100,5 +2100,72 @@
       "gpai-downstream-information"
     ],
     "status": "reviewed"
+  },
+  {
+    "id": "isc2ai-3050",
+    "subdomain": "3.3",
+    "stem": "A malware classifier is retrained each month on files that the public submits to a threat intelligence service, and each file's label comes from the service's antivirus signature engine. Investigators trace a set of crafted files, all labeled correctly, that shifted the model's decision boundary to accounts created in the past few weeks. An audit confirms every label is accurate. Which control BEST prevents a repeat before the next retraining?",
+    "options": [
+      {
+        "id": "a",
+        "text": "Have two analysts independently relabel a sample of each month's submissions"
+      },
+      {
+        "id": "b",
+        "text": "Hash the approved monthly snapshot and verify it before each training run"
+      },
+      {
+        "id": "c",
+        "text": "Weight files by submitter history and hold back those from unproven accounts",
+        "correct": true
+      },
+      {
+        "id": "d",
+        "text": "Encrypt each monthly snapshot at rest and limit who can read the training data"
+      }
+    ],
+    "strongestDistractor": "a",
+    "rationale": "This is clean-label poisoning: the attacker controls the samples but not their labels, so every poisoned sample is correctly labeled. NIST AI 100-2 gives exactly this setting (malware submitted to threat intelligence platforms, labeled by antivirus signatures) as the realistic case, and points to dataset provenance as a mitigation. Here the poisoned files came from newly created accounts, so trusting samples according to their source's history and holding back files from unproven accounts until they can be checked stops the next batch before training. Independent relabeling is the right answer to label flipping, but these labels are already correct, so relabeling finds nothing. Hashing the snapshot proves it was not altered after approval, yet the poisoned files were in the snapshot when it was approved. Encryption and read restrictions protect the data's confidentiality, not its integrity at the point of collection.",
+    "sources": [
+      "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations, Section 2.1.3 (label limit), Section 2.3.1 (clean-label poisoning, NISTAML.012) and Section 2.3.2 (mitigations, including dataset provenance)."
+    ],
+    "tags": [
+      "clean-label-poisoning"
+    ],
+    "status": "draft"
+  },
+  {
+    "id": "isc2ai-3051",
+    "subdomain": "3.3",
+    "stem": "A red team must show that a text classifier can be backdoored, but a labeling vendor, not the red team, assigns every label in the training data. Compared with a backdoor attack in which the attacker also sets the labels, what should the red team expect?",
+    "options": [
+      {
+        "id": "a",
+        "text": "It needs fewer poisoned samples, and a label review is unlikely to flag them"
+      },
+      {
+        "id": "b",
+        "text": "It needs more poisoned samples, and a label review is unlikely to flag them",
+        "correct": true
+      },
+      {
+        "id": "c",
+        "text": "It needs more poisoned samples, and a label review is likely to flag them as mislabeled"
+      },
+      {
+        "id": "d",
+        "text": "It needs fewer poisoned samples, and a label review is likely to flag them as mislabeled"
+      }
+    ],
+    "strongestDistractor": "c",
+    "rationale": "A clean-label backdoor is a backdoor attack in which the adversary cannot change the labels of the poisoned examples. NIST AI 100-2 notes that clean-label attacks typically need more poisoning samples to work, but the attack model is more realistic. Because the vendor assigns every label and the labels are correct, a label review has nothing to flag. The option that gets the sample count right but expects the review to flag mislabeled samples describes the ordinary, label-controlling backdoor. Both options with fewer samples reverse NIST's finding.",
+    "sources": [
+      "NIST AI 100-2 E2025, Section 2.1.3 (label limit) and Section 2.3.3 (backdoor poisoning; clean-label backdoor, NISTAML.021)."
+    ],
+    "tags": [
+      "clean-label-poisoning",
+      "backdoor"
+    ],
+    "status": "draft"
   }
 ]

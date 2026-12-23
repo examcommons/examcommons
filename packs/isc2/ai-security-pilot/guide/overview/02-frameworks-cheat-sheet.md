@@ -126,7 +126,7 @@ The outline says "OWASP LLM Top 10" without a year. Two editions are current in 
 | 09 | Misinformation | Vector and Embedding Weaknesses |
 | 10 | Unbounded Consumption | Improper Output Handling |
 
-The 2026 names were checked against three independent secondary summaries, not against OWASP's own page; confirm them on [OWASP's 2026 list page](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) before relying on the numbering.
+The 2026 names and numbers match OWASP's own source repository ([GenAI-LLM-Top10, 2026 folder](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026); release date August 4, 2026; OWASP's [2026 resource page](https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/) is dated August 3). OWASP's 2026 preface says Hidden Context Exposure succeeds System Prompt Leakage as a broader category, and that Excessive Agency and Unbounded Consumption rose while Improper Output Handling fell from fifth to tenth.
 
 ## OWASP agentic AI threats
 
