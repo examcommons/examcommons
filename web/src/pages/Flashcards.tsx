@@ -108,15 +108,15 @@ export default function Flashcards() {
   const cards = useLoad(() => api.cards(packId), `${packId}#${round}`);
   const d = cards.data;
   // "Check for more cards" goes away with its sitting, so focus moves to what replaced it.
-  const area = useRef<HTMLDivElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
-    if (round > 0 && (d || cards.error)) (area.current?.querySelector<HTMLElement>("#front") ?? area.current)?.focus();
+    if (round > 0 && (d || cards.error)) (document.getElementById("front") ?? heading.current)?.focus();
   }, [round, d, cards.error]);
   usePageTitle(pack.data ? `Flashcards: ${pack.data.title}` : null);
   if (!pack.data) return <Loading error={pack.error} />;
   return (
-    <div ref={area} tabIndex={-1}>
-      <h1>Flashcards</h1>
+    <>
+      <h1 ref={heading} tabIndex={-1}>Flashcards</h1>
       <p className="muted">Answer from memory, then show the card and say honestly how you did. Cards you know come back after longer and longer gaps; cards you miss come back right away.</p>
       {!d ? <Loading error={cards.error} back={{ to: `/p/${packId}`, label: "Back to Home" }} /> : (
         <>
@@ -129,6 +129,6 @@ export default function Flashcards() {
             : <Nothing data={d} packId={packId} />}
         </>
       )}
-    </div>
+    </>
   );
 }

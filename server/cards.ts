@@ -21,8 +21,9 @@ export class CardStore extends PackFile<{ reviews: CardReview[] }> {
   constructor(dataDir: string) {
     super(dataDir, "cards", z.object({ reviews: z.array(cardReviewSchema) }));
   }
+  /** One entry per card. An edited file may repeat a card; its last entry counts, everywhere. */
   list(packId: string): CardReview[] {
-    return this.read(packId)?.reviews ?? [];
+    return [...new Map((this.read(packId)?.reviews ?? []).map((r) => [r.cardId, r])).values()];
   }
 }
 export class PlanStore extends PackFile<ExamPlan> {

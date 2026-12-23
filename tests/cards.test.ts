@@ -93,6 +93,13 @@ describe("what keeps a schedule whole", () => {
     s.clock.at = hours(20);
     expect((await s.rate("ex-c-0001", true).expect(200)).body.step).toBe(2);
   });
+  it("reads one entry per card from a file that repeats one", async () => {
+    const s = setup();
+    seed(s, [{ cardId: "ex-c-0001", step: 1, dueAt: hours(24).toISOString(), reviewedAt: T0 }, { cardId: "ex-c-0001", step: 1, dueAt: T0, reviewedAt: T0 }]);
+    expect((await s.cards()).due).toBe(1);
+    expect((await s.rate("ex-c-0001", true).expect(200)).body.step).toBe(2);
+    expect((await s.cards()).due).toBe(0);
+  });
   it("never saves a step the file format refuses", async () => {
     const s = setup();
     seed(s, [{ cardId: "ex-c-0001", step: 1000, dueAt: T0, reviewedAt: T0 }, { cardId: "ex-c-0002", step: 2, dueAt: T0, reviewedAt: T0 }]);

@@ -293,7 +293,7 @@ The learner reads the front, answers from memory, shows the back and says "Knew 
 
 ## Exam date (`<dataDir>/plans/<packId>.json`)
 
-`{ "examDate": "YYYY-MM-DD", "setAt" }`. The date is a calendar day with no time zone, and the browser counts the days on the learner's own calendar, because the server may run in a container set to UTC. `GET /api/packs/:packId/plan` returns `{ examDate, bank, remaining }`: the reviewed questions in the bank, and how many no attempt has answered yet. `PUT` with `{ examDate }` sets or changes it and `DELETE` clears it. The daily pace is `remaining` over the days before exam day, counting today, rounded up. Exam day, a past date a finished bank and a bank with no reviewed questions each get a plain sentence instead of a pace.
+`{ "examDate": "YYYY-MM-DD", "setAt" }`. The date is a calendar day with no time zone, and the browser counts the days on the learner's own calendar, because the server may run in a container set to UTC. `GET /api/packs/:packId/plan` returns `{ examDate, bank, remaining }`: the reviewed questions in the bank, and how many no attempt has answered yet. `PUT` with `{ examDate }` sets or changes it and `DELETE` clears it. The daily pace is `remaining` over the days before exam day, counting today, rounded up. Exam day, a past date, a finished bank and a bank with no reviewed questions each get a plain sentence instead of a pace.
 
 Flashcard schedules and exam dates share `server/pack-file.ts`: one validated JSON file per pack, written atomically. A damaged file reads as empty with a warning and is moved aside (`<packId>.json.damaged-<time>`) before the next write. A read the system refuses is an error, never treated as an empty file.
 
