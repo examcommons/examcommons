@@ -46,6 +46,10 @@ The harder test hides the question. Two models see only the four options of each
 
 **The target.** Fewer than half the questions in a batch may leak. Batches written to these rules from the start still leak on a first draft, often well over half, and the probe catches that before review. Runs on identical text vary by a few questions, so the target is a ceiling on the reviewed batch, not a precise score.
 
+## Flashcards
+
+A pack can also carry flashcards. They follow the same rules: public sources only, a source on every card, and `draft` until someone other than the writer reviews them. The reviewer answers the front cold, then checks the back against its source. A card is reworded or dropped when a prepared learner could give a different right answer, or when its fact cannot be confirmed. The blind check and the leak probe do not apply, because a card has no options.
+
 ## The "I am guessing" box
 
 Every question has an "I am guessing" box. Tick it before you submit whenever you are not sure. The app keeps lucky guesses apart from what you know:
